@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.31
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.30...v1.0.31)
+
+### 📦 ビルド
+
+- **deps:** ⬆️ UnoCSS 66.13.0・vue 3.5.46・vite 8.4.0 ほか patch/minor を更新 ([b6faf88](https://github.com/annrie/cielos/commit/b6faf88))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.30に同期 ([526a767](https://github.com/annrie/cielos/commit/526a767))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.30
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.29...v1.0.30)
