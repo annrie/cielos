@@ -84,11 +84,16 @@
       })
     }
 
+    // ライトは 'light only' と伝える。'light' だけだと、OS がダークのとき
+    // Safari の適応型ダークモードがページの色を塗り替える
+    const applyTheme = (dark) => {
+      root.classList.toggle('dark', dark)
+      root.style.colorScheme = dark ? 'dark' : 'light only'
+    }
+
     // 初期適用
     const initialMode = current()
-    const initialDark = isDarkResolved(initialMode)
-    root.classList.toggle('dark', initialDark)
-    root.style.colorScheme = initialDark ? 'dark' : 'light'
+    applyTheme(isDarkResolved(initialMode))
 
     // アイコン初期同期（遅延実行で確実に）
     setTimeout(syncIcons, 50, initialMode)
@@ -105,11 +110,7 @@
 
     const setTheme = (mode) => {
       save(mode)
-
-      const dark = isDarkResolved(mode)
-      root.classList.toggle('dark', dark)
-      root.style.colorScheme = dark ? 'dark' : 'light'
-
+      applyTheme(isDarkResolved(mode))
       syncIcons(mode)
     }
 
@@ -140,9 +141,7 @@
     sys.addEventListener('change', () => {
       const mode = current()
       if (mode === 'system') {
-        const systemDark = sys.matches
-        root.classList.toggle('dark', systemDark)
-        root.style.colorScheme = systemDark ? 'dark' : 'light'
+        applyTheme(sys.matches)
         // systemモード中はアイコンは system のまま（変更不要）
       }
     })
