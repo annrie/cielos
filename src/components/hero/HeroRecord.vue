@@ -27,6 +27,7 @@ const tableEl = ref<HTMLElement>()
 const recordEl = ref<HTMLElement>()
 const discEl = ref<HTMLElement>()
 const jacketEl = ref<HTMLElement>()
+const nightLabelEl = ref<HTMLElement>()
 
 const name = computed(() => props.siteName || 'cielos')
 
@@ -105,8 +106,22 @@ async function turn(to: Side) {
       { left: 'calc(var(--d) * -.18)', offset: 0.8, easing: slow },
       { left: 'var(--edge)' },
     ], options),
-    disc.animate([{ rotate: '0deg' }, { rotate: '720deg' }], { duration: TURN_MS, easing: 'cubic-bezier(.4, 0, .6, 1)' }),
+    // 盤は2回転する。真横の前後だけゆるめ、ラベルのロゴを読める向きで見せる
+    disc.animate([
+      { rotate: '0deg', easing: 'cubic-bezier(.4, 0, .7, .8)' },
+      { rotate: '340deg', offset: 0.4, easing: 'linear' },
+      { rotate: '380deg', offset: 0.6, easing: 'cubic-bezier(.3, .2, .6, 1)' },
+      { rotate: '720deg' },
+    ], { duration: TURN_MS }),
   ]
+  if (nightLabelEl.value) {
+    moves.push(nightLabelEl.value.animate([
+      { opacity: 1 },
+      { opacity: 1, offset: 0.48 },
+      { opacity: 0, offset: 0.52 },
+      { opacity: 0 },
+    ], options))
+  }
   // 途中で部品が外されると finished は reject されるので、allSettled で受ける
   await Promise.allSettled(moves.map(move => move.finished))
 
@@ -145,8 +160,8 @@ function fitText() {
     const text = face.querySelector<HTMLElement>('.hero-record__obi-text')
     const buy = face.querySelector<HTMLElement>('.hero-record__buy')!
 
-    // 盤のラベルに入る幅は、題字の字の大きさのおよそ 5.6 倍まで
-    const labelRoom = 5.6 * Number.parseFloat(getComputedStyle(title).fontSize)
+    // ラベルに入る幅は、ラベルの字の大きさのおよそ 2.9 倍まで(直径の .43 ÷ 字の大きさ .15)
+    const labelRoom = 2.9 * Number.parseFloat(getComputedStyle(title).fontSize)
     tableEl.value!.style.setProperty('--label-fit', String(Math.min(1, labelRoom / title.offsetWidth)))
 
     shrinkToFit(title, 'offsetWidth', art.offsetLeft + art.offsetWidth - title.offsetLeft - 12)
@@ -212,6 +227,13 @@ onUnmounted(() => {
     <div ref="tableEl" class="hero-record__table">
       <div ref="recordEl" class="hero-record__record">
         <div ref="discEl" class="hero-record__disc" aria-hidden="true">
+          <!-- ロゴ(太陽とサイト名)。真横になった瞬間に、夜の太陽と昼の太陽が入れ替わる -->
+          <div class="hero-record__label hero-record__label--day">
+            <img :src="image('record-label-day.webp')" width="720" height="720" alt="" decoding="async">
+          </div>
+          <div ref="nightLabelEl" class="hero-record__label hero-record__label--night">
+            <img :src="image('record-label-night.webp')" width="720" height="720" alt="" decoding="async">
+          </div>
           <span>{{ name }}</span>
         </div>
 
@@ -325,7 +347,6 @@ onUnmounted(() => {
   height: var(--d);
   border-radius: 50%;
   background:
-    radial-gradient(circle, #05060f 0 1.1%, #c8412a 1.4% 21.6%, #f2a65a 22% 23.2%, transparent 23.6%),
     conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / .13) 13%, transparent 19% 56%, rgb(255 255 255 / .11) 62%, transparent 69%),
     radial-gradient(circle, transparent 0 66%, #05060f 66.2% 66.8%, transparent 67% 69%, #05060f 69.2% 98%, #23273f 98.4%),
     repeating-radial-gradient(circle, #0e1020 0 2px, #1b1e34 3px 4px);
@@ -333,15 +354,23 @@ onUnmounted(() => {
 }
 .is-day .hero-record__disc { left: var(--edge); }
 
-/* 盤のラベルに刷った題字。盤が回っているのが分かる目印 */
+/* 盤のラベル: テーマのロゴと同じ、太陽にサイト名を重ねた形。昼の太陽は青空の地に置く */
+.hero-record__label { position: absolute; inset: 0; width: 47%; height: 47%; margin: auto; overflow: hidden; border-radius: 50%; }
+.hero-record__label img { width: 100%; max-width: none; height: 100%; }
+.hero-record__label--day { background: #2c76c0; }
+.hero-record__label--day img { scale: 1.18; }
+.hero-record__label--night { background: #05060f; }
+.hero-record__label--night img { scale: 1.42; }
+.is-day .hero-record__label--night { opacity: 0; }
+
 .hero-record__disc span {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  padding-bottom: 11%;
-  color: var(--cream);
-  font: 400 calc(var(--d) * .068 * var(--label-fit, 1))/1 Lobster, cursive;
+  color: #fff;
+  font: 400 calc(var(--d) * .15 * var(--label-fit, 1))/1 Lobster, cursive;
+  text-shadow: 0 .03em .07em rgb(20 16 40 / .6);
   white-space: nowrap;
 }
 
@@ -630,7 +659,8 @@ body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #head
   body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a { font-size: 15px; }
 }
 
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul a { color: #1c2366 !important; white-space: normal !important; }
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu a { color: #1c2366 !important; }
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul a { height: auto !important; overflow: visible !important; white-space: normal !important; }
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu li > div > button { border-color: rgb(28 35 102 / .3) !important; background: transparent !important; color: #1c2366 !important; }
 
 /* 入りきらないとき(fitMenu が判定)は、広い画面でもスマホ用のボタンと一覧を使う */
@@ -639,9 +669,9 @@ body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #head
   html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #header-mobile { display: flex !important; align-items: center; justify-content: flex-end; }
   html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu[data-open] { display: block !important; width: min(100%, 420px); max-height: calc(100dvh - 80px); margin-left: auto; overflow: auto; }
   html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu :is(ul, li) { display: block !important; margin: 0; padding: 0; list-style: none; }
-  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu a { display: block; padding: .6rem 1rem; }
+  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu a { display: block; height: auto; padding: .6rem 1rem; }
   html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu li:not([aria-expanded="true"]) > ul { display: none !important; }
-  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul { padding-left: 1rem; }
+  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul { position: static; min-width: 0; padding-left: 1rem; border: 0; background: transparent !important; box-shadow: none; }
 }
 
 /* 大きな題字がロゴの役目をするので、同じ名前の小さなロゴは出さない */
@@ -655,24 +685,23 @@ html.hero-record-turning .aicp-widget:not(.is-open) { opacity: 0; pointer-events
 html.hero-record-turning body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) :is(#header-desktop, #header-mobile) { opacity: 0; pointer-events: none; transition: none; }
 
 /* 問い合わせボタン(ai-chat-proto)は右下に浮いていて、ダウンロードや裏返しボタンに重なる。
-   帯の空いている所(ダウンロードの上)に置く。帯は夜が左、昼が右 */
-body:has(.section-hero--record) .aicp-widget { bottom: calc(max(17dvh, 84px) + 14px); }
-html.dark body:has(.section-hero--record) .aicp-widget { right: auto; left: 1.25rem; align-items: flex-start; }
-/* 左に置くと、左へ引いて広げるつまみは使えない */
-html.dark body:has(.section-hero--record) .aicp-widget__resizer { display: none; }
+   帯の空いている所(ダウンロードの上)に置く。帯は夜が左、昼が右。
+   窓を開いている間は手を出さず、プラグイン本来の位置と大きさ(スマホでは全画面)に任せる */
+body:has(.section-hero--record) .aicp-widget:not(.is-open) { bottom: calc(max(17dvh, 84px) + 14px); }
+html.dark body:has(.section-hero--record) .aicp-widget:not(.is-open) { right: auto; left: 1.25rem; }
 
 /* 帯が細いか、背が低いときは丸いアイコンだけにする(名前は読み上げに残す) */
 @media (max-width: 760px), (max-aspect-ratio: 1/1), (max-height: 600px) {
-  body:has(.section-hero--record) .aicp-widget__toggle { padding: .75rem; }
-  body:has(.section-hero--record) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body:has(.section-hero--record) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
+  body:has(.section-hero--record) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  body:has(.section-hero--record) .aicp-widget { right: 12px; bottom: 116px; }
-  html.dark body:has(.section-hero--record) .aicp-widget { right: auto; left: 12px; }
+  body:has(.section-hero--record) .aicp-widget:not(.is-open) { right: 12px; bottom: 116px; }
+  html.dark body:has(.section-hero--record) .aicp-widget:not(.is-open) { right: auto; left: 12px; }
 }
 /* 横向きのスマホ: 帯の文字の下を避け、帯の内側の端に寄せる */
 @media (max-height: 600px) and (min-aspect-ratio: 1/1) {
   html:not(.dark) body:has(.section-hero--record) .aicp-widget:not(.is-open) { right: 120px; }
-  html.dark body:has(.section-hero--record) .aicp-widget { left: 12px; }
+  html.dark body:has(.section-hero--record) .aicp-widget:not(.is-open) { left: 12px; }
 }
 </style>
