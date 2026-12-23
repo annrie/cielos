@@ -2,6 +2,42 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.32
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.31...v1.0.32)
+
+### 🚀 新機能
+
+- **hero:** ✨ ヒーロー「record（レコードの帯）」を追加 ([893da85](https://github.com/annrie/cielos/commit/893da85))
+- **hero:** 💄 盤のラベルを昼夜のロゴにし、メニューと問い合わせの窓の崩れを直す ([e7d9f5e](https://github.com/annrie/cielos/commit/e7d9f5e))
+
+### 🐛 バグ修正
+
+- 🐛 ライト表示が Safari の適応型ダークモードで塗り替えられるのを防ぐ ([dc2e0db](https://github.com/annrie/cielos/commit/dc2e0db))
+
+### ♻️ リファクタリング
+
+- **hero:** ♻️ record の配色を tokens.css に移す ([c153ca0](https://github.com/annrie/cielos/commit/c153ca0))
+
+### 📦 ビルド
+
+- **deps:** ⬆️ eslint 系の間接依存を上げ、minimatch を 11 系にそろえる ([8ccb792](https://github.com/annrie/cielos/commit/8ccb792))
+- **deps:** Bump minimatch from 11.0.9 to 11.0.10 ([4cceee7](https://github.com/annrie/cielos/commit/4cceee7))
+- **deps:** Bump terser from 5.50.0 to 5.51.4 ([e42979f](https://github.com/annrie/cielos/commit/e42979f))
+- **deps:** Bump cross-spawn from 7.0.6 to 7.1.2 ([a70f323](https://github.com/annrie/cielos/commit/a70f323))
+- **deps:** ⬆️ minimatch を 11.0.9→11.0.10 に更新（#18） ([#18](https://github.com/annrie/cielos/issues/18))
+- **deps:** ⬆️ cross-spawn を 7.0.6→7.1.2 に更新（#20） ([#20](https://github.com/annrie/cielos/issues/20))
+- **deps:** ⬆️ terser を 5.50.0→5.51.4 に更新（#19） ([#19](https://github.com/annrie/cielos/issues/19))
+- **deps:** 🔒 postcss-selector-parser を 7.2.1 に上げ、脆弱性の警告を解消 ([ed5483c](https://github.com/annrie/cielos/commit/ed5483c))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.31に同期 ([71f2cdc](https://github.com/annrie/cielos/commit/71f2cdc))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.31
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.30...v1.0.31)
