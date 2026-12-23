@@ -13,6 +13,7 @@ import HeroGradientMesh from './components/hero/HeroGradientMesh.vue'
 import HeroInteractiveCards from './components/hero/HeroInteractiveCards.vue'
 import HeroMinimalZen from './components/hero/HeroMinimalZen.vue'
 import HeroParallaxLayers from './components/hero/HeroParallaxLayers.vue'
+import HeroRecord from './components/hero/HeroRecord.vue'
 import HeroScrollReveal from './components/hero/HeroScrollReveal.vue'
 import HeroSplitDiagonal from './components/hero/HeroSplitDiagonal.vue'
 import HeroTypography from './components/hero/HeroTypography.vue'
@@ -321,6 +322,7 @@ const heroComponentMap: Record<string, any> = {
   'scroll-reveal': HeroScrollReveal,
   'aurora-wave': HeroAuroraWave,
   'definitive': HeroDefinitive,
+  'record': HeroRecord,
 }
 
 document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {

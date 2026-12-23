@@ -18,7 +18,7 @@ $hero_type = get_theme_mod( 'cielos_hero_type', 'definitive' );
 ?>
 
 <!-- ===== Hero Section ===== -->
-<section class="section-hero">
+<section class="section-hero<?php echo $hero_type === 'record' ? ' section-hero--record' : ''; ?>">
   <div
     class="hero-showcase-mount"
     data-hero-type="<?php echo esc_attr($hero_type); ?>"

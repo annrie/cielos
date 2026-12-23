@@ -299,7 +299,7 @@ add_action('wp_head', function () {
   if (!is_front_page()) return;
 
   $theme_uri = get_template_directory_uri();
-  $light_hero = $theme_uri . '/src/assets/images/hero/light-hero4.png';
+  $light_hero = $theme_uri . '/src/assets/images/hero/record-day.webp';
   $dark_hero = $theme_uri . '/src/assets/images/hero/dark-hero3.png';
   ?>
   <style id="cielos-hero-images">
