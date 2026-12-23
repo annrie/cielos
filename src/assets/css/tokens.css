@@ -1680,6 +1680,45 @@
   --code-copy-bc: #30363d;
 }
 
+/* ===== ヒーロー「record（レコードの帯）」=====
+ * 昼の面と夜の面は同時に画面にあるので、.dark では切り替えず、名前で分ける。
+ * *-rgb は rgb(var(--…) / 濃さ) の形で使う
+ */
+:root {
+  /* 紙: 帯・ダウンロード・文字・札 */
+  --hero-record-obi: #ffb52e;
+  --hero-record-tag: #1c2366;
+  --hero-record-tag-hover: #2c3690;
+  --hero-record-tag-fg: #fff;
+  --hero-record-ink: #1c2366;
+  --hero-record-ink-rgb: 28 35 102;
+  --hero-record-paper: #fff3d6;
+  --hero-record-paper-hover: #fff;
+
+  /* 題字と曲目 */
+  --hero-record-night-fg: #fff3d6;
+  --hero-record-day-fg: #fff;
+
+  /* 盤を置く台と、絵の上に継ぎ足す空 */
+  --hero-record-night-table: #171c50;
+  --hero-record-day-table: #8fd3ea;
+  --hero-record-night-sky: #333767;
+  --hero-record-day-sky: #2c76c0;
+
+  /* 盤 */
+  --hero-record-vinyl: #0e1020;
+  --hero-record-vinyl-groove: #1b1e34;
+  --hero-record-vinyl-edge: #05060f;
+  --hero-record-vinyl-rim: #23273f;
+  --hero-record-vinyl-shine-rgb: 255 255 255;
+  --hero-record-label-fg: #fff;
+
+  /* 影と、曲目を読ませるために絵へ敷く色 */
+  --hero-record-shadow-rgb: 8 8 24;
+  --hero-record-night-shade-rgb: 32 14 48;
+  --hero-record-day-sand-rgb: 246 220 174;
+}
+
 /* ===== Print Tokens ===== */
 :root {
   /* Page setup */
