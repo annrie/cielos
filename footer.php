@@ -8,7 +8,7 @@
 
 ?>
 <!-- Navigation Control - Clean navigation functionality -->
-<script src="<?php echo get_template_directory_uri(); ?>/nav-control.js" defer></script>
+<script src="<?php echo get_template_directory_uri(); ?>/nav-control.js?ver=<?php echo filemtime( get_template_directory() . '/nav-control.js' ); ?>" defer></script>
 <div id="top"></div>
 <div id="content-top"></div>
 </div>

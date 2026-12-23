@@ -103,6 +103,22 @@
       }
     }
 
+    const setTheme = (mode) => {
+      save(mode)
+
+      const dark = isDarkResolved(mode)
+      root.classList.toggle('dark', dark)
+      root.style.colorScheme = dark ? 'dark' : 'light'
+
+      syncIcons(mode)
+    }
+
+    // ヘッダーのボタン以外からの切り替えを受け取る（HeroRecord の「裏返して」など）
+    document.addEventListener('cielos:set-theme', (e) => {
+      if (['light', 'dark', 'system'].includes(e.detail))
+        setTheme(e.detail)
+    })
+
     // ボタン機能付与 - data-theme-toggle 属性を持つ全ボタンを対象
     const wireButtons = () => {
       document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
@@ -113,14 +129,7 @@
         btn.addEventListener('click', (e) => {
           e.preventDefault()
 
-          const newTheme = nextTheme(current())
-          save(newTheme)
-
-          const newDark = isDarkResolved(newTheme)
-          root.classList.toggle('dark', newDark)
-          root.style.colorScheme = newDark ? 'dark' : 'light'
-
-          syncIcons(newTheme)
+          setTheme(nextTheme(current()))
         })
       })
     }
@@ -224,10 +233,9 @@
     initThemeToggle()
 
     // 画面サイズ別初期化
-    if (window.innerWidth < 1024) {
-      initMobileMenu()
-      initSubmenuToggle()
-    }
+    // 広い画面でもヒーロー「record」はスマホ用の一覧を使うことがあるので、幅を問わず配線する
+    initMobileMenu()
+    initSubmenuToggle()
 
     // リサイズ対応
     let resizeTimeout
