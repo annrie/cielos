@@ -65,6 +65,13 @@ const faces = computed(() => [
   },
 ])
 
+// 隠れている面と盤のラベルの絵は、まだ展開されていない。回り出してからでは間に合わず、
+// 絵の抜けたジャケットが回るので、先に展開しておく。通信が遅いときは 1 秒で見切って回す
+function prepareImages(record: HTMLElement) {
+  const decoded = Promise.allSettled([...record.querySelectorAll('img')].map(img => img.decode()))
+  return Promise.race([decoded, new Promise(resolve => setTimeout(resolve, 1000))])
+}
+
 async function turn(to: Side) {
   const [record, disc, jacket] = [recordEl.value, discEl.value, jacketEl.value]
   if (!record || !disc || !jacket || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -72,8 +79,10 @@ async function turn(to: Side) {
     return
   }
 
-  isTurning.value = true
+  // is-turning が付くと両面とも表示されるので、準備を待つ間は付けない
   root.classList.add('hero-record-turning')
+  await prepareImages(record)
+  isTurning.value = true
   side.value = to
   await nextTick()
 
@@ -142,11 +151,14 @@ async function turn(to: Side) {
 }
 
 // 回転中に明暗がまた変わることがあるので、回り終えるたびに照らし合わせる
+let isSyncing = false
 async function syncSide() {
-  if (isTurning.value)
+  if (isSyncing)
     return
+  isSyncing = true
   while (isReady.value && side.value !== wantedSide())
     await turn(wantedSide())
+  isSyncing = false
 }
 
 // 明暗の保存とアイコンの同期は nav-control.js が受け持つ
@@ -241,10 +253,10 @@ onUnmounted(() => {
         <div ref="discEl" class="hero-record__disc" aria-hidden="true">
           <!-- ロゴ(太陽とサイト名)。真横になった瞬間に、夜の太陽と昼の太陽が入れ替わる -->
           <div class="hero-record__label hero-record__label--day">
-            <img :src="image('record-label-day.webp')" width="720" height="720" alt="" decoding="async">
+            <img :src="image('record-label-day.webp')" width="720" height="720" alt="" decoding="sync">
           </div>
           <div ref="nightLabelEl" class="hero-record__label hero-record__label--night">
-            <img :src="image('record-label-night.webp')" width="720" height="720" alt="" decoding="async">
+            <img :src="image('record-label-night.webp')" width="720" height="720" alt="" decoding="sync">
           </div>
           <span>{{ name }}</span>
         </div>
@@ -266,7 +278,7 @@ onUnmounted(() => {
                 :height="face.height"
                 :alt="face.alt"
                 :fetchpriority="side === face.id ? 'high' : 'low'"
-                decoding="async"
+                decoding="sync"
               >
             </div>
             <!-- 題字と帯の文字は、上の h1 と同じ内容なので読み上げない -->
@@ -587,7 +599,8 @@ onUnmounted(() => {
 
 @media (prefers-reduced-motion: reduce) {
   .is-ready .hero-record__table,
-  .hero-record__flip { transition: none; }
+  /* a11y.ts が全要素に付ける .001ms の変化で、面の入れ替えが 1 コマ遅れることがある */
+  .hero-record__flip, .hero-record__face { transition: none; }
 }
 </style>
 
