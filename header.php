@@ -29,7 +29,8 @@
     ? window.matchMedia('(prefers-color-scheme: dark)').matches
     : theme === 'dark';
   document.documentElement.classList.toggle('dark', isDark);
-  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+  // 'only' keeps Safari's Adaptive Dark Mode from repainting the page when the visitor has chosen light
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light only';
 })();
 </script><!--/noptimize-->
 
