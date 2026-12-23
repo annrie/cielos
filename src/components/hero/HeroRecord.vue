@@ -122,6 +122,18 @@ async function turn(to: Side) {
       { opacity: 0 },
     ], options))
   }
+  // 表に出す面は、真横(どちらの面も見えない瞬間)で入れ替える。
+  // backface-visibility だけに任せると、WebKit で裏の面が反転して表に出ることがある
+  const swapAtSide = (from: string, till: string): Keyframe[] => [
+    { visibility: from },
+    { visibility: from, offset: 0.5 },
+    { visibility: till, offset: 0.5 },
+    { visibility: till },
+  ]
+  moves.push(
+    jacket.querySelector('.hero-record__face--night')!.animate(swapAtSide('visible', 'hidden'), options),
+    jacket.querySelector('.hero-record__face--day')!.animate(swapAtSide('hidden', 'visible'), options),
+  )
   // 途中で部品が外されると finished は reject されるので、allSettled で受ける
   await Promise.allSettled(moves.map(move => move.finished))
 
@@ -375,6 +387,9 @@ onUnmounted(() => {
 
 .hero-record__face { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: 0 14px 30px rgb(var(--hero-record-shadow-rgb) / .42); }
 .hero-record__face--day { transform: rotateY(180deg); }
+/* 止まっている間は裏の面を隠す(回転中は turn() が真横で入れ替える) */
+.hero-record:not(.is-turning, .is-day) .hero-record__face--day,
+.hero-record.is-day:not(.is-turning) .hero-record__face--night { visibility: hidden; }
 
 /* 背: 裏返す間だけ厚みを付ける。帯が巻いてあるので帯と同じ色 */
 .hero-record__spine {
@@ -654,7 +669,8 @@ body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #head
   body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a { font-size: 15px; }
 }
 
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu a { color: var(--hero-record-ink) !important; }
+/* custom-links.css がダーク時に下位メニューの文字を白くするので、生成りの紙の上では紺に戻す */
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, #mobile-menu) a { color: var(--hero-record-ink) !important; }
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul a { height: auto !important; overflow: visible !important; white-space: normal !important; }
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu li > div > button { border-color: rgb(var(--hero-record-ink-rgb) / .3) !important; background: transparent !important; color: var(--hero-record-ink) !important; }
 
