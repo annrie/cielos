@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.34
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.33...v1.0.34)
+
+### 🐛 バグ修正
+
+- **hero:** 🐛 record の回転中に、ジャケットの絵が抜けることがあるのを直す ([9843a05](https://github.com/annrie/cielos/commit/9843a05))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.33に同期 ([811e61c](https://github.com/annrie/cielos/commit/811e61c))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.33
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.32...v1.0.33)
