@@ -305,11 +305,6 @@ onUnmounted(() => {
 }
 
 .hero-record__table {
-  --obi: #ffb52e;
-  --tag: #1c2366;
-  --tag-hover: #2c3690;
-  --ink: #1c2366;
-  --cream: #fff3d6;
   --obi-w: clamp(176px, 17.5cqw, 300px);
   --peek: clamp(96px, 10.4cqw, 180px);
   --h: 100cqh;
@@ -318,8 +313,8 @@ onUnmounted(() => {
   position: relative;
   height: 100%;
   overflow: hidden;
-  background: #171c50;
-  color: var(--ink);
+  background: var(--hero-record-night-table);
+  color: var(--hero-record-ink);
   font-family: "Zen Kaku Gothic New", var(--font-sans, sans-serif);
   font-weight: 700;
   font-synthesis: none;
@@ -327,7 +322,7 @@ onUnmounted(() => {
   text-shadow: none;
 }
 
-.is-day .hero-record__table { background: #8fd3ea; }
+.is-day .hero-record__table { background: var(--hero-record-day-table); }
 .is-ready .hero-record__table { transition: background-color 1500ms ease-in-out 700ms; }
 
 .hero-record__table :is(p, ol, li) { margin: 0; padding: 0; list-style: none; }
@@ -347,19 +342,19 @@ onUnmounted(() => {
   height: var(--d);
   border-radius: 50%;
   background:
-    conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / .13) 13%, transparent 19% 56%, rgb(255 255 255 / .11) 62%, transparent 69%),
-    radial-gradient(circle, transparent 0 66%, #05060f 66.2% 66.8%, transparent 67% 69%, #05060f 69.2% 98%, #23273f 98.4%),
-    repeating-radial-gradient(circle, #0e1020 0 2px, #1b1e34 3px 4px);
-  box-shadow: 0 16px 34px rgb(4 6 30 / .45);
+    conic-gradient(from 20deg, transparent 0 8%, rgb(var(--hero-record-vinyl-shine-rgb) / .13) 13%, transparent 19% 56%, rgb(var(--hero-record-vinyl-shine-rgb) / .11) 62%, transparent 69%),
+    radial-gradient(circle, transparent 0 66%, var(--hero-record-vinyl-edge) 66.2% 66.8%, transparent 67% 69%, var(--hero-record-vinyl-edge) 69.2% 98%, var(--hero-record-vinyl-rim) 98.4%),
+    repeating-radial-gradient(circle, var(--hero-record-vinyl) 0 2px, var(--hero-record-vinyl-groove) 3px 4px);
+  box-shadow: 0 16px 34px rgb(var(--hero-record-shadow-rgb) / .45);
 }
 .is-day .hero-record__disc { left: var(--edge); }
 
 /* 盤のラベル: テーマのロゴと同じ、太陽にサイト名を重ねた形。昼の太陽は青空の地に置く */
 .hero-record__label { position: absolute; inset: 0; width: 47%; height: 47%; margin: auto; overflow: hidden; border-radius: 50%; }
 .hero-record__label img { width: 100%; max-width: none; height: 100%; }
-.hero-record__label--day { background: #2c76c0; }
+.hero-record__label--day { background: var(--hero-record-day-sky); }
 .hero-record__label--day img { scale: 1.18; }
-.hero-record__label--night { background: #05060f; }
+.hero-record__label--night { background: var(--hero-record-vinyl-edge); }
 .hero-record__label--night img { scale: 1.42; }
 .is-day .hero-record__label--night { opacity: 0; }
 
@@ -368,9 +363,9 @@ onUnmounted(() => {
   inset: 0;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--hero-record-label-fg);
   font: 400 calc(var(--d) * .15 * var(--label-fit, 1))/1 Lobster, cursive;
-  text-shadow: 0 .03em .07em rgb(20 16 40 / .6);
+  text-shadow: 0 .03em .07em rgb(var(--hero-record-shadow-rgb) / .6);
   white-space: nowrap;
 }
 
@@ -378,7 +373,7 @@ onUnmounted(() => {
 .hero-record__jacket { position: absolute; inset: 0 var(--peek) 0 0; transform-style: preserve-3d; }
 .is-day .hero-record__jacket { transform: translateX(var(--peek)) rotateY(180deg); }
 
-.hero-record__face { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: 0 14px 30px rgb(8 8 16 / .42); }
+.hero-record__face { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: 0 14px 30px rgb(var(--hero-record-shadow-rgb) / .42); }
 .hero-record__face--day { transform: rotateY(180deg); }
 
 /* 背: 裏返す間だけ厚みを付ける。帯が巻いてあるので帯と同じ色 */
@@ -386,7 +381,7 @@ onUnmounted(() => {
   position: absolute;
   inset: 0 auto 0 -6px;
   width: 12px;
-  background: linear-gradient(var(--obi) 83%, var(--tag) 83%);
+  background: linear-gradient(var(--hero-record-obi) 83%, var(--hero-record-tag) 83%);
   transform: rotateY(-90deg);
   visibility: hidden;
 }
@@ -403,7 +398,7 @@ onUnmounted(() => {
   content: "";
   position: absolute;
   inset: 74% 0 0;
-  background: linear-gradient(to right, rgb(32 14 48 / .62), rgb(32 14 48 / .3) 45%, transparent 62%);
+  background: linear-gradient(to right, rgb(var(--hero-record-night-shade-rgb) / .62), rgb(var(--hero-record-night-shade-rgb) / .3) 45%, transparent 62%);
   mask-image: linear-gradient(transparent, #000 55%);
 }
 
@@ -414,7 +409,7 @@ onUnmounted(() => {
   /* 縮めた分だけ下げ、傾きもゆるめて、長い名前の右端がメニューに届かないようにする */
   top: calc(var(--title-top) + var(--title-size) * (1 - var(--fit, 1)) * .7);
   left: calc(var(--obi-w) + 4.2cqw);
-  color: var(--cream);
+  color: var(--hero-record-night-fg);
   font-family: Lobster, cursive;
   font-size: calc(var(--title-size) * var(--fit, 1));
   font-weight: 400;
@@ -426,24 +421,24 @@ onUnmounted(() => {
   --title-top: max(36px, calc(var(--h) * .043));
   --title-size: min(16cqw, calc(var(--h) * .272));
 }
-.hero-record__table .hero-record__face--day .hero-record__title { left: 4.2cqw; color: #fff; }
+.hero-record__table .hero-record__face--day .hero-record__title { left: 4.2cqw; color: var(--hero-record-day-fg); }
 
 .hero-record__tracks { position: absolute; bottom: calc(var(--h) * .03); left: calc(var(--obi-w) + 4.2cqw); font-size: clamp(17px, 1.55cqw, 24px); line-height: 1.45; }
-.hero-record__table .hero-record__tracks li { color: var(--cream); white-space: nowrap; }
+.hero-record__table .hero-record__tracks li { color: var(--hero-record-night-fg); white-space: nowrap; }
 .hero-record__tracks a { display: inline-block; padding: 5px 0; }
 .hero-record__tracks span { display: inline-block; width: 2.2em; font-weight: 900; }
 .hero-record__face--day .hero-record__tracks { left: 4.2cqw; }
-.hero-record__table .hero-record__face--day .hero-record__tracks li { color: var(--ink); }
+.hero-record__table .hero-record__face--day .hero-record__tracks li { color: var(--hero-record-ink); }
 
 /* 帯 */
-.hero-record__obi { position: absolute; inset: 0 auto 0 0; width: var(--obi-w); background: var(--obi); box-shadow: 5px 2px 11px rgb(12 12 16 / .3); }
-.hero-record__face--day .hero-record__obi { inset: 0 0 0 auto; box-shadow: -5px 2px 11px rgb(12 12 16 / .26); }
+.hero-record__obi { position: absolute; inset: 0 auto 0 0; width: var(--obi-w); background: var(--hero-record-obi); box-shadow: 5px 2px 11px rgb(var(--hero-record-shadow-rgb) / .3); }
+.hero-record__face--day .hero-record__obi { inset: 0 0 0 auto; box-shadow: -5px 2px 11px rgb(var(--hero-record-shadow-rgb) / .26); }
 
 .hero-record__table .hero-record__obi-text {
   position: absolute;
   top: calc(var(--h) * .045);
   right: 13%;
-  color: var(--ink);
+  color: var(--hero-record-ink);
   font-size: calc(var(--obi-size) * var(--fit, 1));
   font-weight: 900;
   line-height: 1.2;
@@ -456,7 +451,7 @@ onUnmounted(() => {
   position: absolute;
   top: calc(var(--h) * .05);
   left: 12%;
-  color: var(--ink);
+  color: var(--hero-record-ink);
   font-size: min(1.85cqw, calc(var(--h) * .03));
   line-height: 1.45;
   letter-spacing: .08em;
@@ -473,13 +468,13 @@ onUnmounted(() => {
   justify-content: center;
   height: max(17%, 84px);
   padding: 0 12%;
-  background: var(--tag);
-  color: #fff;
+  background: var(--hero-record-tag);
+  color: var(--hero-record-tag-fg);
   font-size: clamp(17px, 1.6cqw, 26px);
   line-height: 1.45;
 }
 .hero-record__buy b { font-size: 2.1em; font-weight: 900; line-height: 1; }
-.hero-record__table .hero-record__buy:hover { background: var(--tag-hover); text-decoration: none; }
+.hero-record__table .hero-record__buy:hover { background: var(--hero-record-tag-hover); text-decoration: none; }
 .hero-record__table .hero-record__buy:focus-visible { outline-offset: -8px; }
 
 /* 盤に貼った札 */
@@ -490,9 +485,9 @@ onUnmounted(() => {
   right: calc(var(--peek) * .5);
   padding: 22px 14px;
   border: 0;
-  background: var(--cream);
-  box-shadow: 0 5px 12px rgb(4 6 30 / .35);
-  color: var(--ink);
+  background: var(--hero-record-paper);
+  box-shadow: 0 5px 12px rgb(var(--hero-record-shadow-rgb) / .35);
+  color: var(--hero-record-ink);
   font-family: inherit;
   font-size: clamp(18px, 1.6cqw, 25px);
   font-weight: 700;
@@ -505,8 +500,8 @@ onUnmounted(() => {
 }
 .is-day .hero-record__flip { right: calc(100% - var(--peek) * .5); }
 .hero-record__flip span { display: inline-block; }
-.hero-record__flip:hover { background: #fff; }
-.hero-record__table .hero-record__flip:focus-visible { outline-color: var(--obi); }
+.hero-record__flip:hover { background: var(--hero-record-paper-hover); }
+.hero-record__table .hero-record__flip:focus-visible { outline-color: var(--hero-record-obi); }
 
 /* 裏返す間は札を消し、二人の上を横切らせない */
 .is-turning .hero-record__flip { opacity: 0; pointer-events: none; }
@@ -531,11 +526,11 @@ onUnmounted(() => {
   .hero-record__disc { --d: calc((var(--h) - var(--bar)) * .8); top: calc((var(--h) - var(--bar)) * .1); }
 
   /* 値札が帯の下に出るので、背もそこまで伸ばして境目を合わせる */
-  .hero-record__spine { bottom: calc(var(--bar) * -1); background: linear-gradient(var(--obi) calc(100% - var(--bar)), var(--tag) 0); }
+  .hero-record__spine { bottom: calc(var(--bar) * -1); background: linear-gradient(var(--hero-record-obi) calc(100% - var(--bar)), var(--hero-record-tag) 0); }
 
   /* 絵の上に空を継ぎ足し、題字と入道雲を離す */
-  .hero-record__face--night .hero-record__art { background: #333767; }
-  .hero-record__face--day .hero-record__art { background: #2c76c0; }
+  .hero-record__face--night .hero-record__art { background: var(--hero-record-night-sky); }
+  .hero-record__face--day .hero-record__art { background: var(--hero-record-day-sky); }
   .hero-record__art img { position: absolute; bottom: 0; height: var(--art-h, 75%); object-position: 76.5% 50%; mask-image: linear-gradient(transparent, #000 9%); }
 
   /* 昼: 曲目が二人の影にかかるので、砂の色を薄く敷く。裾(絵の下から約11%)より下に収める */
@@ -544,7 +539,7 @@ onUnmounted(() => {
     position: absolute;
     inset: auto 0 0;
     height: calc(var(--art-h, 75%) * .105);
-    background: linear-gradient(to right, rgb(246 220 174 / .62) 62%, transparent 92%);
+    background: linear-gradient(to right, rgb(var(--hero-record-day-sand-rgb) / .62) 62%, transparent 92%);
     mask-image: linear-gradient(transparent, #000 30%);
   }
 
@@ -564,7 +559,7 @@ onUnmounted(() => {
   .hero-record__flip,
   .is-day .hero-record__flip { top: auto; right: 0; bottom: 0; left: auto; width: 42cqw; height: var(--bar); padding: 0 8px; box-shadow: none; font-size: 17px; letter-spacing: 0; writing-mode: horizontal-tb; translate: none; }
   .is-day .hero-record__flip { right: 58cqw; }
-  .hero-record__table .hero-record__flip:focus-visible { outline-color: var(--ink); outline-offset: -8px; }
+  .hero-record__table .hero-record__flip:focus-visible { outline-color: var(--hero-record-ink); outline-offset: -8px; }
 }
 
 /* 背の低いスマホ: 曲目を詰めて、二人の足元にかからないようにする */
@@ -609,9 +604,9 @@ onUnmounted(() => {
 /* 部品が動き出すまでの地。明暗どちらでも、盤を置く台と同じ色にしておく */
 .section-hero.section-hero--record {
   min-height: max(360px, calc(100dvh - var(--header-h-actual, var(--header-h, 64px)) - var(--wp-admin--admin-bar--height, 0px)));
-  background-color: #8fd3ea;
+  background-color: var(--hero-record-day-table);
 }
-html.dark .section-hero.section-hero--record { background-color: #171c50; }
+html.dark .section-hero.section-hero--record { background-color: var(--hero-record-night-table); }
 body.header-pattern-transparent .section-hero.section-hero--record { min-height: max(360px, calc(100dvh - var(--wp-admin--admin-bar--height, 0px))); }
 .section-hero--record::before,
 .section-hero--record::after { display: none; }
@@ -638,18 +633,18 @@ html.dark body.header-pattern-transparent .site-wrapper:has(> .section-hero--rec
   padding-left: calc(var(--record-obi-w) + 14px) !important;
 }
 html.dark body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) {
-  --header-fg: #fff3d6;
-  --header-hover-fg: #fff3d6;
-  --header-active-fg: #fff3d6;
+  --header-fg: var(--hero-record-night-fg);
+  --header-hover-fg: var(--hero-record-night-fg);
+  --header-active-fg: var(--hero-record-night-fg);
 }
 /* 下位メニューは、札と同じ生成りの紙にする */
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, nav#mobile-menu) {
-  --header-bg: #fff3d6;
-  --header-fg: #1c2366;
-  --header-hover-fg: #1c2366;
-  --header-active-fg: #1c2366;
-  --header-hover-bg: rgb(28 35 102 / .1);
-  --header-active-bg: rgb(28 35 102 / .16);
+  --header-bg: var(--hero-record-paper);
+  --header-fg: var(--hero-record-ink);
+  --header-hover-fg: var(--hero-record-ink);
+  --header-active-fg: var(--hero-record-ink);
+  --header-hover-bg: rgb(var(--hero-record-ink-rgb) / .1);
+  --header-active-bg: rgb(var(--hero-record-ink-rgb) / .16);
 }
 
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) { text-shadow: none; }
@@ -659,9 +654,9 @@ body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #head
   body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a { font-size: 15px; }
 }
 
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu a { color: #1c2366 !important; }
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu a { color: var(--hero-record-ink) !important; }
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul a { height: auto !important; overflow: visible !important; white-space: normal !important; }
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu li > div > button { border-color: rgb(28 35 102 / .3) !important; background: transparent !important; color: #1c2366 !important; }
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu li > div > button { border-color: rgb(var(--hero-record-ink-rgb) / .3) !important; background: transparent !important; color: var(--hero-record-ink) !important; }
 
 /* 入りきらないとき(fitMenu が判定)は、広い画面でもスマホ用のボタンと一覧を使う */
 @media (min-width: 1024px) {
