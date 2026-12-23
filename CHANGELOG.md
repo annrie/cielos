@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.33
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.32...v1.0.33)
+
+### 🐛 バグ修正
+
+- **hero:** 🐛 record の夜のサブメニューと、WebKit で裏の面が表に出るのを直す ([f10df5f](https://github.com/annrie/cielos/commit/f10df5f))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.32に同期 ([7067d4a](https://github.com/annrie/cielos/commit/7067d4a))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.32
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.31...v1.0.32)
