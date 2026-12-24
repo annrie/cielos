@@ -15,10 +15,15 @@ get_header(); ?>
 <?php
 // Get hero type from customizer
 $hero_type = get_theme_mod( 'cielos_hero_type', 'definitive' );
+
+// 画面いっぱいの絵を見せる種類は、透明ヘッダーと高さの決まりを共有する(src/components/hero/scene.css)
+$hero_class = in_array( $hero_type, array( 'record', 'sand' ), true )
+  ? ' section-hero--scene section-hero--' . $hero_type
+  : '';
 ?>
 
 <!-- ===== Hero Section ===== -->
-<section class="section-hero<?php echo $hero_type === 'record' ? ' section-hero--record' : ''; ?>">
+<section class="section-hero<?php echo esc_attr($hero_class); ?>">
   <div
     class="hero-showcase-mount"
     data-hero-type="<?php echo esc_attr($hero_type); ?>"

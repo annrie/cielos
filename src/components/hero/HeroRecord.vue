@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { fitSceneMenu, setTheme, shrinkToFit } from './useHeroScene'
+import './scene.css'
 
 type Side = 'night' | 'day'
 
@@ -80,7 +82,7 @@ async function turn(to: Side) {
   }
 
   // is-turning が付くと両面とも表示されるので、準備を待つ間は付けない
-  root.classList.add('hero-record-turning')
+  root.classList.add('hero-scene-turning')
   await prepareImages(record)
   isTurning.value = true
   side.value = to
@@ -147,7 +149,7 @@ async function turn(to: Side) {
   await Promise.allSettled(moves.map(move => move.finished))
 
   isTurning.value = false
-  root.classList.remove('hero-record-turning')
+  root.classList.remove('hero-scene-turning')
 }
 
 // 回転中に明暗がまた変わることがあるので、回り終えるたびに照らし合わせる
@@ -161,19 +163,8 @@ async function syncSide() {
   isSyncing = false
 }
 
-// 明暗の保存とアイコンの同期は nav-control.js が受け持つ
 function flip() {
-  document.dispatchEvent(new CustomEvent('cielos:set-theme', { detail: side.value === 'night' ? 'light' : 'dark' }))
-}
-
-// サイト名とキャッチフレーズは利用者が決めるので、長いときは文字を縮めて収める
-function shrinkToFit(el: HTMLElement | null, size: 'offsetWidth' | 'offsetHeight', room: number) {
-  if (!el)
-    return
-  el.style.setProperty('--fit', '1')
-  const ratio = room / el[size]
-  if (ratio < 1)
-    el.style.setProperty('--fit', String(Math.max(ratio, 0.2)))
+  setTheme(side.value === 'night' ? 'light' : 'dark')
 }
 
 function fitText() {
@@ -194,21 +185,9 @@ function fitText() {
   })
 }
 
-// トップの透明ヘッダーで、メニューが横一列に入りきらないときは「メニュー」ボタンに替える
-function fitMenu() {
-  root.classList.remove('hero-record-compact')
-  if (!document.querySelector('.site-wrapper > .section-hero--record'))
-    return
-  const nav = document.querySelector<HTMLElement>('#header.header-transparent nav#menu')
-  const first = nav?.querySelector('li')
-  // 右寄せなので、あふれた項目は左へはみ出す
-  if (nav && first && first.getBoundingClientRect().left < nav.getBoundingClientRect().left - 1)
-    root.classList.add('hero-record-compact')
-}
-
 function fit() {
   fitText()
-  fitMenu()
+  fitSceneMenu()
 }
 
 let themeObserver: MutationObserver | null = null
@@ -234,13 +213,13 @@ onUnmounted(() => {
   isReady.value = false
   themeObserver?.disconnect()
   sizeObserver?.disconnect()
-  root.classList.remove('hero-record-turning', 'hero-record-compact')
+  root.classList.remove('hero-scene-turning', 'hero-scene-compact')
 })
 </script>
 
 <template>
   <div
-    class="hero-record"
+    class="hero-record hero-scene"
     :class="{ 'is-day': side === 'day', 'is-turning': isTurning, 'is-ready': isReady }"
   >
     <h1 class="sr-only">
@@ -318,7 +297,7 @@ onUnmounted(() => {
   container: hero-record / size;
   position: relative;
   width: 100%;
-  height: max(600px, calc(100svh - var(--hero-showcase-nav-top, 64px) - 110px));
+  height: max(600px, calc(100svh - var(--hero-showcase-nav-top, 64px) - 118px));
 }
 
 /* トップでは .section-hero いっぱいに敷き、透明ヘッダーの下にも絵を通す */
@@ -605,42 +584,9 @@ onUnmounted(() => {
 </style>
 
 <style>
-/* 帯と札の書体。本文用の書体と違い dist/fonts には置かない(functions.php が全ページで先読みするため)。
-   漢字の束は 400KB を超えるので、下の2つに無い字を使ったときだけ読まれるよう先に宣言する */
-@font-face {
-  font-family: "Zen Kaku Gothic New";
-  font-weight: 900;
-  font-display: swap;
-  src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-900-kanji.woff2") format("woff2");
-  unicode-range: U+4E00-9FFF;
-}
-@font-face {
-  font-family: "Zen Kaku Gothic New";
-  font-weight: 900;
-  font-display: swap;
-  src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-900.woff2") format("woff2");
-  unicode-range: U+20-7E, U+A0-FF, U+2010, U+2013-2014, U+2016, U+2018-201A, U+201C-201E, U+2022, U+2025-2026, U+3000-3015, U+301C-301D, U+301F-3020, U+3041-3094, U+309B-309E, U+30A1-30FE, U+4E0B, U+4E21, U+4F7F, U+5186, U+52D5, U+53CE, U+591C, U+663C, U+672C, U+7A7A, U+7D44, U+88CF, U+898B, U+8FD4, U+9332, U+9762, U+FF01-FF03, U+FF05-FF0C, U+FF0E-FF5D;
-}
-@font-face {
-  font-family: "Zen Kaku Gothic New";
-  font-weight: 700;
-  font-display: swap;
-  src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-700.woff2") format("woff2");
-  unicode-range: U+20-7E, U+A0-FF, U+2010, U+2013-2014, U+2016, U+2018-201A, U+201C-201E, U+2022, U+2025-2026, U+3000-3015, U+301C-301D, U+301F-3020, U+3041-3094, U+309B-309E, U+30A1-30FE, U+4E0B, U+4E21, U+4F7F, U+5186, U+52D5, U+53CE, U+591C, U+663C, U+672C, U+7A7A, U+7D44, U+88CF, U+898B, U+8FD4, U+9332, U+9762, U+FF01-FF03, U+FF05-FF0C, U+FF0E-FF5D;
-}
-
 /* 部品が動き出すまでの地。明暗どちらでも、盤を置く台と同じ色にしておく */
-.section-hero.section-hero--record {
-  min-height: max(360px, calc(100dvh - var(--header-h-actual, var(--header-h, 64px)) - var(--wp-admin--admin-bar--height, 0px)));
-  background-color: var(--hero-record-day-table);
-}
+.section-hero.section-hero--record { background-color: var(--hero-record-day-table); }
 html.dark .section-hero.section-hero--record { background-color: var(--hero-record-night-table); }
-body.header-pattern-transparent .section-hero.section-hero--record { min-height: max(360px, calc(100dvh - var(--wp-admin--admin-bar--height, 0px))); }
-.section-hero--record::before,
-.section-hero--record::after { display: none; }
-
-/* global.css はダーク時にページ全体を 80% の濃さにしている。夜の絵と帯がくすむので、このページだけ戻す */
-html.dark:has(.section-hero--record, .hero-record) { opacity: 1; }
 
 /* ===== 透明ヘッダーをジャケットに刷ったメニューとして見せる(トップだけ) =====
    帯は夜が左、昼が右。メニューが帯に重ならないよう、その側だけ空ける */
@@ -665,48 +611,6 @@ html.dark body.header-pattern-transparent .site-wrapper:has(> .section-hero--rec
   --header-hover-fg: var(--hero-record-night-fg);
   --header-active-fg: var(--hero-record-night-fg);
 }
-/* 下位メニューは、札と同じ生成りの紙にする */
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, nav#mobile-menu) {
-  --header-bg: var(--hero-record-paper);
-  --header-fg: var(--hero-record-ink);
-  --header-hover-fg: var(--hero-record-ink);
-  --header-active-fg: var(--hero-record-ink);
-  --header-hover-bg: rgb(var(--hero-record-ink-rgb) / .1);
-  --header-active-bg: rgb(var(--hero-record-ink-rgb) / .16);
-}
-
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) { text-shadow: none; }
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a { white-space: nowrap; }
-@media (max-width: 1180px) {
-  body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) nav#menu > ul { gap: .125rem !important; }
-  body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a { font-size: 15px; }
-}
-
-/* custom-links.css がダーク時に下位メニューの文字を白くするので、生成りの紙の上では紺に戻す */
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, #mobile-menu) a { color: var(--hero-record-ink) !important; }
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul a { height: auto !important; overflow: visible !important; white-space: normal !important; }
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu li > div > button { border-color: rgb(var(--hero-record-ink-rgb) / .3) !important; background: transparent !important; color: var(--hero-record-ink) !important; }
-
-/* 入りきらないとき(fitMenu が判定)は、広い画面でもスマホ用のボタンと一覧を使う */
-@media (min-width: 1024px) {
-  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #header-desktop { display: none !important; }
-  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #header-mobile { display: flex !important; align-items: center; justify-content: flex-end; }
-  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu[data-open] { display: block !important; width: min(100%, 420px); max-height: calc(100dvh - 80px); margin-left: auto; overflow: auto; }
-  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu :is(ul, li) { display: block !important; margin: 0; padding: 0; list-style: none; }
-  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu a { display: block; height: auto; padding: .6rem 1rem; }
-  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu li:not([aria-expanded="true"]) > ul { display: none !important; }
-  html.hero-record-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul { position: static; min-width: 0; padding-left: 1rem; border: 0; background: transparent !important; box-shadow: none; }
-}
-
-/* 大きな題字がロゴの役目をするので、同じ名前の小さなロゴは出さない */
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #header-desktop > a { display: none; }
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) #header-mobile > a { visibility: hidden; }
-
-/* メニューはジャケットに刷ってある見立てなので、裏返す間は消し、回り終えたら戻す */
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) :is(#header-desktop, #header-mobile) { transition: opacity 260ms; }
-html.hero-record-turning .aicp-widget:not(.is-open) { opacity: 0; pointer-events: none; }
-
-html.hero-record-turning body.header-pattern-transparent .site-wrapper:has(> .section-hero--record) #header.header-transparent:not(.is-scrolled) :is(#header-desktop, #header-mobile) { opacity: 0; pointer-events: none; transition: none; }
 
 /* 問い合わせボタン(ai-chat-proto)は右下に浮いていて、ダウンロードや裏返しボタンに重なる。
    帯の空いている所(ダウンロードの上)に置く。帯は夜が左、昼が右。
@@ -714,11 +618,6 @@ html.hero-record-turning body.header-pattern-transparent .site-wrapper:has(> .se
 body:has(.section-hero--record) .aicp-widget:not(.is-open) { bottom: calc(max(17dvh, 84px) + 14px); }
 html.dark body:has(.section-hero--record) .aicp-widget:not(.is-open) { right: auto; left: 1.25rem; }
 
-/* 帯が細いか、背が低いときは丸いアイコンだけにする(名前は読み上げに残す) */
-@media (max-width: 760px), (max-aspect-ratio: 1/1), (max-height: 600px) {
-  body:has(.section-hero--record) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
-  body:has(.section-hero--record) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   body:has(.section-hero--record) .aicp-widget:not(.is-open) { right: 12px; bottom: 116px; }
   html.dark body:has(.section-hero--record) .aicp-widget:not(.is-open) { right: auto; left: 12px; }

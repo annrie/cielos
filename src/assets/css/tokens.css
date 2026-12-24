@@ -1680,6 +1680,13 @@
   --code-copy-bc: #30363d;
 }
 
+/* ===== 画面いっぱいの絵を見せるヒーロー（record / sand）に共通の紙と文字 ===== */
+:root {
+  --hero-scene-ink: #1c2366;
+  --hero-scene-ink-rgb: 28 35 102;
+  --hero-scene-paper: #fff3d6;
+}
+
 /* ===== ヒーロー「record（レコードの帯）」=====
  * 昼の面と夜の面は同時に画面にあるので、.dark では切り替えず、名前で分ける。
  * *-rgb は rgb(var(--…) / 濃さ) の形で使う
@@ -1690,9 +1697,9 @@
   --hero-record-tag: #1c2366;
   --hero-record-tag-hover: #2c3690;
   --hero-record-tag-fg: #fff;
-  --hero-record-ink: #1c2366;
-  --hero-record-ink-rgb: 28 35 102;
-  --hero-record-paper: #fff3d6;
+  --hero-record-ink: var(--hero-scene-ink);
+  --hero-record-ink-rgb: var(--hero-scene-ink-rgb);
+  --hero-record-paper: var(--hero-scene-paper);
   --hero-record-paper-hover: #fff;
 
   /* 題字と曲目 */
@@ -1717,6 +1724,38 @@
   --hero-record-shadow-rgb: 8 8 24;
   --hero-record-night-shade-rgb: 32 14 48;
   --hero-record-day-sand-rgb: 246 220 174;
+}
+
+/* ===== ヒーロー「sand（砂に書いた題字）」=====
+ * 砂の色は、波が砂を覆ったときに替わる。サイトの .dark とは時間がずれるので、名前で分ける。
+ * 砂・海・溝の陰の色は、絵と混ぜて計算するので hero/sand/shader.ts に置く
+ */
+:root {
+  /* 絵が出るまでの地 */
+  --hero-sand-day-ground: #ecd9ae;
+  --hero-sand-evening-ground: #d98474;
+
+  /* 砂の上の文字 */
+  --hero-sand-day-fg: var(--hero-scene-ink);
+  --hero-sand-evening-fg: #33133f;
+  --hero-sand-day-title: #a9814f;
+  --hero-sand-evening-title: #7d2f45;
+
+  /* 流れ着いた板（ダウンロード） */
+  --hero-sand-day-plank: #a5dfd6;
+  --hero-sand-day-plank-grain: #6fb9b3;
+  --hero-sand-day-plank-chip: #d9b98a;
+  --hero-sand-evening-plank: #f6d3a4;
+  --hero-sand-evening-plank-grain: #d99a78;
+  --hero-sand-evening-plank-chip: #b5745a;
+  --hero-sand-line: #4a3024;
+  --hero-sand-shadow-rgb: 50 40 90;
+
+  /* 浮き輪と札（切り替え） */
+  --hero-sand-buoy: #e8503a;
+  --hero-sand-buoy-band: #fff8e8;
+  --hero-sand-tag: var(--hero-scene-ink);
+  --hero-sand-tag-fg: #fff;
 }
 
 /* ===== Print Tokens ===== */

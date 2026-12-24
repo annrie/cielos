@@ -1,0 +1,96 @@
+/* 画面いっぱいの絵を見せるヒーロー(record / sand)が共に使う書体と、透明ヘッダーの見せ方。
+   トップの .section-hero に付く section-hero--scene と、部品の根に付く hero-scene を目印にする */
+
+/* 題字以外の書体。本文用の書体と違い dist/fonts には置かない(functions.php が全ページで先読みするため)。
+   漢字の束は 400KB を超えるので、下の2つに無い字を使ったときだけ読まれるよう先に宣言する */
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 900;
+  font-display: swap;
+  src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-900-kanji.woff2") format("woff2");
+  unicode-range: U+4E00-9FFF;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-700-kanji.woff2") format("woff2");
+  unicode-range: U+4E00-9FFF;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 900;
+  font-display: swap;
+  src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-900.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+2010, U+2013-2014, U+2016, U+2018-201A, U+201C-201E, U+2022, U+2025-2026, U+3000-3015, U+301C-301D, U+301F-3020, U+3041-3094, U+309B-309E, U+30A1-30FE, U+4E0B, U+4E21, U+4F7F, U+5186, U+52D5, U+53CE, U+5915, U+591C, U+5BC4, U+65B9, U+663C, U+672C, U+6CE2, U+7A7A, U+7D44, U+88CF, U+898B, U+8FD4, U+9332, U+9762, U+FF01-FF03, U+FF05-FF0C, U+FF0E-FF5D;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-700.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+2010, U+2013-2014, U+2016, U+2018-201A, U+201C-201E, U+2022, U+2025-2026, U+3000-3015, U+301C-301D, U+301F-3020, U+3041-3094, U+309B-309E, U+30A1-30FE, U+4E0B, U+4E21, U+4F7F, U+5186, U+52D5, U+53CE, U+5915, U+591C, U+5BC4, U+65B9, U+663C, U+672C, U+6CE2, U+7A7A, U+7D44, U+88CF, U+898B, U+8FD4, U+9332, U+9762, U+FF01-FF03, U+FF05-FF0C, U+FF0E-FF5D;
+}
+
+.section-hero.section-hero--scene {
+  min-height: max(360px, calc(100dvh - var(--header-h-actual, var(--header-h, 64px)) - var(--wp-admin--admin-bar--height, 0px)));
+}
+body.header-pattern-transparent .section-hero.section-hero--scene { min-height: max(360px, calc(100dvh - var(--wp-admin--admin-bar--height, 0px))); }
+.section-hero--scene::before,
+.section-hero--scene::after { display: none; }
+
+/* global.css はダーク時にページ全体を 80% の濃さにしている。絵がくすむので、このページだけ戻す */
+html.dark:has(.section-hero--scene, .hero-scene) { opacity: 1; }
+
+/* 下位メニューは、生成りの紙にする */
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, nav#mobile-menu) {
+  --header-bg: var(--hero-scene-paper);
+  --header-fg: var(--hero-scene-ink);
+  --header-hover-fg: var(--hero-scene-ink);
+  --header-active-fg: var(--hero-scene-ink);
+  --header-hover-bg: rgb(var(--hero-scene-ink-rgb) / .1);
+  --header-active-bg: rgb(var(--hero-scene-ink-rgb) / .16);
+}
+
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) { text-shadow: none; }
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a { white-space: nowrap; }
+@media (max-width: 1180px) {
+  body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) nav#menu > ul { gap: .125rem !important; }
+  body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a { font-size: 15px; }
+}
+
+/* custom-links.css がダーク時に下位メニューの文字を白くするので、生成りの紙の上では紺に戻す */
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, #mobile-menu) a { color: var(--hero-scene-ink) !important; }
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul a { height: auto !important; overflow: visible !important; white-space: normal !important; }
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu li > div > button { border-color: rgb(var(--hero-scene-ink-rgb) / .3) !important; background: transparent !important; color: var(--hero-scene-ink) !important; }
+
+/* 入りきらないとき(useHeroScene.ts の fitSceneMenu が判定)は、広い画面でもスマホ用のボタンと一覧を使う */
+@media (min-width: 1024px) {
+  html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #header-desktop { display: none !important; }
+  html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #header-mobile { display: flex !important; align-items: center; justify-content: flex-end; }
+  html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu[data-open] { display: block !important; width: min(100%, 420px); max-height: calc(100dvh - 80px); margin-left: auto; overflow: auto; }
+  html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu :is(ul, li) { display: block !important; margin: 0; padding: 0; list-style: none; }
+  html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu a { display: block; height: auto; padding: .6rem 1rem; }
+  html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu li:not([aria-expanded="true"]) > ul { display: none !important; }
+  html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul { position: static; min-width: 0; padding-left: 1rem; border: 0; background: transparent !important; box-shadow: none; }
+}
+
+/* 大きな題字がロゴの役目をするので、同じ名前の小さなロゴは出さない */
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #header-desktop > a { display: none; }
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #header-mobile > a { visibility: hidden; }
+
+/* メニューは絵の上に書いてある見立てなので、絵が入れ替わる間は消し、終わったら戻す */
+body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) :is(#header-desktop, #header-mobile) { transition: opacity 260ms; }
+html.hero-scene-turning .aicp-widget:not(.is-open) { opacity: 0; pointer-events: none; }
+
+html.hero-scene-turning body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) :is(#header-desktop, #header-mobile) { opacity: 0; pointer-events: none; transition: none; }
+
+/* 問い合わせボタン(ai-chat-proto)は、画面が狭いか低いとき丸いアイコンだけにする(名前は読み上げに残す) */
+@media (max-width: 760px), (max-aspect-ratio: 1/1), (max-height: 600px) {
+  body:has(.section-hero--scene) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
+  body:has(.section-hero--scene) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* 見本のページでは、右下に来る「0円 ダウンロード」を隠さないよう、いつも丸いアイコンだけにする */
+body:has(.hero-showcase-nav) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
+body:has(.hero-showcase-nav) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
