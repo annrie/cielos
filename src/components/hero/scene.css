@@ -1,4 +1,4 @@
-/* 画面いっぱいの絵を見せるヒーロー(record / sand)が共に使う書体と、透明ヘッダーの見せ方。
+/* 画面いっぱいの絵を見せるヒーロー(record / sand / weather)が共に使う書体と、透明ヘッダーの見せ方。
    トップの .section-hero に付く section-hero--scene と、部品の根に付く hero-scene を目印にする */
 
 /* 題字以外の書体。本文用の書体と違い dist/fonts には置かない(functions.php が全ページで先読みするため)。
@@ -22,14 +22,14 @@
   font-weight: 900;
   font-display: swap;
   src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-900.woff2") format("woff2");
-  unicode-range: U+20-7E, U+A0-FF, U+2010, U+2013-2014, U+2016, U+2018-201A, U+201C-201E, U+2022, U+2025-2026, U+3000-3015, U+301C-301D, U+301F-3020, U+3041-3094, U+309B-309E, U+30A1-30FE, U+4E0B, U+4E21, U+4F7F, U+5186, U+52D5, U+53CE, U+5915, U+591C, U+5BC4, U+65B9, U+663C, U+672C, U+6CE2, U+7A7A, U+7D44, U+88CF, U+898B, U+8FD4, U+9332, U+9762, U+FF01-FF03, U+FF05-FF0C, U+FF0E-FF5D;
+  unicode-range: U+20-7E, U+A0-FF, U+2010, U+2013-2014, U+2016, U+2018-201A, U+201C-201E, U+2022, U+2025-2026, U+3000-3015, U+301C-301D, U+301F-3020, U+3041-3094, U+309B-309E, U+30A1-30FE, U+4E0B, U+4E21, U+4F7F, U+5186, U+524D, U+52D5, U+53CE, U+5915, U+591C, U+5BC4, U+65B9, U+663C, U+672C, U+6CE2, U+7A7A, U+7D44, U+7DDA, U+88CF, U+898B, U+8FD4, U+901A, U+9332, U+9762, U+FF01-FF03, U+FF05-FF0C, U+FF0E-FF5D;
 }
 @font-face {
   font-family: "Zen Kaku Gothic New";
   font-weight: 700;
   font-display: swap;
   src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-700.woff2") format("woff2");
-  unicode-range: U+20-7E, U+A0-FF, U+2010, U+2013-2014, U+2016, U+2018-201A, U+201C-201E, U+2022, U+2025-2026, U+3000-3015, U+301C-301D, U+301F-3020, U+3041-3094, U+309B-309E, U+30A1-30FE, U+4E0B, U+4E21, U+4F7F, U+5186, U+52D5, U+53CE, U+5915, U+591C, U+5BC4, U+65B9, U+663C, U+672C, U+6CE2, U+7A7A, U+7D44, U+88CF, U+898B, U+8FD4, U+9332, U+9762, U+FF01-FF03, U+FF05-FF0C, U+FF0E-FF5D;
+  unicode-range: U+20-7E, U+A0-FF, U+2010, U+2013-2014, U+2016, U+2018-201A, U+201C-201E, U+2022, U+2025-2026, U+3000-3015, U+301C-301D, U+301F-3020, U+3041-3094, U+309B-309E, U+30A1-30FE, U+4E0B, U+4E21, U+4F7F, U+5186, U+524D, U+52D5, U+53CE, U+5915, U+591C, U+5BC4, U+65B9, U+663C, U+672C, U+6CE2, U+7A7A, U+7D44, U+7DDA, U+88CF, U+898B, U+8FD4, U+901A, U+9332, U+9762, U+FF01-FF03, U+FF05-FF0C, U+FF0E-FF5D;
 }
 
 .section-hero.section-hero--scene {
