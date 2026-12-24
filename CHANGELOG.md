@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.35
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.34...v1.0.35)
+
+### 🚀 新機能
+
+- **hero:** ✨ ヒーロー「sand（砂に書いた題字）」を追加 ([dc1336e](https://github.com/annrie/cielos/commit/dc1336e))
+- **hero-showcase:** ✨ 見本を新作の「record」と「sand」だけにする ([2c7b299](https://github.com/annrie/cielos/commit/2c7b299))
+
+### 🐛 バグ修正
+
+- **hero:** 🐛 「sand」のメニュー・波の中断・重なりを直す ([eebffac](https://github.com/annrie/cielos/commit/eebffac))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.34に同期 ([d95c530](https://github.com/annrie/cielos/commit/d95c530))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.34
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.33...v1.0.34)
