@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.36
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.35...v1.0.36)
+
+### 🚀 新機能
+
+- **hero:** ✨ ヒーロー「weather（夏の天気図）」を追加 ([cf5ee4f](https://github.com/annrie/cielos/commit/cf5ee4f))
+
+### 🐛 バグ修正
+
+- **hero:** 🐛 「sand」が見本ページで動き出さないことがあるのを直す ([68102e2](https://github.com/annrie/cielos/commit/68102e2))
+
+### ♻️ リファクタリング
+
+- **hero:** ♻️ 「weather」の配色をデザイントークンに移し、大きな画面の描画量を抑える ([0ee318a](https://github.com/annrie/cielos/commit/0ee318a))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.35に同期 ([2930374](https://github.com/annrie/cielos/commit/2930374))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.35
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.34...v1.0.35)
