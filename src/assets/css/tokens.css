@@ -1680,7 +1680,7 @@
   --code-copy-bc: #30363d;
 }
 
-/* ===== 画面いっぱいの絵を見せるヒーロー（record / sand）に共通の紙と文字 ===== */
+/* ===== 画面いっぱいの絵を見せるヒーロー（record / sand / weather）に共通の紙と文字 ===== */
 :root {
   --hero-scene-ink: #1c2366;
   --hero-scene-ink-rgb: 28 35 102;
@@ -1756,6 +1756,60 @@
   --hero-sand-buoy-band: #fff8e8;
   --hero-sand-tag: var(--hero-scene-ink);
   --hero-sand-tag-fg: #fff;
+}
+
+/* ===== ヒーロー「weather（夏の天気図）」=====
+ * 前線の手前と向こうに、昼と夕方の空が同時に見えているので、.dark では切り替えず、名前で分ける。
+ * band・line・sun・title・couple は、hero/weather/scene.ts が読み取って canvas に塗る
+ */
+:root {
+  --hero-weather-ink: #14305e;
+  --hero-weather-fg: #fff;
+  --hero-weather-paper: #fff6e0;
+  --hero-weather-paper-hover: #ffe08a;
+  --hero-weather-sign: #f2902b;
+
+  /* 天気図が出るまでの地と、WebGL2 が使えないときの空 */
+  --hero-weather-day-ground: #1a5c9c;
+  --hero-weather-evening-ground: #6e2976;
+
+  /* 等圧線の帯。1 が 1020 の内側で、外へ行くほど気圧が低い */
+  --hero-weather-day-band-1: #fff9e7;
+  --hero-weather-day-band-2: #d1f1ef;
+  --hero-weather-day-band-3: #98e0e3;
+  --hero-weather-day-band-4: #53c4d8;
+  --hero-weather-day-band-5: #219ecb;
+  --hero-weather-day-band-6: #1479b4;
+  --hero-weather-day-band-7: #14589b;
+  --hero-weather-day-band-8: #163d7d;
+  --hero-weather-evening-band-1: #ffefb3;
+  --hero-weather-evening-band-2: #ffce65;
+  --hero-weather-evening-band-3: #ffa344;
+  --hero-weather-evening-band-4: #f6703b;
+  --hero-weather-evening-band-5: #d9474f;
+  --hero-weather-evening-band-6: #a8336a;
+  --hero-weather-evening-band-7: #6e2976;
+  --hero-weather-evening-band-8: #3d206b;
+
+  /* 等圧線・太陽（今いるページの印にも使う）・題字・2人 */
+  --hero-weather-day-line: #0d2b60;
+  --hero-weather-day-sun: #ffce3a;
+  --hero-weather-day-title: #f24c2b;
+  --hero-weather-day-couple: #14305e;
+  --hero-weather-evening-line: #321247;
+  --hero-weather-evening-sun: #f0452e;
+  --hero-weather-evening-title: #2b185c;
+  --hero-weather-evening-couple: #230c37;
+
+  /* キャッチフレーズと、その明るい縁 */
+  --hero-weather-day-lead: #14305e;
+  --hero-weather-day-glow: #eefaf6;
+  --hero-weather-evening-lead: #2b185c;
+  --hero-weather-evening-glow: #ffe9ae;
+
+  /* 白い文字の縁 */
+  --hero-weather-day-halo: #14305e;
+  --hero-weather-evening-halo: #4a1650;
 }
 
 /* ===== Print Tokens ===== */

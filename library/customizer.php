@@ -183,6 +183,7 @@ function cielos_customize_register( $wp_customize ) {
             'aurora-wave'       => __( 'Aurora Wave', 'cielos' ),
             'record'            => __( 'Record (Day & Night Sides)', 'cielos' ),
             'sand'              => __( 'Sand (Written on the Beach)', 'cielos' ),
+            'weather'           => __( 'Weather (Summer Weather Map)', 'cielos' ),
         ),
     ) );
 }
@@ -211,7 +212,8 @@ function cielos_sanitize_hero_type( $value ) {
     $valid = array(
         'definitive', 'gradient-mesh', 'split-diagonal', 'glassmorphism',
         'typography', 'parallax-layers', 'minimal-zen', 'interactive-cards',
-        'cinematic', 'geometric', 'scroll-reveal', 'aurora-wave', 'record', 'sand'
+        'cinematic', 'geometric', 'scroll-reveal', 'aurora-wave', 'record', 'sand',
+        'weather'
     );
     return in_array( $value, $valid, true ) ? $value : 'definitive';
 }

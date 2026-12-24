@@ -18,6 +18,7 @@ import HeroSand from './components/hero/HeroSand.vue'
 import HeroScrollReveal from './components/hero/HeroScrollReveal.vue'
 import HeroSplitDiagonal from './components/hero/HeroSplitDiagonal.vue'
 import HeroTypography from './components/hero/HeroTypography.vue'
+import HeroWeather from './components/hero/HeroWeather.vue'
 import Pagination from './components/Pagination.vue'
 import PostList from './components/PostList.vue'
 import SidebarBooks from './components/SidebarBooks.vue'
@@ -325,6 +326,7 @@ const heroComponentMap: Record<string, any> = {
   'definitive': HeroDefinitive,
   'record': HeroRecord,
   'sand': HeroSand,
+  'weather': HeroWeather,
 }
 
 document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {

@@ -1,4 +1,4 @@
-// 画面いっぱいの絵を見せるヒーロー(record / sand)が共に使う処理。見た目の側は scene.css
+// 画面いっぱいの絵を見せるヒーロー(record / sand / weather)が共に使う処理。見た目の側は scene.css
 
 const root = document.documentElement
 
@@ -32,4 +32,11 @@ export function fitSceneMenu() {
   const box = nav.getBoundingClientRect()
   if (items[0].getBoundingClientRect().left < box.left - 1 || items[items.length - 1].getBoundingClientRect().right > box.right + 1)
     root.classList.add('hero-scene-compact')
+}
+
+/** 画面に入ったか、出たかを知らせる。続けて動くと記録がまとめて届くので、いちばん新しいものを見る */
+export function watchSight(el: Element, onChange: (isSeen: boolean) => void, rootMargin = '0px') {
+  const observer = new IntersectionObserver(entries => onChange(entries[entries.length - 1].isIntersecting), { rootMargin })
+  observer.observe(el)
+  return observer
 }
