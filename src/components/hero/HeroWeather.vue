@@ -460,7 +460,7 @@ onUnmounted(() => {
 .hero-weather__stage {
   --ground: var(--hero-weather-day-ground);
   --beyond: var(--hero-weather-evening-ground);
-  --title-fg: var(--hero-weather-day-title);
+  --lead-fg: var(--hero-weather-day-lead);
   --glow: var(--hero-weather-day-glow);
   --halo: var(--hero-weather-day-halo);
   --halo-beyond: var(--hero-weather-evening-halo);
@@ -478,7 +478,7 @@ onUnmounted(() => {
 .is-evening .hero-weather__stage {
   --ground: var(--hero-weather-evening-ground);
   --beyond: var(--hero-weather-day-ground);
-  --title-fg: var(--hero-weather-evening-title);
+  --lead-fg: var(--hero-weather-evening-lead);
   --glow: var(--hero-weather-evening-glow);
   --halo: var(--hero-weather-evening-halo);
   --halo-beyond: var(--hero-weather-day-halo);
@@ -540,7 +540,7 @@ onUnmounted(() => {
 }
 /* global.css はダーク時に、見本の中の見出しと段落を白くする */
 .hero-weather__stage .hero-weather__title { color: var(--hero-weather-paper); }
-.hero-weather__stage .hero-weather__lead { color: var(--title-fg); }
+.hero-weather__stage .hero-weather__lead { color: var(--lead-fg); }
 .hero-weather__stage .hero-weather__lead.is-deep,
 .hero-weather:not(.is-ready) .hero-weather__lead { color: var(--hero-weather-fg); -webkit-text-stroke-color: var(--halo); }
 

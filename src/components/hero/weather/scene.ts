@@ -16,8 +16,8 @@ export const SWAP_AT = SWEEP * 0.55
 const COUPLE_RATIO = 566 / 900
 /** 距離を測る絵の高さ。細かくしても見た目は変わらず、計算だけが延びる */
 const FIELD_HEIGHT = 600
-/** 塗る点の数の上限。大きな画面で重くならないようにする */
-const MAX_PIXELS = 3.4e6
+/** 塗る点の数の上限。2560×1440 までは等倍以上で描き、それより大きな画面では粗く描いて引き伸ばす */
+const MAX_PIXELS = 3.7e6
 
 /** 器の大きさから決まる置き場所。ことわりがなければ、長さの単位は unit、原点は器の中央、y は下向き */
 export interface Place {
@@ -182,6 +182,24 @@ const TALL_PATHS = [[0.5, 0.3, 0.03, 0.58], [0.3, 0.3, 0.34, 0.8], [0.5, 0.2, 0.
 
 const NOWHERE = 9
 
+/** シェーダーの uDay・uEvening に渡す順。tokens.css の --hero-weather-day-* / --hero-weather-evening-* の名前 */
+const COLOURS = [...Array.from({ length: 8 }, (_, i) => `band-${i + 1}`), 'line', 'sun', 'title', 'couple']
+
+/** 色の書き方(#・rgb・oklch など)を問わないよう、1点ずつ塗って読み取る */
+function coloursOf(el: HTMLElement, side: 'day' | 'evening') {
+  const style = getComputedStyle(el)
+  const pad = document.createElement('canvas')
+  pad.width = COLOURS.length
+  pad.height = 1
+  const g = pad.getContext('2d', { willReadFrequently: true })!
+  COLOURS.forEach((name, i) => {
+    g.fillStyle = style.getPropertyValue(`--hero-weather-${side}-${name}`).trim()
+    g.fillRect(i, 0, 1, 1)
+  })
+  const { data } = g.getImageData(0, 0, COLOURS.length, 1)
+  return COLOURS.flatMap((_, i) => [...data.subarray(i * 4, i * 4 + 3)].map(v => v / 255))
+}
+
 /** WebGL2 が使えないときは例外を投げる。呼ぶ側で、地の色と普通の文字の表示に切り替える */
 export class WeatherScene {
   /** 前線がいる所。単位は Place.unit */
@@ -229,7 +247,7 @@ export class WeatherScene {
     const { gl, canvas, uniforms } = this
     const { place } = chart
     this.chart = chart
-    this.ratio = Math.min(devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(MAX_PIXELS / (place.width * place.height))))
+    this.ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELS / (place.width * place.height)))
     canvas.width = Math.round(place.width * this.ratio)
     canvas.height = Math.round(place.height * this.ratio)
     gl.viewport(0, 0, canvas.width, canvas.height)
@@ -244,6 +262,8 @@ export class WeatherScene {
     gl.uniform2f(uniforms.uCoupleSize, ...place.coupleSize)
     gl.uniform3f(uniforms.uSunDay, ...place.sunDay)
     gl.uniform3f(uniforms.uSunEvening, ...place.sunEvening)
+    gl.uniform3fv(uniforms['uDay[0]'], coloursOf(canvas, 'day'))
+    gl.uniform3fv(uniforms['uEvening[0]'], coloursOf(canvas, 'evening'))
   }
 
   rest(evening: boolean) {
