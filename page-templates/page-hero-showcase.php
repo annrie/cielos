@@ -2,8 +2,8 @@
 /**
  * Template Name: Hero Showcase
  *
- * Displays 10 different hero section designs as Vue components
- * for inspiration and reference.
+ * ヒーローの見本を並べるページ。見本を足すときは $heroes に1行加える。
+ * ここに出していない種類も、カスタマイザーの「Hero Component」では選べる。
  *
  * @package Cielos
  * @since   Cielos 1.0.0
@@ -20,6 +20,19 @@ get_header();
 $theme_uri = get_template_directory_uri();
 $site_name = get_bloginfo('name');
 $tagline = get_bloginfo('description');
+
+$heroes = [
+  [
+    'id'          => 'record',
+    'label'       => 'レコードの帯',
+    'description' => 'レコードの帯 — 裏返すと、昼の面と夜の面が入れ替わる',
+  ],
+  [
+    'id'          => 'sand',
+    'label'       => '砂に書いた題字',
+    'description' => '砂に書いた題字 — 波が寄せると字が消え、昼と夕方が入れ替わる',
+  ],
+];
 ?>
 
 <style>
@@ -70,9 +83,18 @@ body[class*="page-template-page-hero-showcase"] .site-wrapper > * {
   overflow: visible !important;
 }
 
-/* セクション内アンカーの被り防止 */
+/* ナビで飛んだ先が、固定したナビのすぐ下に来るようにする。
+   サイト共通の scroll-padding が加わると、1つ前の見本の端が残る */
+html:has(body[class*="page-template-page-hero-showcase"]) {
+  scroll-padding-top: 0;
+}
 body[class*="page-template-page-hero-showcase"] .hero-showcase-anchor {
-  scroll-margin-top: calc(var(--hero-showcase-nav-top, 64px) + 80px);
+  scroll-margin-top: calc(var(--hero-showcase-nav-top, 64px) + 66px);
+}
+
+/* 夜もナビの地が白いままで、項目の字が沈むのを防ぐ */
+html.dark body[class*="page-template-page-hero-showcase"] nav.hero-showcase-nav {
+  background: color-mix(in srgb, var(--c-bg) 88%, transparent);
 }
 
 /* Showcase nav: 1行の横スクロール + タップしやすいサイズ */
@@ -113,25 +135,12 @@ body[class*="page-template-page-hero-showcase"] .hero-showcase-nav .hero-showcas
 }
 </style>
 
+<?php if (count($heroes) > 1) : ?>
 <!-- Showcase Navigation -->
 <nav class="hero-showcase-nav sticky top-[var(--header-h)] z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
   <div class="hero-showcase-nav-inner max-w-7xl mx-auto px-4 py-3">
     <div class="hero-showcase-nav-list">
-      <?php
-      $heroes = [
-        ['id' => 'gradient-mesh',     'label' => '01 グラデーション'],
-        ['id' => 'split-diagonal',    'label' => '02 スプリット'],
-        ['id' => 'glassmorphism',     'label' => '03 グラスモーフィズム'],
-        ['id' => 'typography',        'label' => '04 タイポグラフィ'],
-        ['id' => 'parallax-layers',   'label' => '05 パララックス'],
-        ['id' => 'minimal-zen',       'label' => '06 ミニマル禅'],
-        ['id' => 'interactive-cards', 'label' => '07 カード'],
-        ['id' => 'cinematic',         'label' => '08 シネマティック'],
-        ['id' => 'geometric',         'label' => '09 ジオメトリック'],
-        ['id' => 'aurora-wave',       'label' => '10 オーロラ'],
-        ['id' => 'scroll-reveal',     'label' => '11 スクロールリビール'],
-      ];
-      foreach ($heroes as $hero) : ?>
+      <?php foreach ($heroes as $hero) : ?>
         <a
           href="#hero-<?php echo esc_attr($hero['id']); ?>"
           class="hero-showcase-nav-link inline-flex items-center px-3 py-1.5 rounded-full text-sm font-500 text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors whitespace-nowrap"
@@ -142,53 +151,24 @@ body[class*="page-template-page-hero-showcase"] .hero-showcase-nav .hero-showcas
     </div>
   </div>
 </nav>
+<?php endif; ?>
 
 <!-- Hero Section Showcase -->
 <?php
-$hero_components = [
-  'gradient-mesh',
-  'split-diagonal',
-  'glassmorphism',
-  'typography',
-  'parallax-layers',
-  'minimal-zen',
-  'interactive-cards',
-  'cinematic',
-  'geometric',
-  'aurora-wave',
-  'scroll-reveal',
-];
-
-$hero_labels = [
-  'gradient-mesh'     => 'グラデーションメッシュ — アニメーション背景 + フローティングオーブ',
-  'split-diagonal'    => 'スプリットダイアゴナル — 斜めクリップパスで画像とテキストを分割',
-  'glassmorphism'     => 'グラスモーフィズム — すりガラス効果のカード + 背景画像',
-  'typography'        => 'タイポグラフィ — 大胆な文字デザイン + 動的ワード切替',
-  'parallax-layers'   => 'パララックスレイヤー — 多層スクロール視差 + SVG地形',
-  'minimal-zen'       => 'ミニマル禅 — 和風の余白を活かした静かなデザイン',
-  'interactive-cards' => 'インタラクティブカード — ホバーで反応するフィーチャーカード',
-  'cinematic'         => 'シネマティック — レターボックス映画風の没入デザイン',
-  'geometric'         => 'ジオメトリック — 幾何学図形 + グラデーションアクセント',
-  'aurora-wave'       => 'オーロラウェーブ — CSS光波アニメーション + グロウ効果',
-  'scroll-reveal'     => 'スクロールリビール — スクロール連動で要素が順に現れる演出',
-];
-
-foreach ($hero_components as $component) :
-  $component_id = 'hero-' . $component;
-?>
+foreach ($heroes as $hero) : ?>
 
 <!-- Section Label -->
-<div id="<?php echo esc_attr($component_id); ?>" class="hero-showcase-anchor scroll-mt-16">
+<div id="hero-<?php echo esc_attr($hero['id']); ?>" class="hero-showcase-anchor scroll-mt-16">
   <div class="bg-gray-100 dark:bg-gray-800 py-3 px-6 text-center">
     <span class="text-sm font-600 text-gray-600 dark:text-gray-400">
-      <?php echo esc_html($hero_labels[$component] ?? $component); ?>
+      <?php echo esc_html($hero['description']); ?>
     </span>
   </div>
 
   <!-- Vue Mount Point -->
   <div
     class="hero-showcase-mount"
-    data-hero-type="<?php echo esc_attr($component); ?>"
+    data-hero-type="<?php echo esc_attr($hero['id']); ?>"
     data-site-name="<?php echo esc_attr($site_name); ?>"
     data-tagline="<?php echo esc_attr($tagline); ?>"
     data-theme-uri="<?php echo esc_attr($theme_uri); ?>"
