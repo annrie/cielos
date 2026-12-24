@@ -78,7 +78,11 @@ function tick(now: number) {
 }
 
 function run() {
-  if (!frame && scene && isSeen && !document.hidden && !calm.matches)
+  // 波の途中で「動きを減らす」に変わったら、途中で止めずに終わらせる。
+  // Chromium では、描画中に matches を読むと change が届かないことがあるので、ここで見る
+  if (calm.matches)
+    return finishTurn()
+  if (!frame && scene && isSeen && !document.hidden)
     frame = requestAnimationFrame(tick)
 }
 
@@ -159,8 +163,10 @@ function fit() {
     shrinkToFit(lead, 'offsetWidth', edge - lead.offsetLeft, 0.6)
     lead.style.maxWidth = `${edge - lead.offsetLeft}px`
   }
-  if (onTop)
+  if (onTop) {
+    root.classList.toggle('hero-sand-tall', tall)
     fitSceneMenu()
+  }
 
   const { fontSize, fontFamily } = getComputedStyle(title)
   const size = Number.parseFloat(fontSize)
@@ -291,7 +297,7 @@ onUnmounted(() => {
   turning?.done()
   scene?.dispose()
   scene = null
-  root.classList.remove('hero-scene-turning', 'hero-scene-compact')
+  root.classList.remove('hero-scene-turning', 'hero-scene-compact', 'hero-sand-tall')
 })
 </script>
 
@@ -535,11 +541,19 @@ onUnmounted(() => {
   .hero-sand__get { left: 3.4cqw; }
 }
 
-/* 横向きのスマホ */
-@container hero-sand (orientation: landscape) and (max-height: 520px) {
+/* 横向きのスマホと、横に広くて背の低い窓: 題字から板までを詰める */
+@container hero-sand (orientation: landscape) and ((max-height: 520px) or ((max-height: 660px) and (min-aspect-ratio: 2.1))) {
   .hero-sand__title { top: 15cqh; height: 43cqh; --title-size: min(23.5cqw, 41cqh); }
   .hero-sand__lead { top: 61cqh; }
   .hero-sand__get { bottom: 5cqh; padding-block: .5em .55em; }
+}
+@container hero-sand (orientation: landscape) and (max-height: 520px) and (max-width: 720px) {
+  .hero-sand__get { left: 2.4cqw; padding-inline: 1.2em 1.4em; font-size: 14px; }
+}
+
+/* 正方形に近い横長: 帽子が左へ寄って板に重なるので、板を帽子の上へ */
+@container hero-sand (orientation: landscape) and (max-aspect-ratio: 1.46) {
+  .hero-sand__get { bottom: 22cqh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -579,7 +593,8 @@ html body.header-pattern-transparent .site-wrapper:has(> .section-hero--sand) #h
 }
 /* custom-links.css はダーク時にリンクを白くする */
 html body.header-pattern-transparent .site-wrapper:has(> .section-hero--sand) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a { color: var(--header-fg) !important; }
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--sand) #header.header-transparent:not(.is-scrolled) :is(a, button, #mobile-menu) { pointer-events: auto; }
+/* 波の間は見えないので押させない。li を外すと、下位メニューの余白を通ったときに一覧が閉じる */
+html:not(.hero-scene-turning) body.header-pattern-transparent .site-wrapper:has(> .section-hero--sand) #header.header-transparent:not(.is-scrolled) :is(nav#menu li, a, button, #mobile-menu) { pointer-events: auto; }
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--sand) #header.header-transparent:not(.is-scrolled) #header-desktop { padding-right: calc(max(100vw, 150svh) * .477) !important; padding-left: calc(4.6vw - .5rem) !important; }
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--sand) #header.header-transparent:not(.is-scrolled) nav#menu { justify-content: flex-start !important; }
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--sand) #header.header-transparent:not(.is-scrolled) nav#menu > ul { gap: .25rem !important; }
@@ -593,8 +608,7 @@ body.header-pattern-transparent .site-wrapper:has(> .section-hero--sand) #header
   html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--sand) #header.header-transparent:not(.is-scrolled) #mobile-menu[data-open] { margin-left: 4.6vw; }
 }
 
-/* 問い合わせボタン(ai-chat-proto)は、縦長では右下の浮き輪に重なるので左下へ */
-@media (max-aspect-ratio: 1/1) {
-  body:has(.section-hero--sand) .aicp-widget:not(.is-open) { right: auto; bottom: 5dvh; left: 5vw; }
-}
+/* 問い合わせボタン(ai-chat-proto)は、縦長では右下の浮き輪に重なるので左下へ。
+   縦長かどうかは画面ではなく器の向きで決まる(fit が判定)。横長では左下に板がある */
+html.hero-sand-tall .aicp-widget:not(.is-open) { right: auto; bottom: 5dvh; left: 5vw; }
 </style>
