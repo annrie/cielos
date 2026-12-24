@@ -2,7 +2,7 @@
 import type { SceneImages } from './sand/scene'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { CLEAR_AT, cropOf, SandScene, SWAP_AT, TURN_SECONDS } from './sand/scene'
-import { fitSceneMenu, isDark, setTheme, shrinkToFit } from './useHeroScene'
+import { fitSceneMenu, isDark, setTheme, shrinkToFit, watchSight } from './useHeroScene'
 import './scene.css'
 
 const props = defineProps<{
@@ -265,19 +265,17 @@ onMounted(() => {
   sizeObserver.observe(beach)
   document.fonts.ready.then(fitSoon)
 
-  seenObserver = new IntersectionObserver(([entry]) => {
-    isSeen = entry.isIntersecting
+  seenObserver = watchSight(beach, (isIn) => {
+    isSeen = isIn
     if (isSeen)
       wake()
     else
       finishTurn()
   })
-  seenObserver.observe(beach)
-  nearObserver = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting)
+  nearObserver = watchSight(beach, (isNear) => {
+    if (isNear)
       prepare()
-  }, { rootMargin: '100% 0px' })
-  nearObserver.observe(beach)
+  }, '100% 0px')
 
   document.addEventListener('visibilitychange', wake)
   calm.addEventListener('change', wake)
