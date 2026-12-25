@@ -23,7 +23,7 @@ const heroImage = computed(() => {
     return ''
   }
 
-  const file = isDark.value ? 'dark-hero3.png' : 'light-hero3.png'
+  const file = isDark.value ? 'dark-hero3.webp' : 'light-hero3.webp'
   return `${props.themeUri}/src/assets/images/hero/${file}`
 })
 
@@ -32,7 +32,7 @@ const sunImage = computed(() => {
     return ''
   }
 
-  const file = isDark.value ? 'hero-sun-dark.png' : 'hero-sun-light.png'
+  const file = isDark.value ? 'hero-sun-dark.webp' : 'hero-sun-light.webp'
   return `${props.themeUri}/src/assets/images/${file}`
 })
 

@@ -12,7 +12,7 @@ PUBLIC_ROOT="$ROOT_DIR/../../../"
 
 LIGHT_LOGO="$IMG_DIR/site-logo-light.png"
 DARK_LOGO="$IMG_DIR/site-logo-dark.png"
-SUN_LIGHT="$IMG_DIR/hero-sun-light.png"
+SUN_LIGHT="$IMG_DIR/hero-sun-light.webp"
 
 if ! command -v magick >/dev/null 2>&1; then
   echo "Error: ImageMagick 'magick' command not found." >&2
