@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.42
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.41...v1.0.42)
+
+### 🚀 新機能
+
+- **hero:** ✨ ヒーロー「shop（お店の札）」を追加 / Add the "shop" hero ([a39bcf5](https://github.com/annrie/cielos/commit/a39bcf5))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.41に同期 ([086eb2a](https://github.com/annrie/cielos/commit/086eb2a))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.41
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.40...v1.0.41)
