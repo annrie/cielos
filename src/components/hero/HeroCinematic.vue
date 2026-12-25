@@ -8,6 +8,7 @@ const props = defineProps<{
   tagline?: string
   themeUri?: string
   button?: HeroButton | null
+  demoUrl?: string
 }>()
 
 const cta = buttonOf(props.button)
@@ -124,9 +125,10 @@ onUnmounted(() => {
               </span>
               {{ cta.text }}
             </a>
-            <div v-if="cta" class="hidden md:block w-px h-8 bg-white/20" />
+            <div v-if="cta && demoUrl" class="hidden md:block w-px h-8 bg-white/20" />
             <a
-              href="/hero-showcase/"
+              v-if="demoUrl"
+              :href="demoUrl"
               class="hidden md:inline-flex items-center gap-2 text-slate-700 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors font-400"
             >
               デモを見る
@@ -148,7 +150,7 @@ onUnmounted(() => {
           <span class="text-slate-500 dark:text-white/20 text-xs">UnoCSS</span>
           <span class="text-slate-500 dark:text-white/20 text-xs">Vite</span>
         </div>
-        <a href="/hero-showcase/" class="text-slate-600 dark:text-white/30 text-xs hover:text-slate-900 dark:hover:text-white/60 transition-colors">
+        <a v-if="demoUrl" :href="demoUrl" class="text-slate-600 dark:text-white/30 text-xs hover:text-slate-900 dark:hover:text-white/60 transition-colors">
           デモを見る →
         </a>
       </div>

@@ -19,6 +19,13 @@ function cielos_hero_button_defaults() {
 }
 
 /**
+ * 画面いっぱいの絵を見せる種類。透明ヘッダーと高さの決まり(src/components/hero/scene.css)を共有する
+ */
+function cielos_hero_scene_types() {
+    return array( 'record', 'sand', 'weather', 'building', 'airport', 'shop' );
+}
+
+/**
  * HTML として保存されている題や名前を、ただの文字にする。the_title などのフィルターは引用符を &#8220; のような
  * 実体参照にするので、文字に戻す(Vue が文字として出す)
  */
@@ -28,12 +35,14 @@ function cielos_hero_text( $html ) {
 
 /**
  * 「building」の1階の窓と、投稿が無いときの「airport」の案内板に並べる項目。
- * ヘッダーのメニュー(primary-menu)の先頭から、トップページを除いた4つ。
+ * メニューの先頭から、トップページを除いた4つ。
  * 下位の項目と、行き先の無い見出しだけの項目は入れない
+ *
+ * @param string $location メニューの位置。何も書かなければヘッダーのメニュー
  */
-function cielos_hero_menu_items() {
+function cielos_hero_menu_items( $location = 'primary-menu' ) {
     $locations = get_nav_menu_locations();
-    $items     = empty( $locations['primary-menu'] ) ? array() : wp_get_nav_menu_items( $locations['primary-menu'] );
+    $items     = empty( $locations[ $location ] ) ? array() : wp_get_nav_menu_items( $locations[ $location ] );
     // トップページは、カスタムリンクで「/」のように書いてあることもある
     $home = array( home_url( '/' ), wp_make_link_relative( home_url( '/' ) ) );
     $menu = array();
@@ -50,6 +59,48 @@ function cielos_hero_menu_items() {
         );
     }
     return array_slice( $menu, 0, 4 );
+}
+
+/**
+ * 「record」の曲目。専用の位置にメニューが割り当ててあればそれを、無ければヘッダーのメニューを使う。
+ * 中身の無いメニューを割り当てると、曲目を出さない
+ */
+function cielos_hero_tracks() {
+    return cielos_hero_menu_items( has_nav_menu( 'hero-record' ) ? 'hero-record' : 'primary-menu' );
+}
+
+/**
+ * 前からある12種類の「デモを見る」の行き先。Hero Showcase のテンプレートを使う公開中のページが無ければ、空
+ */
+function cielos_hero_demo_url() {
+    $pages = get_posts( array(
+        'post_type'    => 'page',
+        'numberposts'  => 1,
+        'has_password' => false,
+        'orderby'      => 'ID',
+        'order'        => 'ASC',
+        'meta_key'     => '_wp_page_template',
+        'meta_value'   => 'page-templates/page-hero-showcase.php',
+    ) );
+    return $pages ? get_permalink( $pages[0] ) : '';
+}
+
+/**
+ * 「definitive」のカードの行き先。cielos のサイトにある解説記事で、無いサイトではカードをリンクにしない
+ *
+ * @return array スラッグ => URL
+ */
+function cielos_hero_guides() {
+    $guides = array();
+    $posts  = get_posts( array(
+        'numberposts'   => 3,
+        'has_password'  => false,
+        'post_name__in' => array( 'wordpress-block-editor-vue', 'wordpress-theme-unocss', 'wordpress-theme-vite' ),
+    ) );
+    foreach ( $posts as $post ) {
+        $guides[ $post->post_name ] = esc_url_raw( get_permalink( $post ) );
+    }
+    return $guides;
 }
 
 /**
@@ -146,6 +197,15 @@ function cielos_hero_mount( $hero_type, $sample = array() ) {
     }
     if ( 'building' === $hero_type || ( 'airport' === $hero_type && ! $news ) ) {
         $data['menu'] = wp_json_encode( cielos_hero_menu_items(), JSON_HEX_AMP );
+    }
+    if ( 'record' === $hero_type ) {
+        $data['menu'] = wp_json_encode( cielos_hero_tracks(), JSON_HEX_AMP );
+    }
+    if ( ! in_array( $hero_type, cielos_hero_scene_types(), true ) ) {
+        $data['demo'] = esc_url_raw( cielos_hero_demo_url() );
+    }
+    if ( 'definitive' === $hero_type ) {
+        $data['guides'] = wp_json_encode( (object) cielos_hero_guides(), JSON_HEX_AMP );
     }
     if ( 'shop' === $hero_type ) {
         $data['shop'] = wp_json_encode( array_merge( cielos_hero_shop_settings(), $sample['shop'] ?? array() ), JSON_HEX_AMP );

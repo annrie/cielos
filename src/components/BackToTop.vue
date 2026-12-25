@@ -49,6 +49,11 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* 右下に問い合わせボタン(ai-chat-proto)があるときは、その上に置く */
+body:has(.aicp-widget) .back-to-top-btn {
+  right: 1.25rem;
+  bottom: 5rem;
+}
 .fade-enter-active, .fade-leave-active {
   transition: opacity 0.3s ease;
 }

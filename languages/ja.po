@@ -250,3 +250,299 @@ msgstr "検索結果"
 #: searchform.php:6 searchform.php:10
 msgid "Search"
 msgstr "検索"
+
+#: library/customizer.php
+msgid "Theme Options"
+msgstr "テーマの設定"
+
+#: library/customizer.php
+msgid "Customize theme settings"
+msgstr "cielos の見た目と機能を設定します"
+
+#: library/customizer.php
+msgid "Header"
+msgstr "ヘッダー"
+
+#: library/customizer.php
+msgid "Header Layout"
+msgstr "ヘッダーの並べ方"
+
+#: library/customizer.php
+msgid "Select the header layout pattern"
+msgstr "ロゴとメニューの並べ方を選びます"
+
+#: library/customizer.php
+msgid "Default (Logo left + Nav right)"
+msgstr "標準（左にロゴ、右にメニュー）"
+
+#: library/customizer.php
+msgid "Centered (Logo + Nav centered)"
+msgstr "中央（ロゴとメニューを中央に）"
+
+#: library/customizer.php
+msgid "Transparent (Overlay on hero)"
+msgstr "透明（ヒーローに重ねる）"
+
+#: library/customizer.php
+msgid "Minimal (Fullscreen nav)"
+msgstr "最小（メニューは全画面で開く）"
+
+#: library/customizer.php
+msgid "Split (Top bar + Main bar two-tier)"
+msgstr "2段（上の帯とメインの帯）"
+
+#: library/customizer.php
+msgid "Enable sticky header"
+msgstr "スクロールしてもヘッダーを上に残す"
+
+#: library/customizer.php
+msgid "Theme Colors"
+msgstr "テーマの色"
+
+#: library/customizer.php
+msgid "Primary Color"
+msgstr "メインの色"
+
+#: library/customizer.php
+msgid "Accent Color"
+msgstr "アクセントの色"
+
+#: library/customizer.php
+msgid "Footer"
+msgstr "フッター"
+
+#: library/customizer.php
+msgid "Footer Layout"
+msgstr "フッターの並べ方"
+
+#: library/customizer.php
+msgid "Select the footer layout pattern"
+msgstr "フッターの並べ方を選びます"
+
+#: library/customizer.php
+msgid "Default (3-column widgets)"
+msgstr "標準（ウィジェット3列）"
+
+#: library/customizer.php
+msgid "Minimal (Copyright + social)"
+msgstr "最小（著作権表示と SNS）"
+
+#: library/customizer.php
+msgid "Rich (Full-featured 5-column)"
+msgstr "多機能（5列）"
+
+#: library/customizer.php
+msgid "Centered (Logo + nav centered)"
+msgstr "中央（ロゴとメニューを中央に）"
+
+#: library/customizer.php
+msgid "Band (Two-tier dark bar)"
+msgstr "帯（濃い色の2段）"
+
+#: library/customizer.php
+msgid "Copyright Text"
+msgstr "著作権表示"
+
+#: library/customizer.php
+msgid "Leave empty to use default"
+msgstr "空にすると、既定の表示になります"
+
+#: library/customizer.php
+msgid "Analytics"
+msgstr "アクセス解析"
+
+#: library/customizer.php
+msgid "Add tracking codes"
+msgstr "計測用の ID を設定します"
+
+#: library/customizer.php
+msgid "Google Analytics ID"
+msgstr "Google アナリティクスの ID"
+
+#: library/customizer.php
+msgid "Enter your GA4 Measurement ID (G-XXXXXXXXXX)"
+msgstr "GA4 の測定 ID（G-XXXXXXXXXX）を入れます"
+
+#: library/customizer.php
+msgid "Google Tag Manager ID"
+msgstr "Google タグマネージャーの ID"
+
+#: library/customizer.php
+msgid "Enter your GTM ID (GTM-XXXXXXX)"
+msgstr "コンテナ ID（GTM-XXXXXXX）を入れます"
+
+#: library/customizer.php
+msgid "Hero"
+msgstr "トップのヒーロー"
+
+#: library/customizer.php
+msgid "Hero Component"
+msgstr "ヒーローの種類"
+
+#: library/customizer.php
+msgid "Select which hero component to display on the front page."
+msgstr "トップページに出すヒーローを選びます。"
+
+#: library/customizer.php
+msgid "Definitive (Week-based Effect)"
+msgstr "Definitive（週ごとに動きが変わる）"
+
+#: library/customizer.php
+msgid "Gradient Mesh"
+msgstr "Gradient Mesh（グラデーション）"
+
+#: library/customizer.php
+msgid "Split Diagonal"
+msgstr "Split Diagonal（斜めの分割）"
+
+#: library/customizer.php
+msgid "Glassmorphism"
+msgstr "Glassmorphism（すりガラス）"
+
+#: library/customizer.php
+msgid "Typography Bold"
+msgstr "Typography Bold（大きな文字）"
+
+#: library/customizer.php
+msgid "Parallax Layers"
+msgstr "Parallax Layers（奥行きのある重なり）"
+
+#: library/customizer.php
+msgid "Minimal Zen"
+msgstr "Minimal Zen（余白の多い画面）"
+
+#: library/customizer.php
+msgid "Interactive Cards"
+msgstr "Interactive Cards（動くカード）"
+
+#: library/customizer.php
+msgid "Cinematic Video/Image"
+msgstr "Cinematic（映画のような横長の画面）"
+
+#: library/customizer.php
+msgid "Geometric Shapes"
+msgstr "Geometric Shapes（図形）"
+
+#: library/customizer.php
+msgid "Scroll Reveal"
+msgstr "Scroll Reveal（スクロールで現れる）"
+
+#: library/customizer.php
+msgid "Aurora Wave"
+msgstr "Aurora Wave（オーロラと波）"
+
+#: library/customizer.php
+msgid "Record (Day & Night Sides)"
+msgstr "レコードの帯"
+
+#: library/customizer.php
+msgid "Sand (Written on the Beach)"
+msgstr "砂に書いた題字"
+
+#: library/customizer.php
+msgid "Weather (Summer Weather Map)"
+msgstr "夏の天気図"
+
+#: library/customizer.php
+msgid "Building (Office Windows)"
+msgstr "ビルの窓（会社向け）"
+
+#: library/customizer.php
+msgid "Airport (Departure Board)"
+msgstr "空港の出発案内（会社向け）"
+
+#: library/customizer.php
+msgid "Shop (Open / Closed Sign)"
+msgstr "お店の札（お店向け）"
+
+#: library/customizer.php
+msgid "Button: large text"
+msgstr "ボタン: 大きい文字"
+
+#: library/customizer.php
+msgid "Used by Record, Sand, Weather, Building, Airport and Shop. Up to about 4 characters looks best. Leave empty to hide it."
+msgstr "レコードの帯・砂に書いた題字・夏の天気図・ビルの窓・空港の出発案内・お店の札で使います。4文字くらいまでがきれいに収まります。空にすると出しません。"
+
+#: library/customizer.php
+msgid "Button: text"
+msgstr "ボタン: 文字"
+
+#: library/customizer.php
+msgid "Used by every hero. Up to about 10 characters looks best."
+msgstr "どのヒーローでも使います。10文字くらいまでがきれいに収まります。"
+
+#: library/customizer.php
+msgid "Button: link"
+msgstr "ボタン: リンク先"
+
+#: library/customizer.php
+msgid "For example https://example.com/, /contact/ or tel:0312345678. Leave empty to hide the button."
+msgstr "例: https://example.com/、/contact/、tel:0312345678。空にすると、ボタンを出しません。"
+
+#: library/customizer.php
+msgid "Button: open in a new tab"
+msgstr "ボタン: 新しいタブで開く"
+
+#: library/customizer.php
+msgid "Shop: kind of shop"
+msgstr "お店: 種類"
+
+#: library/customizer.php
+msgid "Changes the goods in front of the shop and on the shelves."
+msgstr "店先と棚に並ぶ品物が変わります。"
+
+#: library/customizer.php
+msgid "Shop: opening time"
+msgstr "お店: 開店の時刻"
+
+#: library/customizer.php
+msgid "The sign on the door follows these hours in the site timezone (Settings > General). Leave either time empty to show a greeting instead."
+msgstr "扉の札が、この時刻に合わせて返ります。時刻はサイトのタイムゾーン（設定 → 一般）で数えます。開店か閉店のどちらかを空にすると、代わりにあいさつを出します。"
+
+#: library/customizer.php
+msgid "Shop: closing time"
+msgstr "お店: 閉店の時刻"
+
+#: library/customizer.php
+msgid "Shop: closed on"
+msgstr "お店: 定休日"
+
+#: library/customizer.php
+msgid "Bakery"
+msgstr "パン屋"
+
+#: library/customizer.php
+msgid "Cafe"
+msgstr "喫茶店"
+
+#: library/customizer.php
+msgid "Flower shop"
+msgstr "花屋"
+
+#: library/customizer.php
+msgid "Bookshop"
+msgstr "本屋"
+
+#: library/customizer.php
+msgid "Other"
+msgstr "そのほか"
+
+#: library/navigation.php
+msgid "Primary Menu"
+msgstr "ヘッダーのメニュー"
+
+#: library/navigation.php
+msgid "Right Top Bar"
+msgstr "上の帯の右側"
+
+#: library/navigation.php
+msgid "Mobile"
+msgstr "スマホのメニュー"
+
+#: library/navigation.php
+msgid "Privacy"
+msgstr "フッターのメニュー（プライバシーポリシーなど）"
+
+#: library/navigation.php
+msgid "Tracks on the Record hero"
+msgstr "レコードの帯の曲目（4つまで）"

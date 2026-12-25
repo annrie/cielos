@@ -8,6 +8,7 @@ const props = defineProps<{
   tagline?: string
   themeUri?: string
   button?: HeroButton | null
+  demoUrl?: string
 }>()
 
 const cta = buttonOf(props.button)
@@ -170,7 +171,8 @@ const cards = [
             <span :class="cta.icon" aria-hidden="true" />
           </a>
           <a
-            href="/hero-showcase/"
+            v-if="demoUrl"
+            :href="demoUrl"
             class="hero-cta-secondary"
           >
             デモを見る
