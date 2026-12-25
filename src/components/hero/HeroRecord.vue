@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { HeroButton } from './heroButton'
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { fitSceneMenu, setTheme, shrinkToFit } from './useHeroScene'
+import { buttonOf } from './heroButton'
+import { fitLine, fitSceneMenu, setTheme, shrinkToFit } from './useHeroScene'
 import './scene.css'
 
 type Side = 'night' | 'day'
@@ -9,7 +11,10 @@ const props = defineProps<{
   siteName?: string
   tagline?: string
   themeUri?: string
+  button?: HeroButton | null
 }>()
+
+const cta = buttonOf(props.button)
 
 // 裏返しの長さ。引く・盤が滑り出る → 真横まで → ひと呼吸 → 裏まで → 戻る。
 // 短くするとレコードに見えなくなるので、縮めない
@@ -173,15 +178,21 @@ function fitText() {
     const title = face.querySelector<HTMLElement>('.hero-record__title')!
     const obi = face.querySelector<HTMLElement>('.hero-record__obi')!
     const text = face.querySelector<HTMLElement>('.hero-record__obi-text')
-    const buy = face.querySelector<HTMLElement>('.hero-record__buy')!
+    const buy = face.querySelector<HTMLElement>('.hero-record__buy')
 
     // ラベルに入る幅は、ラベルの字の大きさのおよそ 2.9 倍まで(直径の .43 ÷ 字の大きさ .15)
     const labelRoom = 2.9 * Number.parseFloat(getComputedStyle(title).fontSize)
     tableEl.value!.style.setProperty('--label-fit', String(Math.min(1, labelRoom / title.offsetWidth)))
 
     shrinkToFit(title, 'offsetWidth', art.offsetLeft + art.offsetWidth - title.offsetLeft - 12)
+    // 文言が長いとボタンの背が伸びるので、その上に入る帯の文字より先に決める
+    if (buy) {
+      const { paddingLeft, paddingRight } = getComputedStyle(buy)
+      const room = buy.clientWidth - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight)
+      buy.querySelectorAll<HTMLElement>('b, span').forEach(line => fitLine(line, room, line.tagName === 'B' ? 16 : 12))
+    }
     if (text)
-      shrinkToFit(text, 'offsetHeight', Math.min(obi.clientHeight, buy.offsetTop) - text.offsetTop - 12)
+      shrinkToFit(text, 'offsetHeight', Math.min(obi.clientHeight, buy?.offsetTop ?? Infinity) - text.offsetTop - 12)
   })
 }
 
@@ -220,7 +231,7 @@ onUnmounted(() => {
 <template>
   <div
     class="hero-record hero-scene"
-    :class="{ 'is-day': side === 'day', 'is-turning': isTurning, 'is-ready': isReady }"
+    :class="{ 'is-day': side === 'day', 'is-turning': isTurning, 'is-ready': isReady, 'is-buttonless': !cta }"
   >
     <h1 class="sr-only">
       {{ name }}<template v-if="tagline">
@@ -276,8 +287,8 @@ onUnmounted(() => {
               <p class="hero-record__obi-sub">
                 昼の面と夜の面、両面収録
               </p>
-              <a class="hero-record__buy" href="https://github.com/annrie/cielos" target="_blank" rel="noopener">
-                <b>0円</b><span>ダウンロード</span>
+              <a v-if="cta" class="hero-record__buy" v-bind="cta.link">
+                <b v-if="cta.lead">{{ cta.lead }}</b><span v-if="cta.label">{{ cta.label }}</span>
               </a>
             </div>
           </section>
@@ -472,14 +483,16 @@ onUnmounted(() => {
   flex-direction: column;
   gap: .5em;
   justify-content: center;
-  height: max(17%, 84px);
-  padding: 0 12%;
+  box-sizing: border-box;
+  min-height: max(17%, 84px);
+  padding: 8px 12%;
   background: var(--hero-record-tag);
   color: var(--hero-record-tag-fg);
   font-size: clamp(17px, 1.6cqw, 26px);
   line-height: 1.45;
 }
-.hero-record__buy b { font-size: 2.1em; font-weight: 900; line-height: 1; }
+.hero-record__buy :is(b, span) { width: max-content; font-size: calc(1em * var(--fit, 1)); }
+.hero-record__table .hero-record__buy b { font-size: calc(2.1em * var(--fit, 1)); font-weight: 900; line-height: 1; }
 .hero-record__table .hero-record__buy:hover { background: var(--hero-record-tag-hover); text-decoration: none; }
 .hero-record__table .hero-record__buy:focus-visible { outline-offset: -8px; }
 
@@ -559,12 +572,16 @@ onUnmounted(() => {
   .hero-record__table .hero-record__obi-text { right: 0; left: 0; width: 1.2em; margin: auto; --obi-size: min(38px, calc(var(--h) * .049)); }
   .hero-record__table .hero-record__obi-sub { display: none; }
 
-  .hero-record__table .hero-record__buy { inset: 100% auto auto 0; width: 58cqw; height: var(--bar); padding: 0 22px; font-size: 18px; }
+  .hero-record__table .hero-record__buy { inset: 100% auto auto 0; width: 58cqw; height: var(--bar); min-height: 0; padding: 0 22px; font-size: 18px; }
   .hero-record__table .hero-record__face--day .hero-record__buy { right: 0; left: auto; }
 
   .hero-record__flip,
   .is-day .hero-record__flip { top: auto; right: 0; bottom: 0; left: auto; width: 42cqw; height: var(--bar); padding: 0 8px; box-shadow: none; font-size: 17px; letter-spacing: 0; writing-mode: horizontal-tb; translate: none; }
   .is-day .hero-record__flip { right: 58cqw; }
+
+  /* ボタンを出さないときは、札が下端の幅いっぱいを使う */
+  .is-buttonless .hero-record__flip { right: 0; width: 100cqw; }
+  .is-buttonless .hero-record__spine { background: var(--hero-record-obi); }
   .hero-record__table .hero-record__flip:focus-visible { outline-color: var(--hero-record-ink); outline-offset: -8px; }
 }
 

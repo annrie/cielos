@@ -5,6 +5,7 @@ import CommentPagination from './components/CommentPagination.vue'
 import Gallery from './components/Gallery.vue'
 // Hero Showcase Components
 import HeroAuroraWave from './components/hero/HeroAuroraWave.vue'
+import { readButton } from './components/hero/heroButton'
 import HeroCinematic from './components/hero/HeroCinematic.vue'
 import HeroDefinitive from './components/hero/HeroDefinitive.vue'
 import HeroGeometric from './components/hero/HeroGeometric.vue'
@@ -337,6 +338,7 @@ document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
       siteName: el.dataset.siteName || '',
       tagline: el.dataset.tagline || '',
       themeUri: el.dataset.themeUri || '',
+      button: readButton(el.dataset.button),
     }).mount(el)
   }
 })

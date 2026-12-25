@@ -1,11 +1,16 @@
 <script setup lang="ts">
+import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { buttonOf } from './heroButton'
 
 const props = defineProps<{
   siteName?: string
   tagline?: string
   themeUri?: string
+  button?: HeroButton | null
 }>()
+
+const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
 const isDark = ref(false)
@@ -94,13 +99,12 @@ onUnmounted(() => {
 
         <div class="hero-cta-row justify-center">
           <a
-            href="https://github.com/annrie/cielos"
-            target="_blank"
-            rel="noopener"
+            v-if="cta"
+            v-bind="cta.link"
             class="hero-cta-primary"
           >
-            ダウンロード
-            <span class="i-carbon-download" aria-hidden="true" />
+            {{ cta.text }}
+            <span :class="cta.icon" aria-hidden="true" />
           </a>
           <a
             href="/hero-showcase/"

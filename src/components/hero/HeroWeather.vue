@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { HeroButton } from './heroButton'
 import type { Area, Chart, Lettering, Place, Reading } from './weather/scene'
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
-import { fitSceneMenu, isDark, setTheme, shrinkToFit, watchSight } from './useHeroScene'
+import { buttonOf } from './heroButton'
+import { fitButton, fitSceneMenu, isDark, setTheme, shrinkToFit, watchSight } from './useHeroScene'
 import { frontOf, placeOf, survey, SWAP_AT, TURN_SECONDS, WeatherScene } from './weather/scene'
 import './scene.css'
 
@@ -9,7 +11,10 @@ const props = defineProps<{
   siteName?: string
   tagline?: string
   themeUri?: string
+  button?: HeroButton | null
 }>()
+
+const cta = buttonOf(props.button)
 
 const root = document.documentElement
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -190,6 +195,11 @@ function fit() {
     lead.style.maxWidth = 'none'
     shrinkToFit(lead, 'offsetWidth', room, 0.6)
     lead.style.maxWidth = `${room}px`
+  }
+  if (getEl.value) {
+    // 2人の影絵にかからない所まで
+    const coupleLeft = width / 2 + (next.coupleAt[0] - next.coupleSize[0] / 2) * next.unit
+    fitButton(getEl.value, coupleLeft - getEl.value.offsetLeft - (next.tall ? 2 : 12))
   }
   if (onTop)
     fitSceneMenu()
@@ -426,12 +436,12 @@ onUnmounted(() => {
         {{ tagline }}
       </p>
 
-      <a ref="getEl" class="hero-weather__get" href="https://github.com/annrie/cielos" target="_blank" rel="noopener">
+      <a v-if="cta" ref="getEl" class="hero-weather__get" v-bind="cta.link">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r="9.5" />
           <path d="M24 3v7M24 38v7M3 24h7M38 24h7M9.2 9.2l5 5M33.8 33.8l5 5M9.2 38.8l5-5M33.8 14.2l5-5" />
         </svg>
-        <b>0円</b><span>ダウンロード</span>
+        <b v-if="cta.lead">{{ cta.lead }}</b><span v-if="cta.label">{{ cta.label }}</span>
       </a>
 
       <button class="hero-weather__turn" type="button" :aria-disabled="isTurning" @click="callFront">
@@ -551,14 +561,15 @@ onUnmounted(() => {
   display: flex;
   gap: .6em;
   align-items: center;
+  width: max-content;
   padding: .5em 1.2em .5em .8em;
   border: 3px solid var(--hero-weather-ink);
   border-radius: .35em;
   background: var(--hero-weather-paper);
-  font-size: clamp(16px, 1.45cqw, 24px);
+  --get-size: clamp(16px, 1.45cqw, 24px);
+  font-size: calc(var(--get-size) * var(--fit, 1));
   line-height: 1.45;
   text-decoration: none;
-  white-space: nowrap;
   transition: background 160ms;
 }
 .hero-weather__stage .hero-weather__get { color: var(--hero-weather-ink); }
@@ -574,6 +585,8 @@ onUnmounted(() => {
   transition: rotate 700ms cubic-bezier(.2, .8, .2, 1);
 }
 .hero-weather__get:hover svg { rotate: 90deg; }
+.hero-weather__get.is-stacked { display: grid; grid-template-columns: auto auto; gap: 0 .6em; }
+.hero-weather__get.is-stacked svg { grid-row: span 2; }
 
 /* 前線の向こう側には、もう次の時間の空が来ている。そこを押すと、前線が通る */
 .hero-weather__turn {
@@ -607,7 +620,7 @@ onUnmounted(() => {
 @container hero-weather (orientation: portrait) {
   .hero-weather__title { top: 9.5cqh; left: 5cqw; --title-size: min(44.5cqw, 27cqh); }
   .hero-weather__lead { top: calc(12.5cqh + min(49cqw, 30cqh)); bottom: auto; left: 6cqw; font-size: calc(clamp(17px, 4.9cqw, 36px) * var(--fit, 1)); }
-  .hero-weather__get { bottom: calc(var(--shore, 20cqh) + 2.6cqh); left: 5.5cqw; font-size: clamp(15px, 3.9cqw, 26px); }
+  .hero-weather__get { bottom: calc(var(--shore, 20cqh) + 2.6cqh); left: 5.5cqw; --get-size: clamp(15px, 3.9cqw, 26px); }
   .hero-weather__turn {
     top: auto;
     left: 0;
