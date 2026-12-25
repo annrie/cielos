@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.45
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.44...v1.0.45)
+
+### 🐛 バグ修正
+
+- **nav:** 🐛 スマホのメニューで長い題名を折り返し、ライト表示でもボタンと文字を読めるようにする / Wrap long titles in the mobile menu and make it readable in light mode ([8f04971](https://github.com/annrie/cielos/commit/8f04971))
+
+### 📖 ドキュメント
+
+- **readme:** 📝 トップページの解説記事2本へのリンクを載せる / Link to the two front-page guides ([4f2c8f9](https://github.com/annrie/cielos/commit/4f2c8f9))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.44に同期 ([6f00f8a](https://github.com/annrie/cielos/commit/6f00f8a))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.44
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.43...v1.0.44)

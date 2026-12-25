@@ -58,12 +58,12 @@ export const preflightMobileMenu: Preflight = {
     justify-content:center !important;
     width:2.25rem !important;
     height:2.25rem !important;
-    background-color:rgba(255,255,255,0.1) !important;
+    background-color:color-mix(in srgb, currentColor 10%, transparent) !important;
     border-radius:0.375rem !important;
-    color:white !important;
+    color:var(--header-fg, #fff) !important;
   }
   [data-toggle="mobile-menu"]:hover{
-    background-color:rgba(255,255,255,0.15) !important;
+    background-color:color-mix(in srgb, currentColor 15%, transparent) !important;
   }
   [data-toggle="mobile-menu"] svg{ color:currentColor !important; }
 
@@ -152,6 +152,15 @@ export const preflightMobileMenu: Preflight = {
     text-overflow:ellipsis !important;
     white-space:nowrap !important;
     order:1 !important;
+  }
+
+  /* 下位メニューの長い題名は、画面の幅で折り返す */
+  #mobile-menu ul ul a,
+  #mobile-menu ul ul a.submenu-label{
+    height:auto !important;
+    overflow:visible !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
   }
 
   /* トグルボタン：flex固定 */

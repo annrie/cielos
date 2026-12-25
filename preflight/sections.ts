@@ -125,8 +125,9 @@ body.header-pattern-transparent #header.header-transparent:not(.is-scrolled) {
 }
 /* ただしサブメニューの背景は header-desktop-row.ts が --header-bg(sky-600)で塗るので、
    上の差し替えを受け継ぐと青地に濃い文字になり読めない。サブメニューの中だけ青地用の白に戻す。
+   スマホのメニューも同じ青地なので、一緒に戻す。
    ダークモードは --c-fg が明るく紺地でも読めるので触らない */
-html:not(.dark) body.header-pattern-transparent #header.header-transparent:not(.is-scrolled) nav#menu ul ul {
+html:not(.dark) body.header-pattern-transparent #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, #mobile-menu) {
   --header-fg: #fff;
   --header-hover-fg: #fff;
   --header-active-fg: #fff;
