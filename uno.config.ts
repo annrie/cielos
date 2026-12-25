@@ -600,7 +600,13 @@ export default defineConfig({
         'fa6-solid': () => require('@iconify-json/fa6-solid/icons.json'),
       },
     }),
-    presetTypography(),
+    presetTypography({
+      // 文中のコードには枠を付けてあるので、初期設定で前後に出る「`」は消す
+      cssExtend: {
+        'code::before': { content: 'none' },
+        'code::after': { content: 'none' },
+      },
+    }),
     presetHeroPatterns(),
     presetExtra(),
     animatedUno(),

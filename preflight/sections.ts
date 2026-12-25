@@ -447,7 +447,7 @@ body.header-pattern-transparent .site-wrapper:has(> .hero-feature, > .section-he
   cursor: default;
 }
 
-.hero-definitive__card:hover {
+a.hero-definitive__card:hover {
   background: rgba(255,255,255,0.18);
   transform: translateY(-2px);
 }

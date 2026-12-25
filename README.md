@@ -64,8 +64,8 @@ Modern WordPress theme built with Vite, Vue 3, UnoCSS, and TypeScript.
 |--------|-----------|
 | WordPress | 6.0 以上 |
 | PHP | 8.0 以上 |
-| Node.js | 18 以上 |
-| pnpm | 8 以上 |
+| Node.js | 20.19 以上（22 系は 22.12 以上） |
+| pnpm | 10.5 以上（11.28 で確認） |
 
 ## インストール
 
@@ -193,8 +193,8 @@ A modern WordPress theme powered by Vite, UnoCSS, Vue 3, and TypeScript. Combine
 |------|---------|
 | WordPress | 6.0+ |
 | PHP | 8.0+ |
-| Node.js | 18+ |
-| pnpm | 8+ |
+| Node.js | 20.19+ (22.12+ on the 22.x line) |
+| pnpm | 10.5+ (tested with 11.28) |
 
 ## Getting Started
 
