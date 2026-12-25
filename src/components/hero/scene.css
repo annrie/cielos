@@ -1,8 +1,8 @@
-/* 画面いっぱいの絵を見せるヒーロー(record / sand / weather)が共に使う書体と、透明ヘッダーの見せ方。
+/* 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building)が共に使う書体と、透明ヘッダーの見せ方。
    トップの .section-hero に付く section-hero--scene と、部品の根に付く hero-scene を目印にする */
 
 /* 題字以外の書体。本文用の書体と違い dist/fonts には置かない(functions.php が全ページで先読みするため)。
-   漢字の束は 400KB を超えるので、下の4つに無い字を使ったときだけ読まれるよう先に宣言する */
+   漢字の束は 400KB を超えるので、下の5つに無い字を使ったときだけ読まれるよう先に宣言する */
 @font-face {
   font-family: "Zen Kaku Gothic New";
   font-weight: 900;
@@ -16,6 +16,14 @@
   font-display: swap;
   src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-700-kanji.woff2") format("woff2");
   unicode-range: U+4E00-9FFF;
+}
+/* 会社のメニューでよく使う漢字。「building」の1階の窓に並ぶ */
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-700-menu.woff2") format("woff2");
+  unicode-range: U+4EA4, U+4ECB, U+4ED5, U+4EE3, U+4F01, U+4F4F, U+4F5C, U+4FDD, U+500B, U+5099, U+50CD, U+5229, U+5236-5237, U+533B, U+5370, U+5378, U+539A, U+53EF, U+53F7-53F8, U+540C, U+544A, U+56E3, U+5712, U+571F, U+5728, U+57FA, U+5883, U+58EB, U+58F0, U+58F2, U+5B85, U+5BA2, U+5BBF, U+5C0F, U+5C4B, U+5C5E, U+5DE5, U+5EA7, U+5EFA, U+5F01, U+5F15, U+5F37, U+5FF5, U+6240, U+6271, U+6280, U+62E0, U+62F6, U+6328, U+65BD, U+66AE, U+66F8, U+6709, U+6728, U+6797, U+6821, U+682A, U+68B0, U+69D8, U+6A5F, U+6C17, U+6C34, U+6C7A, U+6CBF, U+6CCA, U+6CD5, U+6D41, U+6E2C, U+70B9, U+7269, U+7406, U+74B0, U+751F, U+7523, U+7531, U+753B, U+756A, U+767A, U+7740, U+7814, U+7949, U+798F, U+7A0E, U+7A2E, U+7A76, U+7A93, U+7B97, U+7BA1, U+7D39, U+7D4C, U+7D9A, U+7E54, U+8077, U+80B2, U+8853, U+885B, U+8868, U+89E3, U+8A08, U+8A18, U+8A2D, U+8A31, U+8A3C, U+8B1B, U+8B77, U+8CA1, U+8CA9, U+8CEA, U+8F29, U+8F38, U+8FB2, U+9020, U+904B, U+9078, U+90E8, U+91CE-91CF, U+91DD, U+9577, U+9662, U+96C6, U+9769, U+9867, U+98DF;
 }
 /* ボタンの文言でよく使う漢字。カスタマイザーで「お問い合わせ」などに変えても、漢字の束を読まずに済む */
 @font-face {
@@ -58,7 +66,7 @@ body.header-pattern-transparent .section-hero.section-hero--scene { min-height: 
 html.dark:has(.section-hero--scene, .hero-scene) { opacity: 1; }
 
 /* ボタンの文言は利用者が決める。折り返すときは、文節で切って行の長さをそろえる */
-.hero-scene :is(.hero-record__buy, .hero-sand__get, .hero-weather__get) { word-break: auto-phrase; text-wrap: balance; }
+.hero-scene :is(.hero-record__buy, .hero-sand__get, .hero-weather__get, .hero-building__words) { word-break: auto-phrase; text-wrap: balance; }
 
 /* 下位メニューは、生成りの紙にする */
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, nav#mobile-menu) {

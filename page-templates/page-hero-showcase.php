@@ -3,6 +3,7 @@
  * Template Name: Hero Showcase
  *
  * ヒーローの見本を並べるページ。見本を足すときは $heroes に1行加える。
+ * site_name を書くと、その見本だけサイト名の代わりに使う。
  * ここに出していない種類も、カスタマイザーの「Hero Component」では選べる。
  *
  * @package Cielos
@@ -32,6 +33,12 @@ $heroes = [
     'id'          => 'weather',
     'label'       => '夏の天気図',
     'description' => '夏の天気図 — 前線が通ると、昼と夕方が入れ替わる',
+  ],
+  [
+    'id'          => 'building',
+    'label'       => 'ビルの窓',
+    'description' => 'ビルの窓（会社向け）— 窓ふきのゴンドラが通ると、昼と夜が入れ替わる。社名は見本用の架空のもの',
+    'site_name'   => '株式会社空野工業',
   ],
 ];
 ?>
@@ -167,7 +174,7 @@ foreach ($heroes as $hero) : ?>
   </div>
 
   <!-- Vue Mount Point -->
-  <?php cielos_hero_mount($hero['id']); ?>
+  <?php cielos_hero_mount($hero['id'], $hero['site_name'] ?? null); ?>
 </div>
 
 <?php endforeach; ?>
