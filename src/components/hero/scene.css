@@ -95,7 +95,6 @@ body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #heade
 
 /* custom-links.css がダーク時に下位メニューの文字を白くするので、生成りの紙の上では紺に戻す */
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, #mobile-menu) a { color: var(--hero-scene-ink) !important; }
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul a { height: auto !important; overflow: visible !important; white-space: normal !important; }
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu li > div > button { border-color: rgb(var(--hero-scene-ink-rgb) / .3) !important; background: transparent !important; color: var(--hero-scene-ink) !important; }
 
 /* 入りきらないとき(useHeroScene.ts の fitSceneMenu が判定)は、広い画面でもスマホ用のボタンと一覧を使う */
