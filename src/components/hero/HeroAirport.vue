@@ -8,7 +8,7 @@ import { departuresOf } from './airport/board'
 import { AirportScene, weightOf } from './airport/scene'
 import { coreName, loadLetters } from './building/lettering'
 import { buttonOf } from './heroButton'
-import { fitButton, fitLine, fitSceneMenu, innerWidth, isDark, loadHeroImage, setTheme, watchSight } from './useHeroScene'
+import { fitButton, fitLine, fitSceneMenu, innerWidth, isDark, loadHeroImage, sceneHeaderHeight, setTheme, watchSight } from './useHeroScene'
 import './scene.css'
 
 const props = defineProps<{
@@ -232,8 +232,7 @@ function fit() {
   if (!scene)
     return
 
-  const header = onTop && document.querySelector<HTMLElement>('#header.header-transparent')
-  const spec = { width, height, tall, low, scale, clear: header ? header.offsetHeight : 0, name, tagline: props.tagline ?? '', call: call.value, departures }
+  const spec = { width, height, tall, low, scale, clear: onTop ? sceneHeaderHeight() : 0, name, tagline: props.tagline ?? '', call: call.value, departures }
   // 同じ寸法で割り付け直すと、めくれている途中のフラップが飛んでしまう
   const key = [width, height, spec.clear, devicePixelRatio].join()
   if (key === known)

@@ -1,4 +1,4 @@
-// 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building / airport)が共に使う処理。見た目の側は scene.css
+// 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building / airport / shop)が共に使う処理。見た目の側は scene.css
 
 const root = document.documentElement
 
@@ -58,15 +58,26 @@ export function fitSceneMenu() {
     root.classList.add('hero-scene-compact')
 }
 
+/** 絵の上に重なる透明ヘッダーの高さ。無ければ 0。スマホ用の一覧は #header の中で開くので、その分は数えない */
+export function sceneHeaderHeight() {
+  const header = document.querySelector<HTMLElement>('#header.header-transparent')
+  return header ? header.offsetHeight - (header.querySelector<HTMLElement>('#mobile-menu')?.offsetHeight ?? 0) : 0
+}
+
 /** 余白を除いた内側の幅 */
 export function innerWidth(el: HTMLElement) {
   const { paddingLeft, paddingRight } = getComputedStyle(el)
   return el.clientWidth - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight)
 }
 
-/** src/assets/images/hero の絵を読む。読めなければ null を返し、絵の無いまま続ける */
-export async function loadHeroImage(themeUri: string | undefined, file: string) {
+/**
+ * src/assets/images/hero の絵を読む。読めなければ null を返し、絵の無いまま続ける。
+ * CSS の mask は CORS で読むので、そこで使う絵は isMask にする(しないと、読み直す間だけ絵が消える)
+ */
+export async function loadHeroImage(themeUri: string | undefined, file: string, isMask = false) {
   const image = new Image()
+  if (isMask)
+    image.crossOrigin = 'anonymous'
   image.src = `${themeUri || ''}/src/assets/images/hero/${file}.webp`
   try {
     await image.decode()

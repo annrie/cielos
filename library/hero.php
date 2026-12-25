@@ -101,21 +101,35 @@ function cielos_hero_news_kind( $post ) {
 }
 
 /**
+ * 「shop」の店の種類と営業時間。いま開いているかは、ページがキャッシュされていても合うように、ブラウザの側で決める
+ */
+function cielos_hero_shop_settings() {
+    $closed = (string) get_theme_mod( 'cielos_hero_shop_closed', '' );
+    return array(
+        'trade'  => get_theme_mod( 'cielos_hero_shop_trade', 'other' ),
+        'open'   => get_theme_mod( 'cielos_hero_shop_open', '' ),
+        'close'  => get_theme_mod( 'cielos_hero_shop_close', '' ),
+        'closed' => array_map( 'intval', preg_split( '//', $closed, -1, PREG_SPLIT_NO_EMPTY ) ),
+        'zone'   => wp_timezone_string(),
+    );
+}
+
+/**
  * ヒーローの部品を載せる場所を出力する。トップと Hero Showcase で使う
  *
- * @param string      $hero_type cielos_sanitize_hero_type() にある種類
- * @param string|null $site_name 見本のページで、サイト名の代わりに見せる名前
- * @param array|null  $news      見本のページで、最新の投稿の代わりに見せるお知らせ。cielos_hero_news_items() と同じ形
+ * @param string $hero_type cielos_sanitize_hero_type() にある種類
+ * @param array  $sample    見本のページで、このサイトの内容の代わりに見せるもの。site_name / tagline /
+ *                          news(cielos_hero_news_items() と同じ形)/ shop(cielos_hero_shop_settings() と同じ形)
  */
-function cielos_hero_mount( $hero_type, $site_name = null, $news = null ) {
+function cielos_hero_mount( $hero_type, $sample = array() ) {
     $button = array();
     foreach ( cielos_hero_button_defaults() as $name => $default ) {
         $button[ $name ] = get_theme_mod( $name, $default );
     }
     $data = array(
         'hero-type' => $hero_type,
-        'site-name' => $site_name ?? get_bloginfo( 'name' ),
-        'tagline'   => get_bloginfo( 'description' ),
+        'site-name' => $sample['site_name'] ?? get_bloginfo( 'name' ),
+        'tagline'   => $sample['tagline'] ?? get_bloginfo( 'description' ),
         'theme-uri' => get_template_directory_uri(),
         // sanitize_text_field() は「<」を含む文言を実体参照にして保存するので、文字に戻す(Vue が文字として出す)。
         // esc_attr() は実体参照をそのまま残すので、& を \u0026 にして、ブラウザが引用符に戻すのを防ぐ
@@ -127,11 +141,14 @@ function cielos_hero_mount( $hero_type, $site_name = null, $news = null ) {
         ), JSON_HEX_AMP ),
     );
     if ( 'airport' === $hero_type ) {
-        $news         = $news ?? cielos_hero_news_items();
+        $news         = $sample['news'] ?? cielos_hero_news_items();
         $data['news'] = wp_json_encode( $news, JSON_HEX_AMP );
     }
     if ( 'building' === $hero_type || ( 'airport' === $hero_type && ! $news ) ) {
         $data['menu'] = wp_json_encode( cielos_hero_menu_items(), JSON_HEX_AMP );
+    }
+    if ( 'shop' === $hero_type ) {
+        $data['shop'] = wp_json_encode( array_merge( cielos_hero_shop_settings(), $sample['shop'] ?? array() ), JSON_HEX_AMP );
     }
     echo '<div class="hero-showcase-mount"';
     foreach ( $data as $name => $value ) {

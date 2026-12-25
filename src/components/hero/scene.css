@@ -1,4 +1,4 @@
-/* 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building / airport)が共に使う書体と、透明ヘッダーの見せ方。
+/* 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building / airport / shop)が共に使う書体と、透明ヘッダーの見せ方。
    トップの .section-hero に付く section-hero--scene と、部品の根に付く hero-scene を目印にする */
 
 /* 題字以外の書体。本文用の書体と違い dist/fonts には置かない(functions.php が全ページで先読みするため)。
@@ -74,7 +74,7 @@ body.header-pattern-transparent .section-hero.section-hero--scene { min-height: 
 html.dark:has(.section-hero--scene, .hero-scene) { opacity: 1; }
 
 /* ボタンの文言は利用者が決める。折り返すときは、文節で切って行の長さをそろえる */
-.hero-scene :is(.hero-record__buy, .hero-sand__get, .hero-weather__get, .hero-building__words, .hero-airport__words) { word-break: auto-phrase; text-wrap: balance; }
+.hero-scene :is(.hero-record__buy, .hero-sand__get, .hero-weather__get, .hero-building__words, .hero-airport__words, .hero-shop__face) { word-break: auto-phrase; text-wrap: balance; }
 
 /* 下位メニューは、生成りの紙にする */
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, nav#mobile-menu) {
@@ -129,9 +129,9 @@ html.hero-scene-turning body.header-pattern-transparent .site-wrapper:has(> .sec
 body:has(.hero-showcase-nav) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
 body:has(.hero-showcase-nav) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ===== building と airport: 暗めの絵の上に、白い字のメニューを重ねる(トップだけ) =====
+/* ===== building・airport・shop: 暗めの絵の上に、白い字のメニューを重ねる(トップだけ) =====
    絵は文字の後ろで替わるので、替わる間もメニューは消さない */
-html:is(.dark, :not(.dark)) body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) {
+html:is(.dark, :not(.dark)) body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport, .section-hero--shop)) #header.header-transparent:not(.is-scrolled) {
   --header-fg: var(--hero-scene-menu-fg);
   --header-hover-fg: var(--hero-scene-menu-fg);
   --header-active-fg: var(--hero-scene-menu-fg);
@@ -140,26 +140,26 @@ html:is(.dark, :not(.dark)) body.header-pattern-transparent .site-wrapper:has(> 
   color: var(--hero-scene-menu-fg) !important;
   pointer-events: none; /* 押せる絵の上まで広がっているので、押せるのはメニューの中身だけにする */
 }
-body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) :is(nav#menu li, a, button, #mobile-menu) { pointer-events: auto; }
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport, .section-hero--shop)) #header.header-transparent:not(.is-scrolled) :is(nav#menu li, a, button, #mobile-menu) { pointer-events: auto; }
 /* 縮んで折り返さず、入りきらないことが fitSceneMenu に伝わるようにする */
-body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) nav#menu :is(> ul, > ul > li, > button) { flex: none; }
-body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) nav#menu > ul { gap: .25rem !important; }
-body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a {
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport, .section-hero--shop)) #header.header-transparent:not(.is-scrolled) nav#menu :is(> ul, > ul > li, > button) { flex: none; }
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport, .section-hero--shop)) #header.header-transparent:not(.is-scrolled) nav#menu > ul { gap: .25rem !important; }
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport, .section-hero--shop)) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a {
   color: var(--hero-scene-menu-fg) !important;
   font-weight: 700;
   text-shadow: 0 0 6px var(--hero-scene-menu-shade);
 }
-body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) :is([data-theme-toggle], [data-toggle="mobile-menu"]) {
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport, .section-hero--shop)) #header.header-transparent:not(.is-scrolled) :is([data-theme-toggle], [data-toggle="mobile-menu"]) {
   background: var(--hero-scene-menu-shade) !important;
   color: var(--hero-scene-menu-fg) !important;
 }
 
 /* スマホのアドレスバーが縮むたびに絵を割り付け直さないよう、高さを小さい側で固定する */
-.section-hero:is(.section-hero--building, .section-hero--airport) {
+.section-hero:is(.section-hero--building, .section-hero--airport, .section-hero--shop) {
   min-height: max(360px, calc(100svh - var(--header-h-actual, var(--header-h, 64px)) - var(--wp-admin--admin-bar--height, 0px)));
 }
-body.header-pattern-transparent .section-hero:is(.section-hero--building, .section-hero--airport) { min-height: max(360px, calc(100svh - var(--wp-admin--admin-bar--height, 0px))); }
+body.header-pattern-transparent .section-hero:is(.section-hero--building, .section-hero--airport, .section-hero--shop) { min-height: max(360px, calc(100svh - var(--wp-admin--admin-bar--height, 0px))); }
 
 /* 問い合わせボタン(ai-chat-proto)は、絵の2人にかからないよう、いつも丸いアイコンだけにする */
-body:has(:is(.section-hero--building, .section-hero--airport)) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
-body:has(:is(.section-hero--building, .section-hero--airport)) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body:has(:is(.section-hero--building, .section-hero--airport, .section-hero--shop)) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
+body:has(:is(.section-hero--building, .section-hero--airport, .section-hero--shop)) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
