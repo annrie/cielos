@@ -1,8 +1,8 @@
-/* 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building)が共に使う書体と、透明ヘッダーの見せ方。
+/* 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building / airport)が共に使う書体と、透明ヘッダーの見せ方。
    トップの .section-hero に付く section-hero--scene と、部品の根に付く hero-scene を目印にする */
 
 /* 題字以外の書体。本文用の書体と違い dist/fonts には置かない(functions.php が全ページで先読みするため)。
-   漢字の束は 400KB を超えるので、下の5つに無い字を使ったときだけ読まれるよう先に宣言する */
+   漢字の束は 400KB を超えるので、下の6つに無い字を使ったときだけ読まれるよう先に宣言する */
 @font-face {
   font-family: "Zen Kaku Gothic New";
   font-weight: 900;
@@ -17,7 +17,15 @@
   src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-700-kanji.woff2") format("woff2");
   unicode-range: U+4E00-9FFF;
 }
-/* 会社のメニューでよく使う漢字。「building」の1階の窓に並ぶ */
+/* お知らせの題でよく使う漢字と、「airport」の機体の文言 */
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-700-news.woff2") format("woff2");
+  unicode-range: U+4E0A, U+4E86, U+4F11, U+4FA1, U+5024, U+505C, U+50AC, U+518D, U+51AC, U+51FA, U+53F0, U+5834, U+5909, U+590F, U+5927, U+5B63, U+5B88, U+5B8C, U+5BB3, U+5C55, U+5EF6, U+5F71, U+5FA9, U+60D1, U+610F, U+6210, U+63B2, U+63D0, U+643A, U+64AE, U+6539, U+653E, U+65E7, U+660E, U+6625, U+66F4, U+672B, U+6750, U+679C, U+683C, U+6B62, U+6D77, U+6F14, U+7248, U+7570, U+77E5, U+793A, U+795D, U+79CB, U+79FB, U+7ACB, U+7D42, U+7D50, U+7DE0, U+805E, U+81E8, U+8A8C, U+8AAC, U+8EE2, U+8F09, U+8FBA, U+8FF7, U+8FFD, U+9031, U+914D, U+91CD, U+9678, U+969C, U+96D1, U+96E2, U+96EA, U+9707, U+97FF, U+98A8;
+}
+/* 会社のメニューでよく使う漢字。「building」の1階の窓や「airport」の案内板に並ぶ */
 @font-face {
   font-family: "Zen Kaku Gothic New";
   font-weight: 700;
@@ -66,7 +74,7 @@ body.header-pattern-transparent .section-hero.section-hero--scene { min-height: 
 html.dark:has(.section-hero--scene, .hero-scene) { opacity: 1; }
 
 /* ボタンの文言は利用者が決める。折り返すときは、文節で切って行の長さをそろえる */
-.hero-scene :is(.hero-record__buy, .hero-sand__get, .hero-weather__get, .hero-building__words) { word-break: auto-phrase; text-wrap: balance; }
+.hero-scene :is(.hero-record__buy, .hero-sand__get, .hero-weather__get, .hero-building__words, .hero-airport__words) { word-break: auto-phrase; text-wrap: balance; }
 
 /* 下位メニューは、生成りの紙にする */
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, nav#mobile-menu) {
@@ -120,3 +128,38 @@ html.hero-scene-turning body.header-pattern-transparent .site-wrapper:has(> .sec
 /* 見本のページでは、右下に来る「0円 ダウンロード」を隠さないよう、いつも丸いアイコンだけにする */
 body:has(.hero-showcase-nav) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
 body:has(.hero-showcase-nav) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ===== building と airport: 暗めの絵の上に、白い字のメニューを重ねる(トップだけ) =====
+   絵は文字の後ろで替わるので、替わる間もメニューは消さない */
+html:is(.dark, :not(.dark)) body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) {
+  --header-fg: var(--hero-scene-menu-fg);
+  --header-hover-fg: var(--hero-scene-menu-fg);
+  --header-active-fg: var(--hero-scene-menu-fg);
+  --header-hover-bg: var(--hero-scene-menu-hover);
+  --header-active-bg: var(--hero-scene-menu-active);
+  color: var(--hero-scene-menu-fg) !important;
+  pointer-events: none; /* 押せる絵の上まで広がっているので、押せるのはメニューの中身だけにする */
+}
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) :is(nav#menu li, a, button, #mobile-menu) { pointer-events: auto; }
+/* 縮んで折り返さず、入りきらないことが fitSceneMenu に伝わるようにする */
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) nav#menu :is(> ul, > ul > li, > button) { flex: none; }
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) nav#menu > ul { gap: .25rem !important; }
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a {
+  color: var(--hero-scene-menu-fg) !important;
+  font-weight: 700;
+  text-shadow: 0 0 6px var(--hero-scene-menu-shade);
+}
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport)) #header.header-transparent:not(.is-scrolled) :is([data-theme-toggle], [data-toggle="mobile-menu"]) {
+  background: var(--hero-scene-menu-shade) !important;
+  color: var(--hero-scene-menu-fg) !important;
+}
+
+/* スマホのアドレスバーが縮むたびに絵を割り付け直さないよう、高さを小さい側で固定する */
+.section-hero:is(.section-hero--building, .section-hero--airport) {
+  min-height: max(360px, calc(100svh - var(--header-h-actual, var(--header-h, 64px)) - var(--wp-admin--admin-bar--height, 0px)));
+}
+body.header-pattern-transparent .section-hero:is(.section-hero--building, .section-hero--airport) { min-height: max(360px, calc(100svh - var(--wp-admin--admin-bar--height, 0px))); }
+
+/* 問い合わせボタン(ai-chat-proto)は、絵の2人にかからないよう、いつも丸いアイコンだけにする */
+body:has(:is(.section-hero--building, .section-hero--airport)) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
+body:has(:is(.section-hero--building, .section-hero--airport)) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

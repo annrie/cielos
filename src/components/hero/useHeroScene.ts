@@ -1,4 +1,4 @@
-// 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building)が共に使う処理。見た目の側は scene.css
+// 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building / airport)が共に使う処理。見た目の側は scene.css
 
 const root = document.documentElement
 
@@ -56,6 +56,26 @@ export function fitSceneMenu() {
   const box = nav.getBoundingClientRect()
   if (items[0].getBoundingClientRect().left < box.left - 1 || items[items.length - 1].getBoundingClientRect().right > box.right + 1)
     root.classList.add('hero-scene-compact')
+}
+
+/** 余白を除いた内側の幅 */
+export function innerWidth(el: HTMLElement) {
+  const { paddingLeft, paddingRight } = getComputedStyle(el)
+  return el.clientWidth - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight)
+}
+
+/** src/assets/images/hero の絵を読む。読めなければ null を返し、絵の無いまま続ける */
+export async function loadHeroImage(themeUri: string | undefined, file: string) {
+  const image = new Image()
+  image.src = `${themeUri || ''}/src/assets/images/hero/${file}.webp`
+  try {
+    await image.decode()
+    return image
+  }
+  catch (error) {
+    console.warn(`[hero] ${file} を読めません:`, error)
+    return null
+  }
 }
 
 /** 画面に入ったか、出たかを知らせる。続けて動くと記録がまとめて届くので、いちばん新しいものを見る */

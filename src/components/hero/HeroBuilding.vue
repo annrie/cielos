@@ -7,7 +7,7 @@ import { coreName, loadLettering } from './building/lettering'
 import { BuildingScene, SWAP_AT, TURN_SECONDS } from './building/scene'
 import { scenesFor } from './building/windows'
 import { buttonOf } from './heroButton'
-import { fitButton, fitLine, fitSceneMenu, isDark, setTheme, watchSight } from './useHeroScene'
+import { fitButton, fitLine, fitSceneMenu, innerWidth, isDark, loadHeroImage, setTheme, watchSight } from './useHeroScene'
 import './scene.css'
 
 const props = defineProps<{
@@ -173,11 +173,6 @@ function onPoint(event: PointerEvent) {
 
 const clamp = (v: number, low: number, high: number) => Math.max(low, Math.min(high, v))
 
-function innerWidth(el: HTMLElement) {
-  const { paddingLeft, paddingRight } = getComputedStyle(el)
-  return el.clientWidth - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight)
-}
-
 /** 縦長の扉は幅が狭く、文言をいつも2段に積むので、大きい文字と小さい文字を別々に縮める */
 function fitDoor(tall: boolean) {
   const words = wordsEl.value
@@ -293,20 +288,6 @@ function fitSoon() {
 
 // ===== 準備 =====
 
-/** 読めなかった絵は、無いまま続ける(空は色だけで塗る) */
-async function loadImage(file: string) {
-  const image = new Image()
-  image.src = `${props.themeUri || ''}/src/assets/images/hero/${file}.webp`
-  try {
-    await image.decode()
-    return image
-  }
-  catch (error) {
-    console.warn(`[HeroBuilding] ${file} を読めません:`, error)
-    return null
-  }
-}
-
 /** 窓の字は書体の形から起こすので、読み終えてから組む。読めなければ代わりの書体で組む */
 async function loadFont() {
   try {
@@ -322,7 +303,10 @@ async function prepare() {
   if (isPrepared)
     return
   isPrepared = true
-  const [day, night, couple] = await Promise.all([loadImage('record-day'), loadImage('record-night'), loadImage('sand-couple'), loadFont()])
+  const [[day, night, couple]] = await Promise.all([
+    Promise.all(['record-day', 'record-night', 'sand-couple'].map(file => loadHeroImage(props.themeUri, file))),
+    loadFont(),
+  ])
   if (isGone || !canvasEl.value)
     return
   build({ day, night, couple })
@@ -694,42 +678,8 @@ a.hero-building__shop:hover svg { translate: calc(var(--u) * -8px) 0; }
 .section-hero.section-hero--building { background-color: var(--hero-building-day-wall); }
 html.dark .section-hero.section-hero--building { background-color: var(--hero-building-night-wall); }
 
-/* スマホのアドレスバーが縮むたびに窓を割り付け直さないよう、高さを小さい側で固定する */
-.section-hero.section-hero--building {
-  min-height: max(360px, calc(100svh - var(--header-h-actual, var(--header-h, 64px)) - var(--wp-admin--admin-bar--height, 0px)));
-}
-body.header-pattern-transparent .section-hero.section-hero--building { min-height: max(360px, calc(100svh - var(--wp-admin--admin-bar--height, 0px))); }
-
-/* ===== 透明ヘッダーを、最上階の窓に重ねる(トップだけ) =====
-   窓は文字の後ろで替わるので、替わる間もメニューは消さない */
-html:is(.dark, :not(.dark)) body.header-pattern-transparent .site-wrapper:has(> .section-hero--building) #header.header-transparent:not(.is-scrolled) {
-  --header-fg: var(--hero-building-fg);
-  --header-hover-fg: var(--hero-building-fg);
-  --header-active-fg: var(--hero-building-fg);
-  --header-hover-bg: var(--hero-building-menu-hover);
-  --header-active-bg: var(--hero-building-menu-active);
-  color: var(--hero-building-fg) !important;
-  pointer-events: none; /* 窓とゴンドラの上まで広がっているので、押せるのはメニューの中身だけにする */
-}
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--building) #header.header-transparent:not(.is-scrolled) :is(nav#menu li, a, button, #mobile-menu) { pointer-events: auto; }
-
 /* メニューは右寄せのまま、右端を建物の角に合わせる */
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--building) #header.header-transparent:not(.is-scrolled) #header-desktop { padding-right: calc(100% - var(--hero-building-front, 79%) + 20px) !important; }
-/* 縮んで折り返さず、入りきらないことが fitSceneMenu に伝わるようにする */
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--building) #header.header-transparent:not(.is-scrolled) nav#menu :is(> ul, > ul > li, > button) { flex: none; }
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--building) #header.header-transparent:not(.is-scrolled) nav#menu > ul { gap: .25rem !important; }
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--building) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a {
-  color: var(--hero-building-fg) !important;
-  font-weight: 700;
-  text-shadow: 0 0 6px var(--hero-building-menu-shade);
-}
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--building) #header.header-transparent:not(.is-scrolled) :is([data-theme-toggle], [data-toggle="mobile-menu"]) {
-  background: var(--hero-building-menu-shade) !important;
-  color: var(--hero-building-fg) !important;
-}
-
-/* 問い合わせボタン(ai-chat-proto)は、海辺の2人にかからないよう、いつも丸いアイコンだけにする。縦長では2人の頭の上へ上げる */
-body:has(.section-hero--building) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
-body:has(.section-hero--building) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* 問い合わせボタン(ai-chat-proto)は、縦長では海辺の2人の頭の上へ上げる */
 body:has(.section-hero--building .is-tall) .aicp-widget:not(.is-open) { bottom: calc(max(58px, 14.5vw) + 34px); }
 </style>

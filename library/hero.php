@@ -19,7 +19,16 @@ function cielos_hero_button_defaults() {
 }
 
 /**
- * 「building」の1階の窓に並べる項目。ヘッダーのメニュー(primary-menu)の先頭から、トップページを除いた4つ。
+ * HTML として保存されている題や名前を、ただの文字にする。the_title などのフィルターは引用符を &#8220; のような
+ * 実体参照にするので、文字に戻す(Vue が文字として出す)
+ */
+function cielos_hero_text( $html ) {
+    return trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) );
+}
+
+/**
+ * 「building」の1階の窓と、投稿が無いときの「airport」の案内板に並べる項目。
+ * ヘッダーのメニュー(primary-menu)の先頭から、トップページを除いた4つ。
  * 下位の項目と、行き先の無い見出しだけの項目は入れない
  */
 function cielos_hero_menu_items() {
@@ -29,9 +38,7 @@ function cielos_hero_menu_items() {
     $home = array( home_url( '/' ), wp_make_link_relative( home_url( '/' ) ) );
     $menu = array();
     foreach ( $items ? $items : array() as $item ) {
-        // the_title は引用符などを &#8220; のような実体参照にするので、文字に戻す(Vue が文字として出す)
-        $label = apply_filters( 'the_title', $item->title, $item->ID );
-        $label = trim( html_entity_decode( wp_strip_all_tags( $label ), ENT_QUOTES, 'UTF-8' ) );
+        $label = cielos_hero_text( apply_filters( 'the_title', $item->title, $item->ID ) );
         $url   = esc_url_raw( $item->url );
         if ( $item->menu_item_parent || '' === $label || in_array( $url, array( '', '#' ), true ) || in_array( trailingslashit( $url ), $home, true ) ) {
             continue;
@@ -46,12 +53,54 @@ function cielos_hero_menu_items() {
 }
 
 /**
+ * 「airport」の案内板に並べるお知らせ。最新の投稿から3件。題の無い投稿と、パスワード付きの投稿は入れない
+ */
+function cielos_hero_news_items() {
+    $posts = get_posts( array(
+        'numberposts'      => 6,
+        'has_password'     => false,
+        'suppress_filters' => false,
+    ) );
+    $news  = array();
+    foreach ( $posts as $post ) {
+        $title = cielos_hero_text( get_the_title( $post ) );
+        if ( '' === $title ) {
+            continue;
+        }
+        // 板に出すのは月日。11か月より前の投稿は、今年のものと見分けがつかないので年を出す
+        $is_recent = get_post_timestamp( $post ) > time() - 335 * DAY_IN_SECONDS;
+        $news[]    = array(
+            'title' => $title,
+            'url'   => esc_url_raw( get_permalink( $post ) ),
+            'date'  => get_the_date( 'Y-m-d', $post ),
+            'day'   => get_the_date( $is_recent ? 'm/d' : 'Y', $post ),
+            'kind'  => cielos_hero_news_kind( $post ),
+        );
+    }
+    return array_slice( $news, 0, 3 );
+}
+
+/**
+ * お知らせの分類。投稿の先頭のカテゴリーの名前を使う。WordPress が初めから付ける「未分類」は出さない
+ */
+function cielos_hero_news_kind( $post ) {
+    foreach ( get_the_category( $post->ID ) as $category ) {
+        $is_default = (int) get_option( 'default_category' ) === $category->term_id;
+        if ( ! $is_default || ! in_array( $category->name, array( 'Uncategorized', '未分類', __( 'Uncategorized' ) ), true ) ) {
+            return cielos_hero_text( $category->name );
+        }
+    }
+    return '';
+}
+
+/**
  * ヒーローの部品を載せる場所を出力する。トップと Hero Showcase で使う
  *
  * @param string      $hero_type cielos_sanitize_hero_type() にある種類
  * @param string|null $site_name 見本のページで、サイト名の代わりに見せる名前
+ * @param array|null  $news      見本のページで、最新の投稿の代わりに見せるお知らせ。cielos_hero_news_items() と同じ形
  */
-function cielos_hero_mount( $hero_type, $site_name = null ) {
+function cielos_hero_mount( $hero_type, $site_name = null, $news = null ) {
     $button = array();
     foreach ( cielos_hero_button_defaults() as $name => $default ) {
         $button[ $name ] = get_theme_mod( $name, $default );
@@ -70,7 +119,11 @@ function cielos_hero_mount( $hero_type, $site_name = null ) {
             'newTab' => (bool) $button['cielos_hero_button_new_tab'],
         ), JSON_HEX_AMP ),
     );
-    if ( 'building' === $hero_type ) {
+    if ( 'airport' === $hero_type ) {
+        $news         = $news ?? cielos_hero_news_items();
+        $data['news'] = wp_json_encode( $news, JSON_HEX_AMP );
+    }
+    if ( 'building' === $hero_type || ( 'airport' === $hero_type && ! $news ) ) {
         $data['menu'] = wp_json_encode( cielos_hero_menu_items(), JSON_HEX_AMP );
     }
     echo '<div class="hero-showcase-mount"';
