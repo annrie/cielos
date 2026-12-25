@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.39
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.38...v1.0.39)
+
+### 🚀 新機能
+
+- **hero:** ✨ ヒーロー「building（ビルの窓）」を追加 / Add the "building" hero ([c26eaba](https://github.com/annrie/cielos/commit/c26eaba))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.38に同期 ([99091fd](https://github.com/annrie/cielos/commit/99091fd))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.38
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.37...v1.0.38)
