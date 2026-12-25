@@ -21,9 +21,11 @@ import HeroParallaxLayers from './components/hero/HeroParallaxLayers.vue'
 import HeroRecord from './components/hero/HeroRecord.vue'
 import HeroSand from './components/hero/HeroSand.vue'
 import HeroScrollReveal from './components/hero/HeroScrollReveal.vue'
+import HeroShop from './components/hero/HeroShop.vue'
 import HeroSplitDiagonal from './components/hero/HeroSplitDiagonal.vue'
 import HeroTypography from './components/hero/HeroTypography.vue'
 import HeroWeather from './components/hero/HeroWeather.vue'
+import { readShop } from './components/hero/shop/hours'
 import Pagination from './components/Pagination.vue'
 import PostList from './components/PostList.vue'
 import SidebarBooks from './components/SidebarBooks.vue'
@@ -334,6 +336,7 @@ const heroComponentMap: Record<string, any> = {
   'weather': HeroWeather,
   'building': HeroBuilding,
   'airport': HeroAirport,
+  'shop': HeroShop,
 }
 
 document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
@@ -348,6 +351,7 @@ document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
       // 使わない種類に渡すと、根の要素に属性として付いてしまう
       ...(['building', 'airport'].includes(heroType) && { menu: readMenu(el.dataset.menu) }),
       ...(heroType === 'airport' && { news: readNews(el.dataset.news) }),
+      ...(heroType === 'shop' && { shop: readShop(el.dataset.shop) }),
     }).mount(el)
   }
 })

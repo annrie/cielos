@@ -7,7 +7,7 @@ import { coreName, loadLettering } from './building/lettering'
 import { BuildingScene, SWAP_AT, TURN_SECONDS } from './building/scene'
 import { scenesFor } from './building/windows'
 import { buttonOf } from './heroButton'
-import { fitButton, fitLine, fitSceneMenu, innerWidth, isDark, loadHeroImage, setTheme, watchSight } from './useHeroScene'
+import { fitButton, fitLine, fitSceneMenu, innerWidth, isDark, loadHeroImage, sceneHeaderHeight, setTheme, watchSight } from './useHeroScene'
 import './scene.css'
 
 const props = defineProps<{
@@ -214,7 +214,7 @@ function measureHeader(stageLeft: number) {
   const items = header.querySelectorAll('nav#menu > ul > li, nav#menu > button')
   const edges = [...items].map(el => el.getBoundingClientRect()).filter(({ width }) => width)
   return {
-    clear: header.offsetHeight,
+    clear: sceneHeaderHeight(),
     menu: edges.length
       ? [Math.min(...edges.map(({ left }) => left)) - stageLeft, Math.max(...edges.map(({ right }) => right)) - stageLeft] as [number, number]
       : null,

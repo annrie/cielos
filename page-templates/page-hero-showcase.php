@@ -3,7 +3,7 @@
  * Template Name: Hero Showcase
  *
  * ヒーローの見本を並べるページ。見本を足すときは $heroes に1行加える。
- * site_name を書くと、その見本だけサイト名の代わりに使う。news は最新の投稿の代わりに使う。
+ * sample に書いたものは、その見本だけ、このサイトの内容の代わりに使う(cielos_hero_mount() の2つ目の引数)。
  * ここに出していない種類も、カスタマイザーの「Hero Component」では選べる。
  *
  * @package Cielos
@@ -38,17 +38,29 @@ $heroes = [
     'id'          => 'building',
     'label'       => 'ビルの窓',
     'description' => 'ビルの窓（会社向け）— 窓ふきのゴンドラが通ると、昼と夜が入れ替わる。社名は見本用の架空のもの',
-    'site_name'   => '株式会社空野工業',
+    'sample'      => ['site_name' => '株式会社空野工業'],
   ],
   [
     'id'          => 'airport',
     'label'       => '空港の出発案内',
     'description' => '空港の出発案内（会社向け）— 飛行機が離陸すると、昼と夜が入れ替わる。社名とお知らせは見本用の架空のもの',
-    'site_name'   => '株式会社空野工業',
-    'news'        => [
-      ['title' => '年末年始の休業のお知らせ', 'url' => '#hero-airport', 'date' => '2026-12-24', 'day' => '12/24', 'kind' => '重要'],
-      ['title' => '海辺の新しい工場が完成しました', 'url' => '#hero-airport', 'date' => '2026-12-18', 'day' => '12/18', 'kind' => '事業'],
-      ['title' => '合同説明会に出展します', 'url' => '#hero-airport', 'date' => '2026-12-11', 'day' => '12/11', 'kind' => '採用'],
+    'sample'      => [
+      'site_name' => '株式会社空野工業',
+      'news'      => [
+        ['title' => '年末年始の休業のお知らせ', 'url' => '#hero-airport', 'date' => '2026-12-24', 'day' => '12/24', 'kind' => '重要'],
+        ['title' => '海辺の新しい工場が完成しました', 'url' => '#hero-airport', 'date' => '2026-12-18', 'day' => '12/18', 'kind' => '事業'],
+        ['title' => '合同説明会に出展します', 'url' => '#hero-airport', 'date' => '2026-12-11', 'day' => '12/11', 'kind' => '採用'],
+      ],
+    ],
+  ],
+  [
+    'id'          => 'shop',
+    'label'       => 'お店の札',
+    'description' => 'お店の札（お店向け）— 明かりをつけると、昼と夜が入れ替わる。扉の札は営業時間に合わせて返る。店名と営業時間は見本用の架空のもの',
+    'sample'      => [
+      'site_name' => 'あおぞら製パン所',
+      'tagline'   => '海辺の町の、焼きたてパン',
+      'shop'      => ['trade' => 'bread', 'open' => '10:00', 'close' => '19:00', 'closed' => [3]],
     ],
   ],
 ];
@@ -198,7 +210,7 @@ foreach ($heroes as $hero) : ?>
   </div>
 
   <!-- Vue Mount Point -->
-  <?php cielos_hero_mount($hero['id'], $hero['site_name'] ?? null, $hero['news'] ?? null); ?>
+  <?php cielos_hero_mount($hero['id'], $hero['sample'] ?? []); ?>
 </div>
 
 <?php endforeach; ?>

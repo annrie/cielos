@@ -1686,7 +1686,7 @@
   --hero-scene-ink-rgb: 28 35 102;
   --hero-scene-paper: #fff3d6;
 
-  /* 暗めの絵に重ねるメニュー(building / airport) */
+  /* 暗めの絵に重ねるメニュー(building / airport / shop) */
   --hero-scene-menu-fg: #fff;
   --hero-scene-menu-shade: rgb(8 18 50 / .55);
   --hero-scene-menu-hover: rgb(255 255 255 / .18);
@@ -2018,6 +2018,111 @@
   /* 絵を出せないときの地 */
   --hero-airport-plain-day: #235c9f;
   --hero-airport-plain-night: #1a1233;
+}
+
+/* ===== ヒーロー「shop（お店の札）」=====
+ * 店先の色は、夕日を見せる間をおいて替わるので、.dark では切り替えず、名前で分ける。
+ * 品と店の人の色は、hero/shop/goods.ts の SVG が使う
+ */
+:root {
+  --hero-shop-ink: #12343c;
+  --hero-shop-ink-edge: #08191e;
+  --hero-shop-fg: #fff;
+  --hero-shop-paper: #fff6df;
+
+  /* 壁と扉 */
+  --hero-shop-day-wall: #1b5a63;
+  --hero-shop-day-wall-deep: #154850;
+  --hero-shop-day-wall-light: #2b7680;
+  --hero-shop-day-door: #c9502c;
+  --hero-shop-day-door-deep: #a53d1f;
+  --hero-shop-night-wall: #17323f;
+  --hero-shop-night-wall-deep: #0f2430;
+  --hero-shop-night-wall-light: #23495a;
+  --hero-shop-night-door: #7c3222;
+  --hero-shop-night-door-deep: #5d2318;
+  --hero-shop-brass-light: #fbdc8a;
+  --hero-shop-brass: #c98f2d;
+
+  /* ガラスに映る空。絵を読めないときに見える */
+  --hero-shop-day-sky-top: #2b6fc0;
+  --hero-shop-day-sky-bottom: #a5d8dc;
+  --hero-shop-night-sky-top: #3b3a70;
+  --hero-shop-night-sky-bottom: #f08a4c;
+  --hero-shop-glare: 255 255 255;
+  --hero-shop-eaves: rgb(6 30 48 / .34);
+
+  /* ガラスに書いた店名と一言。glass は、印の抜きの線 */
+  --hero-shop-day-paint: #fffaf0;
+  --hero-shop-day-paint-edge: #1b4c93;
+  --hero-shop-day-paint-shade: rgb(6 32 74 / .36);
+  --hero-shop-day-glass: #2f74bf;
+  --hero-shop-night-paint: #5c1c10;
+  --hero-shop-night-paint-cut: #ffeec6;
+  --hero-shop-night-glass: #f3b566;
+
+  /* 店の中の壁と照明 */
+  --hero-shop-paper-1: #b9572a;
+  --hero-shop-paper-2: #f0a14c;
+  --hero-shop-paper-3: #ffd68c;
+  --hero-shop-paper-4: #f5b360;
+  --hero-shop-plank: rgb(162 77 28 / .16);
+  --hero-shop-glow: 255 252 232;
+  --hero-shop-glow-low: 255 240 190;
+  --hero-shop-bulb-off: #d9b88a;
+  --hero-shop-bulb-on: #fffdf0;
+  --hero-shop-lamp-cord: #5b2712;
+
+  /* 棚・カウンター・品・店の人 */
+  --hero-shop-shelf: #8a3f1b;
+  --hero-shop-shelf-shade: rgb(122 53 21 / .28);
+  --hero-shop-counter: #8f421d;
+  --hero-shop-counter-panel: #a65327;
+  --hero-shop-counter-top: #5f2911;
+  --hero-shop-honey: #c4692b;
+  --hero-shop-rust: #96451d;
+  --hero-shop-wheat: #e8a352;
+  --hero-shop-red: #cf4326;
+  --hero-shop-sea: #2f6d73;
+  --hero-shop-cream: #fff0cc;
+  --hero-shop-cocoa: #6b3518;
+  --hero-shop-leaf: #3f8a5a;
+  --hero-shop-wood: #a8622f;
+  --hero-shop-leg: #7b4422;
+  --hero-shop-iron: #3a4a4c;
+  --hero-shop-skin: #dd9a63;
+  --hero-shop-skin-shade: #c67f4a;
+  --hero-shop-hair: #5b2a18;
+
+  /* 歩道・2人・影 */
+  --hero-shop-day-stone-top: #eadfc8;
+  --hero-shop-day-stone-bottom: #f6eedd;
+  --hero-shop-day-joint: rgb(116 92 52 / .2);
+  --hero-shop-day-people: #10264d;
+  --hero-shop-night-stone-top: #352b4d;
+  --hero-shop-night-stone-bottom: #211a38;
+  --hero-shop-night-joint: rgb(8 4 24 / .45);
+  --hero-shop-night-people: #2b1026;
+  --hero-shop-light-1: rgb(255 210 134);
+  --hero-shop-light-2: rgb(255 184 104 / .86);
+  --hero-shop-light-3: rgb(255 164 88 / .62);
+  --hero-shop-shadow: #43182a;
+  --hero-shop-feet-shade: rgb(70 48 20 / .34);
+  --hero-shop-front-shade: rgb(40 20 10 / .26);
+
+  /* 扉の札・明かりの札・立て看板 */
+  --hero-shop-pin: #f0c25c;
+  --hero-shop-tag-shade: rgb(20 8 4 / .38);
+  --hero-shop-yellow: #ffc93c;
+  --hero-shop-yellow-edge: #d79a1e;
+  --hero-shop-switch-shade: rgb(6 30 48 / .4);
+  --hero-shop-slate: #20343a;
+  --hero-shop-chalk: #fffaf0;
+  --hero-shop-board-shade: rgb(40 20 6 / .3);
+  --hero-shop-day-board: #d99a52;
+  --hero-shop-day-board-leg: #c07f3c;
+  --hero-shop-night-board: #a4693a;
+  --hero-shop-night-board-leg: #7f4d2a;
 }
 
 /* ===== Print Tokens ===== */
