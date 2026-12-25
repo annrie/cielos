@@ -37,6 +37,16 @@
 
 A production-built theme zip is available from [Releases](https://github.com/annrie/cielos/releases/latest). Upload it via Appearance → Themes → Add New → Upload Theme.
 
+解説記事があります。
+
+- [cielos のトップページを、自分の店や会社のものにする](https://cielos.phantomoon.com/cielos-hero-customize/): 名前とボタンの変え方、絵の選び方。コードは書きません
+- [cielos に自分のヒーローを足す](https://cielos.phantomoon.com/cielos-custom-hero/): 開発者向け
+
+Guides (in Japanese):
+
+- [Make the cielos front page your own](https://cielos.phantomoon.com/cielos-hero-customize/): change the name and buttons and pick a hero, without writing code
+- [Add your own hero to cielos](https://cielos.phantomoon.com/cielos-custom-hero/): for developers
+
 Modern WordPress theme built with Vite, Vue 3, UnoCSS, and TypeScript.
 
 モダンなフロントエンド技術を活用した WordPress テーマです。Vite、UnoCSS、Vue 3、TypeScript を組み合わせ、高速な開発体験と優れたパフォーマンスを実現します。
