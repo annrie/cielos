@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.44
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.43...v1.0.44)
+
+### 🚀 新機能
+
+- **hero:** ✨ レコードの曲目をメニューで選べるようにし、設定の項目名を日本語にする / Pick record tracks from a menu, and translate hero settings into Japanese ([985c778](https://github.com/annrie/cielos/commit/985c778))
+
+### 🐛 バグ修正
+
+- **ui:** 🐛 文中のコードに付く記号と、「上へ戻る」の重なりを直す / Drop backticks around inline code and stop the back-to-top button from being covered ([0004958](https://github.com/annrie/cielos/commit/0004958))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.43に同期 ([d0d5bd7](https://github.com/annrie/cielos/commit/d0d5bd7))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.43
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.42...v1.0.43)
