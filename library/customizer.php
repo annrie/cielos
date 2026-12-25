@@ -184,6 +184,7 @@ function cielos_customize_register( $wp_customize ) {
             'record'            => __( 'Record (Day & Night Sides)', 'cielos' ),
             'sand'              => __( 'Sand (Written on the Beach)', 'cielos' ),
             'weather'           => __( 'Weather (Summer Weather Map)', 'cielos' ),
+            'building'          => __( 'Building (Office Windows)', 'cielos' ),
         ),
     ) );
 
@@ -195,7 +196,7 @@ function cielos_customize_register( $wp_customize ) {
     ) );
     $wp_customize->add_control( 'cielos_hero_button_lead', array(
         'label'       => __( 'Button: large text', 'cielos' ),
-        'description' => __( 'Used by Record, Sand and Weather. Up to about 4 characters looks best. Leave empty to hide it.', 'cielos' ),
+        'description' => __( 'Used by Record, Sand, Weather and Building. Up to about 4 characters looks best. Leave empty to hide it.', 'cielos' ),
         'section'     => 'cielos_hero_section',
         'type'        => 'text',
     ) );
@@ -259,7 +260,7 @@ function cielos_sanitize_hero_type( $value ) {
         'definitive', 'gradient-mesh', 'split-diagonal', 'glassmorphism',
         'typography', 'parallax-layers', 'minimal-zen', 'interactive-cards',
         'cinematic', 'geometric', 'scroll-reveal', 'aurora-wave', 'record', 'sand',
-        'weather'
+        'weather', 'building'
     );
     return in_array( $value, $valid, true ) ? $value : 'definitive';
 }

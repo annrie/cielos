@@ -114,7 +114,7 @@
       syncIcons(mode)
     }
 
-    // ヘッダーのボタン以外からの切り替えを受け取る（ヒーロー「record」「sand」「weather」など）
+    // ヘッダーのボタン以外からの切り替えを受け取る（ヒーロー「record」「sand」「weather」「building」など）
     document.addEventListener('cielos:set-theme', (e) => {
       if (['light', 'dark', 'system'].includes(e.detail))
         setTheme(e.detail)
@@ -232,7 +232,7 @@
     initThemeToggle()
 
     // 画面サイズ別初期化
-    // 広い画面でもヒーロー「record」「sand」「weather」はスマホ用の一覧を使うことがあるので、幅を問わず配線する
+    // 広い画面でもヒーロー「record」「sand」「weather」「building」はスマホ用の一覧を使うことがあるので、幅を問わず配線する
     initMobileMenu()
     initSubmenuToggle()
 

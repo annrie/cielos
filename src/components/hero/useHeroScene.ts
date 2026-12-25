@@ -1,4 +1,4 @@
-// 画面いっぱいの絵を見せるヒーロー(record / sand / weather)が共に使う処理。見た目の側は scene.css
+// 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building)が共に使う処理。見た目の側は scene.css
 
 const root = document.documentElement
 
