@@ -186,6 +186,7 @@ function cielos_customize_register( $wp_customize ) {
             'weather'           => __( 'Weather (Summer Weather Map)', 'cielos' ),
             'building'          => __( 'Building (Office Windows)', 'cielos' ),
             'airport'           => __( 'Airport (Departure Board)', 'cielos' ),
+            'shop'              => __( 'Shop (Open / Closed Sign)', 'cielos' ),
         ),
     ) );
 
@@ -197,7 +198,7 @@ function cielos_customize_register( $wp_customize ) {
     ) );
     $wp_customize->add_control( 'cielos_hero_button_lead', array(
         'label'       => __( 'Button: large text', 'cielos' ),
-        'description' => __( 'Used by Record, Sand, Weather, Building and Airport. Up to about 4 characters looks best. Leave empty to hide it.', 'cielos' ),
+        'description' => __( 'Used by Record, Sand, Weather, Building, Airport and Shop. Up to about 4 characters looks best. Leave empty to hide it.', 'cielos' ),
         'section'     => 'cielos_hero_section',
         'type'        => 'text',
     ) );
@@ -234,6 +235,54 @@ function cielos_customize_register( $wp_customize ) {
         'section' => 'cielos_hero_section',
         'type'    => 'checkbox',
     ) );
+
+    // 「shop」の設定。ほかの種類を選んでいる間は隠す
+    require_once __DIR__ . '/class-cielos-weekday-control.php';
+    $is_shop = function ( $control ) {
+        return 'shop' === $control->manager->get_setting( 'cielos_hero_type' )->value();
+    };
+    $wp_customize->add_setting( 'cielos_hero_shop_trade', array(
+        'default'           => 'other',
+        'sanitize_callback' => 'cielos_sanitize_hero_shop_trade',
+    ) );
+    $wp_customize->add_control( 'cielos_hero_shop_trade', array(
+        'label'           => __( 'Shop: kind of shop', 'cielos' ),
+        'description'     => __( 'Changes the goods in front of the shop and on the shelves.', 'cielos' ),
+        'section'         => 'cielos_hero_section',
+        'type'            => 'select',
+        'choices'         => cielos_hero_shop_trades(),
+        'active_callback' => $is_shop,
+    ) );
+    $wp_customize->add_setting( 'cielos_hero_shop_open', array(
+        'default'           => '',
+        'sanitize_callback' => 'cielos_sanitize_time',
+    ) );
+    $wp_customize->add_control( 'cielos_hero_shop_open', array(
+        'label'           => __( 'Shop: opening time', 'cielos' ),
+        'description'     => __( 'The sign on the door follows these hours in the site timezone (Settings > General). Leave either time empty to show a greeting instead.', 'cielos' ),
+        'section'         => 'cielos_hero_section',
+        'type'            => 'time',
+        'active_callback' => $is_shop,
+    ) );
+    $wp_customize->add_setting( 'cielos_hero_shop_close', array(
+        'default'           => '',
+        'sanitize_callback' => 'cielos_sanitize_time',
+    ) );
+    $wp_customize->add_control( 'cielos_hero_shop_close', array(
+        'label'           => __( 'Shop: closing time', 'cielos' ),
+        'section'         => 'cielos_hero_section',
+        'type'            => 'time',
+        'active_callback' => $is_shop,
+    ) );
+    $wp_customize->add_setting( 'cielos_hero_shop_closed', array(
+        'default'           => '',
+        'sanitize_callback' => 'cielos_sanitize_weekdays',
+    ) );
+    $wp_customize->add_control( new Cielos_Weekday_Control( $wp_customize, 'cielos_hero_shop_closed', array(
+        'label'           => __( 'Shop: closed on', 'cielos' ),
+        'section'         => 'cielos_hero_section',
+        'active_callback' => $is_shop,
+    ) ) );
 }
 add_action( 'customize_register', 'cielos_customize_register' );
 
@@ -261,9 +310,40 @@ function cielos_sanitize_hero_type( $value ) {
         'definitive', 'gradient-mesh', 'split-diagonal', 'glassmorphism',
         'typography', 'parallax-layers', 'minimal-zen', 'interactive-cards',
         'cinematic', 'geometric', 'scroll-reveal', 'aurora-wave', 'record', 'sand',
-        'weather', 'building', 'airport'
+        'weather', 'building', 'airport', 'shop'
     );
     return in_array( $value, $valid, true ) ? $value : 'definitive';
+}
+
+/**
+ * Kinds of shop for the "shop" hero. Keep in sync with TRADES in src/components/hero/shop/hours.ts
+ */
+function cielos_hero_shop_trades() {
+    return array(
+        'bread'  => __( 'Bakery', 'cielos' ),
+        'cafe'   => __( 'Cafe', 'cielos' ),
+        'flower' => __( 'Flower shop', 'cielos' ),
+        'book'   => __( 'Bookshop', 'cielos' ),
+        'other'  => __( 'Other', 'cielos' ),
+    );
+}
+
+function cielos_sanitize_hero_shop_trade( $value ) {
+    return array_key_exists( $value, cielos_hero_shop_trades() ) ? $value : 'other';
+}
+
+/**
+ * Sanitize a time of day such as 09:30. Browsers may append seconds
+ */
+function cielos_sanitize_time( $value ) {
+    return preg_match( '/^((?:[01]\d|2[0-3]):[0-5]\d)(?::[0-5]\d)?$/', $value, $found ) ? $found[1] : '';
+}
+
+/**
+ * Sanitize weekdays, stored as a string of numbers from 0 (Sunday) to 6
+ */
+function cielos_sanitize_weekdays( $value ) {
+    return implode( '', array_unique( str_split( preg_replace( '/[^0-6]/', '', $value ) ) ) );
 }
 
 /**
