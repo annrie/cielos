@@ -1680,7 +1680,7 @@
   --code-copy-bc: #30363d;
 }
 
-/* ===== 画面いっぱいの絵を見せるヒーロー（record / sand / weather）に共通の紙と文字 ===== */
+/* ===== 画面いっぱいの絵を見せるヒーロー（record / sand / weather / building）に共通の紙と文字 ===== */
 :root {
   --hero-scene-ink: #1c2366;
   --hero-scene-ink-rgb: 28 35 102;
@@ -1810,6 +1810,97 @@
   /* 白い文字の縁 */
   --hero-weather-day-halo: #14305e;
   --hero-weather-evening-halo: #4a1650;
+}
+
+/* ===== ヒーロー「building（ビルの窓）」=====
+ * 窓ふきのゴンドラが通った所から部屋が1つずつ替わり、昼と夜が同時に見えている時間があるので、
+ * .dark では切り替えず、名前で分ける。sky から couple までは、hero/building/scene.ts が読み取って canvas に塗る
+ */
+:root {
+  --hero-building-ink: #10264d;
+  --hero-building-fg: #fff;
+  --hero-building-rope: #e8eef8;
+
+  /* 絵が読めないときの空 */
+  --hero-building-day-sky-top: #2f8fd8;
+  --hero-building-day-sky-bottom: #cfeefa;
+  --hero-building-night-sky-top: #3a2470;
+  --hero-building-night-sky-bottom: #f08a4c;
+
+  /* 窓ガラスと、社名を出す窓(昼は下ろしたブラインド、夜は灯った部屋) */
+  --hero-building-day-tint-top: rgb(8 66 148 / .7);
+  --hero-building-day-tint-bottom: rgb(10 84 158 / .5);
+  --hero-building-day-rim: rgb(6 52 120 / .5);
+  --hero-building-day-pane-1: #fffdf6;
+  --hero-building-day-pane-2: #fffdf6;
+  --hero-building-day-pane-3: #fffdf6;
+  --hero-building-day-slat: rgb(120 146 186 / .4);
+  --hero-building-day-room: #fffdf6;
+  --hero-building-day-resident: #0e3d7a;
+  --hero-building-day-flash: #fff;
+  --hero-building-day-frame: #0e3d7a;
+  --hero-building-night-tint-top: rgb(20 15 54 / .86);
+  --hero-building-night-tint-bottom: rgb(38 16 58 / .62);
+  --hero-building-night-rim: rgb(16 10 40 / .45);
+  --hero-building-night-pane-1: #ffdc88;
+  --hero-building-night-pane-2: #ffe49b;
+  --hero-building-night-pane-3: #ffeeb2;
+  --hero-building-night-slat: transparent;
+  --hero-building-night-room: #ffc468;
+  --hero-building-night-resident: #321628;
+  --hero-building-night-flash: #ffe2a0;
+  --hero-building-night-frame: #120e30;
+
+  /* 側面・屋上・海辺の2人 */
+  --hero-building-day-side-near: #0b3165;
+  --hero-building-day-side-far: #2160a4;
+  --hero-building-day-side-line: rgb(255 255 255 / .28);
+  --hero-building-day-parapet: #f6f0e0;
+  --hero-building-day-rooftop: #24487c;
+  --hero-building-day-beacon: transparent;
+  --hero-building-day-couple: #173763;
+  --hero-building-night-side-near: #0e0a26;
+  --hero-building-night-side-far: #2a1a4a;
+  --hero-building-night-side-line: rgb(255 190 120 / .3);
+  --hero-building-night-parapet: #241a48;
+  --hero-building-night-rooftop: #1a1236;
+  --hero-building-night-beacon: #ff5a36;
+  --hero-building-night-couple: #1d0f33;
+
+  /* 1階の看板・窓・歩道 */
+  --hero-building-day-wall: #0d3468;
+  --hero-building-day-glass: #7dbbe3;
+  --hero-building-day-glass-hover: #b9e1f7;
+  --hero-building-day-people: #1f5590;
+  --hero-building-day-on-glass: #06234a;
+  --hero-building-day-sign: #f6f0e0;
+  --hero-building-day-on-sign: #10264d;
+  --hero-building-day-street: #d6d1c4;
+  --hero-building-day-curb: #b3ac9c;
+  --hero-building-day-deck: #10264d;
+  --hero-building-night-wall: #120e2c;
+  --hero-building-night-glass: #ffc969;
+  --hero-building-night-glass-hover: #ffe3a3;
+  --hero-building-night-people: #7a4420;
+  --hero-building-night-on-glass: #2b1406;
+  --hero-building-night-sign: #ffdc92;
+  --hero-building-night-on-sign: #1b1238;
+  --hero-building-night-street: #4a3a55;
+  --hero-building-night-curb: #2f2440;
+  --hero-building-night-deck: #2a1c4c;
+
+  /* 赤い扉と、窓をふく2人 */
+  --hero-building-door: #e8421f;
+  --hero-building-door-inside: linear-gradient(90deg, #3a1608, #ffd98a);
+  --hero-building-overall-1: #fffaf0;
+  --hero-building-overall-2: #ffcf4a;
+  --hero-building-skin: #f0b28f;
+  --hero-building-pail: #8fd0ee;
+
+  /* ヘッダーのメニュー */
+  --hero-building-menu-shade: rgb(8 18 50 / .55);
+  --hero-building-menu-hover: rgb(255 255 255 / .18);
+  --hero-building-menu-active: rgb(255 255 255 / .24);
 }
 
 /* ===== Print Tokens ===== */
