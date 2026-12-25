@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.41
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.40...v1.0.41)
+
+### 🐛 バグ修正
+
+- **hero:** 🐛 airport の離陸ボタンを、板から吊るした案内標識にする / Show the airport take-off button as a hanging sign ([26b064e](https://github.com/annrie/cielos/commit/26b064e))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.40に同期 ([5911190](https://github.com/annrie/cielos/commit/5911190))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.40
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.39...v1.0.40)
