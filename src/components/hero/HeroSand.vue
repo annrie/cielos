@@ -1,15 +1,20 @@
 <script setup lang="ts">
+import type { HeroButton } from './heroButton'
 import type { SceneImages } from './sand/scene'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { buttonOf } from './heroButton'
 import { CLEAR_AT, cropOf, SandScene, SWAP_AT, TURN_SECONDS } from './sand/scene'
-import { fitSceneMenu, isDark, setTheme, shrinkToFit, watchSight } from './useHeroScene'
+import { fitButton, fitSceneMenu, isDark, setTheme, shrinkToFit, watchSight } from './useHeroScene'
 import './scene.css'
 
 const props = defineProps<{
   siteName?: string
   tagline?: string
   themeUri?: string
+  button?: HeroButton | null
 }>()
+
+const cta = buttonOf(props.button)
 
 const root = document.documentElement
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -29,6 +34,7 @@ const canvasEl = ref<HTMLCanvasElement>()
 const titleEl = ref<HTMLElement>()
 const wordEl = ref<HTMLElement>()
 const leadEl = ref<HTMLElement>()
+const getEl = ref<HTMLElement>()
 
 const name = computed(() => props.siteName || 'cielos')
 const image = (file: string) => `${props.themeUri || ''}/src/assets/images/hero/${file}`
@@ -162,6 +168,16 @@ function fit() {
     lead.style.maxWidth = 'none'
     shrinkToFit(lead, 'offsetWidth', edge - lead.offsetLeft, 0.6)
     lead.style.maxWidth = `${edge - lead.offsetLeft}px`
+  }
+  const get = getEl.value
+  if (get) {
+    // 麦わら帽子(横長では絵の幅の .339 から、縦長では絵の高さの .772 まで)にかからない所まで。
+    // 正方形に近い横長では板が帽子の上にあるので、足跡まで使う
+    const isAbove = !tall && width / height <= 1.46
+    const room = tall
+      ? edge - (width + x - scale / 1.5 * 0.772)
+      : (isAbove ? edge : scale * 0.339 - x) - get.offsetLeft
+    fitButton(get, room - (tall ? 6 : 26))
   }
   if (onTop) {
     root.classList.toggle('hero-sand-tall', tall)
@@ -324,7 +340,7 @@ onUnmounted(() => {
         {{ tagline }}
       </p>
 
-      <a class="hero-sand__get" href="https://github.com/annrie/cielos" target="_blank" rel="noopener">
+      <a v-if="cta" ref="getEl" class="hero-sand__get" v-bind="cta.link">
         <svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
           <path class="hero-sand__plank" d="M5 9 38 5 92 7 168 4 246 6 292 5 296 22 292 33 297 46 294 74 240 76 150 73 70 77 8 74 3 58 7 44 2 30Z" />
           <path class="hero-sand__plank-foot" d="M8 66 70 69 150 65 240 68 291 66 292 72 240 74 150 71 70 75 9 72Z" />
@@ -333,7 +349,7 @@ onUnmounted(() => {
           <circle class="hero-sand__nail" cx="14" cy="40" r="2.6" />
           <circle class="hero-sand__nail" cx="285" cy="40" r="2.6" />
         </svg>
-        <b>0円</b><span>ダウンロード</span>
+        <b v-if="cta.lead">{{ cta.lead }}</b><span v-if="cta.label">{{ cta.label }}</span>
       </a>
 
       <button class="hero-sand__wave" type="button" :aria-disabled="isTurning" @click="callWave">
@@ -440,12 +456,13 @@ onUnmounted(() => {
   display: flex;
   gap: .7em;
   align-items: center;
+  width: max-content;
   padding: .8em 2em .85em 1.7em;
   color: var(--hero-scene-ink);
-  font-size: clamp(16px, 1.4cqw, 22px);
+  --get-size: clamp(16px, 1.4cqw, 22px);
+  font-size: calc(var(--get-size) * var(--fit, 1));
   line-height: 1.5;
   text-decoration: none;
-  white-space: nowrap;
   rotate: -2.5deg;
 }
 .hero-sand__get svg {
@@ -459,6 +476,7 @@ onUnmounted(() => {
   transition: filter 180ms;
 }
 .hero-sand__get { isolation: isolate; }
+.hero-sand__get.is-stacked { flex-direction: column; gap: .2em; align-items: flex-start; }
 .hero-sand__get:hover svg { filter: drop-shadow(2px 3px 0 rgb(var(--hero-sand-shadow-rgb) / .42)) brightness(1.06); }
 .hero-sand__get b { font-size: 1.9em; font-weight: 900; line-height: 1; }
 .hero-sand__get path { stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -523,7 +541,8 @@ onUnmounted(() => {
   }
   .hero-sand__title { top: 11cqh; left: 6cqw; height: min(36.8cqw, 21cqh); --title-size: min(35cqw, 20cqh); }
   .hero-sand__lead { top: calc(11cqh + min(39cqw, 22.5cqh)); left: 7cqw; font-size: calc(clamp(17px, 4.7cqw, 34px) * var(--fit, 1)); }
-  .hero-sand__get { right: 5cqw; bottom: 48cqh; left: auto; font-size: clamp(16px, 4.1cqw, 24px); }
+  .hero-sand__get { right: 5cqw; bottom: 48cqh; left: auto; --get-size: clamp(16px, 4.1cqw, 24px); }
+  .hero-sand__get.is-stacked { bottom: calc(48cqh - 1.7em); }
   .hero-sand__wave { top: auto; right: 5cqw; bottom: 4cqh; grid-template-columns: auto auto; align-items: center; width: auto; }
   .hero-sand__wave i { width: clamp(74px, 20cqw, 120px); }
   .hero-sand__wave span { order: -1; font-size: clamp(15px, 4cqw, 20px); }
@@ -546,7 +565,7 @@ onUnmounted(() => {
   .hero-sand__get { bottom: 5cqh; padding-block: .5em .55em; }
 }
 @container hero-sand (orientation: landscape) and (max-height: 520px) and (max-width: 720px) {
-  .hero-sand__get { left: 2.4cqw; padding-inline: 1.2em 1.4em; font-size: 14px; }
+  .hero-sand__get { left: 2.4cqw; padding-inline: 1.2em 1.4em; --get-size: 14px; }
 }
 
 /* 正方形に近い横長: 帽子が左へ寄って板に重なるので、板を帽子の上へ */

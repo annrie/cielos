@@ -39,6 +39,7 @@ require_once 'library/phone-format.php';
 require_once 'library/woocommerce-support.php';
 require_once 'library/woocommerce-image-sizes.php';
 require_once 'library/remove-type.php';
+require_once 'library/hero.php';
 require_once 'library/customizer.php';
 require_once 'library/cielos.php';
 require_once 'library/class-related-posts-scoring.php';  // 関連記事（スコアリング方式）

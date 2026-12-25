@@ -186,6 +186,52 @@ function cielos_customize_register( $wp_customize ) {
             'weather'           => __( 'Weather (Summer Weather Map)', 'cielos' ),
         ),
     ) );
+
+    // Hero button
+    $hero_button = cielos_hero_button_defaults();
+    $wp_customize->add_setting( 'cielos_hero_button_lead', array(
+        'default'           => $hero_button['cielos_hero_button_lead'],
+        'sanitize_callback' => 'sanitize_text_field',
+    ) );
+    $wp_customize->add_control( 'cielos_hero_button_lead', array(
+        'label'       => __( 'Button: large text', 'cielos' ),
+        'description' => __( 'Used by Record, Sand and Weather. Up to about 4 characters looks best. Leave empty to hide it.', 'cielos' ),
+        'section'     => 'cielos_hero_section',
+        'type'        => 'text',
+    ) );
+
+    $wp_customize->add_setting( 'cielos_hero_button_label', array(
+        'default'           => $hero_button['cielos_hero_button_label'],
+        'sanitize_callback' => 'sanitize_text_field',
+    ) );
+    $wp_customize->add_control( 'cielos_hero_button_label', array(
+        'label'       => __( 'Button: text', 'cielos' ),
+        'description' => __( 'Used by every hero. Up to about 10 characters looks best.', 'cielos' ),
+        'section'     => 'cielos_hero_section',
+        'type'        => 'text',
+    ) );
+
+    // type を url にすると、/contact/ や #form のような書き方をブラウザが不正とみなす
+    $wp_customize->add_setting( 'cielos_hero_button_url', array(
+        'default'           => $hero_button['cielos_hero_button_url'],
+        'sanitize_callback' => 'esc_url_raw',
+    ) );
+    $wp_customize->add_control( 'cielos_hero_button_url', array(
+        'label'       => __( 'Button: link', 'cielos' ),
+        'description' => __( 'For example https://example.com/, /contact/ or tel:0312345678. Leave empty to hide the button.', 'cielos' ),
+        'section'     => 'cielos_hero_section',
+        'type'        => 'text',
+    ) );
+
+    $wp_customize->add_setting( 'cielos_hero_button_new_tab', array(
+        'default'           => $hero_button['cielos_hero_button_new_tab'],
+        'sanitize_callback' => 'wp_validate_boolean',
+    ) );
+    $wp_customize->add_control( 'cielos_hero_button_new_tab', array(
+        'label'   => __( 'Button: open in a new tab', 'cielos' ),
+        'section' => 'cielos_hero_section',
+        'type'    => 'checkbox',
+    ) );
 }
 add_action( 'customize_register', 'cielos_customize_register' );
 
