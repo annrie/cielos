@@ -17,7 +17,7 @@
   src: url("../../assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-700-kanji.woff2") format("woff2");
   unicode-range: U+4E00-9FFF;
 }
-/* お知らせの題でよく使う漢字と、「airport」の機体の文言 */
+/* お知らせの題でよく使う漢字と、「airport」の案内標識の文言 */
 @font-face {
   font-family: "Zen Kaku Gothic New";
   font-weight: 700;

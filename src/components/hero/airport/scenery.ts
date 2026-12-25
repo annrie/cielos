@@ -210,8 +210,8 @@ export const JET = { width: 640, height: 200, wheels: 178 }
 const BODY = 'M20 97C60 88 112 84 172 83H520C566 83 604 95 625 113 631 119 630 126 622 129 598 137 566 139 530 139H190C140 139 80 122 24 105 15 102 14 99 20 97Z'
 const TAILPLANE = 'M88 103 34 122H10Q6 122 9 119L46 99Z'
 
-/** 飛行機。機内の窓には、これから連れてくる時間の空の色が灯る。cabin は、客室の窓を並べる右の端 */
-export function drawJet(width: number, ratio: number, cabin: number, initial: string, family: string, paint: Paint, common: CommonPaint) {
+/** 飛行機。機内の窓には、これから連れてくる時間の空の色が灯る */
+export function drawJet(width: number, ratio: number, initial: string, family: string, paint: Paint, common: CommonPaint) {
   const g = layer(width * ratio, width * ratio * JET.height / JET.width)
   g.scale(g.canvas.width / JET.width, g.canvas.width / JET.width)
   const fill = (path: string, colour: string) => {
@@ -237,7 +237,7 @@ export function drawJet(width: number, ratio: number, cabin: number, initial: st
   light.addColorStop(0, paint['cabin-top'])
   light.addColorStop(1, paint['cabin-bottom'])
   g.fillStyle = light
-  for (let x = 176; x < cabin; x += 15) {
+  for (let x = 176; x < 540; x += 15) {
     traceRounded(g, x, 95, 8, 13, 3.6)
     g.fill()
   }

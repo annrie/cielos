@@ -2005,6 +2005,10 @@
   --hero-airport-hang: rgb(6 14 44 / .2);
   --hero-airport-seam: rgb(255 255 255 / .85);
 
+  /* 案内標識。夜は案内板と同じ色にする */
+  --hero-airport-day-sign: #ffc93c;
+  --hero-airport-day-sign-edge: #d79a1e;
+
   /* 搭乗券 */
   --hero-airport-red: #e8421f;
   --hero-airport-paper: #fffefa;

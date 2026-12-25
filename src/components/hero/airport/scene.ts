@@ -36,7 +36,7 @@ export interface Spec {
   clear: number // 上に重なるヘッダーの高さ
   name: string
   tagline: string
-  call: string // 機体に重ねる文言
+  call: string // 案内標識の文言
   departures: Departure[]
 }
 
@@ -46,7 +46,7 @@ export interface Place {
   lead: Box & { size: number, lines: number }
   rows: Box[]
   jet: Box
-  call: { left: number, top: number, size: number }
+  sign: Box & { size: number, drop: number }
 }
 
 interface Row {
@@ -66,8 +66,12 @@ interface Plan extends View {
   bars: number[]
 }
 
-/** 機体に重ねる文言の、機体の幅に対する位置。右端と高さ */
-const callOf = ({ tall, low }: { tall: boolean, low: boolean }) => tall || low ? { right: 0.14, y: 0.61 } : { right: 0.155, y: 0.67 }
+/** 2つの枠の重なりの広さ */
+function overlap(a: Box, b: Box) {
+  const wide = Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left)
+  const high = Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top)
+  return Math.max(0, wide) * Math.max(0, high)
+}
 
 export class AirportScene {
   /** 昼と夜の境目の位置。飛行機の尾について動き、ここより左は、もう次の時間 */
@@ -217,17 +221,8 @@ export class AirportScene {
     const x = Math.max(W - sky.width, Math.min(0, sunAt - SKY.sun * sky.width))
 
     const jetHigh = jet * JET.wheels / JET.width
-    const callAt = callOf(spec)
-    const callSize = tall ? Math.max(12.5, jet * 0.042) : Math.max(12, jet * 0.0315)
-    const call = {
-      left: rest + jet * (1 - callAt.right) - spec.call.length * callSize * 1.06,
-      top: wheel - jetHigh * (1 - callAt.y) - callSize / 2,
-      size: callSize,
-    }
-    // 窓の桟は、機体の文言にかからないように寄せる
     const posts = tall ? 2 : 5
     const bars = Array.from({ length: posts - 1 }, (_, i) => (i + 1) * W / posts)
-      .map(bar => bar > call.left - 10 && bar < rest + jet * (1 - callAt.right) + 10 ? call.left - 12 : bar)
 
     const plan: Plan = {
       width: W,
@@ -254,7 +249,47 @@ export class AirportScene {
     this.canvas.height = Math.round(H * ratio)
     this.releasePlates()
     this.paintPlates(plan)
-    return { lead, rows, call, jet: { left: rest, top: wheel - jetHigh, width: jet, height: jetHigh } }
+    const place = { left: rest, top: wheel - jetHigh, width: jet, height: jetHigh }
+    return { lead, rows, jet: place, sign: this.hangSign(plan, place, spec.call.length) }
+  }
+
+  /** 案内標識を板から吊るす所。飛行機と2人になるべくかからない窓を選ぶ */
+  private hangSign({ width: W, scale: u, tall, low, foot, posts }: Plan, jet: Box, letters: number) {
+    const size = tall ? clamp(16 * u, 15, 22) : clamp(21 * u, 15, 34)
+    const drop = low ? 8 : tall ? 12 : Math.max(12, 24 * u)
+    const width = (letters * 1.06 + 3.9) * size
+    const height = Math.max(44, size * 2.5)
+    const people = this.people()
+    const nose = jet.left + jet.width
+    // 尾翼は機体より高いので、分けて避ける
+    const obstacles: Box[] = [
+      { ...jet, width: jet.width * 0.23 },
+      { ...jet, top: jet.top + jet.height * 0.45, height: jet.height * 0.55 },
+      ...people ? [people] : [],
+    ]
+    const centres = [
+      ...tall ? [W / 4, jet.left + jet.width * 0.25 + width / 2] : [W * 1.5 / posts],
+      (nose + (people?.left ?? W)) / 2,
+    ]
+    const spots = centres.map((centre): Box => ({ left: clamp(centre - width / 2, 12, W - width - 12), top: foot + drop, width, height }))
+    const costs = spots.map(spot => obstacles.reduce((sum, box) => sum + overlap(spot, box), 0))
+    return { ...spots[costs.indexOf(Math.min(...costs))], size, drop }
+  }
+
+  /** 窓辺の2人の場所。右下の問い合わせボタンの分を空けて立つ */
+  private people(): Box | null {
+    if (!this.couple)
+      return null
+    const { width: W, height: H, scale, tall, low } = this.plan!
+    const image = this.couple.day
+    const height = tall ? 180 * scale : low ? H * 0.56 : Math.min(500 * scale, H * 0.56)
+    const width = height * image.width / image.height
+    return {
+      left: tall ? W - width - 70 : Math.min(W * 0.7, W - width - 96 * height / 560 - 80),
+      top: H - height * (tall ? 0.72 : 0.7),
+      width,
+      height,
+    }
   }
 
   /** 昼と夜の景色と飛行機を描いておく。景色は、少し粗くても見分けがつかない */
@@ -262,8 +297,7 @@ export class AirportScene {
     const { paint, common, art } = this
     const view = { ...plan, ratio: Math.min(plan.ratio, 1.6) }
     const initial = lettersOf(coreName(plan.name))[0]
-    const cabin = plan.tall ? 356 : plan.low ? 340 : 540
-    const jet = (side: Side) => drawJet(plan.jet, plan.ratio, cabin, initial, FAMILY, paint[side], common)
+    const jet = (side: Side) => drawJet(plan.jet, plan.ratio, initial, FAMILY, paint[side], common)
     this.views = {
       day: drawView(view, 'day', paint.day, common, art.day),
       night: drawView(view, 'night', paint.night, common, art.night),
@@ -494,20 +528,16 @@ export class AirportScene {
     }
   }
 
-  /** 窓辺の2人と旅行かばん。右下の問い合わせボタンの分を空けて立つ。縦長では、かばんは描かない */
+  /** 窓辺の2人と旅行かばん。縦長では、かばんは描かない */
   private drawPeople(side: Side) {
     const { g, couple } = this
-    if (!couple)
+    const place = this.people()
+    if (!couple || !place)
       return
-    const { width: W, height: H, scale, tall, low } = this.plan!
-    const image = couple[side]
-    const high = tall ? 180 * scale : low ? H * 0.56 : Math.min(500 * scale, H * 0.56)
-    const wide = high * image.width / image.height
+    const { left: x, top: y, width: wide, height: high } = place
     const k = high / 560
-    const x = tall ? W - wide - 70 : Math.min(W * 0.7, W - wide - 96 * k - 80)
-    const y = H - high * (tall ? 0.72 : 0.7)
-    g.drawImage(image, x, y, wide, high)
-    if (tall)
+    g.drawImage(couple[side], x, y, wide, high)
+    if (this.plan!.tall)
       return
     const [bag, top] = [x + wide + 14 * k, y + high * 0.515]
     g.fillStyle = this.paint[side].people

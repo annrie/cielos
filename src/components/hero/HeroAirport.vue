@@ -30,8 +30,10 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
 const onTop = !!document.querySelector('.section-hero--airport')
 
 // いまの側。サイトの明暗(html.dark)が変わると飛行機が飛び立ち、次の飛行機が止まった所で追いつく。
-// ヘッダーの切り替え・OS の設定変更・飛行機のどれでも、同じ道筋で替わる
+// ヘッダーの切り替え・OS の設定変更・標識・飛行機のどれでも、同じ道筋で替わる
 const isNight = ref(isDark())
+/** 案内標識の側。飛んでいる間は、尾が標識の前を通ったときに替わる */
+const isSignNight = ref(isNight.value)
 const isTurning = ref(false)
 const isReady = ref(false)
 /** 絵を出せないとき。板を普通の文字で見せる */
@@ -43,7 +45,7 @@ const canvasEl = ref<HTMLCanvasElement>()
 const ticketEl = ref<HTMLElement>()
 const wordsEl = ref<HTMLElement>()
 
-const call = computed(() => isNight.value ? '離陸して昼へ' : '離陸して夜へ')
+const call = computed(() => isSignNight.value ? '離陸して昼へ' : '離陸して夜へ')
 const alt = computed(() => isNight.value
   ? '夕焼けの空港の待合室。窓の外の滑走路に飛行機が止まり、窓辺で2人が寄り添って、海に沈む日を見ている'
   : '昼の空港の待合室。窓の外の滑走路に飛行機が止まり、窓辺で2人が寄り添って、海と夏の雲を見ている')
@@ -73,6 +75,9 @@ function paint(isWhole = true) {
   }
   if (turning)
     stageEl.value?.style.setProperty('--edge', px(Math.max(0, Math.min(scene.edge, stageEl.value.clientWidth))))
+  const sign = place.value?.sign
+  const isAhead = !!turning && !!sign && scene.edge < sign.left + sign.width / 2
+  isSignNight.value = turning ? turning.toNight !== isAhead : isNight.value
 }
 
 /** 飛行機とフラップが止まったら、描くのもやめる */
@@ -435,8 +440,25 @@ onUnmounted(() => {
         </ol>
       </div>
 
-      <button v-if="!isPlain" class="hero-airport__turn" type="button" :style="place ? boxStyle(place.jet) : undefined" :aria-disabled="isTurning" @click="takeOff">
-        <span :style="place ? { left: px(place.call.left - place.jet.left), top: px(place.call.top - place.jet.top), fontSize: px(place.call.size) } : undefined">{{ call }}</span>
+      <!-- 板から吊るした案内標識。飛行機も押せる -->
+      <button
+        v-if="!isPlain"
+        class="hero-airport__turn"
+        :class="{ 'is-dark': isSignNight, 'is-flipped': isSignNight !== isNight }"
+        type="button"
+        :style="place ? { ...boxStyle(place.sign), 'fontSize': px(place.sign.size), '--drop': px(place.sign.drop) } : undefined"
+        :aria-disabled="isTurning"
+        @click="takeOff"
+      >
+        <span class="hero-airport__sign">
+          <span :key="String(isSignNight)" class="hero-airport__plate">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 19.5h18v2H3zM2.7 11.3l1.7-.5 2.3 1.7 4.2-1.3-4.3-6.1 2.3-.7 6.9 5.4 3.8-1.2c1.2-.4 2.2 0 2.5.8s-.3 1.7-1.5 2.1L6.2 16.2z" />
+            </svg>
+            {{ call }}
+          </span>
+        </span>
+        <span class="hero-airport__jet" :style="place ? boxStyle({ ...place.jet, left: place.jet.left - place.sign.left, top: place.jet.top - place.sign.top }) : undefined" />
       </button>
 
       <a v-if="cta" class="hero-airport__pass" v-bind="cta.link">
@@ -529,11 +551,49 @@ onUnmounted(() => {
   --to: var(--hero-airport-day-ink);
 }
 
-/* ===== 飛行機。機体は canvas に描き、押せる範囲と文言だけを重ねる ===== */
-.hero-airport__turn { padding: 0; border: 0; background: none; color: var(--hero-airport-ink); font: inherit; cursor: pointer; }
-.hero-airport__turn span { position: absolute; line-height: 1; letter-spacing: .06em; white-space: nowrap; transition: opacity 160ms; }
+/* ===== 案内標識。板から2本の棒で吊るす。--drop: 棒の長さ ===== */
+.hero-airport__turn {
+  --drop: 12px;
+  --sign: var(--hero-airport-day-sign);
+  --sign-edge: var(--hero-airport-day-sign-edge);
+  --sign-line: transparent;
+  --rod: var(--hero-airport-day-bar);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hero-airport-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.hero-airport__turn.is-dark {
+  --sign: var(--hero-airport-night-frame);
+  --sign-edge: var(--hero-airport-night-edge);
+  --sign-line: var(--hero-airport-night-ink);
+  --rod: var(--hero-airport-night-bar);
+  color: var(--hero-airport-night-ink);
+}
+.hero-airport__sign { position: absolute; inset: 0; perspective: 600px; transform-origin: 50% calc(var(--drop) * -1); transition: rotate 320ms cubic-bezier(.2, .8, .2, 1); }
+.hero-airport__sign::before { position: absolute; right: 16%; bottom: 100%; left: 16%; height: var(--drop); border: solid var(--rod); border-width: 0 max(2px, .14em); content: ""; }
+.hero-airport__plate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: .5em;
+  align-items: center;
+  justify-content: center;
+  border-radius: .28em;
+  background: var(--sign);
+  box-shadow: inset 0 0 0 2px var(--sign-line), 0 .2em 0 var(--sign-edge), 0 .4em .7em var(--hero-airport-shade);
+  line-height: 1;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.hero-airport__plate svg { flex: none; width: 1.35em; height: 1.35em; fill: currentcolor; }
+.is-flipped .hero-airport__plate { animation: hero-airport-flip 420ms cubic-bezier(.2, .8, .2, 1); }
+.hero-airport__jet { position: absolute; }
+.hero-airport__turn:hover .hero-airport__sign { rotate: -2deg; }
 .is-turning .hero-airport__turn { pointer-events: none; }
-.is-turning .hero-airport__turn span { opacity: 0; transition-duration: 0s; }
+@keyframes hero-airport-flip { from { transform: rotateX(-100deg); } }
 
 /* ===== 搭乗券 ===== */
 .hero-airport__pass {
