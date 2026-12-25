@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.40
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.39...v1.0.40)
+
+### 🚀 新機能
+
+- **hero:** ✨ ヒーロー「airport（空港の出発案内）」を追加 / Add the "airport" hero ([92e56b1](https://github.com/annrie/cielos/commit/92e56b1))
+
+### 🐛 バグ修正
+
+- **hero:** 🐛 airport の直書きの色をトークンに移し、題の無い投稿を取り出す前に除く / Move airport colours to tokens and skip untitled posts in the query ([60731fa](https://github.com/annrie/cielos/commit/60731fa))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.39に同期 ([833413e](https://github.com/annrie/cielos/commit/833413e))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.39
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.38...v1.0.39)
