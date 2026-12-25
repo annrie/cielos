@@ -37,7 +37,8 @@ export class FlapBoard {
   private weight = '700'
   private letters: string[] = []
 
-  constructor(private paint: Record<Side, FlapPaint>, private family: string) {}
+  /** fold は、めくれる札にかかる影の色(「8 14 36」の形) */
+  constructor(private paint: Record<Side, FlapPaint>, private fold: string, private family: string) {}
 
   /** 割り付け直す前に空にする。weight は社名の太さ */
   reset(ratio: number, name: string, weight: string) {
@@ -137,7 +138,7 @@ export class FlapBoard {
       upper(now, half * tilt)
     else
       lower(next, half * -tilt)
-    g.fillStyle = `rgb(8 14 36 / ${((1 - Math.abs(tilt)) * 0.42).toFixed(3)})`
+    g.fillStyle = `rgb(${this.fold} / ${((1 - Math.abs(tilt)) * 0.42).toFixed(3)})`
     g.fillRect(x, tilt > 0 ? y + half * (1 - tilt) : y + half, width, half * Math.abs(tilt))
   }
 

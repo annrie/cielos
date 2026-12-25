@@ -94,7 +94,7 @@ export class AirportScene {
     this.paint = { day: readPaint('airport-day', COLOURS), night: readPaint('airport-night', COLOURS) }
     this.common = readPaint('airport', COMMON)
     this.couple = art.couple && { day: tinted(art.couple, this.paint.day.people), night: tinted(art.couple, this.paint.night.people) }
-    this.board = new FlapBoard(this.paint, FAMILY)
+    this.board = new FlapBoard(this.paint, this.common.fold, FAMILY)
   }
 
   get isFlying() {
@@ -439,7 +439,7 @@ export class AirportScene {
       g.clip()
       drawView(old, top - 2, W)
       g.restore()
-      g.strokeStyle = 'rgb(255 255 255 / .85)'
+      g.strokeStyle = this.common.seam
       g.lineWidth = Math.max(2, 3 * scale)
       g.beginPath()
       g.moveTo(top, 0)
@@ -466,7 +466,7 @@ export class AirportScene {
     const { jet, wheel } = this.plan!
     const high = jet * JET.height / JET.width
     // 滑走路に落ちる影は、離れるほど薄くなる
-    g.fillStyle = `rgb(10 16 44 / ${(0.26 * clamp(1 - lift / 90)).toFixed(3)})`
+    g.fillStyle = `rgb(${this.common.under} / ${(0.26 * clamp(1 - lift / 90)).toFixed(3)})`
     g.beginPath()
     g.ellipse(x + jet * 0.5, wheel + 1, jet * 0.42, Math.max(2, jet * 0.012), 0, 0, 7)
     g.fill()
@@ -525,7 +525,7 @@ export class AirportScene {
     const radius = tall ? 6 : 10 * scale
     const wide = width - margin * 2
     const high = foot - head
-    g.fillStyle = 'rgb(6 14 44 / .2)'
+    g.fillStyle = this.common.hang
     traceRounded(g, margin + 4 * scale, head + 10 * scale, wide - 8 * scale, high, radius)
     g.fill()
     const panel = (paint: Paint) => {

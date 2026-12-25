@@ -56,11 +56,18 @@ function cielos_hero_menu_items() {
  * 「airport」の案内板に並べるお知らせ。最新の投稿から3件。題の無い投稿と、パスワード付きの投稿は入れない
  */
 function cielos_hero_news_items() {
+    // 取り出したあとで除くと、題の無い投稿が続いたときに足りなくなる
+    $with_title = function ( $where ) {
+        global $wpdb;
+        return $where . " AND TRIM({$wpdb->posts}.post_title) <> ''";
+    };
+    add_filter( 'posts_where', $with_title );
     $posts = get_posts( array(
         'numberposts'      => 6,
         'has_password'     => false,
         'suppress_filters' => false,
     ) );
+    remove_filter( 'posts_where', $with_title );
     $news  = array();
     foreach ( $posts as $post ) {
         $title = cielos_hero_text( get_the_title( $post ) );

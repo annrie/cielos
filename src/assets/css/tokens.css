@@ -1961,6 +1961,7 @@
   --hero-airport-day-wing-light: #b9cbdb;
   --hero-airport-day-engine: #eef4f9;
   --hero-airport-day-door: #b4c6d6;
+  --hero-airport-day-initial: #fff;
   --hero-airport-day-cabin-top: #f0603a;
   --hero-airport-day-cabin-bottom: #ffc45c;
   --hero-airport-night-body: #e6ddf3;
@@ -1971,6 +1972,7 @@
   --hero-airport-night-wing-light: #a497c8;
   --hero-airport-night-engine: #cfc4e6;
   --hero-airport-night-door: #a99bc9;
+  --hero-airport-night-initial: #fff;
   --hero-airport-night-cabin-top: #4fb0e6;
   --hero-airport-night-cabin-bottom: #c4ecff;
 
@@ -1990,7 +1992,7 @@
   --hero-airport-night-mark: #ff8d63;
   --hero-airport-night-slit: #07080d;
 
-  /* 昼夜で変わらない色。灯りは透かして重ねるので、数字の並びで持つ */
+  /* 昼夜で変わらない色。灯りと影は濃さを変えて重ねるので、数字の並びで持つ */
   --hero-airport-sun: 255 150 80;
   --hero-airport-lamp: 255 236 196;
   --hero-airport-taxi-lamp: 96 150 255;
@@ -1998,6 +2000,10 @@
   --hero-airport-cockpit: #14294f;
   --hero-airport-gear: #66758c;
   --hero-airport-tyre: #1b2236;
+  --hero-airport-fold: 8 14 36;
+  --hero-airport-under: 10 16 44;
+  --hero-airport-hang: rgb(6 14 44 / .2);
+  --hero-airport-seam: rgb(255 255 255 / .85);
 
   /* 搭乗券 */
   --hero-airport-red: #e8421f;

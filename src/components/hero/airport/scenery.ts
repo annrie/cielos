@@ -29,6 +29,7 @@ export const COLOURS = [
   'wing-light',
   'engine',
   'door',
+  'initial',
   'cabin-top',
   'cabin-bottom',
   'frame',
@@ -40,8 +41,11 @@ export const COLOURS = [
   'slit',
 ] as const
 export type Paint = Record<typeof COLOURS[number], string>
-/** 昼夜で変わらない色。灯りは、透かして使うので「255 236 196」の形で持つ */
-export const COMMON = ['sun', 'lamp', 'taxi-lamp', 'beacon', 'cockpit', 'gear', 'tyre'] as const
+/**
+ * 昼夜で変わらない色。灯りと影は、濃さを変えて使うので「255 236 196」の形で持つ。
+ * fold: めくれる札にかかる影 / under: 機体の下の影 / hang: 板の影 / seam: 昼と夜の境目の線
+ */
+export const COMMON = ['sun', 'lamp', 'taxi-lamp', 'beacon', 'cockpit', 'gear', 'tyre', 'fold', 'under', 'hang', 'seam'] as const
 export type CommonPaint = Record<typeof COMMON[number], string>
 
 /** 空の絵の縦横と、その中の水平線の高さ・太陽の位置。「record」の絵から、砂浜と2人を除いたもの */
@@ -224,7 +228,7 @@ export function drawJet(width: number, ratio: number, cabin: number, initial: st
   g.restore()
   g.font = `700 40px "${family}", sans-serif`
   g.textAlign = 'center'
-  g.fillStyle = '#fff'
+  g.fillStyle = paint.initial
   g.fillText(initial, 62, 62)
 
   // 操縦席と客室の窓、扉
