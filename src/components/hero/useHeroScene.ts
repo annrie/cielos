@@ -19,6 +19,30 @@ export function shrinkToFit(el: HTMLElement | null | undefined, size: 'offsetWid
     el.style.setProperty('--fit', String(Math.max(ratio, min)))
 }
 
+/** 1行で収まるまで、字の大きさ minPx までを限度に縮める。入らなければ折り返し、false を返す(CSS で width: max-content にしておく) */
+export function fitLine(el: HTMLElement, room: number, minPx: number) {
+  el.style.maxWidth = 'none'
+  el.style.setProperty('--fit', '1')
+  const size = Number.parseFloat(getComputedStyle(el).fontSize)
+  // 枠線は縮まず、測った幅は整数に丸められる。その分だけ余らせる
+  if (el.offsetWidth > room)
+    shrinkToFit(el, 'offsetWidth', room - 4, Math.min(1, minPx / size))
+  const isIn = el.offsetWidth <= room
+  el.style.maxWidth = `${room}px`
+  return isIn
+}
+
+/** ボタンの文言は利用者が決める。横に並べて読める大きさで収まらなければ、is-stacked で大小の文字を2段に積む */
+export function fitButton(el: HTMLElement | undefined, room: number) {
+  if (!el)
+    return
+  el.classList.remove('is-stacked')
+  if (fitLine(el, room, 14))
+    return
+  el.classList.add('is-stacked')
+  fitLine(el, room, 12)
+}
+
 /** トップの透明ヘッダーで、メニューが横一列に入りきらないときは「メニュー」ボタンに替える */
 export function fitSceneMenu() {
   root.classList.remove('hero-scene-compact')

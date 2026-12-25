@@ -1,11 +1,16 @@
 <script setup lang="ts">
+import type { HeroButton } from './heroButton'
 import { onMounted, ref } from 'vue'
+import { buttonOf } from './heroButton'
 
 const props = defineProps<{
   siteName?: string
   tagline?: string
   themeUri?: string
+  button?: HeroButton | null
 }>()
+
+const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
 const sunLightImage = ref('')
@@ -225,9 +230,9 @@ const features = [
 
         <!-- CTA -->
         <div class="hero-definitive__cta">
-          <a href="https://github.com/annrie/cielos" class="hero-definitive__btn hero-definitive__btn--primary" target="_blank" rel="noopener">
-            <span class="i-carbon-download" aria-hidden="true" />
-            ダウンロード
+          <a v-if="cta" v-bind="cta.link" class="hero-definitive__btn hero-definitive__btn--primary">
+            <span :class="cta.icon" aria-hidden="true" />
+            {{ cta.text }}
           </a>
           <a href="/hero-showcase/" class="hero-definitive__btn hero-definitive__btn--secondary">
             <span class="i-carbon-arrow-right" aria-hidden="true" />

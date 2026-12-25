@@ -17,10 +17,6 @@ nocache_headers();
 
 get_header();
 
-$theme_uri = get_template_directory_uri();
-$site_name = get_bloginfo('name');
-$tagline = get_bloginfo('description');
-
 $heroes = [
   [
     'id'          => 'record',
@@ -171,13 +167,7 @@ foreach ($heroes as $hero) : ?>
   </div>
 
   <!-- Vue Mount Point -->
-  <div
-    class="hero-showcase-mount"
-    data-hero-type="<?php echo esc_attr($hero['id']); ?>"
-    data-site-name="<?php echo esc_attr($site_name); ?>"
-    data-tagline="<?php echo esc_attr($tagline); ?>"
-    data-theme-uri="<?php echo esc_attr($theme_uri); ?>"
-  ></div>
+  <?php cielos_hero_mount($hero['id']); ?>
 </div>
 
 <?php endforeach; ?>

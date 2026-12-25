@@ -1,11 +1,16 @@
 <script setup lang="ts">
+import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { buttonOf } from './heroButton'
 
 const props = defineProps<{
   siteName?: string
   tagline?: string
   themeUri?: string
+  button?: HeroButton | null
 }>()
+
+const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
 const isDark = ref(false)
@@ -110,17 +115,16 @@ onUnmounted(() => {
           <!-- Bottom Bar -->
           <div class="flex items-center justify-center gap-6 sm:gap-8 mt-8">
             <a
-              href="https://github.com/annrie/cielos"
-              target="_blank"
-              rel="noopener"
+              v-if="cta"
+              v-bind="cta.link"
               class="group flex items-center gap-3 text-slate-900 dark:text-white font-500"
             >
               <span class="w-12 h-12 rounded-full border-2 border-slate-700/40 dark:border-white/30 flex items-center justify-center group-hover:bg-slate-900/8 dark:group-hover:bg-white/10 transition-all duration-300">
-                <span class="i-carbon-download text-lg" aria-hidden="true" />
+                <span class="text-lg" :class="cta.icon" aria-hidden="true" />
               </span>
-              ダウンロード
+              {{ cta.text }}
             </a>
-            <div class="hidden md:block w-px h-8 bg-white/20" />
+            <div v-if="cta" class="hidden md:block w-px h-8 bg-white/20" />
             <a
               href="/hero-showcase/"
               class="hidden md:inline-flex items-center gap-2 text-slate-700 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors font-400"

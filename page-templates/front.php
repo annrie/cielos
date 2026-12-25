@@ -24,13 +24,7 @@ $hero_class = in_array( $hero_type, array( 'record', 'sand', 'weather' ), true )
 
 <!-- ===== Hero Section ===== -->
 <section class="section-hero<?php echo esc_attr($hero_class); ?>">
-  <div
-    class="hero-showcase-mount"
-    data-hero-type="<?php echo esc_attr($hero_type); ?>"
-    data-site-name="<?php echo esc_attr(get_bloginfo('name')); ?>"
-    data-tagline="<?php echo esc_attr(get_bloginfo('description')); ?>"
-    data-theme-uri="<?php echo esc_attr(get_template_directory_uri()); ?>"
-  ></div>
+  <?php cielos_hero_mount( $hero_type ); ?>
 </section>
 
 <?php
