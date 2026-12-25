@@ -1685,6 +1685,12 @@
   --hero-scene-ink: #1c2366;
   --hero-scene-ink-rgb: 28 35 102;
   --hero-scene-paper: #fff3d6;
+
+  /* 暗めの絵に重ねるメニュー(building / airport) */
+  --hero-scene-menu-fg: #fff;
+  --hero-scene-menu-shade: rgb(8 18 50 / .55);
+  --hero-scene-menu-hover: rgb(255 255 255 / .18);
+  --hero-scene-menu-active: rgb(255 255 255 / .24);
 }
 
 /* ===== ヒーロー「record（レコードの帯）」=====
@@ -1896,11 +1902,118 @@
   --hero-building-overall-2: #ffcf4a;
   --hero-building-skin: #f0b28f;
   --hero-building-pail: #8fd0ee;
+}
 
-  /* ヘッダーのメニュー */
-  --hero-building-menu-shade: rgb(8 18 50 / .55);
-  --hero-building-menu-hover: rgb(255 255 255 / .18);
-  --hero-building-menu-active: rgb(255 255 255 / .24);
+/* ===== ヒーロー「airport（空港の出発案内）」=====
+ * 飛行機の尾が通った所から替わり、昼と夜が同時に見えている時間があるので、.dark では切り替えず、
+ * 名前で分ける。day と night は、hero/airport/ の scenery.ts と flaps.ts が読み取って canvas に塗る
+ */
+:root {
+  --hero-airport-ink: #10264d;
+  --hero-airport-fg: #fff;
+
+  /* 空と海。絵を読めないときに使う */
+  --hero-airport-day-sky-top: #2f8fd8;
+  --hero-airport-day-sky-bottom: #cfeefa;
+  --hero-airport-day-sea: #2b9cb8;
+  --hero-airport-night-sky-top: #3a2470;
+  --hero-airport-night-sky-bottom: #f08a4c;
+  --hero-airport-night-sea: #5a2c52;
+
+  /* 島と空港の建物、滑走路 */
+  --hero-airport-day-land: #8db86a;
+  --hero-airport-day-wall: #eef2f0;
+  --hero-airport-day-strip-top: #a9b7c2;
+  --hero-airport-day-strip-bottom: #97a7b4;
+  --hero-airport-day-line: #fff;
+  --hero-airport-day-terminal: #f4f8f9;
+  --hero-airport-day-tower: #2f78ab;
+  --hero-airport-day-window-1: #5c9fca;
+  --hero-airport-day-window-2: #7fbadc;
+  --hero-airport-night-land: #221a3e;
+  --hero-airport-night-wall: #4a3560;
+  --hero-airport-night-strip-top: #3a2c56;
+  --hero-airport-night-strip-bottom: #241d42;
+  --hero-airport-night-line: rgb(255 255 255 / .5);
+  --hero-airport-night-terminal: #2b1c48;
+  --hero-airport-night-tower: #ffd98a;
+  --hero-airport-night-window-1: #ffdb82;
+  --hero-airport-night-window-2: #ffe59b;
+
+  /* 待合室の床・窓の桟・2人 */
+  --hero-airport-day-floor-top: #d8ecf5;
+  --hero-airport-day-floor-bottom: #f4efe2;
+  --hero-airport-day-light: rgb(255 255 255 / .34);
+  --hero-airport-day-bar: #173763;
+  --hero-airport-day-people: #173763;
+  --hero-airport-night-floor-top: #5a2c52;
+  --hero-airport-night-floor-bottom: #1a1233;
+  --hero-airport-night-light: rgb(255 170 90 / .16);
+  --hero-airport-night-bar: #160f2e;
+  --hero-airport-night-people: #1a0f30;
+
+  /* 飛行機。cabin は機内の灯りで、これから行く時間の空の色 */
+  --hero-airport-day-body: #fff;
+  --hero-airport-day-belly: #c9d9e7;
+  --hero-airport-day-livery: #e8421f;
+  --hero-airport-day-livery-shade: #c93517;
+  --hero-airport-day-wing: #9db3c7;
+  --hero-airport-day-wing-light: #b9cbdb;
+  --hero-airport-day-engine: #eef4f9;
+  --hero-airport-day-door: #b4c6d6;
+  --hero-airport-day-initial: #fff;
+  --hero-airport-day-cabin-top: #f0603a;
+  --hero-airport-day-cabin-bottom: #ffc45c;
+  --hero-airport-night-body: #e6ddf3;
+  --hero-airport-night-belly: #9c8cc2;
+  --hero-airport-night-livery: #d23c1e;
+  --hero-airport-night-livery-shade: #a9391f;
+  --hero-airport-night-wing: #8576ad;
+  --hero-airport-night-wing-light: #a497c8;
+  --hero-airport-night-engine: #cfc4e6;
+  --hero-airport-night-door: #a99bc9;
+  --hero-airport-night-initial: #fff;
+  --hero-airport-night-cabin-top: #4fb0e6;
+  --hero-airport-night-cabin-bottom: #c4ecff;
+
+  /* 案内板 */
+  --hero-airport-day-frame: #dce4e9;
+  --hero-airport-day-edge: #b9c6cf;
+  --hero-airport-day-flap-top: #fffefa;
+  --hero-airport-day-flap-low: #f3eee1;
+  --hero-airport-day-ink: #10264d;
+  --hero-airport-day-mark: #c9341a;
+  --hero-airport-day-slit: rgb(16 38 77 / .34);
+  --hero-airport-night-frame: #0d0e18;
+  --hero-airport-night-edge: #262a3d;
+  --hero-airport-night-flap-top: #2b2e3b;
+  --hero-airport-night-flap-low: #20222d;
+  --hero-airport-night-ink: #ffd257;
+  --hero-airport-night-mark: #ff8d63;
+  --hero-airport-night-slit: #07080d;
+
+  /* 昼夜で変わらない色。灯りと影は濃さを変えて重ねるので、数字の並びで持つ */
+  --hero-airport-sun: 255 150 80;
+  --hero-airport-lamp: 255 236 196;
+  --hero-airport-taxi-lamp: 96 150 255;
+  --hero-airport-beacon: 255 90 60;
+  --hero-airport-cockpit: #14294f;
+  --hero-airport-gear: #66758c;
+  --hero-airport-tyre: #1b2236;
+  --hero-airport-fold: 8 14 36;
+  --hero-airport-under: 10 16 44;
+  --hero-airport-hang: rgb(6 14 44 / .2);
+  --hero-airport-seam: rgb(255 255 255 / .85);
+
+  /* 搭乗券 */
+  --hero-airport-red: #e8421f;
+  --hero-airport-paper: #fffefa;
+  --hero-airport-dash: #a9b6c6;
+  --hero-airport-shade: rgb(5 14 44 / .34);
+
+  /* 絵を出せないときの地 */
+  --hero-airport-plain-day: #235c9f;
+  --hero-airport-plain-night: #1a1233;
 }
 
 /* ===== Print Tokens ===== */

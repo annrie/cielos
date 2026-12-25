@@ -1,4 +1,4 @@
-// 窓に出す社名の組み方。長い名前は、読みやすい所で最大4行に分ける
+// 社名の組み方。長い名前は、読みやすい所で最大4行に分ける。行の分け方は「airport」も使う
 
 const KIND = '株式会社|有限会社|合同会社|合資会社|合名会社|(?:一般|公益)(?:社団|財団)法人|医療法人(?:社団|財団)?|社会福祉法人|学校法人|特定非営利活動法人|NPO法人|[(（][株有][)）]|㈱|㈲'
 const AROUND_KIND = new RegExp(`^(?:${KIND})\\s*|\\s*(?:${KIND})$`, 'g')
@@ -28,16 +28,21 @@ function covers({ unicodeRange }: FontFace, code: number) {
   })
 }
 
+/** 窓の字に使う書体を読む */
+export function loadLettering(name: string) {
+  const { weight, family } = familyOf(name)
+  return loadLetters(name, weight, family)
+}
+
 /**
- * 窓の字に使う書体を読む。document.fonts.load() は、範囲が重なる束をすべて読むので、
- * 小さな束で足りる名前でも漢字の束(435KB)まで読んでしまう。画面に出すときと同じく、
+ * canvas に描く字の書体を読む。document.fonts.load() は、範囲が重なる束をすべて読むので、
+ * 小さな束で足りる言葉でも漢字の束(435KB)まで読んでしまう。画面に出すときと同じく、
  * 字ごとに、あとから宣言した束を優先して選ぶ
  */
-export async function loadLettering(name: string) {
-  const { weight, family } = familyOf(name)
+export async function loadLetters(text: string, weight: string, family = 'Zen Kaku Gothic New') {
   const faces = [...document.fonts].reverse().filter(face =>
     face.family.replace(/["']/g, '') === family && face.weight.replace('normal', '400') === weight)
-  const needed = new Set([...name].map(letter => faces.find(face => covers(face, letter.codePointAt(0)!))))
+  const needed = new Set([...text].map(letter => faces.find(face => covers(face, letter.codePointAt(0)!))))
   await Promise.all([...needed].map(face => face?.load()))
 }
 
@@ -66,7 +71,7 @@ const OPENING = /[「『（【〈《〔［“([]$/
  * 行を分けてよい所で切る。空白のほか、日本語は字の種類が変わる所(あおぞら|在宅|クリニック)で切る。
  * 文全体を単語分けに渡すと「あ|おぞら」のように切れるので、単語分けは漢字の続きだけに使う
  */
-function pieces(name: string) {
+export function pieces(name: string) {
   const words = (name.match(WORD) ?? [name]).flatMap(word => /^\p{Script=Han}/u.test(word) ? splitKanji(word) : [word])
   const bits: string[] = []
   for (const word of words) {
@@ -79,7 +84,7 @@ function pieces(name: string) {
 }
 
 /** いちばん長い行が最も短くなるように、count 行に分ける。分けられなければ null */
-function split(bits: string[], count: number, widthOf: (line: string) => number) {
+export function split(bits: string[], count: number, widthOf: (line: string) => number) {
   // best[i]: 先頭から i 個めまでを、いまの行数で組んだときの、最長の行の幅と切れ目
   let best = bits.map((_, i) => ({ width: widthOf(bits.slice(0, i + 1).join('')), cuts: [] as number[] }))
   for (let line = 1; line < count; line++) {
