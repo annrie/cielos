@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.37
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.36...v1.0.37)
+
+### 📦 ビルド
+
+- **deps:** 🔒 axios 1.22.0・semver 7.8.6 / 6.3.2 に上げ、脆弱性の指摘を解消 / Bump axios and semver to clear security advisories ([c79cb55](https://github.com/annrie/cielos/commit/c79cb55))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.36に同期 ([90b84a0](https://github.com/annrie/cielos/commit/90b84a0))
+
+### ❤️ Contributors
+
+- Claude <noreply@anthropic.com>
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.36
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.35...v1.0.36)
