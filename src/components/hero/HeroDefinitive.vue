@@ -22,8 +22,8 @@ const heroEffect = weekNumber % 2 === 0 ? 'constellation' : 'falling'
 
 onMounted(() => {
   if (props.themeUri) {
-    sunLightImage.value = `${props.themeUri}/src/assets/images/hero-sun-light.png`
-    sunDarkImage.value = `${props.themeUri}/src/assets/images/hero-sun-dark.png`
+    sunLightImage.value = `${props.themeUri}/src/assets/images/hero-sun-light.webp`
+    sunDarkImage.value = `${props.themeUri}/src/assets/images/hero-sun-dark.webp`
   }
   requestAnimationFrame(() => {
     isVisible.value = true

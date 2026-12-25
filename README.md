@@ -23,6 +23,16 @@
   </a>
 </p>
 
+<p align="center">
+  <a href="https://cielos.phantomoon.com/"><img src="docs/images/top-day.webp" width="49%" alt="cielos のトップページ、昼の面。レコードのジャケットに見立てた夏の海と、並んで座る2人 / The cielos front page, day side: a summer sea on a record sleeve, with a couple sitting on the beach"></a>
+  <a href="https://cielos.phantomoon.com/"><img src="docs/images/top-night.webp" width="49%" alt="cielos のトップページ、夜の面。ジャケットを裏返すと、海が夕日に変わる / The cielos front page, night side: flip the sleeve and the sea turns to sunset"></a>
+</p>
+
+<p align="center">
+  トップページの昼の面と夜の面。レコードを裏返すと切り替わります。ほかのトップの見本は <a href="https://cielos.phantomoon.com/hero-showcase/">Hero Showcase</a> にあります。<br>
+  The front page, day side and night side. Flip the record to switch. More front-page designs are in the <a href="https://cielos.phantomoon.com/hero-showcase/">Hero Showcase</a>.
+</p>
+
 ビルド済みのテーマ zip は [Releases](https://github.com/annrie/cielos/releases/latest) からダウンロードできます。WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」からそのまま入れられます。
 
 A production-built theme zip is available from [Releases](https://github.com/annrie/cielos/releases/latest). Upload it via Appearance → Themes → Add New → Upload Theme.

@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.43
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.42...v1.0.43)
+
+### ⚡ パフォーマンスの向上
+
+- **assets:** ⚡️ 使っていない画像を消し、ヒーローの PNG を WebP にする / Drop unused images and convert hero PNGs to WebP ([171942f](https://github.com/annrie/cielos/commit/171942f))
+
+### 📖 ドキュメント
+
+- **readme:** 📝 トップページの昼の面と夜の面の画像を載せる / Show the front page, day and night ([28f2ce6](https://github.com/annrie/cielos/commit/28f2ce6))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.42に同期 ([b6696b1](https://github.com/annrie/cielos/commit/b6696b1))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.42
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.41...v1.0.42)

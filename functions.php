@@ -301,7 +301,7 @@ add_action('wp_head', function () {
 
   $theme_uri = get_template_directory_uri();
   $light_hero = $theme_uri . '/src/assets/images/hero/record-day.webp';
-  $dark_hero = $theme_uri . '/src/assets/images/hero/dark-hero3.png';
+  $dark_hero = $theme_uri . '/src/assets/images/hero/dark-hero3.webp';
   ?>
   <style id="cielos-hero-images">
   :root {
