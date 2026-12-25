@@ -3,8 +3,10 @@ import App from './App.vue'
 import BackToTop from './components/BackToTop.vue'
 import CommentPagination from './components/CommentPagination.vue'
 import Gallery from './components/Gallery.vue'
+import { readNews } from './components/hero/airport/board'
 import { readMenu } from './components/hero/building/windows'
 // Hero Showcase Components
+import HeroAirport from './components/hero/HeroAirport.vue'
 import HeroAuroraWave from './components/hero/HeroAuroraWave.vue'
 import HeroBuilding from './components/hero/HeroBuilding.vue'
 import { readButton } from './components/hero/heroButton'
@@ -331,6 +333,7 @@ const heroComponentMap: Record<string, any> = {
   'sand': HeroSand,
   'weather': HeroWeather,
   'building': HeroBuilding,
+  'airport': HeroAirport,
 }
 
 document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
@@ -342,8 +345,9 @@ document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
       tagline: el.dataset.tagline || '',
       themeUri: el.dataset.themeUri || '',
       button: readButton(el.dataset.button),
-      // 使うのは building だけ。ほかの種類に渡すと、根の要素に属性として付いてしまう
-      ...(heroType === 'building' && { menu: readMenu(el.dataset.menu) }),
+      // 使わない種類に渡すと、根の要素に属性として付いてしまう
+      ...(['building', 'airport'].includes(heroType) && { menu: readMenu(el.dataset.menu) }),
+      ...(heroType === 'airport' && { news: readNews(el.dataset.news) }),
     }).mount(el)
   }
 })

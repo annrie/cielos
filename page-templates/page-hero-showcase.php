@@ -3,7 +3,7 @@
  * Template Name: Hero Showcase
  *
  * ヒーローの見本を並べるページ。見本を足すときは $heroes に1行加える。
- * site_name を書くと、その見本だけサイト名の代わりに使う。
+ * site_name を書くと、その見本だけサイト名の代わりに使う。news は最新の投稿の代わりに使う。
  * ここに出していない種類も、カスタマイザーの「Hero Component」では選べる。
  *
  * @package Cielos
@@ -39,6 +39,17 @@ $heroes = [
     'label'       => 'ビルの窓',
     'description' => 'ビルの窓（会社向け）— 窓ふきのゴンドラが通ると、昼と夜が入れ替わる。社名は見本用の架空のもの',
     'site_name'   => '株式会社空野工業',
+  ],
+  [
+    'id'          => 'airport',
+    'label'       => '空港の出発案内',
+    'description' => '空港の出発案内（会社向け）— 飛行機が離陸すると、昼と夜が入れ替わる。社名とお知らせは見本用の架空のもの',
+    'site_name'   => '株式会社空野工業',
+    'news'        => [
+      ['title' => '年末年始の休業のお知らせ', 'url' => '#hero-airport', 'date' => '2026-12-24', 'day' => '12/24', 'kind' => '重要'],
+      ['title' => '海辺の新しい工場が完成しました', 'url' => '#hero-airport', 'date' => '2026-12-18', 'day' => '12/18', 'kind' => '事業'],
+      ['title' => '合同説明会に出展します', 'url' => '#hero-airport', 'date' => '2026-12-11', 'day' => '12/11', 'kind' => '採用'],
+    ],
   ],
 ];
 ?>
@@ -110,6 +121,19 @@ body[class*="page-template-page-hero-showcase"] .hero-showcase-nav .hero-showcas
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+/* 続きのある側の端をぼかして、横に動かせることを伝える(幅は下の script が入れる) */
+body[class*="page-template-page-hero-showcase"] .hero-showcase-nav .hero-showcase-nav-inner {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent);
+}
+
+/* いま見ている見本 */
+body[class*="page-template-page-hero-showcase"] .hero-showcase-nav .hero-showcase-nav-link[aria-current] {
+  background: var(--c-fg);
+  color: var(--c-bg);
 }
 
 body[class*="page-template-page-hero-showcase"] .hero-showcase-nav .hero-showcase-nav-list {
@@ -174,7 +198,7 @@ foreach ($heroes as $hero) : ?>
   </div>
 
   <!-- Vue Mount Point -->
-  <?php cielos_hero_mount($hero['id'], $hero['site_name'] ?? null); ?>
+  <?php cielos_hero_mount($hero['id'], $hero['site_name'] ?? null, $hero['news'] ?? null); ?>
 </div>
 
 <?php endforeach; ?>
@@ -230,6 +254,42 @@ foreach ($heroes as $hero) : ?>
   window.addEventListener('load', syncAll, { once: true });
   window.addEventListener('resize', syncAll, { passive: true });
   window.addEventListener('scroll', updateStickyFallback, { passive: true });
+
+  // 見本が増えて1行に入りきらないので、いま見ている見本のリンクを、帯の中央へ寄せる
+  const strip = nav.querySelector('.hero-showcase-nav-inner');
+  const links = [...nav.querySelectorAll('.hero-showcase-nav-link')];
+  const anchors = [...document.querySelectorAll('.hero-showcase-anchor')];
+
+  const updateFade = () => {
+    const rest = strip.scrollWidth - strip.clientWidth - strip.scrollLeft;
+    strip.style.setProperty('--fade-left', strip.scrollLeft > 4 ? '36px' : '0px');
+    strip.style.setProperty('--fade-right', rest > 4 ? '36px' : '0px');
+  };
+
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = -1;
+  const updateCurrent = () => {
+    const middle = window.innerHeight / 2;
+    // 見本はあとから描かれ、それまでは高さが無い。ページの先頭では、数えずに1つ目とする
+    const passed = window.scrollY > 0 ? anchors.filter((el) => el.getBoundingClientRect().top < middle).length : 1;
+    const index = Math.max(0, passed - 1);
+    if (index === current) return;
+    current = index;
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    const { left, width } = links[index].getBoundingClientRect();
+    strip.scrollBy({ left: left + width / 2 - strip.getBoundingClientRect().left - strip.clientWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+
+  updateFade();
+  updateCurrent();
+  strip.addEventListener('scroll', updateFade, { passive: true });
+  window.addEventListener('resize', updateFade, { passive: true });
+  window.addEventListener('scroll', updateCurrent, { passive: true });
+  // 見本が描かれてページの高さが変わったら、数え直す
+  new ResizeObserver(updateCurrent).observe(document.body);
 })();
 </script>
 

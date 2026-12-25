@@ -1,4 +1,5 @@
 import type { Lettering } from './lettering'
+import { chance, clamp, layer, readPaint, release, smooth, tinted } from '../drawing'
 import { compose } from './lettering'
 
 /** ゴンドラが端から端まで動く秒数、いちばん遠い列が遅れる秒数、部屋ごとのばらつき、替わった瞬間に光る秒数 */
@@ -101,40 +102,8 @@ const COLOURS = [
   'couple',
 ] as const
 
-/** 0〜1 の、いつも同じ乱数 */
-function chance(a: number, b: number) {
-  const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453
-  return s - Math.floor(s)
-}
-const clamp = (v: number, low = 0, high = 1) => Math.max(low, Math.min(high, v))
-function smooth(from: number, to: number, v: number) {
-  const t = clamp((v - from) / (to - from))
-  return t * t * (3 - 2 * t)
-}
 const ease = (p: number) => p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2
 const unease = (v: number) => v < 0.5 ? Math.sqrt(v / 2) : 1 - Math.sqrt((1 - v) / 2)
-
-function layer(width: number, height: number, willReadFrequently = false) {
-  const canvas = document.createElement('canvas')
-  canvas.width = Math.max(1, Math.ceil(width))
-  canvas.height = Math.max(1, Math.ceil(height))
-  return canvas.getContext('2d', { willReadFrequently })!
-}
-
-function readPaint(side: Side) {
-  const style = getComputedStyle(document.documentElement)
-  return Object.fromEntries(COLOURS.map(name => [name, style.getPropertyValue(`--hero-building-${side}-${name}`).trim()])) as Paint
-}
-
-/** 影絵を、昼と夜の色に塗る */
-function tinted(image: HTMLImageElement, colour: string) {
-  const g = layer(image.naturalWidth / 2, image.naturalHeight / 2)
-  g.drawImage(image, 0, 0, g.canvas.width, g.canvas.height)
-  g.globalCompositeOperation = 'source-in'
-  g.fillStyle = colour
-  g.fillRect(0, 0, g.canvas.width, g.canvas.height)
-  return g.canvas
-}
 
 export class BuildingScene {
   /** ゴンドラの床の下端 */
@@ -154,7 +123,7 @@ export class BuildingScene {
     if (!g)
       throw new Error('canvas を使えません')
     this.g = g
-    this.paint = { day: readPaint('day'), night: readPaint('night') }
+    this.paint = { day: readPaint('building-day', COLOURS), night: readPaint('building-night', COLOURS) }
     this.rope = getComputedStyle(document.documentElement).getPropertyValue('--hero-building-rope').trim()
     this.couple = art.couple && { day: tinted(art.couple, this.paint.day.couple), night: tinted(art.couple, this.paint.night.couple) }
   }
@@ -254,10 +223,8 @@ export class BuildingScene {
     this.canvas.width = this.canvas.height = 0
   }
 
-  /** Safari は使い終えた canvas の記憶域をすぐには返さないので、大きさを 0 にして手放す */
   private releasePlates() {
-    for (const plate of Object.values(this.plates ?? {}))
-      plate.width = plate.height = 0
+    release(Object.values(this.plates ?? {}))
     this.plates = null
   }
 
