@@ -8,6 +8,8 @@ const props = defineProps<{
   tagline?: string
   themeUri?: string
   button?: HeroButton | null
+  demoUrl?: string
+  guides?: Record<string, string>
 }>()
 
 const cta = buttonOf(props.button)
@@ -112,11 +114,11 @@ const fallingIcons = [
   { class: 'i-logos-vitejs', left: '75%', delay: 5, duration: 11.5 },
 ]
 
-// 各カードは、その話題を扱った解説記事へのリンクにしている
+// 各カードは、その話題を扱った解説記事へのリンクにする。記事の無いサイトでは、リンクの無いカードになる
 const features = [
-  { icon: 'i-logos-vue', title: 'Vue 3対応', desc: 'Composition APIとTypeScriptで型安全', href: '/wordpress-block-editor-vue/' },
-  { icon: 'i-logos-unocss', title: 'UnoCSS', desc: 'アトミックCSSで高速スタイリング', href: '/wordpress-theme-unocss/' },
-  { icon: 'i-logos-vitejs', title: '超高速', desc: 'Viteビルドで瞬時のHMR', href: '/wordpress-theme-vite/' },
+  { icon: 'i-logos-vue', title: 'Vue 3対応', desc: 'Composition APIとTypeScriptで型安全', href: props.guides?.['wordpress-block-editor-vue'] },
+  { icon: 'i-logos-unocss', title: 'UnoCSS', desc: 'アトミックCSSで高速スタイリング', href: props.guides?.['wordpress-theme-unocss'] },
+  { icon: 'i-logos-vitejs', title: '超高速', desc: 'Viteビルドで瞬時のHMR', href: props.guides?.['wordpress-theme-vite'] },
 ]
 </script>
 
@@ -234,7 +236,7 @@ const features = [
             <span :class="cta.icon" aria-hidden="true" />
             {{ cta.text }}
           </a>
-          <a href="/hero-showcase/" class="hero-definitive__btn hero-definitive__btn--secondary">
+          <a v-if="demoUrl" :href="demoUrl" class="hero-definitive__btn hero-definitive__btn--secondary">
             <span class="i-carbon-arrow-right" aria-hidden="true" />
             デモを見る
           </a>
@@ -246,7 +248,8 @@ const features = [
         class="hero-definitive__cards"
         :class="isVisible ? 'is-visible' : ''"
       >
-        <a
+        <component
+          :is="feature.href ? 'a' : 'div'"
           v-for="(feature, i) in features"
           :key="i"
           :href="feature.href"
@@ -260,8 +263,8 @@ const features = [
             <h3 class="hero-definitive__card-title">{{ feature.title }}</h3>
             <p class="hero-definitive__card-desc">{{ feature.desc }}</p>
           </div>
-          <span class="hero-definitive__card-arrow" aria-hidden="true">→</span>
-        </a>
+          <span v-if="feature.href" class="hero-definitive__card-arrow" aria-hidden="true">→</span>
+        </component>
       </div>
     </div>
   </div>
@@ -551,9 +554,7 @@ const features = [
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255,255,255,0.2);
   transition: background 0.3s ease, transform 0.3s ease;
-  /* 記事へのリンクになったので、リンクとして振る舞わせる */
   position: relative;
-  cursor: pointer;
   text-decoration: none;
   color: inherit;
 }
@@ -580,7 +581,8 @@ const features = [
   outline-offset: 3px;
 }
 
-.hero-definitive__card:hover {
+a.hero-definitive__card { cursor: pointer; }
+a.hero-definitive__card:hover {
   background: rgba(255,255,255,0.18);
   transform: translateY(-2px);
 }

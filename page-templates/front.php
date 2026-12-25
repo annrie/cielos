@@ -16,8 +16,7 @@ get_header(); ?>
 // Get hero type from customizer
 $hero_type = get_theme_mod( 'cielos_hero_type', 'definitive' );
 
-// 画面いっぱいの絵を見せる種類は、透明ヘッダーと高さの決まりを共有する(src/components/hero/scene.css)
-$hero_class = in_array( $hero_type, array( 'record', 'sand', 'weather', 'building', 'airport', 'shop' ), true )
+$hero_class = in_array( $hero_type, cielos_hero_scene_types(), true )
   ? ' section-hero--scene section-hero--' . $hero_type
   : '';
 ?>

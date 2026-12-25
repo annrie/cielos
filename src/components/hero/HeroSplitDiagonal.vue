@@ -8,6 +8,7 @@ const props = defineProps<{
   tagline?: string
   themeUri?: string
   button?: HeroButton | null
+  demoUrl?: string
 }>()
 
 const cta = buttonOf(props.button)
@@ -111,7 +112,8 @@ onUnmounted(() => {
             <span class="i-carbon-arrow-right" aria-hidden="true" />
           </a>
           <a
-            href="/hero-showcase/"
+            v-if="demoUrl"
+            :href="demoUrl"
             class="hero-cta-secondary hero-cta-secondary--inverse"
           >
             <span class="i-carbon-play-outline" aria-hidden="true" />

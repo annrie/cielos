@@ -9,7 +9,7 @@ import { readMenu } from './components/hero/building/windows'
 import HeroAirport from './components/hero/HeroAirport.vue'
 import HeroAuroraWave from './components/hero/HeroAuroraWave.vue'
 import HeroBuilding from './components/hero/HeroBuilding.vue'
-import { readButton } from './components/hero/heroButton'
+import { isSafe, readButton, readGuides } from './components/hero/heroButton'
 import HeroCinematic from './components/hero/HeroCinematic.vue'
 import HeroDefinitive from './components/hero/HeroDefinitive.vue'
 import HeroGeometric from './components/hero/HeroGeometric.vue'
@@ -349,7 +349,9 @@ document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
       themeUri: el.dataset.themeUri || '',
       button: readButton(el.dataset.button),
       // 使わない種類に渡すと、根の要素に属性として付いてしまう
-      ...(['building', 'airport'].includes(heroType) && { menu: readMenu(el.dataset.menu) }),
+      ...(['record', 'building', 'airport'].includes(heroType) && { menu: readMenu(el.dataset.menu) }),
+      ...(el.dataset.demo && isSafe(el.dataset.demo) && { demoUrl: el.dataset.demo }),
+      ...(heroType === 'definitive' && { guides: readGuides(el.dataset.guides) }),
       ...(heroType === 'airport' && { news: readNews(el.dataset.news) }),
       ...(heroType === 'shop' && { shop: readShop(el.dataset.shop) }),
     }).mount(el)

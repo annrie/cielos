@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MenuItem } from './building/windows'
 import type { HeroButton } from './heroButton'
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { buttonOf } from './heroButton'
@@ -12,6 +13,7 @@ const props = defineProps<{
   tagline?: string
   themeUri?: string
   button?: HeroButton | null
+  menu?: MenuItem[]
 }>()
 
 const cta = buttonOf(props.button)
@@ -43,6 +45,14 @@ const obiText = computed(() => (props.tagline || '')
   .replace(/([\u3000-\u9FFF])\s+(\w)/g, '$1$2')
   .replace(/(\w)\s+([\u3000-\u9FFF])/g, '$1$2'))
 
+// 曲目は library/hero.php の cielos_hero_tracks() が渡す4つまで。前の半分を昼の面、残りを夜の面に入れる。
+// 1つだけのときは両方の面に入れ、どちらから開いても見えるようにする
+const tracks = computed(() => {
+  const menu = props.menu ?? []
+  const half = Math.ceil(menu.length / 2)
+  return { day: menu.slice(0, half), night: menu.length > 1 ? menu.slice(half) : menu }
+})
+
 const image = (file: string) => `${props.themeUri || ''}/src/assets/images/hero/${file}`
 
 const faces = computed(() => [
@@ -53,10 +63,7 @@ const faces = computed(() => [
     width: 1536,
     height: 1024,
     alt: '夕日の沈む海を、浜辺に並んで座って眺める二人の後ろ姿',
-    tracks: [
-      { no: 'B1', title: 'ブロックエディタで Vue を動かす', href: '/wordpress-block-editor-vue/' },
-      { no: 'B2', title: 'トップの見本を見る', href: '/hero-showcase/' },
-    ],
+    no: 'B',
   },
   {
     id: 'day' as Side,
@@ -65,10 +72,7 @@ const faces = computed(() => [
     width: 2000,
     height: 1333,
     alt: '真夏の昼の海を、浜辺に並んで座って眺める二人の後ろ姿',
-    tracks: [
-      { no: 'A1', title: 'テーマで Vite を使う', href: '/wordpress-theme-vite/' },
-      { no: 'A2', title: 'テーマを UnoCSS で組む', href: '/wordpress-theme-unocss/' },
-    ],
+    no: 'A',
   },
 ])
 
@@ -275,9 +279,9 @@ onUnmounted(() => {
             <p class="hero-record__title" aria-hidden="true">
               {{ name }}
             </p>
-            <ol class="hero-record__tracks">
-              <li v-for="track in face.tracks" :key="track.no">
-                <span>{{ track.no }}</span><a :href="track.href">{{ track.title }}</a>
+            <ol v-if="tracks[face.id].length" class="hero-record__tracks">
+              <li v-for="(track, i) in tracks[face.id]" :key="i">
+                <span>{{ face.no }}{{ i + 1 }}</span><a :href="track.url" v-bind="track.newTab && { target: '_blank', rel: 'noopener' }">{{ track.label }}</a>
               </li>
             </ol>
             <div class="hero-record__obi">
@@ -440,10 +444,11 @@ onUnmounted(() => {
 }
 .hero-record__table .hero-record__face--day .hero-record__title { left: 4.2cqw; color: var(--hero-record-day-fg); }
 
-.hero-record__tracks { position: absolute; bottom: calc(var(--h) * .03); left: calc(var(--obi-w) + 4.2cqw); font-size: clamp(17px, 1.55cqw, 24px); line-height: 1.45; }
-.hero-record__table .hero-record__tracks li { color: var(--hero-record-night-fg); white-space: nowrap; }
-.hero-record__tracks a { display: inline-block; padding: 5px 0; }
-.hero-record__tracks span { display: inline-block; width: 2.2em; font-weight: 900; }
+/* 長い題は、二人にかからないように 18em で切る */
+.hero-record__tracks { position: absolute; bottom: calc(var(--h) * .03); left: calc(var(--obi-w) + 4.2cqw); max-width: 18em; font-size: clamp(17px, 1.55cqw, 24px); line-height: 1.45; }
+.hero-record__table .hero-record__tracks li { display: flex; align-items: center; color: var(--hero-record-night-fg); white-space: nowrap; }
+.hero-record__tracks a { min-width: 0; overflow: hidden; padding: 5px 0; text-overflow: ellipsis; }
+.hero-record__tracks span { flex: none; width: 2.2em; font-weight: 900; }
 .hero-record__face--day .hero-record__tracks { left: 4.2cqw; }
 .hero-record__table .hero-record__face--day .hero-record__tracks li { color: var(--hero-record-ink); }
 
@@ -565,7 +570,7 @@ onUnmounted(() => {
   .hero-record__table .hero-record__title { --title-top: 62px; left: calc(var(--obi-w) + max(14px, 2.6cqw)); --title-size: min(31cqw, 210px); }
   .hero-record__table .hero-record__face--day .hero-record__title { left: max(14px, 2.6cqw); }
 
-  .hero-record__tracks { bottom: 6px; left: calc(var(--obi-w) + 16px); font-size: clamp(14px, 3.85cqw, 20px); }
+  .hero-record__tracks { bottom: 6px; left: calc(var(--obi-w) + 16px); max-width: min(18em, 100% - var(--obi-w) - 22px); font-size: clamp(14px, 3.85cqw, 20px); }
   .hero-record__face--day .hero-record__tracks { left: 16px; }
   .hero-record__tracks a { padding: 3px 0; }
 

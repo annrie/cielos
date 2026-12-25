@@ -8,6 +8,7 @@ const props = defineProps<{
   tagline?: string
   themeUri?: string
   button?: HeroButton | null
+  demoUrl?: string
 }>()
 
 const cta = buttonOf(props.button)
@@ -110,7 +111,8 @@ const features = [
               {{ cta.text }}
             </a>
             <a
-              href="/hero-showcase/"
+              v-if="demoUrl"
+              :href="demoUrl"
               class="hero-cta-secondary hero-cta-secondary--inverse"
             >
               デモを見る

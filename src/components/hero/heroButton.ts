@@ -41,6 +41,17 @@ export function isSafe(url: string) {
   }
 }
 
+/** 「definitive」のカードの行き先。library/hero.php の cielos_hero_guides() が data-guides で渡す */
+export function readGuides(json: string | undefined): Record<string, string> {
+  try {
+    return Object.fromEntries(Object.entries<string>(JSON.parse(json || '{}') ?? {}).filter(([, url]) => url && isSafe(url)))
+  }
+  catch (error) {
+    console.warn('[hero] 記事のリンクを読めません:', error)
+    return {}
+  }
+}
+
 /** 部品が使う形にする。リンク先が使えないか、文言が空なら null(ボタンを出さない) */
 export function buttonOf(button: HeroButton | null = DEFAULT_BUTTON) {
   if (!button)

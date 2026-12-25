@@ -27,6 +27,7 @@ if ( ! function_exists('cielos_register_nav_menus') ) {
                 'top-bar-r'   => esc_html__('Right Top Bar', 'cielos'),
                 'mobile-nav'  => esc_html__('Mobile', 'cielos'),
                 'privacy-nav' => esc_html__('Privacy', 'cielos'),
+                'hero-record' => esc_html__('Tracks on the Record hero', 'cielos'),
             )
         );
     }
