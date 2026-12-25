@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.38
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.37...v1.0.38)
+
+### 🚀 新機能
+
+- **hero:** ✨ ヒーローのボタンの文言とリンク先をカスタマイザーで変えられるようにする / Make the hero button configurable in the Customizer ([2cccafe](https://github.com/annrie/cielos/commit/2cccafe))
+
+### 🐛 バグ修正
+
+- **hero:** 🔒 ボタンのリンク先を http・https・mailto・tel・sms に絞る / Allow only safe link schemes on the hero button ([ef98e9e](https://github.com/annrie/cielos/commit/ef98e9e))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.37に同期 ([9b76137](https://github.com/annrie/cielos/commit/9b76137))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.37
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.36...v1.0.37)
