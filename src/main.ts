@@ -36,6 +36,7 @@ import SidebarFull from './components/SidebarFull.vue'
 import SidebarTop from './components/SidebarTop.vue'
 import SocialShareButton from './components/SocialShareButton.vue'
 import SvgImage from './components/SvgImage.vue'
+import { restUrl } from './rest'
 
 import 'animate.css'
 import '~/uno-entry'
@@ -91,7 +92,7 @@ export function getMountPoint(host: HTMLElement): HTMLElement {
 const mediaCache = new Map<number, Promise<string>>()
 export function lookupMediaSourceUrl(id: number): Promise<string> {
   if (!mediaCache.has(id)) {
-    const url = withBust(`/wp-json/wp/v2/media/${id}`)
+    const url = withBust(restUrl(`wp/v2/media/${id}`))
     log('[SVG] lookup media:', url)
     mediaCache.set(
       id,
