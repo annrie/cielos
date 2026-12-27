@@ -20,8 +20,8 @@ export default defineConfig(({ mode }) => {
   const isProd = mode === 'production'
 
   return {
-    // WordPressテーマのパスに合わせて修正
-    base: isProd ? '/wp-content/themes/cielos/dist/' : '/',
+    // 書体などの場所は CSS から見た相対にする。WordPress が下の階層にあっても、テーマのフォルダ名が違っても読める
+    base: isProd ? './' : '/',
     publicDir: 'public',
 
     resolve: {
