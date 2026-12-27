@@ -2135,6 +2135,14 @@
   --hero-photo-cream: #fdf6ea;
   --hero-photo-cream-rgb: 253 246 234;
   --hero-photo-paper: #fffdf8;
+
+  /* 3つに共通の文字。figure は、ボタンの大きい文字 */
+  --hero-photo-fs: 15px;
+  --hero-photo-fw: 400;
+  --hero-photo-lh: 1.6;
+  --hero-photo-ls: .06em;
+  --hero-photo-figure-font: Jost, var(--font-sans, sans-serif);
+  --hero-photo-figure-fw: 500;
 }
 
 /* ===== ヒーロー「window（窓の光）」===== */
@@ -2219,6 +2227,49 @@
   --hero-cloth-day-tag: #fffefa;
   --hero-cloth-night-tag: #e9dfcd;
   --hero-cloth-tag-fall: rgb(20 30 50 / .5);
+}
+
+/* ===== ヒーロー「mist（曇りガラス）」===== */
+:root {
+  /* ガラスの曇り。夜は、部屋の明かり(lamp)が照らす */
+  --hero-mist-day-fog: #e6ecee;
+  --hero-mist-night-fog: #0a0e1d;
+  --hero-mist-lamp: #db9960;
+  --hero-mist-glint: #fff; /* 水滴のつや */
+
+  /* 窓枠の下の台 */
+  --hero-mist-day-sill-1: #f8f6f0;
+  --hero-mist-day-sill-2: #e9e5da;
+  --hero-mist-day-sill-fall: rgb(40 50 60 / .34);
+  --hero-mist-night-sill-1: #2d2a33;
+  --hero-mist-night-sill-2: #1c1a24;
+  --hero-mist-night-sill-fall: rgb(0 0 0 / .6);
+  --hero-mist-night-sill-glow: rgb(255 186 112 / .3);
+
+  /* 窓台の文字と余白。short は横向きのスマホ、narrow は縦長の画面、mini と tiny はその中でも幅の狭いもの */
+  --hero-mist-lead-room: 14em; /* 添え書きに少なくとも取る幅 */
+  --hero-mist-lead-room-short: 7em;
+  --hero-mist-figure-fs: 25px;
+  --hero-mist-figure-fs-tiny: 22px;
+  --hero-mist-button-fs-tiny: 13px;
+  --hero-mist-button-ls-mini: .03em;
+  --hero-mist-switch-ls: .05em;
+  --hero-mist-switch-ls-tiny: .01em;
+  --hero-mist-foot-gap: 10px 34px;
+  --hero-mist-foot-gap-short: 8px 24px;
+  --hero-mist-foot-gap-narrow: 14px 10px;
+  --hero-mist-get-gap: 4px 12px;
+  --hero-mist-get-gap-tiny: 4px 7px;
+  --hero-mist-get-pad: 13px 26px 14px;
+  --hero-mist-get-pad-short: 9px 20px 10px;
+  --hero-mist-get-pad-narrow: 12px 16px 13px;
+  --hero-mist-get-pad-mini: 12px 12px 13px;
+  --hero-mist-get-pad-tiny: 11px 11px 12px;
+  --hero-mist-switch-pad: 12px 26px;
+  --hero-mist-switch-pad-short: 8px 20px;
+  --hero-mist-switch-pad-narrow: 11px 16px;
+  --hero-mist-switch-pad-mini: 11px 12px;
+  --hero-mist-switch-pad-tiny: 10px 11px;
 }
 
 /* ===== Print Tokens ===== */

@@ -32,9 +32,10 @@
   min-height: max(var(--floor), calc(100svh - var(--header-h-actual, var(--header-h, 64px)) - var(--wp-admin--admin-bar--height, 0px)));
 }
 body.header-pattern-transparent .section-hero:is(.section-hero--window, .section-hero--cloth, .section-hero--mist) { min-height: max(var(--floor), calc(100svh - var(--wp-admin--admin-bar--height, 0px))); }
-/* 幅が狭くて低い画面(スマホの画面分割など)では、写真が小さくなりすぎないよう、画面より長くする */
+/* 幅が狭くて低い画面(スマホの画面分割など)では、写真が小さくなりすぎないよう、画面より長くする。
+   文の長さで変わる分は、部品が --hero-photo-least に入れる */
 @media (max-width: 759px) and (max-aspect-ratio: 6/5) {
-  .section-hero:is(.section-hero--window, .section-hero--cloth, .section-hero--mist) { --floor: 540px; }
+  .section-hero:is(.section-hero--window, .section-hero--cloth, .section-hero--mist) { --floor: max(540px, var(--hero-photo-least, 0px)); }
 }
 
 /* ===== 透明ヘッダー(トップだけ) =====
