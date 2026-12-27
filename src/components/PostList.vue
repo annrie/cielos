@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import axios from 'axios'
 import { onMounted, ref, watch } from 'vue'
+import { restUrl } from '../rest'
 
 const props = withDefaults(defineProps<{
   page?: number
@@ -65,7 +66,7 @@ async function fetchPosts(page: number = 1) {
     }
     // 指定が無ければ絞り込まない（投稿一覧は全記事を出す）
 
-    const response = await axios.get<Post[]>('/wp-json/wp/v2/posts', { params })
+    const response = await axios.get<Post[]>(restUrl('wp/v2/posts'), { params })
 
     posts.value = response.data.map((post) => {
       const excerptHtml = post.excerpt.rendered

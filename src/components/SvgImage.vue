@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { restUrl } from '../rest'
 
 // ⭐ 追加: mode（'inline' or 'background'）
 const props = defineProps<{
@@ -53,7 +54,7 @@ function normalizeSvgPayload(txt: string, contentType = ''): string {
 
 onMounted(async () => {
   try {
-    const base = (props.endpoint?.trim() || '/wp-json/cielos/v1/svg-raw').replace(/\/$/, '')
+    const base = (props.endpoint?.trim() || restUrl('cielos/v1/svg-raw')).replace(/\/$/, '')
     const url1 = props.src?.trim() || (props.id ? `${base}/${props.id}` : '')
     if (!url1)
       throw new Error('no src/id')
@@ -84,7 +85,7 @@ onMounted(async () => {
 
     // 2) fallback: 旧JSON /svg/{id}
     if (!svgStr && props.id) {
-      const url2 = `/wp-json/cielos/v1/svg/${props.id}`
+      const url2 = restUrl(`cielos/v1/svg/${props.id}`)
       const { text, ct } = await fetchTxt(url2)
       const s = normalizeSvgPayload(text, ct)
       if (hasSvg(s))
@@ -93,7 +94,7 @@ onMounted(async () => {
 
     // 3) fallback: WPコア /wp/v2/media/{id} → source_url → 直URL fetch
     if (!svgStr && props.id) {
-      const url3 = `/wp-json/wp/v2/media/${props.id}`
+      const url3 = restUrl(`wp/v2/media/${props.id}`)
       const r = await fetch(url3, { credentials: 'same-origin' })
       if (r.ok) {
         const j = await r.json()
