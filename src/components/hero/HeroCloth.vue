@@ -22,7 +22,7 @@ const props = defineProps<{
   photo?: PhotoSettings
 }>()
 
-const OWN: OwnPhoto = { file: 'photo-flowers', alt: '白い壁の前に活けた、白い小花の束', focus: [0.5, 0.5], night: 'glow' }
+const OWN: OwnPhoto = { file: 'photo-flowers', alt: '海の見える窓辺で、ガラスの瓶に活けた白い花', focus: [0.5, 0.5], night: 'glow' }
 
 const cta = buttonOf(props.button)
 const name = props.siteName || 'cielos'

@@ -64,7 +64,7 @@ export function buttonOf(button: HeroButton | null = DEFAULT_BUTTON) {
     lead,
     label,
     link: { href: url, ...(newTab && { target: '_blank', rel: 'noopener' }) },
-    // 大きい文字を置く場所が無い種類(record / sand / weather / building / airport / shop / window / cloth 以外)が使う
+    // 大きい文字を置く場所が無い種類(record / sand / weather / building / airport / shop / window / cloth / mist 以外)が使う
     text,
     icon: /ダウンロード|download/i.test(text) ? 'i-carbon-download' : 'i-carbon-arrow-right',
   }

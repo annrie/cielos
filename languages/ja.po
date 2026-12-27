@@ -464,6 +464,10 @@ msgid "Cloth in the Wind (Your Photo on Linen)"
 msgstr "風の布（写真が主役）"
 
 #: library/customizer.php
+msgid "Misted Glass (Your Photo Through a Window)"
+msgstr "曇りガラス（写真が主役）"
+
+#: library/customizer.php
 msgid "Button: large text"
 msgstr "ボタン: 大きい文字"
 

@@ -2221,6 +2221,24 @@
   --hero-cloth-tag-fall: rgb(20 30 50 / .5);
 }
 
+/* ===== ヒーロー「mist（曇りガラス）」===== */
+:root {
+  /* ガラスの曇り。夜は、部屋の明かり(lamp)が照らす */
+  --hero-mist-day-fog: #e6ecee;
+  --hero-mist-night-fog: #0a0e1d;
+  --hero-mist-lamp: #db9960;
+  --hero-mist-glint: #fff; /* 水滴のつや */
+
+  /* 窓枠の下の台 */
+  --hero-mist-day-sill-1: #f8f6f0;
+  --hero-mist-day-sill-2: #e9e5da;
+  --hero-mist-day-sill-fall: rgb(40 50 60 / .34);
+  --hero-mist-night-sill-1: #2d2a33;
+  --hero-mist-night-sill-2: #1c1a24;
+  --hero-mist-night-sill-fall: rgb(0 0 0 / .6);
+  --hero-mist-night-sill-glow: rgb(255 186 112 / .3);
+}
+
 /* ===== Print Tokens ===== */
 :root {
   /* Page setup */
