@@ -31,6 +31,13 @@ export function linesOf(name: string, { weight, stack }: Pick<NameFont, 'weight'
   return { one, two: parts ? { lines: parts.lines, em: parts.width } : one }
 }
 
+/** 見た目の1字ずつに分ける。つなげた絵文字や、濁点が別の符号の字を割らない */
+export function lettersOf(text: string) {
+  return 'Segmenter' in Intl
+    ? [...new Intl.Segmenter('ja', { granularity: 'grapheme' }).segment(text)].map(({ segment }) => segment)
+    : [...text]
+}
+
 /** 文を、幅 limit に収まる行に分ける。1つの言葉が収まらないときは、字の間でも切る */
 export function wrapText(text: string, widthOf: (line: string) => number, limit: number) {
   const lines: string[] = []
@@ -43,8 +50,8 @@ export function wrapText(text: string, widthOf: (line: string) => number, limit:
       lines.push(before.trimEnd())
       line = bit
     }
-    while (isOver() && [...line.trimEnd()].length > 1) {
-      const letters = [...line]
+    while (isOver() && lettersOf(line.trimEnd()).length > 1) {
+      const letters = lettersOf(line)
       let count = letters.length - 1
       while (count > 1 && widthOf(letters.slice(0, count).join('')) > limit)
         count--

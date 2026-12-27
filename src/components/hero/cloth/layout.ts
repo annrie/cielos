@@ -10,6 +10,11 @@ export const LEADING = 1.12
 export const LEAD_LEADING = 1.5
 export const LEAD_SPACE = 0.06
 
+/** 切り替えの札の高さのうち、布の見本を除いた分(余白と1行の文字) */
+const FLIP_PLAIN = 72
+/** 画面の外へ出た札と、画面のふちとの間。傾いても見えない長さ */
+export const TAG_CLEAR = 30
+
 /** 札の位置。x は中心、drop はロープから下がる長さ */
 export interface Spot { x: number, drop: number }
 
@@ -33,6 +38,8 @@ export interface ClothPlace {
   low: number // 狭い画面で札を並べる、下のロープの高さ。0 なら無い
   get: Spot
   flip: Spot
+  tag: number // 札の幅
+  hasPreview: boolean // 切り替えの札に、次の布の見本を刷る高さがあるか
   trip: number // 切り替えで布が流れる距離
   vars: Record<string, string>
 }
@@ -96,12 +103,16 @@ export function arrange({ width: W, height: H, clear, foot: tagHeight, image }: 
     const room = w - width - margin * 2
     const pad = room * 0.1
     const { lines, em } = one.em * 100 > room - pad * 2 ? two : one
-    const size = Math.min((room - pad * 1.6) / em, h * 0.26)
-    const leadX = margin + pad * 0.6 + size * 0.04
+    const wide = Math.min((room - pad * 1.6) / em, h * 0.26)
+    const leadX = margin + pad * 0.6 + wide * 0.04
     const leadLines = wrapLead(w - width - margin - leadX - 16)
+    const leadY = h - margin - leadSize * 1.6 - leadRow * (leadLines.length - 1)
+    // 店名は、添え書きの上に収まる大きさと高さにする
+    const floor = leadLines.length ? leadY - leadRow / 2 - 6 : h - margin
+    const size = Math.min(wide, (floor - margin) / (LEADING * lines.length))
     photo = { x: w - margin - width, y: margin, width, height }
-    name = { lines, size, x: margin + pad * 0.6, y: h * 0.47 }
-    lead = { lines: leadLines, size: leadSize, x: leadX, y: h - margin - leadSize * 1.6 - leadRow * (leadLines.length - 1) }
+    name = { lines, size, x: margin + pad * 0.6, y: Math.min(h * 0.47, floor - size * LEADING * lines.length / 2) }
+    lead = { lines: leadLines, size: leadSize, x: leadX, y: leadY }
   }
   else {
     margin = clamp(h * 0.024, 9, 24)
@@ -189,7 +200,10 @@ export function arrange({ width: W, height: H, clear, foot: tagHeight, image }: 
     low,
     get,
     flip,
-    trip: W * 1.08,
+    tag,
+    hasPreview: isNarrow || y + sag + flip.drop + FLIP_PLAIN + (tag - 20) * h / w < H,
+    // 布と一緒に流れる札が、右でも左でも画面の外にいる間に、反対側へ移せる長さ
+    trip: isNarrow ? W * 1.08 : W + tag + TAG_CLEAR * 2,
     vars: { ...Object.fromEntries(Object.entries(px).map(([key, value]) => [key, `${value}px`])), '--next': `${w / h}` },
   }
 }

@@ -93,7 +93,8 @@ export function usePhotoStage<Place>({ kind, photo, stage, foot, canvas, loadFon
     if (!scene)
       return
     // 重いときに飛ばして進めると、動きが途切れて見える。遅れたぶんは長くかけて見せる
-    const seconds = Math.min(0.05, (now - last) / 1000)
+    // 動き出しのコマは、rAF の時刻が last より前のことがある
+    const seconds = Math.max(0, Math.min(0.05, (now - last) / 1000))
     last = now
     const wasTurning = scene.isTurning
     const isMoving = scene.step(seconds)

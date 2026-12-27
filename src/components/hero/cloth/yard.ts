@@ -3,7 +3,7 @@
 import type { ClothPlace, Spot } from './layout'
 import { clamp, layer, readPaint, release, smooth } from '../drawing'
 import { fineness } from '../photo/gl'
-import { ropeAt } from './layout'
+import { ropeAt, TAG_CLEAR } from './layout'
 import { MAX_BULBS } from './shader'
 
 export interface Pose {
@@ -125,7 +125,7 @@ export class Yard {
 
   /** x に留めた札が、右の端から出たか */
   private isGone(x: number, offset: number) {
-    return offset >= this.place!.width - x + 130
+    return offset >= this.place!.width - x + this.place!.tag / 2 + TAG_CLEAR
   }
 
   private paintClouds({ width, height }: ClothPlace) {

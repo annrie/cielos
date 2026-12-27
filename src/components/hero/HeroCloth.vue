@@ -8,7 +8,7 @@ import { ClothScene } from './cloth/scene'
 import { still, Yard } from './cloth/yard'
 import { layer } from './drawing'
 import { buttonOf } from './heroButton'
-import { fontOf, linesOf } from './photo/name'
+import { fontOf, lettersOf, linesOf } from './photo/name'
 import { photoOf } from './photo/settings'
 import { usePhotoStage } from './photo/usePhotoStage'
 import { isDark } from './useHeroScene'
@@ -59,7 +59,7 @@ const { state, isNight, isDim, isTurning, place, picture, flip, wake } = usePhot
     return arrange(room, {
       names,
       tagline: props.tagline ?? '',
-      leadEm: line => g.measureText(line).width / 100 + [...line].length * LEAD_SPACE,
+      leadEm: line => g.measureText(line).width / 100 + lettersOf(line).length * LEAD_SPACE,
       hasGet: !!cta,
       aside: Number.parseFloat(getComputedStyle(stageEl.value!).getPropertyValue('--hero-photo-aside')) || 0,
     })
@@ -141,7 +141,7 @@ function onBrush({ pointerType, clientX, clientY }: PointerEvent) {
       </a>
       <button ref="flipEl" class="hero-cloth__tag hero-cloth__flip" type="button" :aria-disabled="isTurning" @click="flip">
         <!-- 次に来る布の見本。0 が昼、1 が夜 -->
-        <canvas v-for="side in 2" v-show="state === 'ready' && (side === 1) === isNightTag" :key="side" ref="previewEls" class="hero-cloth__next" aria-hidden="true" />
+        <canvas v-for="side in 2" v-show="state === 'ready' && place?.hasPreview && (side === 1) === isNightTag" :key="side" ref="previewEls" class="hero-cloth__next" aria-hidden="true" />
         <span class="hero-cloth__call"><span>{{ call }}</span><span>替える</span></span>
       </button>
     </div>
@@ -269,6 +269,7 @@ function onBrush({ pointerType, clientX, clientY }: PointerEvent) {
   will-change: transform;
 }
 .hero-cloth__stage .hero-cloth__get { padding: 26px 12px 18px; background: var(--hero-cloth-day-ink); color: var(--hero-photo-paper); overflow-wrap: anywhere; transition: background-color .2s; }
+.hero-cloth__get > * { text-wrap: balance; }
 .hero-cloth__get b { display: block; font: 500 34px/1.15 Jost, var(--font-sans, sans-serif); letter-spacing: 0; }
 .hero-cloth__stage .hero-cloth__get:hover { background: var(--hero-photo-ink-hover); }
 .is-dim .hero-cloth__stage .hero-cloth__get { background: var(--hero-cloth-night-ink); color: var(--hero-photo-ink); }
@@ -280,7 +281,8 @@ function onBrush({ pointerType, clientX, clientY }: PointerEvent) {
 .hero-cloth__call span { display: inline-block; white-space: nowrap; }
 .hero-cloth__flip:hover .hero-cloth__call span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
-.is-short .hero-cloth__stage .hero-cloth__flip { padding-right: 6px; padding-left: 6px; }
+.is-short .hero-cloth__stage .hero-cloth__tag { padding-right: 6px; padding-left: 6px; }
+.is-short .hero-cloth__get b { font-size: 31px; }
 
 /* 狭い画面では、札を下のロープに並べる。写真に重ねない */
 .is-narrow .hero-cloth__stage .hero-cloth__tag { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; justify-content: center; min-height: 74px; padding: 21px 8px 13px; font-size: 13px; }

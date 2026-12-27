@@ -13,6 +13,8 @@ const [COLUMNS, ROWS] = [120, 72]
 const MOVING = 2.2e6
 const TURN_SECONDS = 2.8
 const GUST_SECONDS = 4.6
+/** 風でふくらんだ布が、横へはみ出す長さ */
+const SWELL = 20
 
 /** ロープをたぐる速さ。ゆっくり始まり、ゆっくり止まる */
 const pull = (k: number) => k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2
@@ -137,7 +139,7 @@ export class ClothScene implements PhotoScene<ClothPlace> {
     const blow = Math.min(1, (this.gust && Math.sin(Math.PI * this.gust / GUST_SECONDS) ** 2 * 0.62) + this.push + Math.abs(this.speed) / place.width * 0.16)
     pose.wind += (blow - pose.wind) * Math.min(1, seconds * 3.2)
     pose.phase += seconds * (2.1 + 2.4 * pose.wind)
-    const isMoving = pose.k < 1 || !!this.gust || pose.wind >= 0.006 || Math.abs(pose.lag) >= 0.25 || Math.abs(this.spin) >= 1
+    const isMoving = pose.k < 1 || !!this.gust || this.push > 0.02 || pose.wind >= 0.006 || Math.abs(pose.lag) >= 0.25 || Math.abs(this.spin) >= 1
     if (!isMoving)
       this.pose = { ...still(pose.isNight), phase: pose.phase }
     this.draw(isMoving)
@@ -170,9 +172,10 @@ export class ClothScene implements PhotoScene<ClothPlace> {
   }
 
   private drawSheet(isNight: boolean, offset: number) {
-    const { gl, at } = this
+    const { gl, at, pose: { lag } } = this
     const { x, w, width } = this.place!
-    if (x + offset > width || x + w + offset < 0)
+    // すそは、上の端より lag だけ遅れて出入りする
+    if (x + offset + Math.min(0, lag) > width + SWELL || x + w + offset + Math.max(0, lag) < -SWELL)
       return
     gl.bindTexture(gl.TEXTURE_2D, this.sheets[Number(isNight)])
     gl.uniform1f(at.night, Number(isNight))
