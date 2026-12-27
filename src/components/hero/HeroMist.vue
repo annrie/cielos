@@ -66,6 +66,9 @@ function shadeFlat() {
 onMounted(shadeFlat)
 watch([state, isNight], shadeFlat)
 
+// 縦長の画面で文が長いと、店名と写真の場所がなくなる。トップでは、そのぶん画面より長くする(photo.css)
+watch(place, at => stageEl.value?.closest<HTMLElement>('.section-hero')?.style.setProperty('--hero-photo-least', `${at?.least ?? 0}px`))
+
 const call = computed(() => isNight.value ? '息をかけて昼へ' : '息をかけて夜へ')
 
 /** マウスや指でなでると、曇りが拭ける */
@@ -111,7 +114,7 @@ function leave() {
       <div class="hero-mist__sill">
         <i ref="shadeEl" class="hero-mist__shade" aria-hidden="true" />
         <div ref="footEl" class="hero-mist__foot">
-          <p v-if="tagline" class="hero-mist__lead">
+          <p v-if="tagline" class="hero-mist__lead" :style="{ '--length': tagline.length }">
             {{ tagline }}
           </p>
           <a v-if="cta" class="hero-mist__get" v-bind="cta.link">
@@ -136,9 +139,9 @@ function leave() {
   background: var(--hero-mist-day-fog);
   color: var(--fg);
   font-family: var(--font-sans, sans-serif);
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.6;
+  font-size: var(--hero-photo-fs);
+  font-weight: var(--hero-photo-fw);
+  line-height: var(--hero-photo-lh);
   text-align: left;
   text-shadow: none;
   touch-action: pan-y pinch-zoom; /* 横になでたら曇りを拭く。縦のスクロールと拡大は残す */
@@ -158,7 +161,7 @@ function leave() {
   top: var(--name-y);
   left: var(--name-x);
   color: var(--fg);
-  font: var(--name-weight) var(--name-size, 90px)/1.12 var(--name-font);
+  font: var(--name-weight) var(--name-size, 90px)/var(--name-lh) var(--name-font);
   letter-spacing: normal;
   white-space: nowrap;
   translate: 0 -50%;
@@ -186,36 +189,37 @@ function leave() {
     linear-gradient(var(--hero-mist-night-sill-1), var(--hero-mist-night-sill-2));
   opacity: 0;
 }
-.hero-mist__foot { position: relative; display: flex; flex-wrap: wrap; gap: 10px 34px; align-items: center; }
-.hero-mist__stage .hero-mist__lead { flex: 1 1 14em; max-width: max-content; margin: 0; color: var(--fg); font-size: var(--lead-size, 16px); letter-spacing: .06em; }
+.hero-mist__foot { position: relative; display: flex; flex-wrap: wrap; gap: var(--hero-mist-foot-gap); align-items: center; }
+/* 添え書きに、4行以上にならない幅を取る。取れなければ、ボタンと段を分ける */
+.hero-mist__stage .hero-mist__lead { --room: var(--hero-mist-lead-room); flex: 1 1 max(var(--room), var(--length) * .36em); max-width: max-content; margin: 0; color: var(--fg); font-size: var(--lead-size, 16px); letter-spacing: var(--hero-photo-ls); }
 .hero-mist__get {
   display: inline-flex;
   flex: none;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: var(--hero-mist-get-gap);
   align-items: baseline;
   max-width: 100%;
-  padding: 13px 26px 14px;
+  padding: var(--hero-mist-get-pad);
   background: var(--hero-photo-ink);
   color: var(--hero-photo-paper);
-  letter-spacing: .06em;
+  letter-spacing: var(--hero-photo-ls);
   text-decoration: none;
   transition: background-color .2s;
 }
-.hero-mist__get b { font: 500 25px/1 Jost, var(--font-sans, sans-serif); letter-spacing: 0; }
+.hero-mist__get b { font: var(--hero-photo-figure-fw) var(--hero-mist-figure-fs)/1 var(--hero-photo-figure-font); letter-spacing: 0; }
 .hero-mist__get:hover { background: var(--hero-photo-ink-hover); }
 .is-dim .hero-mist__get { background: var(--hero-photo-cream); color: var(--hero-photo-ink); }
 .is-dim .hero-mist__get:hover { background: var(--hero-photo-paper); }
 .hero-mist__switch {
   flex: none;
   margin: 0 0 0 auto;
-  padding: 12px 26px;
+  padding: var(--hero-mist-switch-pad);
   border: 1.5px solid currentcolor;
   border-radius: 99px;
   background: none;
   color: var(--fg);
   font: inherit;
-  letter-spacing: .05em;
+  letter-spacing: var(--hero-mist-switch-ls);
   white-space: nowrap;
   cursor: pointer;
   transition: background-color .2s, color .2s;
@@ -223,23 +227,23 @@ function leave() {
 .hero-mist__switch:hover { background: var(--hero-photo-ink); color: var(--hero-photo-paper); }
 .is-dim .hero-mist__switch:hover { background: var(--hero-photo-cream); color: var(--hero-photo-ink); }
 
-.is-short .hero-mist__get { padding: 9px 20px 10px; }
-.is-short .hero-mist__switch { padding: 8px 20px; }
-.is-short .hero-mist__foot { gap: 8px 24px; }
-.is-short .hero-mist__stage .hero-mist__lead { flex-basis: 7em; } /* 段を増やすより、添え書きを折り返す */
+.is-short .hero-mist__get { padding: var(--hero-mist-get-pad-short); }
+.is-short .hero-mist__switch { padding: var(--hero-mist-switch-pad-short); }
+.is-short .hero-mist__foot { gap: var(--hero-mist-foot-gap-short); }
+.is-short .hero-mist__stage .hero-mist__lead { --room: var(--hero-mist-lead-room-short); } /* 段を増やすより、添え書きを折り返す */
 
-.is-narrow .hero-mist__foot { gap: 14px 10px; }
+.is-narrow .hero-mist__foot { gap: var(--hero-mist-foot-gap-narrow); }
 .is-narrow .hero-mist__stage .hero-mist__lead { flex: none; width: calc(100% - var(--hero-mist-aside, 0px)); max-width: none; }
-.is-narrow .hero-mist__get { max-width: calc(100% - var(--hero-mist-aside, 0px)); padding: 12px 16px 13px; }
-.is-narrow .hero-mist__switch { padding: 11px 16px; }
+.is-narrow .hero-mist__get { max-width: calc(100% - var(--hero-mist-aside, 0px)); padding: var(--hero-mist-get-pad-narrow); }
+.is-narrow .hero-mist__switch { padding: var(--hero-mist-switch-pad-narrow); }
 @media (max-width: 379px) {
-  .is-narrow .hero-mist__get { padding: 12px 12px 13px; letter-spacing: .03em; }
-  .is-narrow .hero-mist__switch { padding: 11px 12px; letter-spacing: .03em; }
+  .is-narrow .hero-mist__get { padding: var(--hero-mist-get-pad-mini); letter-spacing: var(--hero-mist-button-ls-mini); }
+  .is-narrow .hero-mist__switch { padding: var(--hero-mist-switch-pad-mini); letter-spacing: var(--hero-mist-button-ls-mini); }
 }
 @media (max-width: 359px) {
-  .is-narrow .hero-mist__get { gap: 4px 7px; padding: 11px 11px 12px; font-size: 13px; }
-  .is-narrow .hero-mist__get b { font-size: 22px; }
-  .is-narrow .hero-mist__switch { padding: 10px 11px; font-size: 13px; letter-spacing: .01em; }
+  .is-narrow .hero-mist__get { gap: var(--hero-mist-get-gap-tiny); padding: var(--hero-mist-get-pad-tiny); font-size: var(--hero-mist-button-fs-tiny); }
+  .is-narrow .hero-mist__get b { font-size: var(--hero-mist-figure-fs-tiny); }
+  .is-narrow .hero-mist__switch { padding: var(--hero-mist-switch-pad-tiny); font-size: var(--hero-mist-button-fs-tiny); letter-spacing: var(--hero-mist-switch-ls-tiny); }
 }
 
 @media (prefers-reduced-motion: reduce) {

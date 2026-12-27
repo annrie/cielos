@@ -157,9 +157,9 @@ function onBrush({ pointerType, clientX, clientY }: PointerEvent) {
   background: linear-gradient(var(--hero-cloth-day-sky-1), var(--hero-cloth-day-sky-2) 48%, var(--hero-cloth-day-sky-3));
   color: var(--hero-cloth-day-ink);
   font-family: var(--font-sans, sans-serif);
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.6;
+  font-size: var(--hero-photo-fs);
+  font-weight: var(--hero-photo-fw);
+  line-height: var(--hero-photo-lh);
   text-align: left;
   text-shadow: none;
 }
@@ -248,7 +248,7 @@ function onBrush({ pointerType, clientX, clientY }: PointerEvent) {
   white-space: nowrap;
   translate: 0 -50%;
 }
-.hero-cloth__stage .hero-cloth__lead { top: var(--lead-y); left: var(--lead-x); margin: 0; color: var(--fg); font-size: var(--lead-size, 16px); line-height: 1.5; letter-spacing: .06em; white-space: nowrap; }
+.hero-cloth__stage .hero-cloth__lead { top: var(--lead-y); left: var(--lead-x); margin: 0; color: var(--fg); font-size: var(--lead-size, 16px); line-height: 1.5; letter-spacing: var(--hero-photo-ls); white-space: nowrap; }
 
 /* 札。洗濯ばさみでロープに留めてある */
 .hero-cloth__stage .hero-cloth__tag {
@@ -270,7 +270,7 @@ function onBrush({ pointerType, clientX, clientY }: PointerEvent) {
 }
 .hero-cloth__stage .hero-cloth__get { padding: 26px 12px 18px; background: var(--hero-cloth-day-ink); color: var(--hero-photo-paper); overflow-wrap: anywhere; transition: background-color .2s; }
 .hero-cloth__get > * { text-wrap: balance; }
-.hero-cloth__get b { display: block; font: 500 34px/1.15 Jost, var(--font-sans, sans-serif); letter-spacing: 0; }
+.hero-cloth__get b { display: block; font: var(--hero-photo-figure-fw) 34px/1.15 var(--hero-photo-figure-font); letter-spacing: 0; }
 .hero-cloth__stage .hero-cloth__get:hover { background: var(--hero-photo-ink-hover); }
 .is-dim .hero-cloth__stage .hero-cloth__get { background: var(--hero-cloth-night-ink); color: var(--hero-photo-ink); }
 .is-dim .hero-cloth__stage .hero-cloth__get:hover { background: var(--hero-photo-paper); }

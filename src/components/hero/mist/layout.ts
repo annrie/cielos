@@ -16,6 +16,8 @@ export interface MistPlace {
   size: number // 店名の字の大きさ
   nameX: number
   nameY: number // 店名の上下の中心
+  /** 縦長の画面で、店名・写真・窓台がすべて収まる高さ。横長では 0 */
+  least: number
   /** 上に重なるメニュー。左端と、ヘッダーの高さ */
   menu: { left: number, height: number }
   vars: Record<string, string>
@@ -23,6 +25,9 @@ export interface MistPlace {
 
 /** 店名が2行のときの、行の間隔。1行のときは使わない */
 export const LEADING = 1.12
+/** 縦長の画面で、店名の1行と写真に少なくとも要る高さ */
+const LEAST_LINE = 56
+const LEAST_PHOTO = 150
 
 export function arrange({ width: W, height: H, clear, menu, foot, image }: Room, { one, two }: { one: NameLines, two: NameLines }): MistPlace {
   const u = clamp(Math.min(W / 1440, H / 860), 0.5, 1.6)
@@ -43,6 +48,7 @@ export function arrange({ width: W, height: H, clear, menu, foot, image }: Room,
   const glass = Math.max(H - wanted, H / 3)
   const sill = H - glass
 
+  let least = 0
   let x: number
   let y: number
   let w: number
@@ -56,9 +62,12 @@ export function arrange({ width: W, height: H, clear, menu, foot, image }: Room,
     h = clamp(w / clamp(natural, 0.72, 0.86), 90, Math.max(90, glass - top - clamp(H * 0.2, 96, 230) - 18))
     x = (W - w) / 2
     y = glass - 18 - h
-    size = Math.min((W - edge * 2.4) * 0.92 / em, (y - top) * 0.74 / rows, H * 0.2)
+    // 見本のページのように高さを変えられない所では、写真に重ねてでも店名を出す
+    const room = Math.max(y - top, LEAST_LINE * 0.8 * rows)
+    size = Math.min((W - edge * 2.4) * 0.92 / em, room * 0.74 / rows, H * 0.2)
     nameX = W * 0.47 - em * size / 2
-    nameY = top + (y - top) * 0.46
+    nameY = top + room * 0.46
+    least = Math.ceil(top + LEAST_LINE * rows + LEAST_PHOTO + 18 + wanted)
   }
   else {
     // 拭いた所をメニューに重ねない
@@ -97,7 +106,8 @@ export function arrange({ width: W, height: H, clear, menu, foot, image }: Room,
     size,
     nameX,
     nameY,
+    least,
     menu: { left: menu, height: clear },
-    vars: Object.fromEntries(Object.entries(px).map(([key, value]) => [key, `${value}px`])),
+    vars: { ...Object.fromEntries(Object.entries(px).map(([key, value]) => [key, `${value}px`])), '--name-lh': `${LEADING}` },
   }
 }

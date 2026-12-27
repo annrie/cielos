@@ -91,9 +91,9 @@ const call = computed(() => isNight.value ? '朝にする' : '夜にする')
   background-blend-mode: multiply;
   color: var(--fg);
   font-family: var(--font-sans, sans-serif);
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.6;
+  font-size: var(--hero-photo-fs);
+  font-weight: var(--hero-photo-fw);
+  line-height: var(--hero-photo-lh);
   text-align: left;
   text-shadow: none;
 }
@@ -129,7 +129,7 @@ const call = computed(() => isNight.value ? '朝にする' : '夜にする')
   align-items: flex-start;
   width: calc(100% - var(--left) - var(--switch-right) - 136px);
 }
-.hero-window__stage .hero-window__lead { max-width: var(--lead-room); margin: 0; color: var(--fg); font-size: var(--lead-size, 16px); letter-spacing: .06em; }
+.hero-window__stage .hero-window__lead { max-width: var(--lead-room); margin: 0; color: var(--fg); font-size: var(--lead-size, 16px); letter-spacing: var(--hero-photo-ls); }
 
 .hero-window__get {
   display: inline-flex;
@@ -139,12 +139,12 @@ const call = computed(() => isNight.value ? '朝にする' : '夜にする')
   padding: 13px 26px 14px;
   background: var(--hero-photo-ink);
   color: var(--hero-photo-paper);
-  letter-spacing: .06em;
-  line-height: 1.6;
+  letter-spacing: var(--hero-photo-ls);
+  line-height: var(--hero-photo-lh);
   text-decoration: none;
   transition: background-color .25s, color .25s;
 }
-.hero-window__get b { font: 500 25px/1 Jost, var(--font-sans, sans-serif); letter-spacing: 0; }
+.hero-window__get b { font: var(--hero-photo-figure-fw) 25px/1 var(--hero-photo-figure-font); letter-spacing: 0; }
 .hero-window__get:hover { background: var(--hero-photo-ink-hover); }
 .is-dim .hero-window__get { background: var(--hero-photo-cream); color: var(--hero-photo-ink); }
 .is-dim .hero-window__get:hover { background: var(--hero-photo-paper); }
