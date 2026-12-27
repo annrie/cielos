@@ -110,22 +110,35 @@ export function drawUneven({ width: W, height: H, unit }: MistPlace) {
   const g = layer(w, h)
   const pixels = g.createImageData(w, h)
   const table = Float32Array.from({ length: 4096 }, sequence(5))
-  const at = (i: number, j: number) => table[(i & 63) * 64 + (j & 63)]
-  const noise = (a: number, b: number) => {
-    const [i, j] = [Math.floor(a), Math.floor(b)]
-    const u = smooth(0, 1, a - i)
-    const v = smooth(0, 1, b - j)
-    return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v
-  }
   const k = W / w / Math.max(0.62, unit)
-  for (let j = 0; j < h; j++) {
-    for (let i = 0; i < w; i++) {
-      const [a, b] = [i * k, j * k]
-      const wobble = (o: number) => noise(a * 0.035 + o, b * 0.035 + o) * 0.92 + noise(a * 0.16 + o, b * 0.16) * 0.08
-      const breath = noise(a * 0.008 + 7, b * 0.008) * 0.6 + noise(a * 0.024, b * 0.024 + 11) * 0.4
-      pixels.data.set([255 * wobble(0), 255 * wobble(29), 255 * breath, 255], (j * w + i) * 4)
-    }
+  // 画素ごとに計算し直すと、画面の大きさを変えるたびに引っかかる。縦と横の升目は先に求めておく
+  const cells = (count: number, scale: number, offset: number) => Array.from({ length: count }, (_, n) => {
+    const at = n * k * scale + offset
+    const from = Math.floor(at)
+    return [from & 63, (from + 1) & 63, smooth(0, 1, at - from)]
+  })
+  const noise = (scale: number, offsetX: number, offsetY: number) => {
+    const values = new Float32Array(w * h)
+    const columns = cells(w, scale, offsetX)
+    cells(h, scale, offsetY).forEach(([top, bottom, v], j) => {
+      columns.forEach(([left, right, u], i) => {
+        values[j * w + i] = (table[left * 64 + top] * (1 - u) + table[right * 64 + top] * u) * (1 - v)
+          + (table[left * 64 + bottom] * (1 - u) + table[right * 64 + bottom] * u) * v
+      })
+    })
+    return values
   }
+  // どれも、大きなむらと細かいむらの重ね合わせ
+  const mixes = [
+    [noise(0.035, 0, 0), noise(0.16, 0, 0), 0.92],
+    [noise(0.035, 29, 29), noise(0.16, 29, 0), 0.92],
+    [noise(0.008, 7, 0), noise(0.024, 0, 11), 0.6],
+  ] as const
+  pixels.data.fill(255)
+  mixes.forEach(([broad, fine, share], channel) => {
+    for (let i = 0; i < w * h; i++)
+      pixels.data[i * 4 + channel] = 255 * (broad[i] * share + fine[i] * (1 - share))
+  })
   g.putImageData(pixels, 0, 0)
   return g.canvas
 }
