@@ -406,6 +406,11 @@ add_action('wp_enqueue_scripts', function () {
     return;
   }
 
+  // REST API の起点。ドメインは付けない（www の有無などが違っても、同じオリジンとして読めるように）
+  wp_localize_script($handle, 'cielosRest', array(
+    'root' => wp_make_link_relative(rest_url()),
+  ));
+
   global $wp_query;
 
   wp_localize_script($handle, 'cielosPagination', array(
@@ -619,7 +624,7 @@ function cielos_output_favicons(): void {
     return;
   }
 
-  $base_uri = '/wp-content/themes/' . get_template() . '/public/favicons';
+  $base_uri = get_template_directory_uri() . '/public/favicons';
   $base_dir = trailingslashit(get_template_directory()) . 'public/favicons';
   $asset = static function (string $name) use ($base_uri, $base_dir): string {
     $path = $base_dir . '/' . $name;
