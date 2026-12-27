@@ -54,13 +54,14 @@ export function arrange({ width: W, height: H, clear, foot: below, image }: Room
     const ratio = clamp(natural, 0.8, 1)
     w = W - edge * 2
     h = w / ratio
-    const room = H - top - foot - nameHeight
+    // 添え書きが長くて場所が足りないときは、写真より先に店名を小さくする
+    const room = Math.max(H - top - foot - nameHeight, 130)
     if (h > room) {
       h = room
       w = Math.min(W - edge * 2, h * Math.max(ratio, 0.95))
     }
     x = W - edge - w
-    y = H - foot - h
+    y = Math.max(H - foot - h, top + 44)
     size = Math.min((W - edge * 2) * 0.84 / em, (y - top) * 0.62 / rows, H * 0.2)
     cx = W * 0.47
     cy = top + (y - top) * 0.56
@@ -114,6 +115,7 @@ export function arrange({ width: W, height: H, clear, foot: below, image }: Room
     '--name-y': cy,
     '--base': base,
     '--lead-size': isNarrow ? 14 : clamp(16 * u, 15, 20),
+    '--lead-room': x - x0 - 24, // 横長の画面で、添え書きを写真の手前で折り返す幅
   }
   return {
     width: W,

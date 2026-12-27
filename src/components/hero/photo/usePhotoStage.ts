@@ -235,13 +235,18 @@ export function usePhotoStage<Place>({ kind, photo, stage, foot, canvas, loadFon
     isPrepared = true
     fit()
     const fonts = loadFonts().catch(error => console.warn(`[hero] ${kind}: 書体を読めません:`, error))
-    const all = Promise.all([loadPhoto(photo.src), fonts])
-    // 遅いときは、先に文字だけを出す
+    const loaded = loadPhoto(photo.src).then((result) => {
+      picture.value = result
+      // 書体がまだでも、届いた写真は見せる
+      if (state.value === 'flat')
+        fit(true)
+    })
+    // 遅いときは、届いた分から先に出す
     const early = window.setTimeout(() => {
       state.value = 'flat'
       fit(true)
     }, WAIT)
-    picture.value = (await all)[0]
+    await Promise.all([loaded, fonts])
     clearTimeout(early)
     build()
   }

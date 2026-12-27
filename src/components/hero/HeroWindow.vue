@@ -128,7 +128,7 @@ const call = computed(() => isNight.value ? '朝にする' : '夜にする')
   align-items: flex-start;
   width: calc(100% - var(--left) - var(--switch-right) - 136px);
 }
-.hero-window__stage .hero-window__lead { margin: 0; color: var(--fg); font-size: var(--lead-size, 16px); letter-spacing: .06em; }
+.hero-window__stage .hero-window__lead { max-width: var(--lead-room); margin: 0; color: var(--fg); font-size: var(--lead-size, 16px); letter-spacing: .06em; }
 
 .hero-window__get {
   display: inline-flex;
@@ -189,8 +189,9 @@ const call = computed(() => isNight.value ? '朝にする' : '夜にする')
 .is-narrow .hero-window__get { padding: 13px 20px 14px; font-size: 14px; letter-spacing: .02em; }
 .is-narrow .hero-window__switch { gap: 12px; }
 /* 添え書きの行にはスイッチが無いので、右の AI ボタンの手前まで使う */
-.is-narrow .hero-window__lead { width: calc(100% + 76px); }
+.is-narrow .hero-window__stage .hero-window__lead { width: calc(100% + 76px); max-width: none; }
 .is-short .hero-window__foot { flex-direction: row-reverse; gap: 16px; align-items: center; justify-content: flex-end; }
+.is-short .hero-window__stage .hero-window__lead { max-width: none; }
 .is-short .hero-window__get { flex: none; }
 .is-short .hero-window__plate { width: 38px; height: 52px; }
 .is-short .hero-window__plate i { width: 20px; height: 33px; }
