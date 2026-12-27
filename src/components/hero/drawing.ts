@@ -32,6 +32,18 @@ export function readPaint<Name extends string>(prefix: string, names: readonly N
   return Object.fromEntries(names.map(name => [name, style.getPropertyValue(`--hero-${prefix}-${name}`).trim()])) as Record<Name, string>
 }
 
+/** readPaint と同じ色を、シェーダーに渡す 0〜1 の赤・緑・青で返す。色の書き方(#・rgb・oklch など)を問わないよう、塗って読み取る */
+export function readTints<Name extends string>(prefix: string, names: readonly Name[]) {
+  const paint = readPaint(prefix, names)
+  const g = layer(names.length, 1, true)
+  names.forEach((name, i) => {
+    g.fillStyle = paint[name]
+    g.fillRect(i, 0, 1, 1)
+  })
+  const { data } = g.getImageData(0, 0, names.length, 1)
+  return Object.fromEntries(names.map((name, i) => [name, [...data.subarray(i * 4, i * 4 + 3)].map(v => v / 255)])) as Record<Name, number[]>
+}
+
 /** 影絵を、昼と夜の色に塗る */
 export function tinted(image: HTMLImageElement, colour: string) {
   const g = layer(image.naturalWidth / 2, image.naturalHeight / 2)

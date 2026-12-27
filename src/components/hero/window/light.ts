@@ -1,6 +1,6 @@
 // 「窓の光」の、光の時間割。日が傾いて沈む → 写真の明かりがつく → 月明かりが差す
 
-import { smooth } from '../drawing'
+import { readTints, smooth } from '../drawing'
 
 /** 光の様子。色は 0〜1 の赤・緑・青、ずれは部品の大きさに対する比 */
 export interface Light {
@@ -17,30 +17,43 @@ export interface Light {
 type Track<T> = [at: number, value: T][]
 export type Timeline = { ms: number } & { [K in keyof Light]?: Track<Light[K]> }
 
-export const DAY: Light = { amb: [0.69, 0.725, 0.785], sun: [0.37, 0.315, 0.235], sunAt: [0, 0], sunSkew: [-0.22, 0.07], moon: 0, moonAt: [0, 0], lamp: 0, dusk: 0 }
-export const NIGHT: Light = { amb: [0.052, 0.070, 0.135], sun: [0, 0, 0], sunAt: [0.06, -0.12], sunSkew: [-0.4, 0.02], moon: 1, moonAt: [0, 0], lamp: 1, dusk: 1 }
-
-export const TO_NIGHT: Timeline = {
-  ms: 3000,
-  dusk: [[0.34, 0], [0.6, 1]],
-  amb: [[0, DAY.amb], [0.3, [0.60, 0.50, 0.56]], [0.52, [0.24, 0.20, 0.33]], [0.68, NIGHT.amb]],
-  sun: [[0, DAY.sun], [0.28, [0.60, 0.30, 0.06]], [0.44, [0.50, 0.215, 0.045]], [0.56, [0, 0, 0]]],
-  sunAt: [[0, [0, 0]], [0.56, [0.05, -0.13]]],
-  sunSkew: [[0, DAY.sunSkew], [0.56, [-0.42, 0]]],
-  lamp: [[0.6, 0], [0.615, 0.85], [0.64, 0.25], [0.67, 1]], // 一度またたいてからつく
-  moon: [[0.66, 0], [1, 1]],
-  moonAt: [[0.66, [-0.03, 0.03]], [1, [0, 0]]],
+export interface Schedule {
+  day: Light
+  night: Light
+  toNight: Timeline
+  toDay: Timeline
 }
 
-export const TO_DAY: Timeline = {
-  ms: 2600,
-  dusk: [[0.12, 1], [0.45, 0]],
-  lamp: [[0, 1], [0.03, 0]],
-  moon: [[0.06, 1], [0.28, 0]],
-  amb: [[0.05, NIGHT.amb], [0.4, [0.47, 0.45, 0.57]], [0.85, DAY.amb]],
-  sun: [[0.28, [0, 0, 0]], [0.52, [0.44, 0.20, 0.12]], [0.9, DAY.sun]],
-  sunAt: [[0.28, [-0.07, 0.13]], [1, [0, 0]]],
-  sunSkew: [[0.28, [-0.04, 0.16]], [1, DAY.sunSkew]],
+/** 昼と夜の色は tokens.css から。ここに書いてある色は、途中で通る夕焼けと朝焼けだけ */
+export function readSchedule(): Schedule {
+  const { 'day-room': bright, 'night-room': dark, sun } = readTints('window', ['day-room', 'night-room', 'sun'])
+  const day: Light = { amb: bright, sun, sunAt: [0, 0], sunSkew: [-0.22, 0.07], moon: 0, moonAt: [0, 0], lamp: 0, dusk: 0 }
+  const night: Light = { amb: dark, sun: [0, 0, 0], sunAt: [0.06, -0.12], sunSkew: [-0.4, 0.02], moon: 1, moonAt: [0, 0], lamp: 1, dusk: 1 }
+  return {
+    day,
+    night,
+    toNight: {
+      ms: 3000,
+      dusk: [[0.34, 0], [0.6, 1]],
+      amb: [[0, bright], [0.3, [0.60, 0.50, 0.56]], [0.52, [0.24, 0.20, 0.33]], [0.68, dark]],
+      sun: [[0, sun], [0.28, [0.60, 0.30, 0.06]], [0.44, [0.50, 0.215, 0.045]], [0.56, [0, 0, 0]]],
+      sunAt: [[0, [0, 0]], [0.56, [0.05, -0.13]]],
+      sunSkew: [[0, day.sunSkew], [0.56, [-0.42, 0]]],
+      lamp: [[0.6, 0], [0.615, 0.85], [0.64, 0.25], [0.67, 1]], // 一度またたいてからつく
+      moon: [[0.66, 0], [1, 1]],
+      moonAt: [[0.66, [-0.03, 0.03]], [1, [0, 0]]],
+    },
+    toDay: {
+      ms: 2600,
+      dusk: [[0.12, 1], [0.45, 0]],
+      lamp: [[0, 1], [0.03, 0]],
+      moon: [[0.06, 1], [0.28, 0]],
+      amb: [[0.05, dark], [0.4, [0.47, 0.45, 0.57]], [0.85, bright]],
+      sun: [[0.28, [0, 0, 0]], [0.52, [0.44, 0.20, 0.12]], [0.9, sun]],
+      sunAt: [[0.28, [-0.07, 0.13]], [1, [0, 0]]],
+      sunSkew: [[0.28, [-0.04, 0.16]], [1, day.sunSkew]],
+    },
+  }
 }
 
 function blend(from: number | number[], to: number | number[], t: number) {

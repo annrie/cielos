@@ -4,22 +4,26 @@ import { NIGHTLY } from '../photo/night'
 
 export const VERTEX = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }'
 
-/** むらのある白い塗り壁。大きさが変わったときだけ描いて、下の式に絵として渡す */
+/** tokens.css の --hero-window-* から渡す色。uniform の名前と、トークンの名前 */
+export const TINTS = { moonTint: 'moon', lampTint: 'lamp', lampPhoto: 'lamp-photo', photoEdge: 'photo-edge' } as const
+
+/** むらのある塗り壁。大きさが変わったときだけ描いて、下の式に絵として渡す */
 export const WALL = `precision highp float;
+uniform vec3 wall;
 float h1(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*f*(f*(f*6.-15.)+10.);
   return mix(mix(h1(i), h1(i+vec2(1,0)), f.x), mix(h1(i+vec2(0,1)), h1(i+vec2(1,1)), f.x), f.y); }
 void main(){
   vec2 p = gl_FragCoord.xy, t = mat2(.8, .6, -.6, .8) * p;
   float n = vn(t * .006) * .34 + vn(t.yx * .021 + 7.) * .26 + vn(t * .11) * .14 + vn(p * .7) * .26;
-  gl_FragColor = vec4(vec3(.955, .940, .912) * (.978 + .044 * n), 1.); }`
+  gl_FragColor = vec4(wall * (.978 + .044 * n), 1.); }`
 
 export const FRAGMENT = `precision highp float;
 uniform vec2 size; uniform float fine, unit, cloud, lamp, moon, dusk, glow;
 uniform vec4 frame; // 写真の左・上・幅・高さ
 uniform vec4 pane[4];
 uniform vec2 center, nameBox, sunAt, sunSkew, moonAt;
-uniform vec3 amb, sun;
+uniform vec3 amb, sun, moonTint, lampTint, lampPhoto, photoEdge;
 uniform sampler2D photo, name, plaster;
 float h1(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float box(vec2 p, vec4 b, float r){ vec2 a = smoothstep(-r, r, p - b.xy) * smoothstep(-r, r, b.zw - p); return a.x * a.y; }
@@ -51,7 +55,7 @@ void main(){
   }
   if (moon > .002) {
     float g = window(p + lift, moonAt * size, vec2(.25, -.09), 2.7 * unit);
-    night += vec3(.215, .275, .365) * moon * g * mix(1., .55, on); ink *= moon;
+    night += moonTint * moon * g * mix(1., .55, on); ink *= moon;
   }
   if (lamp > .002) { // 写真の上の明かり。壁には山形の光、写真には上から下へ弱まる光
     vec2 half_ = frame.zw * .5, o = R.xy + half_, out_ = max(abs(p - o) - half_, 0.);
@@ -60,14 +64,14 @@ void main(){
     float halo = exp(-length(out_) / (74. * unit)) * mix(1., .10, v);
     float fall = (1. - on) * box(p - vec2(0., 20.) * unit, R + vec4(6., 0., -6., 0.) * unit, 13. * unit);
     float inside = mix(1.06, .52, v) * mix(.62, 1., smoothstep(1.1, .15, abs(p.x - o.x) / half_.x));
-    night += lamp * mix(vec3(1., .74, .46) * halo * .52 * (1. - .85 * fall), vec3(1., .90, .78) * inside * .98, on);
+    night += lamp * mix(lampTint * halo * .52 * (1. - .85 * fall), lampPhoto * inside * .98, on);
   }
   // 写真の縁にたまる、うすい陰
   float ao = (1. - on) * box(p - vec2(0., 5.) * unit, R + vec4(-2., -2., 2., 2.) * unit, 20. * unit);
   vec3 lit = amb * (1. - .24 * ao) * (1. - .20 * ink) + day + night;
   vec3 pic = texture2D(photo, (p - R.xy) / frame.zw).rgb;
   vec2 e = min(p - R.xy, R.zw - p);
-  pic = mix(pic, vec3(.93, .92, .90), .55 * (1. - smoothstep(.6, 1.6, min(e.x, e.y))));
+  pic = mix(pic, photoEdge, .55 * (1. - smoothstep(.6, 1.6, min(e.x, e.y))));
   pic = mix(pic, nightly(pic), dusk);
   vec3 c = mix(wall, pic, on) * lit;
   c += (h1(gl_FragCoord.xy) - .5) / 200.;

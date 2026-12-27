@@ -87,7 +87,8 @@ const call = computed(() => isNight.value ? '朝にする' : '夜にする')
   height: 100%;
   overflow: hidden;
   overflow: clip;
-  background: var(--hero-window-day-wall);
+  background: linear-gradient(var(--hero-window-wall), var(--hero-window-wall)) var(--hero-window-day-room);
+  background-blend-mode: multiply;
   color: var(--fg);
   font-family: var(--font-sans, sans-serif);
   font-size: 15px;
@@ -97,7 +98,7 @@ const call = computed(() => isNight.value ? '朝にする' : '夜にする')
   text-shadow: none;
 }
 .is-dim .hero-window__stage { --fg: var(--hero-photo-cream); }
-.is-night .hero-window__stage { background: var(--hero-window-night-wall); }
+.is-night .hero-window__stage { background-color: var(--hero-window-night-room); }
 .hero-window__stage > * { position: absolute; margin: 0; }
 .is-waiting .hero-window__stage > * { visibility: hidden; }
 .hero-window__stage :focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; border-radius: 2px; }
@@ -203,6 +204,6 @@ const call = computed(() => isNight.value ? '朝にする' : '夜にする')
 
 <style>
 /* 部品が動き出すまでの地 */
-.section-hero.section-hero--window { background-color: var(--hero-window-day-wall); }
-html.dark .section-hero.section-hero--window { background-color: var(--hero-window-night-wall); }
+.section-hero.section-hero--window { background: linear-gradient(var(--hero-window-wall), var(--hero-window-wall)) var(--hero-window-day-room); background-blend-mode: multiply; }
+html.dark .section-hero.section-hero--window { background-color: var(--hero-window-night-room); }
 </style>

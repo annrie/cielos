@@ -2139,8 +2139,17 @@
 
 /* ===== ヒーロー「window（窓の光）」===== */
 :root {
-  --hero-window-day-wall: #b9bfc8;
-  --hero-window-night-wall: #0d1221;
+  /* 壁は、塗りの色に部屋の明るさ(day-room / night-room)を掛けた色に見える。写真にも部屋の明るさが掛かる */
+  --hero-window-wall: #f4f0e9;
+  --hero-window-day-room: #b0b9c8;
+  --hero-window-night-room: #0d1222;
+
+  /* 部屋の明るさに足す光。窓の日差し・月明かり・写真の上の明かり(壁に映る分と、写真に当たる分) */
+  --hero-window-sun: #5e503c;
+  --hero-window-moon: #37465d;
+  --hero-window-lamp: #ffbd75;
+  --hero-window-lamp-photo: #ffe6c7;
+  --hero-window-photo-edge: #edebe6;
 
   /* 壁のスイッチ */
   --hero-window-day-plate-1: #fffefb;

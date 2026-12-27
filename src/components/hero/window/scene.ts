@@ -3,13 +3,13 @@ import type { HeroPhoto } from '../photo/settings'
 import type { PhotoScene } from '../photo/usePhotoStage'
 import type { WindowPlace } from './layout'
 import type { Light, Timeline } from './light'
-import { layer, release } from '../drawing'
+import { layer, readTints, release } from '../drawing'
 import { coverStage, fineness, link, movingFineness, openSlot, uniformsOf } from '../photo/gl'
 import { baselineShift } from '../photo/name'
 import { cropOf } from '../photo/settings'
 import { LEADING } from './layout'
-import { DAY, lightAt, NIGHT, TO_DAY, TO_NIGHT } from './light'
-import { FRAGMENT, VERTEX, WALL } from './shader'
+import { lightAt, readSchedule } from './light'
+import { FRAGMENT, TINTS, VERTEX, WALL } from './shader'
 
 const [PHOTO, NAME, PLASTER] = [0, 1, 2]
 /** 動いている間に描く画素の数 */
@@ -27,7 +27,8 @@ export class WindowScene implements PhotoScene<WindowPlace> {
   private wall: WebGLProgram
   private at: Record<string, WebGLUniformLocation | null>
   private place: WindowPlace | null = null
-  private light: Light = DAY
+  private schedule = readSchedule()
+  private light: Light = this.schedule.day
   private turning: { line: Timeline, seconds: number } | null = null
   /** 日差しの強さ。雲が通る間と、はじめて見えたときに弱まる */
   private sunshine = 1
@@ -39,7 +40,10 @@ export class WindowScene implements PhotoScene<WindowPlace> {
     if (!gl)
       throw new Error('WebGL を使えません')
     this.gl = gl
+    const tints = readTints('window', ['wall', ...Object.values(TINTS)])
     this.wall = link(gl, VERTEX, WALL)
+    gl.useProgram(this.wall)
+    gl.uniform3fv(uniformsOf(gl, this.wall).wall, tints.wall)
     this.program = link(gl, VERTEX, FRAGMENT)
     gl.useProgram(this.program)
     coverStage(gl)
@@ -48,11 +52,18 @@ export class WindowScene implements PhotoScene<WindowPlace> {
       openSlot(gl, slot)
       gl.uniform1i(this.at[name], slot)
     })
+    for (const [name, token] of Object.entries(TINTS))
+      gl.uniform3fv(this.at[name], tints[token])
     gl.uniform1f(this.at.glow, photo.night === 'glow' ? 1 : 0)
   }
 
   get isTurning() {
     return !!this.turning
+  }
+
+  /** 止まっているときの光 */
+  private get rest() {
+    return this.isNight ? this.schedule.night : this.schedule.day
   }
 
   fit(place: WindowPlace) {
@@ -75,14 +86,14 @@ export class WindowScene implements PhotoScene<WindowPlace> {
     this.isNight = isNight
     this.turning = this.cloud = null
     this.sunshine = 1
-    this.light = isNight ? NIGHT : DAY
+    this.light = this.rest
     this.draw(false)
   }
 
   turn(toNight: boolean) {
     this.isNight = toNight
     this.cloud = null
-    this.turning = { line: toNight ? TO_NIGHT : TO_DAY, seconds: 0 }
+    this.turning = { line: toNight ? this.schedule.toNight : this.schedule.toDay, seconds: 0 }
   }
 
   enter() {
@@ -103,7 +114,7 @@ export class WindowScene implements PhotoScene<WindowPlace> {
     if (turning) {
       turning.seconds += seconds
       const t = turning.seconds * 1000 / turning.line.ms
-      this.light = t < 1 ? lightAt(turning.line, t, this.isNight ? NIGHT : DAY) : this.isNight ? NIGHT : DAY
+      this.light = t < 1 ? lightAt(turning.line, t, this.rest) : this.rest
       this.sunshine += (1 - this.sunshine) * Math.min(1, seconds * 6) // 雲の途中で押されても、急に明るくしない
       if (t >= 1) {
         this.turning = null
