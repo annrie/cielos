@@ -2165,6 +2165,62 @@
   --hero-window-key-rim: rgb(60 60 60 / .28);
 }
 
+/* ===== ヒーロー「cloth（風の布）」===== */
+:root {
+  /* 布。昼は白い麻、夜は藍染め */
+  --hero-cloth-day-sheet: #fbfaf5;
+  --hero-cloth-day-ink: #22303c;
+  --hero-cloth-day-thread: rgb(70 60 40 / .028);
+  --hero-cloth-day-stitch: rgb(60 70 80 / .26);
+  --hero-cloth-night-sheet: #223566;
+  --hero-cloth-night-ink: #f7ecd9;
+  --hero-cloth-night-thread: rgb(255 255 255 / .03);
+  --hero-cloth-night-stitch: rgb(255 255 255 / .34);
+
+  /* 空 */
+  --hero-cloth-day-sky-1: #63accf;
+  --hero-cloth-day-sky-2: #a5d0e2;
+  --hero-cloth-day-sky-3: #f1eee3;
+  --hero-cloth-dusk-sky-1: #55528f;
+  --hero-cloth-dusk-sky-2: #b3708f;
+  --hero-cloth-dusk-sky-3: #f0aa7d;
+  --hero-cloth-dusk-sky-4: #f6c890;
+  --hero-cloth-night-sky-1: #070b1d;
+  --hero-cloth-night-sky-2: #101a3d;
+  --hero-cloth-night-sky-3: #29305c;
+  --hero-cloth-cloud: #fff;
+  --hero-cloth-star: #fffaec;
+
+  /* 電球。lamp は、布を透けてくる明かりの色 */
+  --hero-cloth-cord: #56606a;
+  --hero-cloth-cap: #45474b;
+  --hero-cloth-bulb-1: #fff;
+  --hero-cloth-bulb-2: #eef3f1;
+  --hero-cloth-bulb-3: #b7c5c8;
+  --hero-cloth-bulb-lit: #ffe9b8;
+  --hero-cloth-glow-1: #ffd08c;
+  --hero-cloth-glow-2: rgb(255 176 92 / .55);
+  --hero-cloth-glow-3: rgb(255 150 70 / .2);
+  --hero-cloth-glow-4: rgb(255 140 60 / 0);
+  --hero-cloth-lamp: #ff9e4c;
+
+  /* ロープ・洗濯ばさみ・札 */
+  --hero-cloth-rope: #efe8da;
+  --hero-cloth-rope-lay: #a89c86;
+  --hero-cloth-day-peg-1: #b98a54;
+  --hero-cloth-day-peg-2: #e2bd88;
+  --hero-cloth-day-peg-3: #c99c62;
+  --hero-cloth-day-peg-wire: #7d776c;
+  --hero-cloth-night-peg-1: #6f5638;
+  --hero-cloth-night-peg-2: #917a5a;
+  --hero-cloth-night-peg-3: #7d6442;
+  --hero-cloth-night-peg-wire: #46433f;
+  --hero-cloth-peg-fall: rgb(30 30 40 / .28);
+  --hero-cloth-day-tag: #fffefa;
+  --hero-cloth-night-tag: #e9dfcd;
+  --hero-cloth-tag-fall: rgb(20 30 50 / .5);
+}
+
 /* ===== Print Tokens ===== */
 :root {
   /* Page setup */

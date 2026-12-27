@@ -29,7 +29,7 @@ function cielos_hero_scene_types() {
  * 写真が主役の種類。カスタマイザーの写真の設定を共有する
  */
 function cielos_hero_photo_types() {
-    return array( 'window' );
+    return array( 'window', 'cloth' );
 }
 
 /**
