@@ -31,8 +31,39 @@ export function linesOf(name: string, { weight, stack }: Pick<NameFont, 'weight'
   return { one, two: parts ? { lines: parts.lines, em: parts.width } : one }
 }
 
-/** 字の上下の中心を、行の中心に合わせるための、並び線のずれ。g.font は先に決めておく */
-export function baselineShift(g: CanvasRenderingContext2D, line: string) {
-  const { actualBoundingBoxAscent, actualBoundingBoxDescent } = g.measureText(isLatinName(line) ? 'x' : '国')
+/** 見た目の1字ずつに分ける。つなげた絵文字や、濁点が別の符号の字を割らない */
+export function lettersOf(text: string) {
+  return 'Segmenter' in Intl
+    ? [...new Intl.Segmenter('ja', { granularity: 'grapheme' }).segment(text)].map(({ segment }) => segment)
+    : [...text]
+}
+
+/** 文を、幅 limit に収まる行に分ける。1つの言葉が収まらないときは、字の間でも切る */
+export function wrapText(text: string, widthOf: (line: string) => number, limit: number) {
+  const lines: string[] = []
+  let line = ''
+  const isOver = () => widthOf(line.trimEnd()) > limit
+  for (const bit of pieces(text)) {
+    const before = line
+    line += bit
+    if (before && isOver()) {
+      lines.push(before.trimEnd())
+      line = bit
+    }
+    while (isOver() && lettersOf(line.trimEnd()).length > 1) {
+      const letters = lettersOf(line)
+      let count = letters.length - 1
+      while (count > 1 && widthOf(letters.slice(0, count).join('')) > limit)
+        count--
+      lines.push(letters.slice(0, count).join(''))
+      line = letters.slice(count).join('')
+    }
+  }
+  return line.trim() ? [...lines, line.trimEnd()] : lines
+}
+
+/** 字の上下の中心を、行の中心に合わせるための、並び線のずれ。欧文は letter の高さで量る。g.font は先に決めておく */
+export function baselineShift(g: CanvasRenderingContext2D, line: string, letter = 'x') {
+  const { actualBoundingBoxAscent, actualBoundingBoxDescent } = g.measureText(isLatinName(line) ? letter : '国')
   return (actualBoundingBoxAscent - actualBoundingBoxDescent) / 2
 }

@@ -11,6 +11,7 @@ import HeroAuroraWave from './components/hero/HeroAuroraWave.vue'
 import HeroBuilding from './components/hero/HeroBuilding.vue'
 import { isSafe, readButton, readGuides } from './components/hero/heroButton'
 import HeroCinematic from './components/hero/HeroCinematic.vue'
+import HeroCloth from './components/hero/HeroCloth.vue'
 import HeroDefinitive from './components/hero/HeroDefinitive.vue'
 import HeroGeometric from './components/hero/HeroGeometric.vue'
 import HeroGlassmorphism from './components/hero/HeroGlassmorphism.vue'
@@ -340,6 +341,7 @@ const heroComponentMap: Record<string, any> = {
   'airport': HeroAirport,
   'shop': HeroShop,
   'window': HeroWindow,
+  'cloth': HeroCloth,
 }
 
 document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
@@ -357,7 +359,7 @@ document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
       ...(heroType === 'definitive' && { guides: readGuides(el.dataset.guides) }),
       ...(heroType === 'airport' && { news: readNews(el.dataset.news) }),
       ...(heroType === 'shop' && { shop: readShop(el.dataset.shop) }),
-      ...(heroType === 'window' && { photo: readPhoto(el.dataset.photo) }),
+      ...(el.dataset.photo && { photo: readPhoto(el.dataset.photo) }),
     }).mount(el)
   }
 })

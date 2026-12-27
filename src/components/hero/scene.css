@@ -1,4 +1,4 @@
-/* 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building / airport / shop / window)が共に使う書体と、透明ヘッダーの見せ方。
+/* 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building / airport / shop / window / cloth)が共に使う書体と、透明ヘッダーの見せ方。
    トップの .section-hero に付く section-hero--scene と、部品の根に付く hero-scene を目印にする */
 
 /* 題字以外の書体。本文用の書体と違い dist/fonts には置かない(functions.php が全ページで先読みするため)。
