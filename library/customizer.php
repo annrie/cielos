@@ -187,6 +187,7 @@ function cielos_customize_register( $wp_customize ) {
             'building'          => __( 'Building (Office Windows)', 'cielos' ),
             'airport'           => __( 'Airport (Departure Board)', 'cielos' ),
             'shop'              => __( 'Shop (Open / Closed Sign)', 'cielos' ),
+            'window'            => __( 'Window Light (Your Photo on the Wall)', 'cielos' ),
         ),
     ) );
 
@@ -198,7 +199,7 @@ function cielos_customize_register( $wp_customize ) {
     ) );
     $wp_customize->add_control( 'cielos_hero_button_lead', array(
         'label'       => __( 'Button: large text', 'cielos' ),
-        'description' => __( 'Used by Record, Sand, Weather, Building, Airport and Shop. Up to about 4 characters looks best. Leave empty to hide it.', 'cielos' ),
+        'description' => __( 'Used by Record and the heroes below it in the list. Up to about 4 characters looks best. Leave empty to hide it.', 'cielos' ),
         'section'     => 'cielos_hero_section',
         'type'        => 'text',
     ) );
@@ -283,6 +284,49 @@ function cielos_customize_register( $wp_customize ) {
         'section'         => 'cielos_hero_section',
         'active_callback' => $is_shop,
     ) ) );
+
+    // 写真が主役の種類の設定。写真は種類を替えても引き継ぐ
+    $is_photo  = function ( $control ) {
+        return in_array( $control->manager->get_setting( 'cielos_hero_type' )->value(), cielos_hero_photo_types(), true );
+    };
+    $has_photo = function ( $control ) use ( $is_photo ) {
+        return $is_photo( $control ) && $control->manager->get_setting( 'cielos_hero_photo' )->value();
+    };
+    $wp_customize->add_setting( 'cielos_hero_photo', array(
+        'default'           => 0,
+        'sanitize_callback' => 'cielos_sanitize_hero_photo',
+    ) );
+    $wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'cielos_hero_photo', array(
+        'label'           => __( 'Photo: image', 'cielos' ),
+        'description'     => __( 'One daytime photo is enough; the night version is made from it. Landscape, 2000 pixels wide or more looks best. Without a photo, the sample that comes with the theme is shown.', 'cielos' ),
+        'section'         => 'cielos_hero_section',
+        'mime_type'       => 'image',
+        'active_callback' => $is_photo,
+    ) ) );
+    $wp_customize->add_setting( 'cielos_hero_photo_position', array(
+        'default'           => 'center center',
+        'sanitize_callback' => 'cielos_sanitize_hero_photo_position',
+    ) );
+    $wp_customize->add_control( 'cielos_hero_photo_position', array(
+        'label'           => __( 'Photo: part to keep', 'cielos' ),
+        'description'     => __( 'The photo is cropped to fit the screen. Choose where the main subject is.', 'cielos' ),
+        'section'         => 'cielos_hero_section',
+        'type'            => 'select',
+        'choices'         => cielos_hero_photo_positions(),
+        'active_callback' => $has_photo,
+    ) );
+    $wp_customize->add_setting( 'cielos_hero_photo_night', array(
+        'default'           => 'auto',
+        'sanitize_callback' => 'cielos_sanitize_hero_photo_night',
+    ) );
+    $wp_customize->add_control( 'cielos_hero_photo_night', array(
+        'label'           => __( 'Photo: color at night', 'cielos' ),
+        'description'     => __( 'Choose "As it is" for a photo taken at sunset or at night.', 'cielos' ),
+        'section'         => 'cielos_hero_section',
+        'type'            => 'select',
+        'choices'         => cielos_hero_photo_nights(),
+        'active_callback' => $is_photo,
+    ) );
 }
 add_action( 'customize_register', 'cielos_customize_register' );
 
@@ -310,7 +354,7 @@ function cielos_sanitize_hero_type( $value ) {
         'definitive', 'gradient-mesh', 'split-diagonal', 'glassmorphism',
         'typography', 'parallax-layers', 'minimal-zen', 'interactive-cards',
         'cinematic', 'geometric', 'scroll-reveal', 'aurora-wave', 'record', 'sand',
-        'weather', 'building', 'airport', 'shop'
+        'weather', 'building', 'airport', 'shop', 'window'
     );
     return in_array( $value, $valid, true ) ? $value : 'definitive';
 }
@@ -330,6 +374,50 @@ function cielos_hero_shop_trades() {
 
 function cielos_sanitize_hero_shop_trade( $value ) {
     return array_key_exists( $value, cielos_hero_shop_trades() ) ? $value : 'other';
+}
+
+/**
+ * Colors of the photo at night. Keep in sync with NightTone in src/components/hero/photo/settings.ts
+ */
+function cielos_hero_photo_nights() {
+    return array(
+        'auto' => __( 'Automatic (chosen for each hero)', 'cielos' ),
+        'moon' => __( 'Moonlight', 'cielos' ),
+        'glow' => __( 'Sunset glow', 'cielos' ),
+        'keep' => __( 'As it is', 'cielos' ),
+    );
+}
+
+function cielos_sanitize_hero_photo_night( $value ) {
+    return array_key_exists( $value, cielos_hero_photo_nights() ) ? $value : 'auto';
+}
+
+/**
+ * Sanitize the photo: the ID of an image in the media library, or 0
+ */
+function cielos_sanitize_hero_photo( $value ) {
+    return wp_attachment_is_image( absint( $value ) ) ? absint( $value ) : 0;
+}
+
+/**
+ * Parts of the photo to keep when it is cropped, as "x y" of CSS object-position
+ */
+function cielos_hero_photo_positions() {
+    return array(
+        'left top'      => __( 'Top left', 'cielos' ),
+        'center top'    => __( 'Top', 'cielos' ),
+        'right top'     => __( 'Top right', 'cielos' ),
+        'left center'   => __( 'Left', 'cielos' ),
+        'center center' => __( 'Center', 'cielos' ),
+        'right center'  => __( 'Right', 'cielos' ),
+        'left bottom'   => __( 'Bottom left', 'cielos' ),
+        'center bottom' => __( 'Bottom', 'cielos' ),
+        'right bottom'  => __( 'Bottom right', 'cielos' ),
+    );
+}
+
+function cielos_sanitize_hero_photo_position( $value ) {
+    return array_key_exists( $value, cielos_hero_photo_positions() ) ? $value : 'center center';
 }
 
 /**

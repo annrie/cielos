@@ -22,7 +22,14 @@ function cielos_hero_button_defaults() {
  * 画面いっぱいの絵を見せる種類。透明ヘッダーと高さの決まり(src/components/hero/scene.css)を共有する
  */
 function cielos_hero_scene_types() {
-    return array( 'record', 'sand', 'weather', 'building', 'airport', 'shop' );
+    return array_merge( array( 'record', 'sand', 'weather', 'building', 'airport', 'shop' ), cielos_hero_photo_types() );
+}
+
+/**
+ * 写真が主役の種類。カスタマイザーの写真の設定を共有する
+ */
+function cielos_hero_photo_types() {
+    return array( 'window' );
 }
 
 /**
@@ -166,11 +173,28 @@ function cielos_hero_shop_settings() {
 }
 
 /**
+ * 写真が主役の種類で使う写真と、夜の色。写真を選んでいなければ src を入れず、部品が同梱の写真を使う
+ */
+function cielos_hero_photo_settings() {
+    $photo = array( 'night' => get_theme_mod( 'cielos_hero_photo_night', 'auto' ) );
+    $id    = (int) get_theme_mod( 'cielos_hero_photo', 0 );
+    // カメラの写真は大きすぎるので、WordPress が作る 2048px 以下の版を使う。無ければ元の写真が返る
+    $image = $id ? wp_get_attachment_image_src( $id, '2048x2048' ) : false;
+    if ( $image ) {
+        $photo['src']      = esc_url_raw( $image[0] );
+        $photo['alt']      = cielos_hero_text( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+        $photo['position'] = get_theme_mod( 'cielos_hero_photo_position', 'center center' );
+    }
+    return $photo;
+}
+
+/**
  * ヒーローの部品を載せる場所を出力する。トップと Hero Showcase で使う
  *
  * @param string $hero_type cielos_sanitize_hero_type() にある種類
  * @param array  $sample    見本のページで、このサイトの内容の代わりに見せるもの。site_name / tagline /
- *                          news(cielos_hero_news_items() と同じ形)/ shop(cielos_hero_shop_settings() と同じ形)
+ *                          news(cielos_hero_news_items() と同じ形)/ shop(cielos_hero_shop_settings() と同じ形)/
+ *                          photo(cielos_hero_photo_settings() と同じ形。空なら同梱の写真)
  */
 function cielos_hero_mount( $hero_type, $sample = array() ) {
     $button = array();
@@ -209,6 +233,9 @@ function cielos_hero_mount( $hero_type, $sample = array() ) {
     }
     if ( 'shop' === $hero_type ) {
         $data['shop'] = wp_json_encode( array_merge( cielos_hero_shop_settings(), $sample['shop'] ?? array() ), JSON_HEX_AMP );
+    }
+    if ( in_array( $hero_type, cielos_hero_photo_types(), true ) ) {
+        $data['photo'] = wp_json_encode( (object) ( $sample['photo'] ?? cielos_hero_photo_settings() ), JSON_HEX_AMP );
     }
     echo '<div class="hero-showcase-mount"';
     foreach ( $data as $name => $value ) {

@@ -456,12 +456,16 @@ msgid "Shop (Open / Closed Sign)"
 msgstr "お店の札（お店向け）"
 
 #: library/customizer.php
+msgid "Window Light (Your Photo on the Wall)"
+msgstr "窓の光（写真が主役）"
+
+#: library/customizer.php
 msgid "Button: large text"
 msgstr "ボタン: 大きい文字"
 
 #: library/customizer.php
-msgid "Used by Record, Sand, Weather, Building, Airport and Shop. Up to about 4 characters looks best. Leave empty to hide it."
-msgstr "レコードの帯・砂に書いた題字・夏の天気図・ビルの窓・空港の出発案内・お店の札で使います。4文字くらいまでがきれいに収まります。空にすると出しません。"
+msgid "Used by Record and the heroes below it in the list. Up to about 4 characters looks best. Leave empty to hide it."
+msgstr "上の一覧で「レコードの帯」から下にある種類が使います。4文字くらいまでがきれいに収まります。空にすると出しません。"
 
 #: library/customizer.php
 msgid "Button: text"
@@ -506,6 +510,82 @@ msgstr "お店: 閉店の時刻"
 #: library/customizer.php
 msgid "Shop: closed on"
 msgstr "お店: 定休日"
+
+#: library/customizer.php
+msgid "Photo: image"
+msgstr "写真: 画像"
+
+#: library/customizer.php
+msgid "One daytime photo is enough; the night version is made from it. Landscape, 2000 pixels wide or more looks best. Without a photo, the sample that comes with the theme is shown."
+msgstr "昼に撮った写真が1枚あれば、夜の色はテーマが作ります。横長で、幅2000ピクセル以上がきれいに出ます。選ばないときは、テーマに付いている見本の写真を出します。"
+
+#: library/customizer.php
+msgid "Photo: part to keep"
+msgstr "写真: 残す位置"
+
+#: library/customizer.php
+msgid "The photo is cropped to fit the screen. Choose where the main subject is."
+msgstr "写真は画面の形に合わせて切り取ります。人物や商品など、見せたいものがある位置を選んでください。"
+
+#: library/customizer.php
+msgid "Top left"
+msgstr "左上"
+
+#: library/customizer.php
+msgid "Top"
+msgstr "上"
+
+#: library/customizer.php
+msgid "Top right"
+msgstr "右上"
+
+#: library/customizer.php
+msgid "Left"
+msgstr "左"
+
+#: library/customizer.php
+msgid "Center"
+msgstr "中央"
+
+#: library/customizer.php
+msgid "Right"
+msgstr "右"
+
+#: library/customizer.php
+msgid "Bottom left"
+msgstr "左下"
+
+#: library/customizer.php
+msgid "Bottom"
+msgstr "下"
+
+#: library/customizer.php
+msgid "Bottom right"
+msgstr "右下"
+
+#: library/customizer.php
+msgid "Photo: color at night"
+msgstr "写真: 夜の色"
+
+#: library/customizer.php
+msgid "Choose \"As it is\" for a photo taken at sunset or at night."
+msgstr "夕景や夜景の写真には「そのまま」を選んでください。"
+
+#: library/customizer.php
+msgid "Automatic (chosen for each hero)"
+msgstr "おまかせ（種類ごとのおすすめ）"
+
+#: library/customizer.php
+msgid "Moonlight"
+msgstr "月夜"
+
+#: library/customizer.php
+msgid "Sunset glow"
+msgstr "夕焼け"
+
+#: library/customizer.php
+msgid "As it is"
+msgstr "そのまま"
 
 #: library/customizer.php
 msgid "Bakery"

@@ -2125,6 +2125,37 @@
   --hero-shop-night-board-leg: #7f4d2a;
 }
 
+/* ===== 写真が主役のヒーロー（window / cloth / mist）に共通の文字とボタン =====
+ * 昼夜の替わり目では、サイトの明暗と絵の明るさがずれるので、.dark では切り替えない
+ */
+:root {
+  --hero-photo-ink: #22303a;
+  --hero-photo-ink-rgb: 34 48 58;
+  --hero-photo-ink-hover: #3b5261;
+  --hero-photo-cream: #fdf6ea;
+  --hero-photo-cream-rgb: 253 246 234;
+  --hero-photo-paper: #fffdf8;
+}
+
+/* ===== ヒーロー「window（窓の光）」===== */
+:root {
+  --hero-window-day-wall: #b9bfc8;
+  --hero-window-night-wall: #0d1221;
+
+  /* 壁のスイッチ */
+  --hero-window-day-plate-1: #fffefb;
+  --hero-window-day-plate-2: #eeebe3;
+  --hero-window-day-rim: rgb(60 60 60 / .18);
+  --hero-window-day-fall: rgb(20 30 40 / .35);
+  --hero-window-night-plate-1: #e9e3d8;
+  --hero-window-night-plate-2: #cfc8bb;
+  --hero-window-night-rim: rgb(0 0 0 / .4);
+  --hero-window-night-fall: rgb(0 0 0 / .5);
+  --hero-window-key: #fff;
+  --hero-window-key-shade: #cfcbc1;
+  --hero-window-key-rim: rgb(60 60 60 / .28);
+}
+
 /* ===== Print Tokens ===== */
 :root {
   /* Page setup */
