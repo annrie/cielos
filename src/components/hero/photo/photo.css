@@ -1,0 +1,78 @@
+/* 写真が主役のヒーロー(window / cloth / mist)に共通の書体と、透明ヘッダーの見せ方。
+   部品の根に付く hero-photo と、トップの section-hero--(種類) を目印にする */
+
+/* 欧文の店名と、ボタンの大きい文字。dist/fonts には置かない(functions.php が全ページで先読みするため) */
+@font-face {
+  font-family: Jost;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../../assets/fonts/jost/jost-500.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-17F, U+218-21B, U+400-45F, U+490-491, U+2010-2015, U+2018-201E, U+2022, U+2026, U+20AC, U+2116, U+2122;
+}
+
+.hero-photo {
+  position: relative;
+  width: 100%;
+  height: max(600px, calc(100svh - var(--hero-showcase-nav-top, 64px) - 118px));
+}
+/* トップでは .section-hero いっぱいに敷き、透明ヘッダーの下にも絵を通す */
+.section-hero .hero-photo {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
+
+/* 写真を WebGL に渡せないときの、夜の色(night.ts と同じ考え方を filter で近づけたもの)。写真の要素が filter に使う */
+.hero-photo.is-night.is-moon { --hero-photo-night: grayscale(1) brightness(.42) contrast(1.1) sepia(1) hue-rotate(186deg) saturate(2.6); }
+.hero-photo.is-night.is-glow { --hero-photo-night: grayscale(.7) brightness(.62) contrast(1.1) sepia(1) hue-rotate(-28deg) saturate(1.9); }
+
+/* スマホのアドレスバーが縮むたびに描き直さないよう、高さを小さい側で固定する */
+.section-hero:is(.section-hero--window, .section-hero--cloth, .section-hero--mist) {
+  --floor: 360px;
+  min-height: max(var(--floor), calc(100svh - var(--header-h-actual, var(--header-h, 64px)) - var(--wp-admin--admin-bar--height, 0px)));
+}
+body.header-pattern-transparent .section-hero:is(.section-hero--window, .section-hero--cloth, .section-hero--mist) { min-height: max(var(--floor), calc(100svh - var(--wp-admin--admin-bar--height, 0px))); }
+/* 幅が狭くて低い画面(スマホの画面分割など)では、写真が小さくなりすぎないよう、画面より長くする */
+@media (max-width: 759px) and (max-aspect-ratio: 6/5) {
+  .section-hero:is(.section-hero--window, .section-hero--cloth, .section-hero--mist) { --floor: 540px; }
+}
+
+/* ===== 透明ヘッダー(トップだけ) =====
+   字の色は、サイトの明暗ではなく絵の明るさで決める(usePhotoStage.ts が hero-scene-dim を付け外しする) */
+html:is(.dark, :not(.dark)) body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) #header.header-transparent:not(.is-scrolled) {
+  --photo-menu: var(--hero-photo-ink);
+  --photo-menu-rgb: var(--hero-photo-ink-rgb);
+  --header-fg: var(--photo-menu);
+  --header-hover-fg: var(--photo-menu);
+  --header-active-fg: var(--photo-menu);
+  --header-hover-bg: rgb(var(--photo-menu-rgb) / .1);
+  --header-active-bg: rgb(var(--photo-menu-rgb) / .14);
+  color: var(--photo-menu) !important;
+  pointer-events: none; /* 押せる絵の上まで広がっているので、押せるのはメニューの中身だけにする */
+}
+html.hero-scene-dim body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) #header.header-transparent:not(.is-scrolled) {
+  --photo-menu: var(--hero-photo-cream);
+  --photo-menu-rgb: var(--hero-photo-cream-rgb);
+}
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) #header.header-transparent:not(.is-scrolled) :is(nav#menu li, a, button, #mobile-menu) { pointer-events: auto; }
+/* custom-links.css はダーク時にリンクを白くする */
+html body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a { color: var(--photo-menu) !important; }
+/* 縮んで折り返さず、入りきらないことが fitSceneMenu に伝わるようにする */
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) #header.header-transparent:not(.is-scrolled) nav#menu :is(> ul, > ul > li, > button) { flex: none; }
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) #header.header-transparent:not(.is-scrolled) nav#menu > ul { gap: .25rem !important; }
+body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) #header.header-transparent:not(.is-scrolled) :is([data-theme-toggle], [data-toggle="mobile-menu"]) {
+  background: transparent !important;
+  color: var(--photo-menu) !important;
+}
+
+/* 問い合わせボタン(ai-chat-proto)は、写真にかからないよう、いつも丸いアイコンだけにする */
+body:has(:is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) .aicp-widget:not(.is-open) .aicp-widget__toggle { padding: .75rem; }
+body:has(:is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) .aicp-widget:not(.is-open) .aicp-widget__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* そのうえで、右下の切り替えボタンと重ねない。ふだんは切り替えボタンを左へずらし、縦向きのスマホでは問い合わせボタンを1段上げる */
+body:has(.aicp-widget) .hero-photo { --hero-photo-aside: 80px; }
+@media (max-width: 599px) and (max-aspect-ratio: 6/5) {
+  body:has(.aicp-widget) .hero-photo { --hero-photo-aside: 0px; }
+  body:has(:is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) .aicp-widget:not(.is-open) { right: 16px; bottom: 98px; }
+  /* 画面を下げると出る「上へ」のボタンは、そのさらに上 */
+  html body:has(.aicp-widget):has(:is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) .back-to-top-btn { right: 16px; bottom: 154px; }
+}

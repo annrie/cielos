@@ -25,6 +25,8 @@ import HeroShop from './components/hero/HeroShop.vue'
 import HeroSplitDiagonal from './components/hero/HeroSplitDiagonal.vue'
 import HeroTypography from './components/hero/HeroTypography.vue'
 import HeroWeather from './components/hero/HeroWeather.vue'
+import HeroWindow from './components/hero/HeroWindow.vue'
+import { readPhoto } from './components/hero/photo/settings'
 import { readShop } from './components/hero/shop/hours'
 import Pagination from './components/Pagination.vue'
 import PostList from './components/PostList.vue'
@@ -337,6 +339,7 @@ const heroComponentMap: Record<string, any> = {
   'building': HeroBuilding,
   'airport': HeroAirport,
   'shop': HeroShop,
+  'window': HeroWindow,
 }
 
 document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
@@ -354,6 +357,7 @@ document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
       ...(heroType === 'definitive' && { guides: readGuides(el.dataset.guides) }),
       ...(heroType === 'airport' && { news: readNews(el.dataset.news) }),
       ...(heroType === 'shop' && { shop: readShop(el.dataset.shop) }),
+      ...(heroType === 'window' && { photo: readPhoto(el.dataset.photo) }),
     }).mount(el)
   }
 })
