@@ -188,6 +188,7 @@ function cielos_customize_register( $wp_customize ) {
             'airport'           => __( 'Airport (Departure Board)', 'cielos' ),
             'shop'              => __( 'Shop (Open / Closed Sign)', 'cielos' ),
             'window'            => __( 'Window Light (Your Photo on the Wall)', 'cielos' ),
+            'cloth'             => __( 'Cloth in the Wind (Your Photo on Linen)', 'cielos' ),
         ),
     ) );
 
@@ -354,7 +355,7 @@ function cielos_sanitize_hero_type( $value ) {
         'definitive', 'gradient-mesh', 'split-diagonal', 'glassmorphism',
         'typography', 'parallax-layers', 'minimal-zen', 'interactive-cards',
         'cinematic', 'geometric', 'scroll-reveal', 'aurora-wave', 'record', 'sand',
-        'weather', 'building', 'airport', 'shop', 'window'
+        'weather', 'building', 'airport', 'shop', 'window', 'cloth'
     );
     return in_array( $value, $valid, true ) ? $value : 'definitive';
 }
