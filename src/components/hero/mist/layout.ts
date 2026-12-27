@@ -16,13 +16,15 @@ export interface MistPlace {
   size: number // 店名の字の大きさ
   nameX: number
   nameY: number // 店名の上下の中心
+  /** 上に重なるメニュー。左端と、ヘッダーの高さ */
+  menu: { left: number, height: number }
   vars: Record<string, string>
 }
 
 /** 店名が2行のときの、行の間隔。1行のときは使わない */
 export const LEADING = 1.12
 
-export function arrange({ width: W, height: H, clear, foot, image }: Room, { one, two }: { one: NameLines, two: NameLines }): MistPlace {
+export function arrange({ width: W, height: H, clear, menu, foot, image }: Room, { one, two }: { one: NameLines, two: NameLines }): MistPlace {
   const u = clamp(Math.min(W / 1440, H / 860), 0.5, 1.6)
   const isNarrow = (W < 760 && W / H < 1.2) || W / H < 1
   const isShort = !isNarrow && H < 520 // 横向きのスマホ
@@ -33,11 +35,13 @@ export function arrange({ width: W, height: H, clear, foot, image }: Room, { one
 
   const edge = isNarrow ? clamp(W * 0.05, 16, 60) : clamp(W * 0.036, 32, 90)
   const left = isNarrow ? edge : clamp(W * 0.05, 40, 130)
-  // 添え書きが長いときは、窓台を高くする
-  const sill = isNarrow
-    ? Math.max(132, foot + 46)
+  // 添え書きやボタンが長いときは、窓台を高くする。ガラスは少なくとも3分の1を残す。
+  // 狭い画面では、いちばん下の段をいつも同じ高さに置き、問い合わせボタン(HeroMist.vue)をその上に収める
+  const wanted = isNarrow
+    ? foot + 46
     : isShort ? Math.max(62, foot + 12) : Math.max(clamp(H * 0.125, 88, 150), foot + 28)
-  const glass = H - sill
+  const glass = Math.max(H - wanted, H / 3)
+  const sill = H - glass
 
   let x: number
   let y: number
@@ -59,7 +63,7 @@ export function arrange({ width: W, height: H, clear, foot, image }: Room, { one
   else {
     // 拭いた所をメニューに重ねない
     const top = Math.max(clear + (isShort ? 2 : 14), isShort ? 24 : clamp(H * 0.075, 48, 96))
-    h = glass - top - (isShort ? 14 : glass * 0.045)
+    h = Math.max(40, glass - top - (isShort ? 14 : glass * 0.045))
     w = Math.min(W * 0.56, h * clamp(natural, 0.74, 1.3))
     x = W - edge * 0.8 - w
     y = top
@@ -93,6 +97,7 @@ export function arrange({ width: W, height: H, clear, foot, image }: Room, { one
     size,
     nameX,
     nameY,
+    menu: { left: menu, height: clear },
     vars: Object.fromEntries(Object.entries(px).map(([key, value]) => [key, `${value}px`])),
   }
 }

@@ -186,8 +186,8 @@ function leave() {
     linear-gradient(var(--hero-mist-night-sill-1), var(--hero-mist-night-sill-2));
   opacity: 0;
 }
-.hero-mist__foot { position: relative; display: flex; gap: 34px; align-items: center; }
-.hero-mist__stage .hero-mist__lead { margin: 0; color: var(--fg); font-size: var(--lead-size, 16px); letter-spacing: .06em; }
+.hero-mist__foot { position: relative; display: flex; flex-wrap: wrap; gap: 10px 34px; align-items: center; }
+.hero-mist__stage .hero-mist__lead { flex: 1 1 14em; max-width: max-content; margin: 0; color: var(--fg); font-size: var(--lead-size, 16px); letter-spacing: .06em; }
 .hero-mist__get {
   display: inline-flex;
   flex: none;
@@ -225,11 +225,12 @@ function leave() {
 
 .is-short .hero-mist__get { padding: 9px 20px 10px; }
 .is-short .hero-mist__switch { padding: 8px 20px; }
-.is-short .hero-mist__foot { gap: 24px; }
+.is-short .hero-mist__foot { gap: 8px 24px; }
+.is-short .hero-mist__stage .hero-mist__lead { flex-basis: 7em; } /* 段を増やすより、添え書きを折り返す */
 
-.is-narrow .hero-mist__foot { flex-wrap: wrap; gap: 14px 10px; }
-.is-narrow .hero-mist__stage .hero-mist__lead { width: calc(100% - var(--hero-mist-aside, 0px)); }
-.is-narrow .hero-mist__get { padding: 12px 16px 13px; }
+.is-narrow .hero-mist__foot { gap: 14px 10px; }
+.is-narrow .hero-mist__stage .hero-mist__lead { flex: none; width: calc(100% - var(--hero-mist-aside, 0px)); max-width: none; }
+.is-narrow .hero-mist__get { max-width: calc(100% - var(--hero-mist-aside, 0px)); padding: 12px 16px 13px; }
 .is-narrow .hero-mist__switch { padding: 11px 16px; }
 @media (max-width: 379px) {
   .is-narrow .hero-mist__get { padding: 12px 12px 13px; letter-spacing: .03em; }
@@ -251,7 +252,7 @@ function leave() {
 .section-hero.section-hero--mist { background: var(--hero-mist-day-fog); }
 html.dark .section-hero.section-hero--mist { background: var(--hero-mist-night-fog); }
 
-/* 縦向きのスマホでは、問い合わせボタン(ai-chat-proto)を、窓台の添え書きの右に置く */
+/* 縦向きのスマホでは、問い合わせボタン(ai-chat-proto)を、窓台のいちばん下の段の上、右端に置く */
 @media (max-width: 599px) and (max-aspect-ratio: 6/5) {
   body:has(.aicp-widget) .hero-mist { --hero-mist-aside: 64px; }
   html body:has(.section-hero--mist) .aicp-widget:not(.is-open) { right: 14px; bottom: 78px; }

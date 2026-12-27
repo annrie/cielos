@@ -64,6 +64,12 @@ export function sceneHeaderHeight() {
   return header ? header.offsetHeight - (header.querySelector<HTMLElement>('#mobile-menu')?.offsetHeight ?? 0) : 0
 }
 
+/** 透明ヘッダーのメニューの左端(画面の左から)。横一列のメニューが出ていなければ、画面の右端 */
+export function sceneMenuLeft() {
+  const first = document.querySelector<HTMLElement>('#header.header-transparent nav#menu > ul > li')
+  return first?.offsetWidth ? first.getBoundingClientRect().left : root.clientWidth
+}
+
 /** 余白を除いた内側の幅 */
 export function innerWidth(el: HTMLElement) {
   const { paddingLeft, paddingRight } = getComputedStyle(el)

@@ -12,6 +12,9 @@ export function sequence(seed: number) {
   return () => (s = s * 16807 % 2147483647) / 2147483647
 }
 
+/** 絵の1辺の上限。WebGL2 が使える端末なら、ほぼ受け取れる大きさ */
+const FINEST = 4096
+
 /**
  * 外の景色。拭く所に写真をちょうど合わせ、足りない外側は端の色を伸ばす。
  * 鏡写しにすると、店名の向こうに人の服が映って読めなくなる
@@ -21,7 +24,8 @@ export function drawOutside(image: HTMLImageElement, { focus }: HeroPhoto, { wid
   const [cropX, cropY, cropW] = cropOf(image, wiped.width, wiped.height, focus)
   const k = wiped.width / cropW
   const [x, y, w, h] = [wiped.x - cropX * k, wiped.y - cropY * k, nw * k, nh * k]
-  const s = Math.min(fineness(), 2048 / W)
+  // 元の写真より細かくしても、きれいにはならない
+  const s = Math.min(fineness(), Math.max(1, 1 / k), FINEST / Math.max(W, H))
   const g = layer(W * s, H * s)
   g.imageSmoothingQuality = 'high'
   g.scale(s, s)

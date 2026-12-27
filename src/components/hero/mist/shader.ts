@@ -14,7 +14,7 @@ uniform sampler2D scene, soft, drop, wiped, touch, rough;
 uniform vec2 size; uniform float fine, unit, narrow;
 uniform float night, dusk, glow, keep, pale; // 夜の進み具合・夕焼けの濃さ・夜の色の種類・白っぽい写真か
 uniform float write, wipe, puff, thick, touched; // 店名を書く・手で拭く・息が広がる・息の濃さ・なでた跡があるか
-uniform vec2 mouth; uniform vec3 bead;
+uniform vec2 mouth, menu; uniform float reach; uniform vec3 bead; // 口もと・メニューの左端と高さ・息の届く広さ・しずく
 uniform vec3 dayFog, nightFog, lampTint, glint;
 out vec4 o;
 // 細かいざらつき。整数で計算する(小数だと、環境によって規則的な模様が出る)
@@ -40,7 +40,7 @@ void main(){
   vec2 hx = shown(q + vec2(e.x, 0.)) - shown(q - vec2(e.x, 0.)), hy = shown(q + vec2(0., e.y)) - shown(q - vec2(0., e.y));
   vec2 g = vec2(hx.g, hy.g) + vec2(hx.r, hy.r) * .35;
   // 息。口もとから広がる
-  float far = length((p - mouth) / size.x);
+  float far = length((p - mouth) / size.x) / reach;
   float b = puff <= 0. ? 0. : 1. - smoothstep(puff - .30, puff, far + (n - .5) * .22);
   m *= 1. - b; g *= 1. - b; ink *= 1. - b;
   float ridge = min(1., length(g) * 1.6);
@@ -55,6 +55,10 @@ void main(){
     ? (p - vec2(size.x * .60, size.y * .07)) / vec2(size.x * .95, size.y * .36)
     : (p - vec2(size.x * .18, size.y * .10)) / vec2(max(size.x * .36, size.y * .42), size.y * .62);
   float lamp = exp(-dot(lp, lp)) + .22 * exp(-dot(lp, lp) * 7.);
+  // 広い画面の夜は、メニューの字が明るい。明かりの中まで伸びてきたら、その後ろの明かりだけ、なだらかに弱める
+  if (narrow < .5) {
+    float under = smoothstep(-.30, -.01, (p.x - menu.x) / size.x) * (1. - smoothstep(.7, 3.6, p.y / max(menu.y, 1.)));
+    lamp = mix(lamp, min(lamp, .40), under * (1. - smoothstep(.42, .52, menu.x / size.x))); }
   float body = clamp(mix(.56, .60 + .16 * min(lamp, 1.), night) + .10 * (n - .5) + .30 * (b + thick) + .06 * uv.y, 0., .93);
   vec3 evening = mix(vec3(.79, .74, .83), vec3(.99, .82, .69), smoothstep(.05, .80, uv.y));
   vec3 white = mix(mix(dayFog, evening, dusk), nightFog + lampTint * lamp, night);

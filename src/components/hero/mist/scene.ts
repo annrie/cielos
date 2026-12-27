@@ -16,6 +16,8 @@ type Slot = typeof SLOTS[number]
 const TURN_SECONDS = 3.9
 /** 全体が曇ったところ。ここで前の字と拭いた跡を消す */
 const FOGGED = 1.05
+/** 広がりきった息が届く、口もとからの距離。画面の幅を 1 とする */
+const PUFF_REACH = 1.09
 /** 動いている間に描く画素の数。しずくやなでた跡だけのときは、写真が粗く見えない程度にとどめる */
 const TURNING = 1.1e6
 const TOUCHING = 2.6e6
@@ -107,7 +109,11 @@ export class MistScene implements PhotoScene<MistPlace> {
     this.touch.canvas.width = Math.ceil(place.width / 2)
     this.touch.canvas.height = Math.ceil(place.height / 2)
     gl.uniform2f(at.size, place.width, place.height)
-    gl.uniform2f(at.mouth, place.width * (place.isNarrow ? 0.5 : 0.62), place.height * 0.92)
+    const mouth = [place.width * (place.isNarrow ? 0.5 : 0.62), place.height * 0.92] as const
+    gl.uniform2f(at.mouth, ...mouth)
+    // 息は、縦長の画面でもいちばん遠い上の隅まで届かせる
+    gl.uniform1f(at.reach, Math.max(1, Math.hypot(...mouth) / place.width / PUFF_REACH))
+    gl.uniform2f(at.menu, place.menu.left, place.menu.height)
     gl.uniform1f(at.unit, Math.max(0.62, place.unit))
     gl.uniform1f(at.narrow, place.isNarrow ? 1 : 0)
     gl.uniform1f(at.pale, pale)
