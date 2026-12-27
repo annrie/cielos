@@ -5,7 +5,7 @@ import type { HeroPhoto } from '../photo/settings'
 import type { ClothPlace } from './layout'
 import { layer, readPaint, release } from '../drawing'
 import { fineness } from '../photo/gl'
-import { baselineShift, lettersOf } from '../photo/name'
+import { baselineShift, isJoined, lettersOf } from '../photo/name'
 import { nightlyOf } from '../photo/night'
 import { cropOf } from '../photo/settings'
 import { LEAD_LEADING, LEAD_SPACE, LEADING } from './layout'
@@ -29,9 +29,6 @@ function weave(colour: string) {
   return g.canvas
 }
 
-/** 続けて書く文字と、右から左へ書く文字(ヘブライ・アラビア・インド系) */
-const JOINED = /[\u0590-\u08FF\u0900-\u0DFF\uFB1D-\uFDFF\uFE70-\uFEFF]/
-
 const CAN_SPACE = 'letterSpacing' in CanvasRenderingContext2D.prototype
 
 /** 字の間を空けて書く。letterSpacing の無いブラウザでは1字ずつ置き、続けて書く文字はそのまま書く */
@@ -43,7 +40,7 @@ function writeSpaced(g: CanvasRenderingContext2D, line: string, left: number, y:
     return
   }
   let x = left
-  for (const letter of JOINED.test(line) ? [line] : lettersOf(line)) {
+  for (const letter of isJoined(line) ? [line] : lettersOf(line)) {
     g.fillText(letter, x, y)
     x += g.measureText(letter).width + space
   }

@@ -4,7 +4,7 @@
 import type { Ref } from 'vue'
 import type { HeroPhoto, LoadedPhoto } from './settings'
 import { onMounted, onUnmounted, ref, shallowRef } from 'vue'
-import { fitSceneMenu, isDark, sceneHeaderHeight, setTheme, watchSight } from '../useHeroScene'
+import { fitSceneMenu, isDark, sceneHeaderHeight, sceneMenuLeft, setTheme, watchSight } from '../useHeroScene'
 import { loadPhoto } from './settings'
 import './photo.css'
 
@@ -13,6 +13,7 @@ export interface Room {
   width: number
   height: number
   clear: number // 上に重なる透明ヘッダーの高さ。無ければ 0
+  menu: number // 重なるメニューの左端。無ければ右端
   foot: number // 添え書きとボタンの高さ。文の長さで変わる
   image: HTMLImageElement | null
 }
@@ -182,8 +183,8 @@ export function usePhotoStage<Place>({ kind, photo, stage, foot, canvas, loadFon
     const el = stage.value
     if (!el?.clientWidth || !el.clientHeight)
       return
-    const room = { width: el.clientWidth, height: el.clientHeight, clear: onTop ? sceneHeaderHeight() : 0, foot: foot.value?.offsetHeight ?? 0, image: picture.value?.image ?? null }
-    const key = [room.width, room.height, room.clear, room.foot, devicePixelRatio].join()
+    const room = { width: el.clientWidth, height: el.clientHeight, clear: onTop ? sceneHeaderHeight() : 0, menu: onTop ? sceneMenuLeft() : el.clientWidth, foot: foot.value?.offsetHeight ?? 0, image: picture.value?.image ?? null }
+    const key = [room.width, room.height, room.clear, room.menu, room.foot, devicePixelRatio].join()
     if (key === known && !isForced)
       return
     known = key

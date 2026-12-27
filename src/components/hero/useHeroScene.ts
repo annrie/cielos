@@ -1,4 +1,4 @@
-// 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building / airport / shop / window / cloth)が共に使う処理。見た目の側は scene.css
+// 画面いっぱいの絵を見せるヒーロー(record / sand / weather / building / airport / shop / window / cloth / mist)が共に使う処理。見た目の側は scene.css
 
 const root = document.documentElement
 
@@ -62,6 +62,12 @@ export function fitSceneMenu() {
 export function sceneHeaderHeight() {
   const header = document.querySelector<HTMLElement>('#header.header-transparent')
   return header ? header.offsetHeight - (header.querySelector<HTMLElement>('#mobile-menu')?.offsetHeight ?? 0) : 0
+}
+
+/** 透明ヘッダーのメニューの左端(画面の左から)。横一列のメニューが出ていなければ、画面の右端 */
+export function sceneMenuLeft() {
+  const first = document.querySelector<HTMLElement>('#header.header-transparent nav#menu > ul > li')
+  return first?.offsetWidth ? first.getBoundingClientRect().left : root.clientWidth
 }
 
 /** 余白を除いた内側の幅 */

@@ -38,6 +38,12 @@ export function lettersOf(text: string) {
     : [...text]
 }
 
+/** 続けて書く文字と、右から左へ書く文字(ヘブライ・アラビア・インド系) */
+const JOINED = /[\u0590-\u08FF\u0900-\u0DFF\uFB1D-\uFDFF\uFE70-\uFEFF]/
+
+/** 1字ずつ離して描くと崩れる文か */
+export const isJoined = (text: string) => JOINED.test(text)
+
 /** 文を、幅 limit に収まる行に分ける。1つの言葉が収まらないときは、字の間でも切る */
 export function wrapText(text: string, widthOf: (line: string) => number, limit: number) {
   const lines: string[] = []

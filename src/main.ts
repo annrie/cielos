@@ -18,6 +18,7 @@ import HeroGlassmorphism from './components/hero/HeroGlassmorphism.vue'
 import HeroGradientMesh from './components/hero/HeroGradientMesh.vue'
 import HeroInteractiveCards from './components/hero/HeroInteractiveCards.vue'
 import HeroMinimalZen from './components/hero/HeroMinimalZen.vue'
+import HeroMist from './components/hero/HeroMist.vue'
 import HeroParallaxLayers from './components/hero/HeroParallaxLayers.vue'
 import HeroRecord from './components/hero/HeroRecord.vue'
 import HeroSand from './components/hero/HeroSand.vue'
@@ -343,6 +344,7 @@ const heroComponentMap: Record<string, any> = {
   'shop': HeroShop,
   'window': HeroWindow,
   'cloth': HeroCloth,
+  'mist': HeroMist,
 }
 
 document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
