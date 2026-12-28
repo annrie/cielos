@@ -420,7 +420,6 @@ export default defineConfig({
       'ud-shin-go-medium': '\'UD Shin Go Medium\', \'UD新ゴ M\', sans-serif',
       'ud-shin-go-conde90-l': '\'UD Shin Go Conde90 L\', \'UD新ゴ コンデンス90 L\', sans-serif',
       'ud-shin-go-conde90-m': '\'UD Shin Go Conde90 M\', \'UD新ゴ コンデンス90 M\', sans-serif',
-      'num': ['DIN Medium', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'FreeSans', 'sans-serif'],
     },
     leading: {
       snug: '1.375',
@@ -533,7 +532,6 @@ export default defineConfig({
     ['border-com', 'dark:border-#222  border border-#e5e5e5'],
     ['bg-com', 'dark:bg-#333 bg-white'],
     ['shadow-com', 'border-t-1 border-#333 shadow-md border-op-20 dark:border-op-60 dark:shadow-#333'],
-    ['pm-num-font', 'font-num font-bold'],
 
     // heading01〜heading13-9 は shortcuts/headings.ts で定義
     ['linkIcon', 'relative before:absolute before:top-1/2 before:right-[15px] before:w-[6px] before:h-[6px] before:content-empty before:border-t-3 before:border-t-solid before:border-t-[var(--link-icon-color,#333)] before:border-r-3 before:border-r-solid before:border-r-[var(--link-icon-color,#333)] before:transform before:rotate-45 before:-translate-y-1/2'],

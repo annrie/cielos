@@ -75,7 +75,7 @@ pnpm install</code></pre>
 
 <pre><code class="language-bash">pnpm dev</code></pre>
 
-<p>これにより Vite 開発サーバーがポート <code>5173</code> で起動します。WordPress 側で <code>WP_ENVIRONMENT_TYPE</code> を <code>development</code> に設定しておく必要があります。</p>
+<p>これにより Vite 開発サーバーがポート <code>5173</code> で起動します。WordPress 側で <code>WP_ENVIRONMENT_TYPE</code> を <code>local</code> か <code>development</code> に設定しておく必要があります（Local で作ったサイトは、はじめから <code>local</code> です）。</p>
 
 <pre><code class="language-php">// wp-config.php
 define('WP_ENVIRONMENT_TYPE', 'development');</code></pre>
@@ -89,13 +89,17 @@ define('WP_ENVIRONMENT_TYPE', 'development');</code></pre>
 
 <p>具体的には <code>cielos_is_vite_dev()</code> 関数が開発サーバーの起動状態を検出します。</p>
 
-<pre><code class="language-php">// functions.php:56-62
+<pre><code class="language-php">// functions.php
 function cielos_is_vite_dev(): bool {
-    if (defined('WP_ENVIRONMENT_TYPE') &amp;&amp; WP_ENVIRONMENT_TYPE === 'development') {
-        $fp = @fsockopen('127.0.0.1', 5173, $errno, $errstr, 0.05);
-        if ($fp) { fclose($fp); return true; }
+    if (!in_array(wp_get_environment_type(), ['local', 'development'], true)) {
+        return false;
     }
-    return false;
+    $fp = @fsockopen('127.0.0.1', 5173, $errno, $errstr, 0.15);
+    if (!$fp) {
+        return false;
+    }
+    fclose($fp);
+    return true;
 }</code></pre>
 
 <p>開発モードでは <code>@vite/client</code> と <code>src/main.ts</code> が直接読み込まれ、CSS や Vue コンポーネントの変更が即座にブラウザに反映されます。</p>
