@@ -38,8 +38,9 @@ For developers who want to customize the theme:
 
 1. Navigate to the theme directory
 2. Run `pnpm install` to install dependencies
-3. Run `pnpm dev` to start the development server with HMR
-4. Run `pnpm build` to create production assets
+3. Set `WP_ENVIRONMENT_TYPE` to `local` or `development` in `wp-config.php` (required for HMR)
+4. Run `pnpm dev` to start the development server with HMR
+5. Run `pnpm build` to create production assets
 
 == Frequently Asked Questions ==
 

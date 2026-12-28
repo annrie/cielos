@@ -89,6 +89,12 @@ pnpm install
 
 ## 開発
 
+HMR を使うには、`wp-config.php` で `WP_ENVIRONMENT_TYPE` を `local` か `development` にしておきます（Local で作ったサイトは、はじめから `local` です）。設定が無いと本番とみなされ、`pnpm dev` を動かしてもビルド済みの `dist/` が読まれます。
+
+```php
+define( 'WP_ENVIRONMENT_TYPE', 'development' );
+```
+
 ```bash
 # 開発サーバーを起動 (HMR有効)
 pnpm dev
@@ -214,6 +220,12 @@ pnpm install
 ```
 
 ## Development
+
+To use HMR, set `WP_ENVIRONMENT_TYPE` to `local` or `development` in `wp-config.php` (sites created with Local are already set to `local`). Without it, the site is treated as production and loads the built files in `dist/` even while `pnpm dev` is running.
+
+```php
+define( 'WP_ENVIRONMENT_TYPE', 'development' );
+```
 
 ```bash
 # Start dev server with HMR
