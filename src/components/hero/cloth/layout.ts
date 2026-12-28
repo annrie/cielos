@@ -12,6 +12,8 @@ export const LEAD_SPACE = 0.06
 
 /** 切り替えの札の高さのうち、布の見本を除いた分(余白と1行の文字) */
 const FLIP_PLAIN = 72
+/** スマホの布の揺れを合わせる手本。パソコン(1440×900)の布の幅と高さ */
+const [FULL_WIDTH, FULL_HEIGHT] = [890, 720]
 /** 画面の外へ出た札と、画面のふちとの間。傾いても見えない長さ */
 export const TAG_CLEAR = 30
 
@@ -23,6 +25,7 @@ export interface ClothPlace {
   height: number
   isNarrow: boolean
   isShort: boolean
+  isSmall: boolean // スマホか、縦に持ったタブレット。昼の布の揺れを見えやすくする
   // 布の左・上・幅・高さ・余白
   x: number
   y: number
@@ -34,6 +37,8 @@ export interface ClothPlace {
   name: { lines: string[], size: number, x: number, y: number }
   lead: { lines: string[], size: number, x: number, y: number }
   sag: number // ロープのたるみ
+  sway: number // 風の強さに掛ける数。パソコンの布が 1
+  stroke: number // なでた長さに掛ける数。パソコンの布が 1
   pegs: number // 洗濯ばさみの数
   low: number // 狭い画面で札を並べる、下のロープの高さ。0 なら無い
   get: Spot
@@ -59,6 +64,7 @@ export const ropeAt = ({ y, sag, width }: ClothPlace, x: number) => y + sag * Ma
 export function arrange({ width: W, height: H, clear, foot: tagHeight, image }: Room, { names: { one, two }, tagline, leadEm, hasGet, aside }: ClothText): ClothPlace {
   const isNarrow = (W < 760 && W / H < 1.2) || W / H < 1
   const isShort = !isNarrow && H < 520 // 横向きのスマホ
+  const isSmall = isNarrow || isShort
   const ratio = image ? image.naturalWidth / image.naturalHeight : 1.5
   const leadSize = isNarrow ? 13 : clamp(W / 1440 * 16, 14, 20)
   const leadRow = leadSize * LEAD_LEADING
@@ -187,6 +193,7 @@ export function arrange({ width: W, height: H, clear, foot: tagHeight, image }: 
     height: H,
     isNarrow,
     isShort,
+    isSmall,
     x,
     y,
     w,
@@ -196,6 +203,9 @@ export function arrange({ width: W, height: H, clear, foot: tagHeight, image }: 
     name,
     lead,
     sag,
+    // 動く幅は布の高さに比例する。スマホの低い布も、パソコンの布と同じくらい動かす
+    sway: isSmall ? clamp(FULL_HEIGHT / h, 1, 1.7) : 1,
+    stroke: isSmall ? Math.max(1, FULL_WIDTH / w) : 1,
     pegs: Math.max(3, Math.round(w / (isNarrow ? 118 : 200)) + 1),
     low,
     get,

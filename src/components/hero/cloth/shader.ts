@@ -9,13 +9,13 @@ precision highp float;
 in vec2 a;
 uniform vec4 sheet; // 布の左・上・幅・高さ
 uniform vec2 size, rope; // 部品の大きさ / ロープの高さ・たるみ
-uniform float off, phase, wind, lag, seed, spans, wide;
+uniform float off, phase, wind, lag, seed, spans, wide, ripple; // wide と ripple は、しわと風の波の細かさ
 out vec2 q; out vec2 at; out float fold;
 float swell(vec2 p){
-  float v = p.y, x = p.x * wide, k = .20 + .95 * v;
+  float v = p.y, x = p.x * wide, r = p.x * ripple, k = .20 + .95 * v;
   float h = k * (.42 * sin(x * 9. + .7 * sin(v * 2.2) + 2.6 + seed) + .15 * sin(x * 21. - v * 1.6 + 2. + seed * 2.)) + .30 * v * sin(x * 3.6 - v * 1.6 + .4 + seed);
   // 風。波が左上から右下へ走る
-  return h + wind * pow(v, 1.15) * (.95 * sin(x * 5.2 + v * 2.6 - phase) + .42 * sin(x * 10.5 + v * 4.2 - phase * 1.7 + 1.3) + .6 * v * sin(phase * .62 - v * 1.9)); }
+  return h + wind * pow(v, 1.15) * (.95 * sin(r * 5.2 + v * 2.6 - phase) + .42 * sin(r * 10.5 + v * 4.2 - phase * 1.7 + 1.3) + .6 * v * sin(phase * .62 - v * 1.9)); }
 void main(){
   q = a; float v = a.y, e = .004, h = swell(a);
   fold = (swell(a + vec2(e, 0.)) - swell(a - vec2(e, 0.))) / (2. * e) + .5 * (swell(a + vec2(0., e)) - swell(a - vec2(0., e))) / (2. * e);
@@ -33,7 +33,7 @@ void main(){
 export const FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 q; in vec2 at; in float fold; out vec4 o;
-uniform sampler2D print; uniform vec4 photo; uniform vec3 lamps[${MAX_BULBS}]; uniform float night, keep, glow, reach;
+uniform sampler2D print; uniform vec4 photo; uniform vec3 lamps[${MAX_BULBS}]; uniform float night, keep, glow, reach, dip;
 uniform vec3 lamp;
 ${NIGHTLY}
 void main(){
@@ -41,7 +41,8 @@ void main(){
   vec3 t = texture(print, q).rgb;
   vec2 i = step(photo.xy, q) * step(q, photo.zw); float on = i.x * i.y;
   if (night > .5 && keep < .5) t = mix(t, nightly(t), on);
-  float li = clamp(1. + .030 * fold, .62, 1.26);
+  // 白い布は、明るいしわが白のまま飛ぶ。風の間だけ地を少し暗くして、しわの明るい側も見せる
+  float li = clamp(1. + .030 * fold - dip * (1. - night) * pow(q.y, 1.15), .62, 1.26);
   vec3 c = mix(t * li + vec3(.045, .04, .03) * max(0., li - 1.) * 3., t * mix(1., li, .85), night);
   if (night > .5) { // 後ろの電球が布を透かして明るくする
     float g = 0.; for (int k = 0; k < ${MAX_BULBS}; k++) { vec2 r = (at - lamps[k].xy) / reach; g += lamps[k].z * exp(-dot(r, r)); }
