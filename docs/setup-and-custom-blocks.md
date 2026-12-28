@@ -59,7 +59,7 @@ pnpm install
 pnpm dev
 ```
 
-これにより Vite 開発サーバーがポート `5173` で起動します。WordPress 側で `WP_ENVIRONMENT_TYPE` を `development` に設定しておく必要があります。
+これにより Vite 開発サーバーがポート `5173` で起動します。WordPress 側で `WP_ENVIRONMENT_TYPE` を `local` か `development` に設定しておく必要があります（Local で作ったサイトは、はじめから `local` です）。
 
 ```php
 // wp-config.php
@@ -78,13 +78,17 @@ Cielos の最大の特徴は、Vite を WordPress と直接統合している点
 具体的には `cielos_is_vite_dev()` 関数が開発サーバーの起動状態を検出します。
 
 ```php
-// functions.php:56-62
+// functions.php
 function cielos_is_vite_dev(): bool {
-    if (defined('WP_ENVIRONMENT_TYPE') && WP_ENVIRONMENT_TYPE === 'development') {
-        $fp = @fsockopen('127.0.0.1', 5173, $errno, $errstr, 0.05);
-        if ($fp) { fclose($fp); return true; }
+    if (!in_array(wp_get_environment_type(), ['local', 'development'], true)) {
+        return false;
     }
-    return false;
+    $fp = @fsockopen('127.0.0.1', 5173, $errno, $errstr, 0.15);
+    if (!$fp) {
+        return false;
+    }
+    fclose($fp);
+    return true;
 }
 ```
 

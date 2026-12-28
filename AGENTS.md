@@ -93,7 +93,7 @@ pnpm oco
 ### Vite ビルドシステム
 
 **開発モード**（HMR 有効）:
-- `WP_ENVIRONMENT_TYPE=development` + localhost:5173 の可用性を検出
+- `WP_ENVIRONMENT_TYPE` が `local` か `development` で、localhost:5173 が応答するかを検出（本番では探しに行かない）
 - `@vite/client` と `src/main.ts` を `type="module"` で注入
 - `functions.php:cielos_is_vite_dev()` と `cielos_enqueue_scripts()` を参照
 
@@ -383,7 +383,7 @@ pnpm dev
 ```
 
 2. **WordPress 設定**:
-- `wp-config.php` で `WP_ENVIRONMENT_TYPE` を `'development'` に設定
+- `wp-config.php` で `WP_ENVIRONMENT_TYPE` を `'local'` か `'development'` に設定
 - テーマが localhost:5173 を自動検出し HMR を有効化
 
 3. **HMR の確認**:

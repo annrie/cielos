@@ -1,7 +1,7 @@
 <?php
 /**
  * functions.php (full, cleaned, with Dev/HMR + Prod manifest)
- * - Dev: Vite HMR (@vite/client + /src/main.ts) when localhost:5173 is available and WP_ENVIRONMENT_TYPE=development
+ * - Dev: Vite HMR (@vite/client + /src/main.ts) when localhost:5173 is available and WP_ENVIRONMENT_TYPE is local or development
  * - Prod: dist/.vite/manifest.json from child theme first, then parent theme
  * - Adds type="module" and defer on main bundle
  * - Localizes pagination data expected by main.ts
@@ -65,14 +65,21 @@ function cielos_header_pattern_body_class( $classes ) {
 add_filter( 'body_class', 'cielos_header_pattern_body_class' );
 
 /* -------------------------------------------------------------------------- */
-/* Dev server detection (localhost:5173, WP_ENVIRONMENT_TYPE=development) */
+/* Dev server detection (localhost:5173, WP_ENVIRONMENT_TYPE=local|development) */
 /* -------------------------------------------------------------------------- */
+// 本番では探しに行かない。共用サーバーで他の誰かが 5173 番を使っていると、
+// CSS と JS を 127.0.0.1 から読もうとして表示が崩れるため。
+// WP_ENVIRONMENT_TYPE が未定義なら wp_get_environment_type() は production を返す
 function cielos_is_vite_dev(): bool {
-    if (defined('WP_ENVIRONMENT_TYPE') && WP_ENVIRONMENT_TYPE === 'development') {
-        $fp = @fsockopen('127.0.0.1', 5173, $errno, $errstr, 0.05);
-        if ($fp) { fclose($fp); return true; }
+    if (!in_array(wp_get_environment_type(), ['local', 'development'], true)) {
+        return false;
     }
-    return false;
+    $fp = @fsockopen('127.0.0.1', 5173, $errno, $errstr, 0.15);
+    if (!$fp) {
+        return false;
+    }
+    fclose($fp);
+    return true;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -325,9 +332,7 @@ add_action('wp_enqueue_scripts', function () {
   $entries = ['src/main.ts'];
 
   // --- Dev(HMR)検出（起動してるなら CSS <link> は出ません／HMRが挿入します） ---
-  $hmr = @fsockopen('127.0.0.1', 5173, $e, $s, 0.15);
-  if ($hmr) {
-    fclose($hmr);
+  if (cielos_is_vite_dev()) {
     wp_enqueue_script('vite-client', 'http://127.0.0.1:5173/@vite/client', [], null, false);
     add_filter('script_loader_tag', function($tag,$h){
       return $h==='vite-client' ? str_replace('<script ', '<script type="module" ', $tag) : $tag;
@@ -501,17 +506,6 @@ add_action('wp_enqueue_scripts', function () {
     wp_deregister_style('child-pages-shortcode-css');
   }
 }, PHP_INT_MAX);
-
-// 古い/混入の jQuery をやめて jQuery 4.0 CDN に切替
-add_action('wp_enqueue_scripts', function () {
-  // もしテーマやプラグインが独自 jQuery を登録しているなら消す
-  wp_deregister_script('jquery');
-  wp_dequeue_script('jquery');
-
-  // jQuery 4.0 CDN
-  wp_register_script('jquery', 'https://code.jquery.com/jquery-4.0.0.min.js', [], '4.0.0', true);
-  wp_enqueue_script('jquery');
-}, 100);
 
 /**
  * Vite manifest を読んで、エントリと依存(Imports)の JS/CSS を <head> に preload する
