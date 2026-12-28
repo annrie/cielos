@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.47
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.46...v1.0.47)
+
+### 🐛 バグ修正
+
+- 🐛 外部の jQuery と未使用の書体を外し、開発サーバーの探索を開発環境だけにする ([53ef3ad](https://github.com/annrie/cielos/commit/53ef3ad))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.46に同期 ([a0e201b](https://github.com/annrie/cielos/commit/a0e201b))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.46
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.45...v1.0.46)
