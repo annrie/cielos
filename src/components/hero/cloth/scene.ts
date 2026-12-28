@@ -15,6 +15,10 @@ const TURN_SECONDS = 2.8
 const GUST_SECONDS = 4.6
 /** 風でふくらんだ布が、横へはみ出す長さ */
 const SWELL = 20
+/** 風の波の細かさの下限。幅の狭い布でも波の数を保ち、しわの影が動いて見えるようにする */
+const LEAST_RIPPLE = 0.58
+/** 昼の白い布を、風の間だけ暗くする割合 */
+const DIP = 0.15
 
 /** ロープをたぐる速さ。ゆっくり始まり、ゆっくり止まる */
 const pull = (k: number) => k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2
@@ -38,7 +42,7 @@ export class ClothScene implements PhotoScene<ClothPlace> {
   private spin = 0 // すその遅れの、変わる速さ
   private speed = 0 // 布が流れる速さ
   private gust = 0 // 風が吹き始めてからの秒数。0 は風なし
-  private push = 0 // マウスで起こした風
+  private push = 0 // マウスや指で起こした風
   private fine = 0
 
   constructor(private canvas: HTMLCanvasElement, private parts: Parts) {
@@ -79,13 +83,15 @@ export class ClothScene implements PhotoScene<ClothPlace> {
     this.print(place)
     const { gl, at } = this
     const { width, height, x, y, w, h, sag, pegs, photo, isNarrow } = place
+    const wide = clamp(w / 960, 0.42, 1.3)
     // 縁のにじみまで夜の色にするため、写真の枠を少し広げる
     gl.uniform4f(at.photo, (photo.x - 1.2) / w, (photo.y - 1.2) / h, (photo.x + photo.width + 1.2) / w, (photo.y + photo.height + 1.2) / h)
     gl.uniform4f(at.sheet, x, y, w, h)
     gl.uniform2f(at.size, width, height)
     gl.uniform2f(at.rope, y, sag)
     gl.uniform1f(at.spans, pegs - 1)
-    gl.uniform1f(at.wide, clamp(w / 960, 0.42, 1.3))
+    gl.uniform1f(at.wide, wide)
+    gl.uniform1f(at.ripple, place.isSmall ? Math.max(wide, LEAST_RIPPLE) : wide)
     gl.uniform1f(at.reach, isNarrow ? 60 : 96 * clamp(width / 1440, 0.7, 1.4))
     if (this.isTurning)
       this.pose.offset = pull(this.pose.k) * place.trip
@@ -112,9 +118,9 @@ export class ClothScene implements PhotoScene<ClothPlace> {
     return true
   }
 
-  /** マウスが布の上を distance だけ動いた。風が起きたら true */
+  /** マウスか指が布の上を distance だけ動いた。風が起きたら true */
   brush(distance: number) {
-    this.push = Math.min(0.55, this.push + distance * 0.0009)
+    this.push = Math.min(0.55, this.push + distance * 0.0009 * (this.place?.stroke ?? 1))
     return this.push > 0.04
   }
 
@@ -128,6 +134,9 @@ export class ClothScene implements PhotoScene<ClothPlace> {
       const offset = pull(pose.k) * place.trip
       this.speed = pose.k < 1 && seconds ? (offset - before) / seconds : 0
       pose.offset = pose.k < 1 ? offset : 0
+      // 小さい画面では、替えた布が止まったあとも風を続ける。間が空くと、動かない布に見える
+      if (pose.k === 1 && place.isSmall)
+        this.gust = 0.9
     }
     // 布のすそは、ロープに少し遅れてついてきて、止まると行き過ぎて戻る
     const want = clamp(-this.speed * 0.055, -place.h * 0.16, place.h * 0.16)
@@ -159,7 +168,8 @@ export class ClothScene implements PhotoScene<ClothPlace> {
     this.sharpen(place, isMoving ? movingFineness(place.width, place.height, MOVING, 1) : fineness())
     gl.clear(gl.COLOR_BUFFER_BIT)
     gl.uniform1f(at.phase, pose.phase)
-    gl.uniform1f(at.wind, pose.wind)
+    gl.uniform1f(at.wind, pose.wind * place.sway)
+    gl.uniform1f(at.dip, place.isSmall ? pose.wind * place.sway * DIP : 0)
     gl.uniform1f(at.lag, pose.lag)
     gl.uniform3fv(at.lamps, yard.lamps)
     if (this.isTurning) {
