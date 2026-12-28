@@ -90,18 +90,28 @@ watch([state, place, isNight], () => {
 
 const call = computed(() => isNightTag.value ? '昼の布に' : '夜の布に')
 
-/** マウスで布をなでると、風が起きる */
-let brushedAt: number | null = null
-function onBrush({ pointerType, clientX, clientY }: PointerEvent) {
-  if (pointerType !== 'mouse' || state.value !== 'ready' || !place.value)
+/** マウスか指で布をなでると、風が起きる */
+let brushedAt: { x: number, y: number } | null = null
+function brushTo({ clientX: x, clientY: y }: { clientX: number, clientY: number }, distanceFrom: (at: { x: number, y: number }) => number) {
+  if (state.value !== 'ready' || !place.value)
     return
   const { left, top } = stageEl.value!.getBoundingClientRect()
-  const [x, y] = [clientX - left, clientY - top]
   const { x: from, y: rope, w, h } = place.value
-  const isOnCloth = x > from && x < from + w && y > rope && y < rope + h
-  if (isOnCloth && brushedAt !== null && scene?.brush(Math.abs(x - brushedAt)))
+  const isOnCloth = x - left > from && x - left < from + w && y - top > rope && y - top < rope + h
+  if (isOnCloth && brushedAt && scene?.brush(distanceFrom(brushedAt)))
     wake()
-  brushedAt = isOnCloth ? x : null
+  brushedAt = isOnCloth ? { x, y } : null
+}
+function onBrush(event: PointerEvent) {
+  if (event.pointerType === 'mouse')
+    brushTo(event, at => Math.abs(event.clientX - at.x))
+}
+// 指は pointermove だと、ページが送られ始めた所で途切れる。touchmove なら、送っている間も届く
+function onTouch({ touches: [touch] }: TouchEvent) {
+  brushTo(touch, at => Math.hypot(touch.clientX - at.x, touch.clientY - at.y))
+}
+function onTouchEnd() {
+  brushedAt = null
 }
 </script>
 
@@ -110,7 +120,7 @@ function onBrush({ pointerType, clientX, clientY }: PointerEvent) {
     class="hero-cloth hero-photo hero-scene"
     :class="[`is-${state}`, `is-${photo.night}`, { 'is-night': isNight, 'is-dim': isDim, 'is-narrow': place?.isNarrow, 'is-short': place?.isShort }]"
   >
-    <div ref="stageEl" class="hero-cloth__stage" :style="{ ...place?.vars, '--name-font': font.stack, '--name-weight': font.weight }" @pointermove="onBrush">
+    <div ref="stageEl" class="hero-cloth__stage" :style="{ ...place?.vars, '--name-font': font.stack, '--name-weight': font.weight }" @pointermove="onBrush" @touchstart.passive="onTouch" @touchmove.passive="onTouch" @touchend.passive="onTouchEnd" @touchcancel.passive="onTouchEnd">
       <div class="hero-cloth__sky" aria-hidden="true">
         <i class="hero-cloth__day" /><i class="hero-cloth__dusk" /><i class="hero-cloth__night" />
         <canvas class="hero-cloth__stars" /><canvas class="hero-cloth__clouds" />
