@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.46
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.45...v1.0.46)
+
+### 🚀 新機能
+
+- **hero:** ✨ 写真が主役のヒーロー「窓の光」を足す / Add the photo-led hero "Window Light" ([e9cf4f5](https://github.com/annrie/cielos/commit/e9cf4f5))
+- **hero:** ✨ 写真が主役のヒーロー「風の布」を足す ([e6aef8d](https://github.com/annrie/cielos/commit/e6aef8d))
+- **hero:** ✨ 写真が主役のヒーロー「曇りガラス」を足す ([f10b246](https://github.com/annrie/cielos/commit/f10b246))
+
+### ⚡ パフォーマンスの向上
+
+- **hero:** ⚡️ 「曇りガラス」のむらを作る計算を軽くする ([d4cf898](https://github.com/annrie/cielos/commit/d4cf898))
+
+### 🐛 バグ修正
+
+- **hero:** 🐛 「窓の光」の添え書きの重なり、写真の待ち方、低い画面での縮みを直す / Fix overlap, slow-font loading and tiny photos in Window Light ([11ba160](https://github.com/annrie/cielos/commit/11ba160))
+- **hero:** 🐛 「窓の光」の壁と光の色を tokens.css にまとめる ([fd6267f](https://github.com/annrie/cielos/commit/fd6267f))
+- **hero:** 🐛 「風の布」の点検で見つかった6件を直す ([4d53352](https://github.com/annrie/cielos/commit/4d53352))
+- 🐛 下の階層に置いた WordPress でも書体・記事一覧・ファビコンを読めるようにする ([835084b](https://github.com/annrie/cielos/commit/835084b))
+- **hero:** 🐛 「曇りガラス」を、縦長の画面・長い文・項目の多いメニューに合わせる ([f321db7](https://github.com/annrie/cielos/commit/f321db7))
+- **hero:** 🐛 「曇りガラス」の文字と余白をトークンに移し、長い文の置き場所を確保する ([d1fb479](https://github.com/annrie/cielos/commit/d1fb479))
+- **hero:** 🐛 「風の布」を、スマホでも揺れて見えるようにする ([088a31c](https://github.com/annrie/cielos/commit/088a31c))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.45に同期 ([c859568](https://github.com/annrie/cielos/commit/c859568))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.45
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.44...v1.0.45)
