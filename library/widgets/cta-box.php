@@ -27,9 +27,9 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
     public function __construct() {
         parent::__construct(
             'cielos_cta_box',
-            CIELOS_WIDGET_PREFIX . __('CTAボックス', 'cielos'),
+            CIELOS_WIDGET_PREFIX . __('Call to action box', 'cielos'),
             array(
-                'description' => __('アクションを促すボックスを表示します。', 'cielos'),
+                'description' => __('Shows a box that invites visitors to take action.', 'cielos'),
                 'classname'   => 'cielos-cta-box-widget',
             ),
             array('width' => 400, 'height' => 400)
@@ -42,7 +42,7 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
     public function widget($args, $instance) {
         $heading      = empty($instance['heading']) ? '' : $instance['heading'];
         $description  = empty($instance['description']) ? '' : $instance['description'];
-        $button_text  = empty($instance['button_text']) ? __('詳しく見る', 'cielos') : $instance['button_text'];
+        $button_text  = empty($instance['button_text']) ? __('Learn more', 'cielos') : $instance['button_text'];
         $button_url   = empty($instance['button_url']) ? '' : $instance['button_url'];
         $button_new   = !empty($instance['button_new']);
         $image_id     = empty($instance['image_id']) ? 0 : absint($instance['image_id']);
@@ -134,7 +134,7 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
         $defaults = array(
             'heading'     => '',
             'description' => '',
-            'button_text' => __('詳しく見る', 'cielos'),
+            'button_text' => '', // 訳を初期値にすると、管理画面の言語のまま保存されるので、下の placeholder で見せる
             'button_url'  => '',
             'button_new'  => 0,
             'image_id'    => 0,
@@ -144,46 +144,46 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
         $instance = wp_parse_args((array) $instance, $defaults);
 
         $styles = array(
-            self::STYLE_DEFAULT  => __('標準', 'cielos'),
-            self::STYLE_GRADIENT => __('グラデーション', 'cielos'),
-            self::STYLE_OUTLINE  => __('アウトライン', 'cielos'),
-            self::STYLE_MINIMAL  => __('ミニマル', 'cielos'),
+            self::STYLE_DEFAULT  => __('Standard', 'cielos'),
+            self::STYLE_GRADIENT => __('Gradient', 'cielos'),
+            self::STYLE_OUTLINE  => __('Outline', 'cielos'),
+            self::STYLE_MINIMAL  => __('Minimal', 'cielos'),
         );
         ?>
 
         <p>
-            <label for="<?php echo $this->get_field_id('heading'); ?>"><?php _e('見出し:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('heading'); ?>"><?php esc_html_e('Heading:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('heading'); ?>" name="<?php echo $this->get_field_name('heading'); ?>" type="text" value="<?php echo esc_attr($instance['heading']); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('description'); ?>"><?php _e('説明文:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('description'); ?>"><?php esc_html_e('Text:', 'cielos'); ?></label>
             <textarea class="widefat" id="<?php echo $this->get_field_id('description'); ?>" name="<?php echo $this->get_field_name('description'); ?>" rows="4"><?php echo esc_textarea($instance['description']); ?></textarea>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('button_text'); ?>"><?php _e('ボタンテキスト:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('button_text'); ?>" name="<?php echo $this->get_field_name('button_text'); ?>" type="text" value="<?php echo esc_attr($instance['button_text']); ?>" />
+            <label for="<?php echo $this->get_field_id('button_text'); ?>"><?php esc_html_e('Button text:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo $this->get_field_id('button_text'); ?>" name="<?php echo $this->get_field_name('button_text'); ?>" type="text" value="<?php echo esc_attr($instance['button_text']); ?>" placeholder="<?php esc_attr_e('Learn more', 'cielos'); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('button_url'); ?>"><?php _e('ボタンURL:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('button_url'); ?>"><?php esc_html_e('Button URL:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('button_url'); ?>" name="<?php echo $this->get_field_name('button_url'); ?>" type="url" value="<?php echo esc_url($instance['button_url']); ?>" placeholder="https://" />
         </p>
 
         <p>
             <input type="checkbox" id="<?php echo $this->get_field_id('button_new'); ?>" name="<?php echo $this->get_field_name('button_new'); ?>" value="1" <?php checked($instance['button_new'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('button_new'); ?>"><?php _e('新しいタブで開く', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('button_new'); ?>"><?php esc_html_e('Open in a new tab', 'cielos'); ?></label>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('image_id'); ?>"><?php _e('画像ID:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('image_id'); ?>" name="<?php echo $this->get_field_name('image_id'); ?>" type="number" value="<?php echo esc_attr($instance['image_id']); ?>" placeholder="<?php _e('メディアライブラリのID', 'cielos'); ?>" />
-            <small style="color: #666;"><?php _e('メディアライブラリの画像IDを入力', 'cielos'); ?></small>
+            <label for="<?php echo $this->get_field_id('image_id'); ?>"><?php esc_html_e('Image ID:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo $this->get_field_id('image_id'); ?>" name="<?php echo $this->get_field_name('image_id'); ?>" type="number" value="<?php echo esc_attr($instance['image_id']); ?>" placeholder="<?php esc_attr_e('ID in the media library', 'cielos'); ?>" />
+            <small style="color: #666;"><?php esc_html_e('Enter the ID of an image in the media library', 'cielos'); ?></small>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('style'); ?>"><?php _e('スタイル:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('style'); ?>"><?php esc_html_e('Style:', 'cielos'); ?></label>
             <select class="widefat" id="<?php echo $this->get_field_id('style'); ?>" name="<?php echo $this->get_field_name('style'); ?>">
                 <?php foreach ($styles as $value => $label) : ?>
                     <option value="<?php echo esc_attr($value); ?>" <?php selected($instance['style'], $value); ?>><?php echo esc_html($label); ?></option>
@@ -193,7 +193,7 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
 
         <p>
             <input type="checkbox" id="<?php echo $this->get_field_id('show_border'); ?>" name="<?php echo $this->get_field_name('show_border'); ?>" value="1" <?php checked($instance['show_border'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_border'); ?>"><?php _e('ボーダーを表示', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('show_border'); ?>"><?php esc_html_e('Show border', 'cielos'); ?></label>
         </p>
 
         <?php

@@ -55,14 +55,14 @@ function cielos_register_widget_areas()
 
     register_sidebar(array_merge($default, array(
         'id'          => 'sidebar',
-        'name'        => CIELOS_WIDGET_PREFIX . __('サイドバー', 'cielos'),
-        'description' => __('メインサイドバー。全ページに表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Sidebar', 'cielos'),
+        'description' => __('The main sidebar. Appears on every page.', 'cielos'),
     )));
 
     register_sidebar(array_merge($default, array(
         'id'          => 'sidebar-scroll',
-        'name'        => CIELOS_WIDGET_PREFIX . __('サイドバー（追従）', 'cielos'),
-        'description' => __('スクロールに追従するサイドバーエリア。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Sidebar (sticky)', 'cielos'),
+        'description' => __('A sidebar area that stays in view while scrolling.', 'cielos'),
         'before_widget' => '<div id="%1$s" class="widget cielos-widget cielos-widget-sticky %2$s mb-6 p-4 bg-[var(--c-panel)] rounded-lg border border-[var(--c-border)] sticky top-4">',
     )));
 
@@ -72,68 +72,68 @@ function cielos_register_widget_areas()
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-title-top',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿タイトル上', 'cielos'),
-        'description' => __('投稿タイトルの上に表示されます。（広告やCTAなど）', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Above post title', 'cielos'),
+        'description' => __('Appears above the post title, for example for ads or a call to action.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-title-bottom',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿タイトル下', 'cielos'),
-        'description' => __('投稿タイトルの下に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Below post title', 'cielos'),
+        'description' => __('Appears below the post title.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-content-top',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿本文上', 'cielos'),
-        'description' => __('投稿本文の上に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Above post content', 'cielos'),
+        'description' => __('Appears above the post content.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-content-middle',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿本文中', 'cielos'),
-        'description' => __('最初の見出しの手前に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Inside post content', 'cielos'),
+        'description' => __('Appears just before the first heading.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-content-bottom',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿本文下', 'cielos'),
-        'description' => __('投稿本文の下に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Below post content', 'cielos'),
+        'description' => __('Appears below the post content.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-sns-top',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿SNSボタン上', 'cielos'),
-        'description' => __('SNSシェアボタンの上に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Above post share buttons', 'cielos'),
+        'description' => __('Appears above the share buttons.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-sns-bottom',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿SNSボタン下', 'cielos'),
-        'description' => __('SNSシェアボタンの下に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Below post share buttons', 'cielos'),
+        'description' => __('Appears below the share buttons.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-related-top',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿関連記事上', 'cielos'),
-        'description' => __('関連記事セクションの上に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Above related posts', 'cielos'),
+        'description' => __('Appears above the related posts section.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-related-bottom',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿関連記事下', 'cielos'),
-        'description' => __('関連記事セクションの下に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Below related posts', 'cielos'),
+        'description' => __('Appears below the related posts section.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-comment-top',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿コメント上', 'cielos'),
-        'description' => __('コメントセクションの上に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Above post comments', 'cielos'),
+        'description' => __('Appears above the comments section.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'single-comment-bottom',
-        'name'        => CIELOS_WIDGET_PREFIX . __('投稿コメント下', 'cielos'),
-        'description' => __('コメントセクションの下に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Below post comments', 'cielos'),
+        'description' => __('Appears below the comments section.', 'cielos'),
     )));
 
     // =========================================================================
@@ -142,26 +142,26 @@ function cielos_register_widget_areas()
 
     register_sidebar(array_merge($content, array(
         'id'          => 'page-title-top',
-        'name'        => CIELOS_WIDGET_PREFIX . __('固定ページタイトル上', 'cielos'),
-        'description' => __('固定ページのタイトル上に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Above page title', 'cielos'),
+        'description' => __('Appears above the page title.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'page-title-bottom',
-        'name'        => CIELOS_WIDGET_PREFIX . __('固定ページタイトル下', 'cielos'),
-        'description' => __('固定ページのタイトル下に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Below page title', 'cielos'),
+        'description' => __('Appears below the page title.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'page-content-top',
-        'name'        => CIELOS_WIDGET_PREFIX . __('固定ページ本文上', 'cielos'),
-        'description' => __('固定ページの本文上に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Above page content', 'cielos'),
+        'description' => __('Appears above the page content.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'page-content-bottom',
-        'name'        => CIELOS_WIDGET_PREFIX . __('固定ページ本文下', 'cielos'),
-        'description' => __('固定ページの本文下に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Below page content', 'cielos'),
+        'description' => __('Appears below the page content.', 'cielos'),
     )));
 
     // =========================================================================
@@ -170,20 +170,20 @@ function cielos_register_widget_areas()
 
     register_sidebar(array_merge($content, array(
         'id'          => 'index-top',
-        'name'        => CIELOS_WIDGET_PREFIX . __('インデックストップ', 'cielos'),
-        'description' => __('投稿一覧ページの最上部に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Top of post list', 'cielos'),
+        'description' => __('Appears at the top of the post list.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'index-middle',
-        'name'        => CIELOS_WIDGET_PREFIX . __('インデックスミドル', 'cielos'),
-        'description' => __('投稿一覧の途中（5件目の後など）に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Middle of post list', 'cielos'),
+        'description' => __('Appears partway through the post list, for example after the fifth post.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'index-bottom',
-        'name'        => CIELOS_WIDGET_PREFIX . __('インデックスボトム', 'cielos'),
-        'description' => __('投稿一覧ページの最下部（ページネーション前）に表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Bottom of post list', 'cielos'),
+        'description' => __('Appears at the bottom of the post list, before the pagination.', 'cielos'),
     )));
 
     // =========================================================================
@@ -192,26 +192,26 @@ function cielos_register_widget_areas()
 
     register_sidebar(array_merge($footer, array(
         'id'          => 'footer-left',
-        'name'        => CIELOS_WIDGET_PREFIX . __('フッター（左）', 'cielos'),
-        'description' => __('フッターの左カラムに表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Footer (left)', 'cielos'),
+        'description' => __('Appears in the left column of the footer.', 'cielos'),
     )));
 
     register_sidebar(array_merge($footer, array(
         'id'          => 'footer-center',
-        'name'        => CIELOS_WIDGET_PREFIX . __('フッター（中央）', 'cielos'),
-        'description' => __('フッターの中央カラムに表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Footer (center)', 'cielos'),
+        'description' => __('Appears in the center column of the footer.', 'cielos'),
     )));
 
     register_sidebar(array_merge($footer, array(
         'id'          => 'footer-right',
-        'name'        => CIELOS_WIDGET_PREFIX . __('フッター（右）', 'cielos'),
-        'description' => __('フッターの右カラムに表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Footer (right)', 'cielos'),
+        'description' => __('Appears in the right column of the footer.', 'cielos'),
     )));
 
     register_sidebar(array_merge($footer, array(
         'id'          => 'footer-mobile',
-        'name'        => CIELOS_WIDGET_PREFIX . __('フッター（モバイル用）', 'cielos'),
-        'description' => __('モバイル表示時のみ表示されるフッターエリア。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Footer (mobile)', 'cielos'),
+        'description' => __('A footer area that appears only on mobile.', 'cielos'),
     )));
 
     // =========================================================================
@@ -220,14 +220,14 @@ function cielos_register_widget_areas()
 
     register_sidebar(array_merge($default, array(
         'id'          => '404-page',
-        'name'        => CIELOS_WIDGET_PREFIX . __('404ページ', 'cielos'),
-        'description' => __('404エラーページに表示されます。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('404 page', 'cielos'),
+        'description' => __('Appears on the 404 error page.', 'cielos'),
     )));
 
     register_sidebar(array_merge($content, array(
         'id'          => 'cta-box',
-        'name'        => CIELOS_WIDGET_PREFIX . __('CTAボックス', 'cielos'),
-        'description' => __('投稿末尾のCall-to-Actionエリア。', 'cielos'),
+        'name'        => CIELOS_WIDGET_PREFIX . __('Call to action box', 'cielos'),
+        'description' => __('A call to action area at the end of posts.', 'cielos'),
         'before_widget' => '<div id="%1$s" class="widget cielos-widget cielos-cta-box %2$s p-6 my-8 bg-gradient-to-r from-[var(--c-primary-light)] to-[var(--c-accent-light)] rounded-xl border border-[var(--c-primary)]">',
     )));
 
@@ -238,31 +238,31 @@ function cielos_register_widget_areas()
     register_sidebar(array_merge($default, array(
         'id'          => 'sidebar-1',
         'name'        => __('Sidebar widgets (Legacy)', 'cielos'),
-        'description' => __('旧サイドバー。「サイドバー」への移行を推奨。', 'cielos'),
+        'description' => __('The old sidebar. Please move your widgets to "Sidebar".', 'cielos'),
     )));
 
     register_sidebar(array_merge($default, array(
         'id'          => 'sidebar-2',
         'name'        => __('Secondary Sidebar (Legacy)', 'cielos'),
-        'description' => __('旧セカンダリサイドバー。', 'cielos'),
+        'description' => __('The old secondary sidebar.', 'cielos'),
     )));
 
     register_sidebar(array_merge($footer, array(
         'id'          => 'footer-1',
         'name'        => __('Footer widgets1 (Legacy)', 'cielos'),
-        'description' => __('旧フッター1。「フッター（左）」への移行を推奨。', 'cielos'),
+        'description' => __('The old footer 1. Please move your widgets to "Footer (left)".', 'cielos'),
     )));
 
     register_sidebar(array_merge($footer, array(
         'id'          => 'footer-2',
         'name'        => __('Footer widgets2 (Legacy)', 'cielos'),
-        'description' => __('旧フッター2。「フッター（中央）」への移行を推奨。', 'cielos'),
+        'description' => __('The old footer 2. Please move your widgets to "Footer (center)".', 'cielos'),
     )));
 
     register_sidebar(array_merge($footer, array(
         'id'          => 'footer-3',
         'name'        => __('Footer widgets3 (Legacy)', 'cielos'),
-        'description' => __('旧フッター3。「フッター（右）」への移行を推奨。', 'cielos'),
+        'description' => __('The old footer 3. Please move your widgets to "Footer (right)".', 'cielos'),
     )));
 }
 

@@ -29,9 +29,9 @@ $cielos_has_hero = (bool) get_the_post_thumbnail_url(null, 'full');
         <?php endif; ?>
         <h1 id="entry-title" class="post-cover__title"><?php echo esc_html( get_the_title() ); ?></h1>
         <div class="post-cover__meta">
-          <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( sprintf( __( '公開 %s', 'cielos' ), get_the_date( 'Y.m.d' ) ) ); ?></time>
+          <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php /* translators: %s: publish date. */ echo esc_html( sprintf( __( 'Published %s', 'cielos' ), get_the_date( 'Y.m.d' ) ) ); ?></time>
           <?php if ( $cielos_is_updated ) : ?>
-            <time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( sprintf( __( '更新 %s', 'cielos' ), get_the_modified_date( 'Y.m.d' ) ) ); ?></time>
+            <time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php /* translators: %s: last modified date. */ echo esc_html( sprintf( __( 'Updated %s', 'cielos' ), get_the_modified_date( 'Y.m.d' ) ) ); ?></time>
           <?php endif; ?>
         </div>
       </div>
