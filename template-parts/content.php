@@ -44,7 +44,7 @@
     <footer class="entry-footer mt-4 pt-4 border-t border-[var(--c-border)]">
         <?php
         if ( ! is_singular() ) {
-            echo '<a href="' . get_permalink() . '" class="inline-flex items-center gap-2 text-sky-700 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300 font-medium transition-colors duration-200">' . __( 'Read more', 'cielos' ) . '<i class="i-carbon-arrow-right"></i></a>';
+            echo '<a href="' . get_permalink() . '" class="inline-flex items-center gap-2 text-[var(--entry-more-fg)] hover:text-[var(--entry-more-hover-fg)] font-medium transition-colors duration-200">' . __( 'Read more', 'cielos' ) . '<i class="i-carbon-arrow-right"></i></a>';
         }
         ?>
     </footer>
