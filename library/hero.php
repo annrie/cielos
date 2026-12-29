@@ -7,12 +7,12 @@
 
 /**
  * ヒーローのボタンの既定値。カスタマイザーで変えていない項目に使う。
- * src/components/hero/heroButton.ts の DEFAULT_BUTTON と揃える
+ * 日本語の訳は、src/components/hero/heroButton.ts の DEFAULT_BUTTON と揃える
  */
 function cielos_hero_button_defaults() {
     return array(
-        'cielos_hero_button_lead'    => '0円',
-        'cielos_hero_button_label'   => 'ダウンロード',
+        'cielos_hero_button_lead'    => __( 'Free', 'cielos' ),
+        'cielos_hero_button_label'   => __( 'Download', 'cielos' ),
         'cielos_hero_button_url'     => 'https://github.com/annrie/cielos',
         'cielos_hero_button_new_tab' => true,
     );

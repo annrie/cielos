@@ -4,7 +4,7 @@
   "version": "1.0.50",
   "description": "",
   "author": "",
-  "license": "MIT",
+  "license": "GPL-2.0-or-later",
   "keywords": [],
   "main": "index.js",
   "scripts": {

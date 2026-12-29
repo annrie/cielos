@@ -171,9 +171,11 @@ function cielos_related_scoring(): Cielos_Related_Posts_Scoring {
  *
  * @param int|null $post_id 投稿ID（省略時は現在の投稿）
  * @param int $count 表示件数
- * @param string $title セクションタイトル
+ * @param string|null $title セクションタイトル（省略時は「関連記事」の訳）
  */
-function cielos_display_related_posts(?int $post_id = null, int $count = 6, string $title = '関連記事'): void {
+function cielos_display_related_posts(?int $post_id = null, int $count = 6, ?string $title = null): void {
+    $title = $title ?? __( 'Related Posts', 'cielos' );
+
     if ($post_id === null) {
         $post_id = get_the_ID();
     }

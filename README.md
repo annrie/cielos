@@ -179,7 +179,7 @@ cielos/
 
 ## ライセンス
 
-[MIT License](LICENSE)
+[GPL-2.0-or-later](LICENSE)
 
 ## 作者
 
@@ -202,7 +202,7 @@ A modern WordPress theme powered by Vite, UnoCSS, Vue 3, and TypeScript. Combine
 - **WordPress block editor** support, with 27 heading styles
 - **theme.json** (v3) - Full Site Editing compatible
 - **Japanese-optimized typography** with Noto Sans JP
-- **Responsive design** & **accessibility-ready**
+- **Responsive design** & **accessibility support**
 - **Anime.js** & **Animate.css** animations
 - **Iconify** icon sets
 
@@ -271,7 +271,7 @@ cielos/
 
 ## License
 
-[MIT License](LICENSE)
+[GPL-2.0-or-later](LICENSE)
 
 ## Author
 

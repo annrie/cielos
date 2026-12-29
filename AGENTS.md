@@ -136,9 +136,7 @@ pnpm oco
 
 **主要コンポーネント**:
 - `PostList.vue` - 投稿リスト（フロントページで使用）
-- `MachakiPickup.vue` - 注目コンテンツピッカー
 - `Pagination.vue` - ページネーション UI
-- `SidebarTop.vue`, `SidebarBooks.vue`, `SidebarFull.vue` - サイドバーバリエーション
 - `Balloon.vue` - 吹き出し/ツールチップコンポーネント
 
 **統合**:

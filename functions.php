@@ -88,18 +88,18 @@ add_filter('script_loader_tag', function ($tag, $handle) {
 /* -------------------------------------------------------------------------- */
 /* Add featured image URL to page REST API responses */
 /* -------------------------------------------------------------------------- */
-function add_featured_image_to_pages_api($response, $post, $request) {
+function cielos_add_featured_image_to_pages_api($response, $post, $request) {
     if (has_post_thumbnail($post->ID)) {
         $response->data['featured_image_url'] = get_the_post_thumbnail_url($post->ID, 'full');
     }
     return $response;
 }
-add_filter('rest_prepare_page', 'add_featured_image_to_pages_api', 10, 3);
+add_filter('rest_prepare_page', 'cielos_add_featured_image_to_pages_api', 10, 3);
 
 /* -------------------------------------------------------------------------- */
 /* Register formatted_date rest field */
 /* -------------------------------------------------------------------------- */
-function register_formatted_date_rest_field() {
+function cielos_register_formatted_date_rest_field() {
     register_rest_field(
         'post',
         'formatted_date',
@@ -140,7 +140,7 @@ function register_formatted_date_rest_field() {
         )
     );
 }
-add_action('rest_api_init', 'register_formatted_date_rest_field');
+add_action('rest_api_init', 'cielos_register_formatted_date_rest_field');
 
 // dist/.vite/manifest.json から "file" を拾って <link rel="preload"> を出す
 add_action('wp_head', function () {

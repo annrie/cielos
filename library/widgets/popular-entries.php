@@ -178,7 +178,10 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
                     <?php if ($show_count && $count_value > 0) : ?>
                         <span class="cielos-entry-count">
                             <?php if ($method === self::METHOD_COMMENTS) : ?>
-                                <?php echo number_format($count_value); ?> コメント
+                                <?php
+                                /* translators: %s: number of comments. */
+                                printf( esc_html( _n( '%s comment', '%s comments', $count_value, 'cielos' ) ), esc_html( number_format( $count_value ) ) );
+                                ?>
                             <?php else : ?>
                                 <?php echo number_format($count_value); ?> PV
                             <?php endif; ?>

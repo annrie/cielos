@@ -4,11 +4,11 @@
  *
  * PHP Version >=7.0
  *
- * @category unomoon
- * @package  unomoon
+ * @category Theme
+ * @package  Cielos
  * @author   annrie <blastspinner@gmail.com>
- * @license  MIT
- * @link     https://unomoon.cielos.com
+ * @license  GPL-2.0-or-later
+ * @link     https://github.com/annrie/cielos
  */
 
 
@@ -36,7 +36,7 @@ if ( ! function_exists('cielos_menu_fallback') ) :
     }
 endif;
 
-// Add unomoon 'is-active' class for the current menu item.
+// Add Foundation 'is-active' class for the current menu item.
 if ( ! function_exists('cielos_active_nav_class') ) :
     function cielos_active_nav_class( $classes, $item ) {
         if (1 === $item->current || true === $item->current_item_ancestor ) {
@@ -48,8 +48,8 @@ if ( ! function_exists('cielos_active_nav_class') ) :
 endif;
 
 /**
- * Use the is-active class of ZURB unomoon on wp_list_pages output.
- * From required+ unomoon http://themes.required.ch.
+ * Use the is-active class of ZURB Foundation on wp_list_pages output.
+ * From required+ Foundation http://themes.required.ch.
  */
 if ( ! function_exists('cielos_active_list_pages_class') ) :
     function cielos_active_list_pages_class( $input ) {

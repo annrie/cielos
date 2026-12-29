@@ -4,11 +4,11 @@
  *
  * PHP Version >=7.0
  *
- * @category unomoon
- * @package.json  unomoon
+ * @category Theme
+ * @package  Cielos
  * @author   annrie <blastspinner @gmail.com>
- * @license  MIT
- * @link     https://unomoon.cielos.com
+ * @license  GPL-2.0-or-later
+ * @link     https://github.com/annrie/cielos
  */
 
 // Add additional image sizes
@@ -112,11 +112,11 @@ function cielos_adjust_image_sizes_attr($sizes, $size)
 add_filter('wp_calculate_image_sizes', 'cielos_adjust_image_sizes_attr', 10, 2);
 
 // Remove inline width and height attributes for post thumbnails
-function remove_thumbnail_dimensions($html, $post_id, $post_image_id)
+function cielos_remove_thumbnail_dimensions($html, $post_id, $post_image_id)
 {
     if (! strpos($html, 'attachment-shop_single')) {
         $html = preg_replace('/^(width|height)="[0-9]*"\s/', '', $html);
     }
     return $html;
 }
-add_filter('post_thumbnail_html', 'remove_thumbnail_dimensions', 10, 3);
+add_filter('post_thumbnail_html', 'cielos_remove_thumbnail_dimensions', 10, 3);

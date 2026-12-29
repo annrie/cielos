@@ -1,30 +1,25 @@
 === Cielos ===
 Contributors: annrie
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Tags: accessibility-ready, blog, block-patterns, block-styles, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, grid-layout, one-column, responsive-layout, right-sidebar, rtl-language-support, sticky-post, theme-options, translation-ready, two-columns, wide-blocks
 
-A modern WordPress theme built with Vite, UnoCSS, Vue, and TypeScript.
+A WordPress theme with illustrated, animated heroes that switch between day and night. Built with Vite, UnoCSS, Vue, and TypeScript.
 
 == Description ==
 
-Cielos is a modern, fast, and accessible WordPress theme designed for blogs, portfolios, and business websites. Built with cutting-edge technologies including Vite, UnoCSS, Vue 3, and TypeScript, it offers excellent performance and developer experience.
+Cielos is a theme for blogs, small businesses, and shops. The front page opens with a hero scene that changes between day and night, and you choose the scene in the Customizer.
 
-**Key Features:**
+**Features:**
 
-* **Modern Build System**: Powered by Vite for lightning-fast development with Hot Module Replacement (HMR)
-* **Atomic CSS**: Uses UnoCSS for highly optimized, on-demand CSS generation
-* **Vue 3 Components**: Interactive components built with Vue 3 Composition API
-* **TypeScript**: Full TypeScript support for better code quality
-* **Dark Mode**: Built-in dark mode support with system preference detection
-* **Accessibility Ready**: WCAG 2.1 compliant with skip links, ARIA attributes, and keyboard navigation
-* **Block Editor Support**: Works with the WordPress block editor
-* **Responsive Design**: Mobile-first approach with fluid typography
-* **Performance Optimized**: Lazy loading, code splitting, and optimized asset delivery
+* **Hero scenes**: A record sleeve, a sandy beach, a weather map, office windows, a departure board, a shop sign, and three scenes made for your own photo
+* **Dark mode**: Follows the system setting, and visitors can switch between light, dark, and system
+* **Customizer options**: Hero scene and button, colors, header and footer layouts, and copyright text
+* **Keyboard support**: Skip links and keyboard-operable menus
+* **Responsive layout**: Designed for phones first
+* **Bundled fonts**: Fonts are served from the theme, not from an external service
 
 == Installation ==
 
@@ -32,46 +27,50 @@ Cielos is a modern, fast, and accessible WordPress theme designed for blogs, por
 2. Click "Upload Theme" and choose the downloaded zip file.
 3. Click "Install Now" and then "Activate" to use the theme.
 
-= Development Setup =
+= Development =
 
-For developers who want to customize the theme:
+The source code is in the `src` folder and at https://github.com/annrie/cielos . The files in `dist` are built from it.
 
-1. Navigate to the theme directory
-2. Run `pnpm install` to install dependencies
-3. Set `WP_ENVIRONMENT_TYPE` to `local` or `development` in `wp-config.php` (required for HMR)
-4. Run `pnpm dev` to start the development server with HMR
-5. Run `pnpm build` to create production assets
+1. Clone the repository and run `pnpm install`
+2. Set `WP_ENVIRONMENT_TYPE` to `local` or `development` in `wp-config.php` (required for HMR)
+3. Run `pnpm dev` to start the development server, or `pnpm build` to create the production files
 
 == Frequently Asked Questions ==
 
 = Does this theme support WooCommerce? =
 
-Yes, Cielos includes basic WooCommerce support. You can use it for e-commerce websites.
+Yes, Cielos includes basic WooCommerce support.
 
-= How do I enable dark mode? =
+= How do I use dark mode? =
 
-Dark mode is automatically enabled based on the user's system preferences. Users can also toggle between light, dark, and system modes using the theme toggle button in the header.
+Dark mode follows the visitor's system setting. Visitors can also choose light, dark, or system with the button in the header. The choice is saved only in the visitor's browser (localStorage).
 
-= What are the recommended plugins? =
+= How do I show breadcrumbs? =
 
-* Breadcrumb NavXT - For breadcrumb navigation
-* Advanced Custom Fields - For additional customization options
+Install and activate the Breadcrumb NavXT plugin. The theme displays its breadcrumbs automatically.
 
 == Changelog ==
 
-= 1.0.0 =
-* Initial release
+= 1.0.51 =
+* The theme is now licensed under GPLv2 or later as a whole
+* Added the sources and licenses of all bundled resources
+* Made more text translatable, with Japanese translations
+* Removed unused images and sidebar templates
 
-== Credits ==
+= 1.0.50 =
+* Removed the custom blocks
 
-* Based on modern WordPress theme development best practices
-* UnoCSS - https://unocss.dev/ (MIT License)
-* Vue.js - https://vuejs.org/ (MIT License)
-* Vite - https://vitejs.dev/ (MIT License)
+= 1.0.49 =
+* Removed the SEO tags and the head cleanup
+
+= 1.0.48 =
+* Removed the share buttons, analytics fields, and shortcodes
+
+The full changelog is at https://github.com/annrie/cielos/blob/main/CHANGELOG.md
 
 == Copyright ==
 
-Cielos WordPress Theme, Copyright 2025 annrie
+Cielos WordPress Theme, Copyright 2025-2026 annrie
 Cielos is distributed under the terms of the GNU GPL v2 or later.
 
 This program is free software: you can redistribute it and/or modify
@@ -83,3 +82,39 @@ This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
+
+== Resources ==
+
+Cielos bundles the following third-party resources.
+
+= Code =
+
+* Vue.js, Copyright (c) 2018-present Yuxi (Evan) You, MIT License, https://github.com/vuejs/core
+* axios, Copyright (c) 2014-present Matt Zabriskie and Collaborators, MIT License, https://github.com/axios/axios
+* Animate.css 4.1.1, Copyright (c) 2020 Daniel Eden, MIT License, https://github.com/animate-css/animate.css
+* UnoCSS (generated CSS), Copyright (c) 2021-present Anthony Fu, MIT License, https://github.com/unocss/unocss
+* FoundationPress (parts of the menu walker and WooCommerce files), Ole Fredrik Lie, MIT License, https://github.com/olefredrik/FoundationPress
+* Cocoon (reference for the widget areas and the widget visibility settings), yhira, GNU General Public License, https://wp-cocoon.com/
+* Twenty Twenty-One (editor color and gradient presets), Copyright the WordPress team, GPLv2 or later, https://wordpress.org/themes/twentytwentyone/
+
+= Fonts =
+
+* Lobster, Copyright 2010 The Lobster Project Authors, SIL Open Font License 1.1, https://github.com/impallari/The-Lobster-Font
+* Jost, Copyright 2020 The Jost Project Authors, SIL Open Font License 1.1, https://github.com/indestructible-type
+* Zen Kaku Gothic New, Copyright 2022 The Zen Kaku Gothic Project Authors, SIL Open Font License 1.1, https://github.com/googlefonts/zen-kakugothic
+* Zen Maru Gothic, Copyright 2021 The Zen Maru Gothic Project Authors, SIL Open Font License 1.1, https://github.com/googlefonts/zen-marugothic
+
+= Icons =
+
+* Carbon, Copyright IBM Corp., Apache License 2.0, https://github.com/carbon-design-system/carbon
+* SVG Logos, Gil Barbara, CC0 1.0, https://github.com/gilbarbara/logos
+
+The logos are trademarks of their respective owners.
+
+= Images =
+
+All images were made for this theme by annrie and are licensed under GPLv2 or later.
+
+* light-hero3.webp, dark-hero3.webp, and record-night.webp and airport-night.webp made from dark-hero3.webp: generated with ChatGPT (OpenAI)
+* All other images in src/assets/images: generated with Nano Banana (Google Gemini)
+* screenshot.png: a screenshot of the theme with the images above
