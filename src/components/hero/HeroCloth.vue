@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import type { OwnPhoto, PhotoSettings } from './photo/settings'
 import { computed, onMounted, ref, watch } from 'vue'
+import { wordsOf } from '../../words'
 import { loadLetters } from './building/lettering'
 import { arrange, LEAD_SPACE } from './cloth/layout'
 import { ClothScene } from './cloth/scene'
@@ -20,10 +22,11 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   photo?: PhotoSettings
+  words?: Words
 }>()
 
-const OWN: OwnPhoto = { file: 'photo-flowers', alt: '海の見える窓辺で、ガラスの瓶に活けた白い花', focus: [0.5, 0.5], night: 'glow' }
-
+const t = wordsOf(props.words)
+const OWN: OwnPhoto = { file: 'photo-flowers', alt: t('White flowers in a glass bottle by a window overlooking the sea'), focus: [0.5, 0.5], night: 'glow' }
 const cta = buttonOf(props.button)
 const name = props.siteName || 'cielos'
 const photo = photoOf(props.photo, OWN, props.themeUri)
@@ -88,7 +91,7 @@ watch([state, place, isNight], () => {
   isNightTag.value = isNight.value
 }, { flush: 'post' })
 
-const call = computed(() => isNightTag.value ? '昼の布に' : '夜の布に')
+const call = computed(() => isNightTag.value ? t('Hang the day cloth') : t('Hang the night cloth'))
 
 /** マウスか指で布をなでると、風が起きる */
 let brushedAt: { x: number, y: number } | null = null
@@ -152,7 +155,7 @@ function onTouchEnd() {
       <button ref="flipEl" class="hero-cloth__tag hero-cloth__flip" type="button" :aria-disabled="isTurning" @click="flip">
         <!-- 次に来る布の見本。0 が昼、1 が夜 -->
         <canvas v-for="side in 2" v-show="state === 'ready' && place?.hasPreview && (side === 1) === isNightTag" :key="side" ref="previewEls" class="hero-cloth__next" aria-hidden="true" />
-        <span class="hero-cloth__call"><span>{{ call }}</span><span>替える</span></span>
+        <span class="hero-cloth__call">{{ call }}</span>
       </button>
     </div>
   </div>
@@ -287,9 +290,8 @@ function onTouchEnd() {
 .hero-cloth__stage .hero-cloth__flip { padding: 26px 10px 14px; background: var(--hero-cloth-day-tag); color: var(--hero-cloth-day-ink); cursor: pointer; }
 .is-dim .hero-cloth__stage .hero-cloth__flip { background: var(--hero-cloth-night-tag); }
 .hero-cloth__next { display: block; width: 100%; max-width: none; aspect-ratio: var(--next, 1.4); margin-bottom: 10px; }
-.hero-cloth__call { display: block; }
-.hero-cloth__call span { display: inline-block; white-space: nowrap; }
-.hero-cloth__flip:hover .hero-cloth__call span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.hero-cloth__call { display: block; text-wrap: balance; }
+.hero-cloth__flip:hover .hero-cloth__call { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 .is-short .hero-cloth__stage .hero-cloth__tag { padding-right: 6px; padding-left: 6px; }
 .is-short .hero-cloth__get b { font-size: 31px; }

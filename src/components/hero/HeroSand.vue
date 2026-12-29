@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import type { SceneImages } from './sand/scene'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 import { CLEAR_AT, cropOf, SandScene, SWAP_AT, TURN_SECONDS } from './sand/scene'
 import { fitButton, fitSceneMenu, isDark, setTheme, shrinkToFit, watchSight } from './useHeroScene'
@@ -12,8 +14,10 @@ const props = defineProps<{
   tagline?: string
   themeUri?: string
   button?: HeroButton | null
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const root = document.documentElement
@@ -40,10 +44,10 @@ const name = computed(() => props.siteName || 'cielos')
 const image = (file: string) => `${props.themeUri || ''}/src/assets/images/hero/${file}`
 const alt = computed(() => {
   if (!isEvening.value)
-    return '真上から見た夏の砂浜。波打ち際に二人分の足跡が続き、麦わら帽子とサンダルが置いてある'
+    return t('A summer beach seen from directly above. Two sets of footprints follow the edge of the water, and a straw hat and sandals lie on the sand')
   return stage.value === 'flat'
-    ? '真上から見た夕暮れの砂浜。波打ち際に二人分の足跡が続いている'
-    : '真上から見た夕暮れの砂浜。寄り添う二人の影が、波打ち際から長く伸びている'
+    ? t('A beach at dusk seen from directly above. Two sets of footprints follow the edge of the water')
+    : t('A beach at dusk seen from directly above. The long shadows of two people standing close together stretch from the edge of the water')
 })
 
 let scene: SandScene | null = null
@@ -232,7 +236,7 @@ function build() {
     wake()
   }
   catch (error) {
-    console.warn('[HeroSand] 絵と普通の文字で表示します:', error)
+    console.warn('[HeroSand] Showing the picture and plain text instead:', error)
     scene = null
     stage.value = 'flat'
   }
@@ -253,7 +257,7 @@ async function prepare() {
     images = { day, evening, couple }
   }
   catch (error) {
-    console.warn('[HeroSand] 絵を読み込めませんでした:', error)
+    console.warn('[HeroSand] Could not load the picture:', error)
     stage.value = 'flat'
     return
   }
@@ -353,7 +357,7 @@ onUnmounted(() => {
       </a>
 
       <button class="hero-sand__wave" type="button" :aria-disabled="isTurning" @click="callWave">
-        <i aria-hidden="true" /><span>波を寄せて{{ isEvening ? '昼へ' : '夕方へ' }}</span>
+        <i aria-hidden="true" /><span>{{ isEvening ? t('Bring in the daytime tide') : t('Bring in the evening tide') }}</span>
       </button>
     </div>
   </div>
@@ -522,7 +526,7 @@ onUnmounted(() => {
   mask: radial-gradient(closest-side, transparent 47%, #000 47.5%);
   animation: hero-sand-bob 5.2s ease-in-out infinite alternate;
 }
-.hero-sand__wave span { padding: .4em .8em .45em; border-radius: .5em; background: var(--hero-sand-tag); font-size: clamp(14px, 1.05cqw, 17px); line-height: 1.5; white-space: nowrap; }
+.hero-sand__wave span { box-sizing: border-box; width: max-content; max-width: 9.8em; padding: .4em .8em .45em; border-radius: .5em; background: var(--hero-sand-tag); font-size: clamp(14px, 1.05cqw, 17px); line-height: 1.5; text-align: center; text-wrap: balance; }
 .hero-sand__wave:hover i { animation-duration: 1.4s; }
 .is-turning .hero-sand__wave { pointer-events: none; }
 @keyframes hero-sand-bob {

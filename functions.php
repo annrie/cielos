@@ -32,6 +32,7 @@ require_once 'library/ascii-permalinks.php';
 require_once 'library/woocommerce-support.php';
 require_once 'library/woocommerce-image-sizes.php';
 require_once 'library/remove-type.php';
+require_once 'library/words.php';
 require_once 'library/hero.php';
 require_once 'library/customizer.php';
 require_once 'library/cielos.php';
@@ -347,7 +348,8 @@ add_action('wp_enqueue_scripts', function () {
 
   // REST API の起点。ドメインは付けない（www の有無などが違っても、同じオリジンとして読めるように）
   wp_localize_script($handle, 'cielosRest', array(
-    'root' => wp_make_link_relative(rest_url()),
+    'root'  => wp_make_link_relative(rest_url()),
+    'words' => (object) cielos_site_words(),
   ));
 
   global $wp_query;

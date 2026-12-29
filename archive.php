@@ -110,7 +110,7 @@ get_header(); ?>
           $term_type = get_queried_object()->taxonomy;
       }
       ?>
-      <div id="post-list-app" data-show-title="false" data-layout="list" data-term-id="<?php echo esc_attr($term_id); ?>" data-term-type="<?php echo esc_attr($term_type); ?>"></div>
+      <div id="post-list-app" data-term-id="<?php echo esc_attr($term_id); ?>" data-term-type="<?php echo esc_attr($term_type); ?>"></div>
 
       <?php
       // Pagination handled by Vue component

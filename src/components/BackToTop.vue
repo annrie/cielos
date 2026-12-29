@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../words'
+
+const t = wordsOf(window.cielosRest?.words)
 
 const showButton = ref(false)
 
@@ -26,7 +29,7 @@ onUnmounted(() => {
     <button
       v-if="showButton"
       class="back-to-top-btn fixed bottom-4 right-4 w-12 h-12 flex-center rounded-full bg-[var(--c-primary)] text-white shadow-lg dark:shadow-xl hover:bg-[var(--c-primary-dark)] focus:outline-none focus:ring-2 focus:ring-[var(--c-primary)] focus:ring-opacity-75 z-[70]"
-      aria-label="トップへ戻る"
+      :aria-label="t('Back to top')"
       @click="scrollToTop"
     >
       <svg

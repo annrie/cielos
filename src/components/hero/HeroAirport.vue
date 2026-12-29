@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { NewsItem } from './airport/board'
 import type { Art, Place } from './airport/scene'
 import type { MenuItem } from './building/windows'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
+import { emsOf, wordsOf } from '../../words'
 import { departuresOf } from './airport/board'
 import { AirportScene, weightOf } from './airport/scene'
 import { coreName, loadLetters } from './building/lettering'
@@ -18,11 +20,13 @@ const props = defineProps<{
   button?: HeroButton | null
   menu?: MenuItem[]
   news?: NewsItem[]
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 const name = props.siteName || 'cielos'
-const departures = departuresOf(props.news ?? [], props.menu ?? [])
+const departures = departuresOf(props.news ?? [], props.menu ?? [], t)
 
 const root = document.documentElement
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -45,10 +49,11 @@ const canvasEl = ref<HTMLCanvasElement>()
 const ticketEl = ref<HTMLElement>()
 const wordsEl = ref<HTMLElement>()
 
-const call = computed(() => isSignNight.value ? '離陸して昼へ' : '離陸して夜へ')
+const calls = { toDay: t('Take off into the day'), toNight: t('Take off into the night') }
+const call = computed(() => isSignNight.value ? calls.toDay : calls.toNight)
 const alt = computed(() => isNight.value
-  ? '夕焼けの空港の待合室。窓の外の滑走路に飛行機が止まり、窓辺で2人が寄り添って、海に沈む日を見ている'
-  : '昼の空港の待合室。窓の外の滑走路に飛行機が止まり、窓辺で2人が寄り添って、海と夏の雲を見ている')
+  ? t('An airport lounge at sunset. A plane is parked on the runway outside, and two people stand close together by the window, watching the sun sink into the sea')
+  : t('An airport lounge in the daytime. A plane is parked on the runway outside, and two people stand close together by the window, looking at the sea and the summer clouds'))
 const px = (value: number) => `${value.toFixed(1)}px`
 function boxStyle({ left, top, width, height }: { left: number, top: number, width: number, height: number }) {
   return { left: px(left), top: px(top), width: px(width), height: px(height) }
@@ -232,7 +237,7 @@ function fit() {
   if (!scene)
     return
 
-  const spec = { width, height, tall, low, scale, clear: onTop ? sceneHeaderHeight() : 0, name, tagline: props.tagline ?? '', call: call.value, departures }
+  const spec = { width, height, tall, low, scale, clear: onTop ? sceneHeaderHeight() : 0, name, tagline: props.tagline ?? '', callEms: Math.max(emsOf(calls.toDay), emsOf(calls.toNight)), departures }
   // 同じ寸法で割り付け直すと、めくれている途中のフラップが飛んでしまう
   const key = [width, height, spec.clear, devicePixelRatio].join()
   if (key === known)
@@ -249,7 +254,7 @@ function fit() {
 }
 
 function goPlain(error: unknown) {
-  console.warn('[HeroAirport] 案内板の絵を出せません:', error)
+  console.warn('[HeroAirport] Could not draw the departure board:', error)
   scene?.dispose()
   scene = null
   place.value = null
@@ -274,7 +279,7 @@ async function loadFont(text: string, weight: string) {
     await loadLetters(text, weight)
   }
   catch (error) {
-    console.warn('[HeroAirport] 書体を読めません:', error)
+    console.warn('[HeroAirport] Could not load the font:', error)
   }
 }
 

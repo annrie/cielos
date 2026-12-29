@@ -33,7 +33,7 @@ export function readPhoto(json: string | undefined): PhotoSettings {
     return JSON.parse(json || '{}') ?? {}
   }
   catch (error) {
-    console.warn('[hero] 写真の設定を読めません:', error)
+    console.warn('[hero] Could not read the photo settings:', error)
     return {}
   }
 }
@@ -73,7 +73,7 @@ export async function loadPhoto(src: string): Promise<LoadedPhoto | null> {
       if (image)
         return { image, isReadable: false }
     }
-    console.warn('[hero] 写真を読めません:', error)
+    console.warn('[hero] Could not load the photo:', error)
     return null
   }
 }

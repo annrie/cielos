@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import type { OwnPhoto, PhotoSettings } from './photo/settings'
 import { computed, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { loadLetters } from './building/lettering'
 import { layer } from './drawing'
 import { buttonOf } from './heroButton'
@@ -18,10 +20,11 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   photo?: PhotoSettings
+  words?: Words
 }>()
 
-const OWN: OwnPhoto = { file: 'photo-couple', alt: '海を見ている2人の後ろ姿。女性は麦わら帽子を手に持っている', focus: [0.8, 0.5], night: 'moon' }
-
+const t = wordsOf(props.words)
+const OWN: OwnPhoto = { file: 'photo-couple', alt: t('Two people seen from behind, looking at the sea. The woman is holding a straw hat'), focus: [0.8, 0.5], night: 'moon' }
 const cta = buttonOf(props.button)
 const name = props.siteName || 'cielos'
 const photo = photoOf(props.photo, OWN, props.themeUri)
@@ -46,7 +49,7 @@ const { state, isNight, isDim, isTurning, place, picture, flip } = usePhotoStage
   open: (canvas, image) => new WindowScene(canvas, image, photo, font),
 })
 
-const call = computed(() => isNight.value ? '朝にする' : '夜にする')
+const call = computed(() => isNight.value ? t('Make it morning') : t('Make it night'))
 </script>
 
 <template>
@@ -189,6 +192,8 @@ const call = computed(() => isNight.value ? '朝にする' : '夜にする')
 
 .is-narrow .hero-window__get { padding: 13px 20px 14px; font-size: 14px; letter-spacing: .02em; }
 .is-narrow .hero-window__switch { gap: 12px; }
+/* 左のボタンに重ならないよう、長い文は折り返す */
+.is-narrow .hero-window__call { max-width: 76px; line-height: 1.35; text-align: right; text-wrap: balance; white-space: normal; }
 /* 添え書きの行にはスイッチが無いので、右の AI ボタンの手前まで使う */
 .is-narrow .hero-window__stage .hero-window__lead { width: calc(100% + 76px); max-width: none; }
 .is-short .hero-window__foot { flex-direction: row-reverse; gap: 16px; align-items: center; justify-content: flex-end; }

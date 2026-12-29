@@ -47,7 +47,7 @@ export function readMenu(json: string | undefined): MenuItem[] {
     return items.filter(({ label, url }) => label && url && isSafe(url)).slice(0, 4)
   }
   catch (error) {
-    console.warn('[hero] メニューの設定を読めません:', error)
+    console.warn('[hero] Could not read the menu settings:', error)
     return []
   }
 }

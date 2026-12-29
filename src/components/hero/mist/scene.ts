@@ -71,7 +71,7 @@ export class MistScene implements PhotoScene<MistPlace> {
   constructor(private canvas: HTMLCanvasElement, private options: MistOptions) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' })
     if (!gl)
-      throw new Error('WebGL2 を使えません')
+      throw new Error('WebGL2 is not available')
     this.gl = gl
     const program = link(gl, VERTEX, FRAGMENT)
     gl.useProgram(program)
