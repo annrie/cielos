@@ -37,9 +37,9 @@
 
 A production-built theme zip is available from [Releases](https://github.com/annrie/cielos/releases/latest). Upload it via Appearance → Themes → Add New → Upload Theme.
 
-説明文・正規 URL・OGP などの SEO のタグと、独自ブロック（Uno テーマ見出しなど）は、テーマに入っていません。どちらもプラグイン [Cielos Companion](https://github.com/annrie/cielos-companion) にあります。SEO のタグだけなら、お使いの SEO プラグインでも構いません。v1.0.49 以前から更新するときは、**先にプラグインを有効にし、「外観 → カスタマイズ → サイト基本情報」で共有用の画像を選んでから、テーマを更新**します。画像を選ばないと、アイキャッチの無いページでは共有用の画像のタグが出ません。
+説明文・正規 URL・OGP などの SEO のタグと、独自ブロック（Uno テーマ見出しなど）は、テーマに入っていません。どちらもプラグイン [Cielos Companion](https://github.com/annrie/cielos-companion) にあります。SEO のタグだけなら、お使いの SEO プラグインでも構いません。v1.0.49 以前から更新するときは、**先に Cielos Companion の 1.1.0 以上を有効にし、「外観 → カスタマイズ → サイト基本情報」で共有用の画像を選んでから、テーマを更新**します。画像を選ばないと、アイキャッチの無いページでは共有用の画像のタグが出ません。
 
-SEO tags (meta description, canonical URL, Open Graph) and the custom blocks are not part of the theme. Both are in the [Cielos Companion](https://github.com/annrie/cielos-companion) plugin. For the SEO tags alone, any SEO plugin will do. When updating from v1.0.49 or older, **activate the plugin first, choose a share image under Appearance → Customize → Site Identity, then update the theme**. Without a share image, pages without a featured image get no image tags.
+SEO tags (meta description, canonical URL, Open Graph) and the custom blocks are not part of the theme. Both are in the [Cielos Companion](https://github.com/annrie/cielos-companion) plugin. For the SEO tags alone, any SEO plugin will do. When updating from v1.0.49 or older, **activate Cielos Companion 1.1.0 or later first, choose a share image under Appearance → Customize → Site Identity, then update the theme**. Without a share image, pages without a featured image get no image tags.
 
 解説記事があります。
 
