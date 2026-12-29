@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.52
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.51...v1.0.52)
+
+### 🐛 バグ修正
+
+- **i18n:** PHP の翻訳の元の文を、日本語から英語に直す ([08f8015](https://github.com/annrie/cielos/commit/08f8015))
+- **widgets:** 既定の見出しを、管理画面の言語のまま保存しない ([9efe6f9](https://github.com/annrie/cielos/commit/9efe6f9))
+- **i18n:** 部品が出す文を、翻訳できるようにする ([f9523f7](https://github.com/annrie/cielos/commit/f9523f7))
+- **i18n:** 小さい画面と横向きのスマホで、文が枠に収まるようにする ([7f7dcfb](https://github.com/annrie/cielos/commit/7f7dcfb))
+- **i18n:** 前からあるヒーロー12種類の文を、翻訳できるようにする ([8a12b03](https://github.com/annrie/cielos/commit/8a12b03))
+- **i18n:** Interactive Cards の見出しで、サイト名と theme をつなげない ([2b809b4](https://github.com/annrie/cielos/commit/2b809b4))
+
+### ♻️ リファクタリング
+
+- **widgets:** 設定画面の文を、エスケープして出す ([ee18eac](https://github.com/annrie/cielos/commit/ee18eac))
+
+### 📖 ドキュメント
+
+- **readme:** Readme.txt に 1.0.52 の変更履歴を足す ([d607d3c](https://github.com/annrie/cielos/commit/d607d3c))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- Style.css の Version を 1.0.51 に同期 ([5088b89](https://github.com/annrie/cielos/commit/5088b89))
+- **i18n:** FoundationPress から残っていた24言語の訳を消す ([0453f37](https://github.com/annrie/cielos/commit/0453f37))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.51
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.50...v1.0.51)
