@@ -121,7 +121,7 @@ export class BuildingScene {
   constructor(private canvas: HTMLCanvasElement, private art: Art, private isCalm: () => boolean) {
     const g = canvas.getContext('2d')
     if (!g)
-      throw new Error('canvas を使えません')
+      throw new Error('Could not get a 2D canvas context')
     this.g = g
     this.paint = { day: readPaint('building-day', COLOURS), night: readPaint('building-night', COLOURS) }
     this.rope = getComputedStyle(document.documentElement).getPropertyValue('--hero-building-rope').trim()

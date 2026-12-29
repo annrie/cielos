@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T10:59:21+00:00\n"
+"POT-Creation-Date: 2026-12-29T12:04:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cielos\n"
@@ -1352,6 +1352,519 @@ msgstr ""
 msgid "GitHub username:"
 msgstr ""
 
+#: library/words.php:20
+msgid "Night side"
+msgstr ""
+
+#: library/words.php:21
+msgid "Day side"
+msgstr ""
+
+#: library/words.php:22
+msgid "Two people sitting side by side on the beach, seen from behind, watching the sun set over the sea"
+msgstr ""
+
+#: library/words.php:23
+msgid "Two people sitting side by side on the beach, seen from behind, looking out at the sea on a midsummer day"
+msgstr ""
+
+#: library/words.php:24
+msgid "Day on one side, night on the other"
+msgstr ""
+
+#: library/words.php:25
+msgid "Flip to the day side"
+msgstr ""
+
+#: library/words.php:26
+msgid "Flip to the night side"
+msgstr ""
+
+#: library/words.php:29
+msgid "A summer beach seen from directly above. Two sets of footprints follow the edge of the water, and a straw hat and sandals lie on the sand"
+msgstr ""
+
+#: library/words.php:30
+msgid "A beach at dusk seen from directly above. Two sets of footprints follow the edge of the water"
+msgstr ""
+
+#: library/words.php:31
+msgid "A beach at dusk seen from directly above. The long shadows of two people standing close together stretch from the edge of the water"
+msgstr ""
+
+#: library/words.php:32
+msgid "Bring in the daytime tide"
+msgstr ""
+
+#: library/words.php:33
+msgid "Bring in the evening tide"
+msgstr ""
+
+#: library/words.php:36
+msgid "A weather map in sunset colors. Isobars circle the site title and two people close together in front of the setting sun, and the daytime sky shows beyond a stationary front"
+msgstr ""
+
+#: library/words.php:37
+msgid "A weather map in the colors of the summer sea. Isobars circle the site title, the sun, and two people close together, and the evening sky shows beyond a stationary front"
+msgstr ""
+
+#: library/words.php:38
+msgid "Let the daylight in"
+msgstr ""
+
+#: library/words.php:39
+msgid "Let the evening in"
+msgstr ""
+
+#. translators: %s: site name
+#: library/words.php:43
+#, php-format
+msgid "An office building by the sea at night. The lit windows spell \"%s\", and the sun is setting over the water beside it"
+msgstr ""
+
+#. translators: %s: site name
+#: library/words.php:45
+#, php-format
+msgid "An office building by the sea in the daytime. The lowered blinds spell \"%s\", and the glass reflects the summer sky"
+msgstr ""
+
+#. translators: Shown on a narrow board. Up to about 20 characters fit
+#: library/words.php:48
+msgid "Clean for the day"
+msgstr ""
+
+#. translators: Shown on a narrow board. Up to about 20 characters fit
+#: library/words.php:50
+msgid "Clean for the night"
+msgstr ""
+
+#: library/words.php:53
+msgid "An airport lounge at sunset. A plane is parked on the runway outside, and two people stand close together by the window, watching the sun sink into the sea"
+msgstr ""
+
+#: library/words.php:54
+msgid "An airport lounge in the daytime. A plane is parked on the runway outside, and two people stand close together by the window, looking at the sea and the summer clouds"
+msgstr ""
+
+#: library/words.php:55
+msgid "Take off into the day"
+msgstr ""
+
+#: library/words.php:56
+msgid "Take off into the night"
+msgstr ""
+
+#. translators: %s: row number on the departure board. Up to 5 characters fit
+#: library/words.php:58
+#, php-format
+msgid "No.%s"
+msgstr ""
+
+#: library/words.php:61
+msgid "A shopping street after sunset. The shopkeeper waves from inside the lit shop, and two people close together on the sidewalk look in"
+msgstr ""
+
+#: library/words.php:62
+msgid "A shop front in a seaside town. The big window reflects the summer sky and the sea, and two people close together on the sidewalk look in"
+msgstr ""
+
+#: library/words.php:63
+msgid "Turn off the lights"
+msgstr ""
+
+#: library/words.php:64
+msgid "Turn on the lights"
+msgstr ""
+
+#: library/words.php:66
+msgctxt "sign on a shop door"
+msgid "Open"
+msgstr ""
+
+#: library/words.php:67
+msgctxt "sign on a shop door"
+msgid "Closed"
+msgstr ""
+
+#: library/words.php:68
+msgctxt "sign on a shop door"
+msgid "Closed today"
+msgstr ""
+
+#: library/words.php:69
+msgctxt "sign on a shop door"
+msgid "Welcome"
+msgstr ""
+
+#: library/words.php:70
+msgctxt "sign on a shop door"
+msgid "See you soon"
+msgstr ""
+
+#: library/words.php:71
+msgctxt "sign on a shop door"
+msgid "24 hours"
+msgstr ""
+
+#. translators: %s: closing time, such as 19:00
+#: library/words.php:73
+#, php-format
+msgctxt "sign on a shop door"
+msgid "until %s"
+msgstr ""
+
+#. translators: %s: opening time today, such as 10:00
+#: library/words.php:75
+#, php-format
+msgctxt "sign on a shop door"
+msgid "Opens at %s"
+msgstr ""
+
+#. translators: %s: opening time, such as 10:00
+#: library/words.php:77
+#, php-format
+msgctxt "sign on a shop door"
+msgid "Opens at %s tomorrow"
+msgstr ""
+
+#. translators: 1: abbreviated day of the week, such as Sun. 2: opening time, such as 10:00
+#: library/words.php:79
+#, php-format
+msgctxt "sign on a shop door"
+msgid "Opens %1$s at %2$s"
+msgstr ""
+
+#: library/words.php:82
+msgid "Two people seen from behind, looking at the sea. The woman is holding a straw hat"
+msgstr ""
+
+#: library/words.php:83
+msgid "Make it morning"
+msgstr ""
+
+#: library/words.php:84
+msgid "Make it night"
+msgstr ""
+
+#: library/words.php:87
+msgid "White flowers in a glass bottle by a window overlooking the sea"
+msgstr ""
+
+#. translators: Shown on a small tag. Up to about 12 characters fit on one line
+#: library/words.php:89
+msgid "Go to day"
+msgstr ""
+
+#. translators: Shown on a small tag. Up to about 12 characters fit on one line
+#: library/words.php:91
+msgid "Go to night"
+msgstr ""
+
+#: library/words.php:94
+msgid "Two people seen from behind, walking along the beach after the rain under a yellow umbrella"
+msgstr ""
+
+#: library/words.php:95
+msgid "Breathe on the glass for day"
+msgstr ""
+
+#: library/words.php:96
+msgid "Breathe on the glass for night"
+msgstr ""
+
+#: library/words.php:99
+#: library/words.php:126
+msgid "Vue 3 ready"
+msgstr ""
+
+#: library/words.php:100
+#: library/words.php:127
+msgid "Type-safe with the Composition API and TypeScript"
+msgstr ""
+
+#: library/words.php:101
+msgid "Fast styling with atomic CSS"
+msgstr ""
+
+#: library/words.php:102
+#: library/words.php:130
+msgid "Very fast"
+msgstr ""
+
+#: library/words.php:103
+#: library/words.php:131
+msgid "Instant HMR with Vite"
+msgstr ""
+
+#: library/words.php:104
+#: library/words.php:109
+msgid "WordPress × Vue.js"
+msgstr ""
+
+#: library/words.php:105
+#: library/words.php:111
+#: library/words.php:118
+#: library/words.php:134
+#: library/words.php:146
+#: library/words.php:151
+#: library/words.php:157
+#: library/words.php:173
+#: library/words.php:179
+#: library/words.php:186
+#: library/words.php:190
+#: library/words.php:196
+msgid "View demo"
+msgstr ""
+
+#: library/words.php:108
+msgid "Gradient Mesh Hero"
+msgstr ""
+
+#: library/words.php:110
+msgid "Possibilities as wide as the sky, for your website."
+msgstr ""
+
+#: library/words.php:114
+msgid "Split Diagonal Hero"
+msgstr ""
+
+#: library/words.php:115
+msgctxt "above the site name in the Split Diagonal hero"
+msgid "A modern"
+msgstr ""
+
+#: library/words.php:116
+msgctxt "below the site name in the Split Diagonal hero"
+msgid "theme"
+msgstr ""
+
+#: library/words.php:117
+msgid "A WordPress theme powered by Vue.js."
+msgstr ""
+
+#: library/words.php:119
+msgid "Ready"
+msgstr ""
+
+#: library/words.php:120
+msgid "Design tokens"
+msgstr ""
+
+#: library/words.php:121
+msgid "Fast"
+msgstr ""
+
+#: library/words.php:122
+msgid "Safe"
+msgstr ""
+
+#: library/words.php:123
+msgid "Typed code"
+msgstr ""
+
+#: library/words.php:128
+msgid "UnoCSS Design Tokens"
+msgstr ""
+
+#: library/words.php:129
+msgid "Build a consistent UI quickly with ready-made tokens"
+msgstr ""
+
+#: library/words.php:132
+msgid "Glassmorphism Hero"
+msgstr ""
+
+#: library/words.php:133
+msgid "A WordPress theme that brings together translucent design and modern front-end technology."
+msgstr ""
+
+#: library/words.php:137
+msgctxt "Build a … theme"
+msgid "beautiful"
+msgstr ""
+
+#: library/words.php:138
+msgctxt "Build a … theme"
+msgid "fast"
+msgstr ""
+
+#: library/words.php:139
+msgctxt "Build a … theme"
+msgid "flexible"
+msgstr ""
+
+#: library/words.php:140
+msgctxt "Build a … theme"
+msgid "modern"
+msgstr ""
+
+#. translators: %s: one of "beautiful", "fast", "flexible", or "modern"
+#: library/words.php:142
+#, php-format
+msgid "Build a %s theme"
+msgstr ""
+
+#: library/words.php:143
+msgid "Typography Hero"
+msgstr ""
+
+#: library/words.php:144
+msgid "WordPress theme"
+msgstr ""
+
+#: library/words.php:145
+msgid "A refined WordPress theme that makes the most of typography. The letters themselves become the design."
+msgstr ""
+
+#: library/words.php:149
+msgid "Parallax Layers Hero"
+msgstr ""
+
+#: library/words.php:150
+msgid "Scroll to explore a world with depth. Parallax draws you in."
+msgstr ""
+
+#: library/words.php:154
+msgid "Minimal Zen Hero"
+msgstr ""
+
+#: library/words.php:155
+msgid "A theme for the sky"
+msgstr ""
+
+#: library/words.php:156
+msgid "Quiet design where white space speaks. Only what you need, beautifully placed."
+msgstr ""
+
+#. translators: %s: site name
+#: library/words.php:161
+#, php-format
+msgid "%s theme"
+msgstr ""
+
+#: library/words.php:162
+msgid "Responsive"
+msgstr ""
+
+#: library/words.php:163
+msgid "A design that looks good on every device"
+msgstr ""
+
+#: library/words.php:164
+msgid "Accessibility"
+msgstr ""
+
+#: library/words.php:165
+msgid "Supports reduced motion and dark mode"
+msgstr ""
+
+#: library/words.php:166
+msgid "High performance"
+msgstr ""
+
+#: library/words.php:167
+msgid "A lightweight design for comfortable page speed"
+msgstr ""
+
+#: library/words.php:168
+msgid "Security"
+msgstr ""
+
+#: library/words.php:169
+msgid "Open source, so anyone can check the code"
+msgstr ""
+
+#: library/words.php:170
+msgid "Interactive Cards Hero"
+msgstr ""
+
+#: library/words.php:171
+msgid "New version released"
+msgstr ""
+
+#: library/words.php:172
+msgid "Explore the features on interactive cards. Hover over a card to take a closer look."
+msgstr ""
+
+#: library/words.php:176
+msgid "Cinematic Hero"
+msgstr ""
+
+#: library/words.php:177
+msgid "WordPress Theme"
+msgstr ""
+
+#: library/words.php:178
+msgid "The immersion of a movie, on the web. Cinematic visuals that captivate your visitors."
+msgstr ""
+
+#: library/words.php:182
+msgid "Geometric Hero"
+msgstr ""
+
+#: library/words.php:183
+msgid "Design system"
+msgstr ""
+
+#: library/words.php:184
+msgctxt "above the site name in the Geometric hero"
+msgid "Geometric"
+msgstr ""
+
+#: library/words.php:185
+msgid "Refined design woven from simple shapes. Geometric patterns give the space its rhythm."
+msgstr ""
+
+#: library/words.php:189
+msgid "The experience begins when you scroll. Content appears step by step to tell your story."
+msgstr ""
+
+#: library/words.php:191
+msgid "Free, open source, GPL licensed"
+msgstr ""
+
+#: library/words.php:194
+msgid "Aurora Wave Hero"
+msgstr ""
+
+#: library/words.php:195
+msgid "As beautiful as an aurora, flowing like a wave. The wonder of nature, captured on the web."
+msgstr ""
+
+#: library/words.php:209
+#: template-parts/content-blog.php:74
+#: template-parts/content.php:47
+msgid "Read more"
+msgstr ""
+
+#: library/words.php:210
+msgid "Back to top"
+msgstr ""
+
+#: library/words.php:211
+msgid "Pagination"
+msgstr ""
+
+#: library/words.php:212
+msgid "First page"
+msgstr ""
+
+#: library/words.php:213
+msgid "Previous page"
+msgstr ""
+
+#: library/words.php:214
+msgid "Next page"
+msgstr ""
+
+#: library/words.php:215
+msgid "Last page"
+msgstr ""
+
+#: library/words.php:216
+msgid "Comment Pagination"
+msgstr ""
+
 #. Template Name of the theme
 msgid "Front"
 msgstr ""
@@ -1543,11 +2056,6 @@ msgstr ""
 #: template-parts/content-blog.php:19
 #, php-format
 msgid "Updated: %s"
-msgstr ""
-
-#: template-parts/content-blog.php:74
-#: template-parts/content.php:47
-msgid "Read more"
 msgstr ""
 
 #: template-parts/content-none.php:16

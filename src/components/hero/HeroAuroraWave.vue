@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,8 +11,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -50,7 +54,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="hero-surface-soft relative min-h-[100vh] bg-[#ecf7ff] dark:bg-[#2a425e] overflow-hidden flex items-center justify-center" aria-label="Aurora Wave Hero">
+  <section class="hero-surface-soft relative min-h-[100vh] bg-[#ecf7ff] dark:bg-[#2a425e] overflow-hidden flex items-center justify-center" :aria-label="t('Aurora Wave Hero')">
     <!-- Aurora Waves -->
     <div class="absolute inset-0">
       <div class="hero-aurora hero-aurora-1" />
@@ -89,7 +93,7 @@ onUnmounted(() => {
         </h1>
 
         <p class="text-lg md:text-xl text-slate-700 dark:text-slate-100 max-w-2xl mx-auto mb-10 leading-relaxed hero-aurora-readability">
-          {{ tagline || 'オーロラのように美しく、波のように流れるデザイン。自然の神秘をウェブに閉じ込めた。' }}
+          {{ tagline || t('As beautiful as an aurora, flowing like a wave. The wonder of nature, captured on the web.') }}
         </p>
 
         <!-- Feature Pills -->
@@ -120,7 +124,7 @@ onUnmounted(() => {
             :href="demoUrl"
             class="hero-cta-secondary hero-cta-secondary--inverse"
           >
-            デモを見る
+            {{ t('View demo') }}
             <span class="i-carbon-arrow-right" aria-hidden="true" />
           </a>
         </div>

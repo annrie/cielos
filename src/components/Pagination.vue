@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { wordsOf } from '../words'
 
 /**
  * Pagination.vue
@@ -32,9 +33,10 @@ const props = withDefaults(defineProps<{
   edges: 1,
   showFirstLast: true,
   showPrevNext: true,
-  ariaLabel: 'Pagination',
   keepPageOne: true,
 })
+
+const t = wordsOf(window.cielosRest?.words)
 
 /** 指定ページのURLを返す（1ページ目も /page/1/ を維持。上記keepPageOneで調整） */
 function pageUrl(n: number | string) {
@@ -101,15 +103,15 @@ const items = computed(() => {
 </script>
 
 <template>
-  <nav v-if="totalPages > 1" :aria-label="ariaLabel" class="w-full">
+  <nav v-if="totalPages > 1" :aria-label="ariaLabel || t('Pagination')" class="w-full">
     <ul class="flex flex-wrap items-center justify-center gap-2 py-4">
       <li v-if="showFirstLast" class="contents">
-        <a v-if="cur > 1" :href="pageUrl(1)" aria-label="First page" class="px-3 py-2 rounded-md border border-[var(--c-border)] hover:bg-[var(--c-bg)] transition">«</a>
+        <a v-if="cur > 1" :href="pageUrl(1)" :aria-label="t('First page')" class="px-3 py-2 rounded-md border border-[var(--c-border)] hover:bg-[var(--c-bg)] transition">«</a>
         <span v-else class="px-3 py-2 rounded-md border border-transparent text-[var(--c-muted)] select-none">«</span>
       </li>
 
       <li v-if="showPrevNext" class="contents">
-        <a v-if="hasPrev" :href="prevHref" aria-label="Previous page" rel="prev" class="px-3 py-2 rounded-md border border-[var(--c-border)] hover:bg-[var(--c-bg)] transition">‹</a>
+        <a v-if="hasPrev" :href="prevHref" :aria-label="t('Previous page')" rel="prev" class="px-3 py-2 rounded-md border border-[var(--c-border)] hover:bg-[var(--c-bg)] transition">‹</a>
         <span v-else class="px-3 py-2 rounded-md border border-transparent text-[var(--c-muted)] select-none">‹</span>
       </li>
 
@@ -124,12 +126,12 @@ const items = computed(() => {
       </li>
 
       <li v-if="showPrevNext" class="contents">
-        <a v-if="hasNext" :href="nextHref" aria-label="Next page" rel="next" class="px-3 py-2 rounded-md border border-[var(--c-border)] hover:bg-[var(--c-bg)] transition">›</a>
+        <a v-if="hasNext" :href="nextHref" :aria-label="t('Next page')" rel="next" class="px-3 py-2 rounded-md border border-[var(--c-border)] hover:bg-[var(--c-bg)] transition">›</a>
         <span v-else class="px-3 py-2 rounded-md border border-transparent text-[var(--c-muted)] select-none">›</span>
       </li>
 
       <li v-if="showFirstLast" class="contents">
-        <a v-if="cur < totalPages" :href="pageUrl(totalPages)" aria-label="Last page" class="px-3 py-2 rounded-md border border-[var(--c-border)] hover:bg-[var(--c-bg)] transition">»</a>
+        <a v-if="cur < totalPages" :href="pageUrl(totalPages)" :aria-label="t('Last page')" class="px-3 py-2 rounded-md border border-[var(--c-border)] hover:bg-[var(--c-bg)] transition">»</a>
         <span v-else class="px-3 py-2 rounded-md border border-transparent text-[var(--c-muted)] select-none">»</span>
       </li>
     </ul>

@@ -16,6 +16,9 @@ log_info() { echo -e "\033[1;34m[INFO]\033[0m $1"; }
 log_success() { echo -e "\033[1;32m[SUCCESS]\033[0m $1"; }
 log_error() { echo -e "\033[1;31m[ERROR]\033[0m $1"; }
 
+# 部品の文と PHP の一覧が食い違っていたら、set -e で止める
+node "${THEME_DIR}/scripts/check-words.mjs"
+
 # packaged ディレクトリを作成
 log_info "packaged ディレクトリを準備中..."
 mkdir -p "${ARCHIVE_DIR}"

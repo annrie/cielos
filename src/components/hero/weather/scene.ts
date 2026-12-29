@@ -129,12 +129,12 @@ async function measure(shapes: Shapes) {
     worker = new OutlineWorker()
     return await new Promise<Float32Array>((done, fail) => {
       worker!.onmessage = ({ data }: MessageEvent<Float32Array>) => done(data)
-      worker!.onerror = event => fail(new Error(event.message || 'Worker が動きません'))
+      worker!.onerror = event => fail(new Error(event.message || 'The worker failed'))
       worker!.postMessage(shapes)
     })
   }
   catch (error) {
-    console.warn('[HeroWeather] 等圧線の計算を画面側で行います:', error)
+    console.warn('[HeroWeather] Drawing the isobars on the main thread:', error)
     return outline(shapes)
   }
   finally {
@@ -159,7 +159,7 @@ export async function survey(place: Place, letters: Lettering, couple: HTMLImage
 
   // 指紋対策で、canvas の読み取りを無関係な値に差し替えるブラウザがある。何も描かずに読んで見分ける
   if (read().some(a => a > 7))
-    throw new Error('canvas の中身を読み取れません')
+    throw new Error('Could not read the canvas pixels')
 
   g.font = `400 ${letters.size * scale}px ${letters.font}`
   g.fillText(letters.text, letters.x * scale, letters.y * scale)
@@ -217,7 +217,7 @@ export class WeatherScene {
   constructor(private canvas: HTMLCanvasElement, couple: HTMLImageElement) {
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false })
     if (!gl)
-      throw new Error('WebGL2 を使えません')
+      throw new Error('WebGL2 is not available')
     this.gl = gl
 
     const program = this.link()
@@ -407,12 +407,12 @@ export class WeatherScene {
       gl.shaderSource(shader, source)
       gl.compileShader(shader)
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-        throw new Error(gl.getShaderInfoLog(shader) || 'シェーダーを組み立てられません')
+        throw new Error(gl.getShaderInfoLog(shader) || 'Could not compile a shader')
       gl.attachShader(program, shader)
     }
     gl.linkProgram(program)
     if (!gl.getProgramParameter(program, gl.LINK_STATUS))
-      throw new Error(gl.getProgramInfoLog(program) || 'シェーダーをつなげられません')
+      throw new Error(gl.getProgramInfoLog(program) || 'Could not link a shader program')
     return program
   }
 }

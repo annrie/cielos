@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,8 +11,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -50,7 +54,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="hero-surface-soft relative min-h-[100vh] bg-white dark:bg-slate-900 overflow-hidden flex items-center" aria-label="Geometric Hero">
+  <section class="hero-surface-soft relative min-h-[100vh] bg-white dark:bg-slate-900 overflow-hidden flex items-center" :aria-label="t('Geometric Hero')">
     <!-- Geometric Background Shapes -->
     <div class="absolute inset-0 pointer-events-none">
       <!-- Large Triangle -->
@@ -102,12 +106,12 @@ onUnmounted(() => {
           <div class="flex items-center gap-3 mb-6">
             <div class="w-8 h-8 border-2 border-sky-400 rotate-45" />
             <span class="text-sm text-gray-400 dark:text-gray-500 tracking-wider uppercase">
-              デザインシステム
+              {{ t('Design system') }}
             </span>
           </div>
 
           <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-800 text-gray-900 dark:text-white leading-[1.05] mb-6">
-            幾何学的な<br>
+            {{ t('Geometric') }}<br>
             <span class="hero-geometric-site-row">
               <img
                 v-if="sunImage"
@@ -122,7 +126,7 @@ onUnmounted(() => {
           </h1>
 
           <p class="text-lg text-gray-500 dark:text-gray-200 max-w-lg mb-8 leading-relaxed">
-            {{ tagline || 'シンプルな図形が織りなす洗練されたデザイン。幾何学模様が空間にリズムを生み出す。' }}
+            {{ tagline || t('Refined design woven from simple shapes. Geometric patterns give the space its rhythm.') }}
           </p>
 
           <div class="hero-cta-row">
@@ -139,7 +143,7 @@ onUnmounted(() => {
               :href="demoUrl"
               class="hero-cta-secondary"
             >
-              デモを見る
+              {{ t('View demo') }}
               <span class="i-carbon-arrow-right" aria-hidden="true" />
             </a>
           </div>

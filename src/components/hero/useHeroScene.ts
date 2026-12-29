@@ -90,7 +90,7 @@ export async function loadHeroImage(themeUri: string | undefined, file: string, 
     return image
   }
   catch (error) {
-    console.warn(`[hero] ${file} を読めません:`, error)
+    console.warn(`[hero] Could not load ${file}:`, error)
     return null
   }
 }

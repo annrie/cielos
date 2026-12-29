@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,8 +11,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -58,14 +62,14 @@ onUnmounted(() => {
 })
 
 const features = [
-  { icon: 'i-carbon-code', title: 'Vue 3対応', desc: 'Composition APIとTypeScriptで型安全' },
-  { icon: 'i-carbon-paint-brush', title: 'UnoCSS Design Tokens', desc: '設計済みトークンで一貫したUIを高速構築' },
-  { icon: 'i-carbon-lightning', title: '超高速', desc: 'Viteビルドで瞬時のHMR' },
+  { icon: 'i-carbon-code', title: t('Vue 3 ready'), desc: t('Type-safe with the Composition API and TypeScript') },
+  { icon: 'i-carbon-paint-brush', title: t('UnoCSS Design Tokens'), desc: t('Build a consistent UI quickly with ready-made tokens') },
+  { icon: 'i-carbon-lightning', title: t('Very fast'), desc: t('Instant HMR with Vite') },
 ]
 </script>
 
 <template>
-  <section class="hero-surface-soft relative min-h-[100vh] overflow-hidden flex items-center justify-center" aria-label="Glassmorphism Hero">
+  <section class="hero-surface-soft relative min-h-[100vh] overflow-hidden flex items-center justify-center" :aria-label="t('Glassmorphism Hero')">
     <!-- Background Image -->
     <div class="absolute inset-0">
       <img
@@ -99,7 +103,7 @@ const features = [
             </span>
           </h1>
           <p class="text-xl text-gray-700 dark:text-white/80 mb-8 leading-relaxed">
-            {{ tagline || '透明感のあるデザインと、最新のフロントエンド技術が融合した WordPress テーマ。' }}
+            {{ tagline || t('A WordPress theme that brings together translucent design and modern front-end technology.') }}
           </p>
           <div class="hero-cta-row justify-center">
             <a
@@ -115,7 +119,7 @@ const features = [
               :href="demoUrl"
               class="hero-cta-secondary hero-cta-secondary--inverse"
             >
-              デモを見る
+              {{ t('View demo') }}
               <span class="i-carbon-arrow-right" aria-hidden="true" />
             </a>
           </div>

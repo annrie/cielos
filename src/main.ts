@@ -34,6 +34,7 @@ import { readPhoto } from './components/hero/photo/settings'
 import { readShop } from './components/hero/shop/hours'
 import Pagination from './components/Pagination.vue'
 import PostList from './components/PostList.vue'
+import { readWords } from './words'
 
 import 'animate.css'
 import './assets/css/index.css'
@@ -72,8 +73,6 @@ createApp(BackToTop).mount('#cielos-back-to-top')
 const postListElement = document.getElementById('post-list-app')
 if (postListElement) {
   const page = Number.parseInt(window.cielosPagination?.currentPage || '1')
-  const showTitle = postListElement.dataset.showTitle !== 'false' // デフォルト true
-  const layout = (postListElement.dataset.layout as 'grid' | 'list') || 'grid' // デフォルト grid
   const termId = postListElement.dataset.termId || ''
   const termType = postListElement.dataset.termType || ''
   // data-categories が無ければ絞り込まない（投稿一覧は全記事を出す）
@@ -81,8 +80,6 @@ if (postListElement) {
 
   createApp(PostList, {
     page,
-    showTitle,
-    layout,
     termId,
     termType,
     categories,
@@ -179,6 +176,7 @@ document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
       ...(heroType === 'airport' && { news: readNews(el.dataset.news) }),
       ...(heroType === 'shop' && { shop: readShop(el.dataset.shop) }),
       ...(el.dataset.photo && { photo: readPhoto(el.dataset.photo) }),
+      ...(el.dataset.words && { words: readWords(el.dataset.words) }),
     }).mount(el)
   }
 })

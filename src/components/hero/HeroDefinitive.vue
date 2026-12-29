@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { onMounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,9 +11,11 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
   guides?: Record<string, string>
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -116,9 +120,9 @@ const fallingIcons = [
 
 // 各カードは、その話題を扱った解説記事へのリンクにする。記事の無いサイトでは、リンクの無いカードになる
 const features = [
-  { icon: 'i-logos-vue', title: 'Vue 3対応', desc: 'Composition APIとTypeScriptで型安全', href: props.guides?.['wordpress-block-editor-vue'] },
-  { icon: 'i-logos-unocss', title: 'UnoCSS', desc: 'アトミックCSSで高速スタイリング', href: props.guides?.['wordpress-theme-unocss'] },
-  { icon: 'i-logos-vitejs', title: '超高速', desc: 'Viteビルドで瞬時のHMR', href: props.guides?.['wordpress-theme-vite'] },
+  { icon: 'i-logos-vue', title: t('Vue 3 ready'), desc: t('Type-safe with the Composition API and TypeScript'), href: props.guides?.['wordpress-block-editor-vue'] },
+  { icon: 'i-logos-unocss', title: 'UnoCSS', desc: t('Fast styling with atomic CSS'), href: props.guides?.['wordpress-theme-unocss'] },
+  { icon: 'i-logos-vitejs', title: t('Very fast'), desc: t('Instant HMR with Vite'), href: props.guides?.['wordpress-theme-vite'] },
 ]
 </script>
 
@@ -127,7 +131,7 @@ const features = [
     <!-- Subtitle (full-width centered) -->
     <p class="hero-definitive__subtitle" :class="isVisible ? 'is-visible' : ''">
       <span class="hero-definitive__subtitle-line" aria-hidden="true" />
-      <span class="hero-definitive__subtitle-text">WordPress &times; Vue.js テーマ</span>
+      <span class="hero-definitive__subtitle-text">{{ t('WordPress × Vue.js') }}</span>
       <span class="hero-definitive__subtitle-line" aria-hidden="true" />
     </p>
 
@@ -238,7 +242,7 @@ const features = [
           </a>
           <a v-if="demoUrl" :href="demoUrl" class="hero-definitive__btn hero-definitive__btn--secondary">
             <span class="i-carbon-arrow-right" aria-hidden="true" />
-            デモを見る
+            {{ t('View demo') }}
           </a>
         </div>
       </div>

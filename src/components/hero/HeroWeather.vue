@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import type { Area, Chart, Lettering, Place, Reading } from './weather/scene'
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 import { fitButton, fitSceneMenu, isDark, setTheme, shrinkToFit, watchSight } from './useHeroScene'
 import { frontOf, placeOf, survey, SWAP_AT, TURN_SECONDS, WeatherScene } from './weather/scene'
@@ -12,8 +14,10 @@ const props = defineProps<{
   tagline?: string
   themeUri?: string
   button?: HeroButton | null
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const root = document.documentElement
@@ -41,8 +45,8 @@ const getEl = ref<HTMLElement>()
 
 const name = computed(() => props.siteName || 'cielos')
 const alt = computed(() => isEvening.value
-  ? '夕焼け色の天気図。題字と、夕日の前で寄り添う二人を等圧線が囲み、停滞前線の向こうに昼の空が見えている'
-  : '夏の海の色をした天気図。題字と太陽と、寄り添う二人を等圧線が囲み、停滞前線の向こうに夕方の空が見えている')
+  ? t('A weather map in sunset colors. Isobars circle the site title and two people close together in front of the setting sun, and the daytime sky shows beyond a stationary front')
+  : t('A weather map in the colors of the summer sea. Isobars circle the site title, the sun, and two people close together, and the evening sky shows beyond a stationary front'))
 
 let scene: WeatherScene | null = null
 let turning: { seconds: number, toEvening: boolean, done: () => void } | null = null
@@ -304,7 +308,7 @@ function fitSoon() {
 function goFlat(error: unknown) {
   if (isGone)
     return
-  console.warn('[HeroWeather] 地の色と普通の文字で表示します:', error)
+  console.warn('[HeroWeather] Showing the background color and plain text instead:', error)
   scene = null
   finishTurn()
   stage.value = 'flat'
@@ -345,7 +349,7 @@ async function prepare() {
 // 端末の都合で WebGL が取り上げられたら、戻るまで地の色と普通の文字で見せる
 function onLost(event: Event) {
   event.preventDefault()
-  goFlat('WebGL が取り上げられました')
+  goFlat('The WebGL context was lost')
 }
 
 let themeObserver: MutationObserver | null = null
@@ -445,7 +449,7 @@ onUnmounted(() => {
       </a>
 
       <button class="hero-weather__turn" type="button" :aria-disabled="isTurning" @click="callFront">
-        <span>前線を通して{{ isEvening ? '昼へ' : '夕方へ' }}</span>
+        <span>{{ isEvening ? t('Let the daylight in') : t('Let the evening in') }}</span>
       </button>
     </div>
   </div>

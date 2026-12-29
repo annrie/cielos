@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,14 +11,18 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
 const currentWord = ref(0)
 const isDark = ref(false)
-const words = ['美しい', '速い', '柔軟な', 'モダンな']
+const adjectives = [t('beautiful'), t('fast'), t('flexible'), t('modern')]
+// 形容詞の前と後の文。どちらに置くかは言語で違うので、1つの文を訳してから分ける
+const [before, after] = t('Build a %s theme', '\n').split('\n')
 let wordTimer: number | null = null
 let themeObserver: MutationObserver | null = null
 
@@ -45,7 +51,7 @@ onMounted(() => {
   })
   if (!reduceMotion) {
     wordTimer = window.setInterval(() => {
-      currentWord.value = (currentWord.value + 1) % words.length
+      currentWord.value = (currentWord.value + 1) % adjectives.length
     }, 2500)
   }
 })
@@ -62,7 +68,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="hero-surface-soft relative min-h-[100vh] bg-[#f3f9ff] dark:bg-[#1a2d45] overflow-hidden flex items-center" aria-label="Typography Hero">
+  <section class="hero-surface-soft relative min-h-[100vh] bg-[#f3f9ff] dark:bg-[#1a2d45] overflow-hidden flex items-center" :aria-label="t('Typography Hero')">
     <!-- Grid Pattern -->
     <div class="absolute inset-0 hero-grid-pattern opacity-[0.06] dark:opacity-[0.03]" />
 
@@ -78,7 +84,7 @@ onUnmounted(() => {
         <!-- Eyebrow -->
         <div class="flex items-center gap-3 mb-8">
           <div class="w-12 h-px bg-slate-600/70 dark:bg-amber-400" />
-          <span class="text-slate-700 dark:text-amber-300 text-sm tracking-[0.2em] uppercase font-600">WordPress テーマ</span>
+          <span class="text-slate-700 dark:text-amber-300 text-sm tracking-[0.2em] uppercase font-600">{{ t('WordPress theme') }}</span>
         </div>
 
         <!-- Main Typography -->
@@ -97,18 +103,17 @@ onUnmounted(() => {
             </span>
           </span>
           <span class="hero-typography-title__sub block mt-4 text-3xl sm:text-3xl md:text-5xl lg:text-6xl font-300 text-gray-600 dark:text-gray-300 leading-tight">
-            <transition name="word-fade" mode="out-in">
+            {{ before }}<transition name="word-fade" mode="out-in">
               <span :key="currentWord" class="inline-block text-amber-400 font-600">
-                {{ words[currentWord] }}
+                {{ adjectives[currentWord] }}
               </span>
-            </transition>
-            テーマを作ろう
+            </transition>{{ after }}
           </span>
         </h1>
 
         <!-- Description -->
         <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg md:text-xl max-w-xl leading-relaxed mb-12">
-          {{ tagline || 'タイポグラフィの力を最大限に活かした、洗練されたWordPressテーマ。文字そのものがデザインになる。' }}
+          {{ tagline || t('A refined WordPress theme that makes the most of typography. The letters themselves become the design.') }}
         </p>
 
         <!-- CTA Row -->
@@ -126,7 +131,7 @@ onUnmounted(() => {
             :href="demoUrl"
             class="hero-cta-secondary hero-cta-secondary--inverse"
           >
-            デモを見る
+            {{ t('View demo') }}
             <span class="i-carbon-arrow-right" aria-hidden="true" />
           </a>
         </div>

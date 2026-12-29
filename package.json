@@ -13,6 +13,7 @@
     "serve": "vite preview",
     "archive": "pnpm build && bash scripts/archive.sh",
     "package": "bash scripts/archive.sh",
+    "check:words": "node scripts/check-words.mjs",
     "lint": "eslint --no-error-on-unmatched-pattern \"src/**/*.{js,mjs,ts,vue}\" \"preflight/**/*.{js,mjs,ts,vue}\" \"shortcuts/**/*.{js,mjs,ts,vue}\" \"scripts/**/*.{js,mjs,ts,vue}\" \"*.{js,mjs,ts}\"",
     "lint:fix": "eslint --fix --no-error-on-unmatched-pattern \"src/**/*.{js,mjs,ts,vue}\" \"preflight/**/*.{js,mjs,ts,vue}\" \"shortcuts/**/*.{js,mjs,ts,vue}\" \"scripts/**/*.{js,mjs,ts,vue}\" \"*.{js,mjs,ts}\"",
     "release:patch": "changelogen --release --patch",

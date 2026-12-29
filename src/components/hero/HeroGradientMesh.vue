@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,8 +11,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -50,7 +54,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="hero-surface-soft relative min-h-[100vh] overflow-hidden flex items-center justify-center" aria-label="Gradient Mesh Hero">
+  <section class="hero-surface-soft relative min-h-[100vh] overflow-hidden flex items-center justify-center" :aria-label="t('Gradient Mesh Hero')">
     <!-- Animated Mesh Gradient Background -->
     <div class="absolute inset-0 hero-mesh-bg" />
 
@@ -67,7 +71,7 @@ onUnmounted(() => {
       :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
     >
       <p class="text-sm tracking-[0.3em] uppercase text-sky-700/85 dark:text-white/70 mb-4 font-500">
-        WordPress &times; Vue.js テーマ
+        {{ t('WordPress × Vue.js') }}
       </p>
       <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-800 text-slate-900 dark:text-white leading-none mb-6">
         <span class="hero-gradient-site-row">
@@ -83,7 +87,7 @@ onUnmounted(() => {
         </span>
       </h1>
       <p class="text-lg md:text-xl text-slate-700 dark:text-white/80 max-w-2xl mx-auto mb-10 leading-relaxed">
-        {{ tagline || '空のように広がる可能性を、あなたのウェブサイトに。' }}
+        {{ tagline || t('Possibilities as wide as the sky, for your website.') }}
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a
@@ -99,7 +103,7 @@ onUnmounted(() => {
           :href="demoUrl"
           class="hero-cta-secondary hero-cta-secondary--inverse"
         >
-          デモを見る
+          {{ t('View demo') }}
           <span class="i-carbon-arrow-right" aria-hidden="true" />
         </a>
       </div>

@@ -7,7 +7,7 @@
 
 /**
  * ヒーローのボタンの既定値。カスタマイザーで変えていない項目に使う。
- * 日本語の訳は、src/components/hero/heroButton.ts の DEFAULT_BUTTON と揃える
+ * src/components/hero/heroButton.ts の DEFAULT_BUTTON と揃える
  */
 function cielos_hero_button_defaults() {
     return array(
@@ -162,6 +162,7 @@ function cielos_hero_news_kind( $post ) {
  * 「shop」の店の種類と営業時間。いま開いているかは、ページがキャッシュされていても合うように、ブラウザの側で決める
  */
 function cielos_hero_shop_settings() {
+    global $wp_locale;
     $closed = (string) get_theme_mod( 'cielos_hero_shop_closed', '' );
     return array(
         'trade'  => get_theme_mod( 'cielos_hero_shop_trade', 'other' ),
@@ -169,6 +170,7 @@ function cielos_hero_shop_settings() {
         'close'  => get_theme_mod( 'cielos_hero_shop_close', '' ),
         'closed' => array_map( 'intval', preg_split( '//', $closed, -1, PREG_SPLIT_NO_EMPTY ) ),
         'zone'   => wp_timezone_string(),
+        'days'   => array_map( array( $wp_locale, 'get_weekday_abbrev' ), $wp_locale->weekday ),
     );
 }
 
@@ -236,6 +238,10 @@ function cielos_hero_mount( $hero_type, $sample = array() ) {
     }
     if ( in_array( $hero_type, cielos_hero_photo_types(), true ) ) {
         $data['photo'] = wp_json_encode( (object) ( $sample['photo'] ?? cielos_hero_photo_settings() ), JSON_HEX_AMP );
+    }
+    $words = cielos_hero_words( $hero_type );
+    if ( $words ) {
+        $data['words'] = wp_json_encode( $words, JSON_HEX_AMP );
     }
     echo '<div class="hero-showcase-mount"';
     foreach ( $data as $name => $value ) {

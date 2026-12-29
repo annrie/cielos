@@ -38,7 +38,7 @@ export class WindowScene implements PhotoScene<WindowPlace> {
   constructor(private canvas: HTMLCanvasElement, private image: HTMLImageElement, private photo: HeroPhoto, private font: NameFont) {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' })
     if (!gl)
-      throw new Error('WebGL を使えません')
+      throw new Error('WebGL is not available')
     this.gl = gl
     const tints = readTints('window', ['wall', ...Object.values(TINTS)])
     this.wall = link(gl, VERTEX, WALL)

@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,8 +11,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -125,7 +129,7 @@ const techStack = [
             </span>
           </h1>
           <p class="text-xl text-slate-700 dark:text-slate-300 max-w-2xl mx-auto">
-            {{ tagline || 'スクロールで体験が始まる。段階的に現れるコンテンツで、ストーリーを伝える。' }}
+            {{ tagline || t('The experience begins when you scroll. Content appears step by step to tell your story.') }}
           </p>
         </div>
 
@@ -173,12 +177,12 @@ const techStack = [
               :href="demoUrl"
               class="hero-cta-secondary"
             >
-              デモを見る
+              {{ t('View demo') }}
               <span class="i-carbon-arrow-right" aria-hidden="true" />
             </a>
           </div>
           <p class="mt-4 text-slate-500 text-sm">
-            無料・オープンソース・MITライセンス
+            {{ t('Free, open source, GPL licensed') }}
           </p>
         </div>
 
