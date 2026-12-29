@@ -27,9 +27,9 @@ class Cielos_New_Entries_Widget extends WP_Widget {
     public function __construct() {
         parent::__construct(
             'cielos_new_entries',
-            CIELOS_WIDGET_PREFIX . __('新着記事', 'cielos'),
+            CIELOS_WIDGET_PREFIX . __('Latest posts', 'cielos'),
             array(
-                'description' => __('新着記事リストをサムネイル付きで表示します。', 'cielos'),
+                'description' => __('Shows a list of the latest posts with thumbnails.', 'cielos'),
                 'classname'   => 'cielos-new-entries-widget',
             ),
             array('width' => 400, 'height' => 350)
@@ -40,7 +40,7 @@ class Cielos_New_Entries_Widget extends WP_Widget {
      * Widget output
      */
     public function widget($args, $instance) {
-        $title       = apply_filters('widget_title', empty($instance['title']) ? __('新着記事', 'cielos') : $instance['title']);
+        $title       = apply_filters('widget_title', empty($instance['title']) ? __('Latest posts', 'cielos') : $instance['title']);
         $count       = empty($instance['count']) ? 5 : absint($instance['count']);
         $type        = empty($instance['type']) ? self::TYPE_DEFAULT : $instance['type'];
         $show_date   = !empty($instance['show_date']);
@@ -242,7 +242,7 @@ class Cielos_New_Entries_Widget extends WP_Widget {
      */
     public function form($instance) {
         $defaults = array(
-            'title'       => __('新着記事', 'cielos'),
+            'title'       => __('Latest posts', 'cielos'),
             'count'       => 5,
             'type'        => self::TYPE_DEFAULT,
             'show_date'   => 1,
@@ -255,25 +255,25 @@ class Cielos_New_Entries_Widget extends WP_Widget {
         $instance = wp_parse_args((array) $instance, $defaults);
 
         $types = array(
-            self::TYPE_DEFAULT => __('デフォルト', 'cielos'),
-            self::TYPE_LARGE   => __('大きなサムネイル', 'cielos'),
-            self::TYPE_CARD    => __('カード型', 'cielos'),
-            self::TYPE_SIMPLE  => __('シンプル（タイトルのみ）', 'cielos'),
+            self::TYPE_DEFAULT => __('Default', 'cielos'),
+            self::TYPE_LARGE   => __('Large thumbnails', 'cielos'),
+            self::TYPE_CARD    => __('Card', 'cielos'),
+            self::TYPE_SIMPLE  => __('Simple (titles only)', 'cielos'),
         );
         ?>
 
         <p>
-            <label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('タイトル:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Title:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('count'); ?>"><?php _e('表示件数:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('count'); ?>"><?php _e('Number of posts:', 'cielos'); ?></label>
             <input id="<?php echo $this->get_field_id('count'); ?>" name="<?php echo $this->get_field_name('count'); ?>" type="number" value="<?php echo esc_attr($instance['count']); ?>" min="1" max="20" style="width: 60px;" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('type'); ?>"><?php _e('表示タイプ:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('type'); ?>"><?php _e('Layout type:', 'cielos'); ?></label>
             <select class="widefat" id="<?php echo $this->get_field_id('type'); ?>" name="<?php echo $this->get_field_name('type'); ?>">
                 <?php foreach ($types as $value => $label) : ?>
                     <option value="<?php echo esc_attr($value); ?>" <?php selected($instance['type'], $value); ?>><?php echo esc_html($label); ?></option>
@@ -282,32 +282,32 @@ class Cielos_New_Entries_Widget extends WP_Widget {
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('order_by'); ?>"><?php _e('並び順:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('order_by'); ?>"><?php _e('Order by:', 'cielos'); ?></label>
             <select class="widefat" id="<?php echo $this->get_field_id('order_by'); ?>" name="<?php echo $this->get_field_name('order_by'); ?>">
-                <option value="date" <?php selected($instance['order_by'], 'date'); ?>><?php _e('投稿日', 'cielos'); ?></option>
-                <option value="modified" <?php selected($instance['order_by'], 'modified'); ?>><?php _e('更新日', 'cielos'); ?></option>
-                <option value="rand" <?php selected($instance['order_by'], 'rand'); ?>><?php _e('ランダム', 'cielos'); ?></option>
+                <option value="date" <?php selected($instance['order_by'], 'date'); ?>><?php _e('Published date', 'cielos'); ?></option>
+                <option value="modified" <?php selected($instance['order_by'], 'modified'); ?>><?php _e('Modified date', 'cielos'); ?></option>
+                <option value="rand" <?php selected($instance['order_by'], 'rand'); ?>><?php _e('Random', 'cielos'); ?></option>
             </select>
         </p>
 
         <p>
             <input type="checkbox" id="<?php echo $this->get_field_id('show_date'); ?>" name="<?php echo $this->get_field_name('show_date'); ?>" value="1" <?php checked($instance['show_date'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_date'); ?>"><?php _e('日付を表示', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('show_date'); ?>"><?php _e('Show date', 'cielos'); ?></label>
         </p>
 
         <p>
             <input type="checkbox" id="<?php echo $this->get_field_id('show_cat'); ?>" name="<?php echo $this->get_field_name('show_cat'); ?>" value="1" <?php checked($instance['show_cat'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_cat'); ?>"><?php _e('カテゴリーを表示', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('show_cat'); ?>"><?php _e('Show category', 'cielos'); ?></label>
         </p>
 
         <p>
             <input type="checkbox" id="<?php echo $this->get_field_id('show_sticky'); ?>" name="<?php echo $this->get_field_name('show_sticky'); ?>" value="1" <?php checked($instance['show_sticky'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_sticky'); ?>"><?php _e('先頭固定表示を含む', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('show_sticky'); ?>"><?php _e('Include sticky posts', 'cielos'); ?></label>
         </p>
 
         <p>
-            <label><?php _e('表示カテゴリー:', 'cielos'); ?></label><br />
-            <small style="color: #666;"><?php _e('未選択の場合は全カテゴリー', 'cielos'); ?></small>
+            <label><?php _e('Categories to include:', 'cielos'); ?></label><br />
+            <small style="color: #666;"><?php _e('Leave empty for all categories', 'cielos'); ?></small>
             <select multiple name="<?php echo $this->get_field_name('categories'); ?>[]" style="width: 100%; height: 100px;">
                 <?php
                 $cats = get_categories(array('hide_empty' => false));
@@ -320,9 +320,9 @@ class Cielos_New_Entries_Widget extends WP_Widget {
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('exclude_ids'); ?>"><?php _e('除外投稿ID:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('exclude_ids'); ?>"><?php _e('Post IDs to exclude:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('exclude_ids'); ?>" name="<?php echo $this->get_field_name('exclude_ids'); ?>" type="text" value="<?php echo esc_attr($instance['exclude_ids']); ?>" placeholder="123,456,789" />
-            <small style="color: #666;"><?php _e('カンマ区切りで入力', 'cielos'); ?></small>
+            <small style="color: #666;"><?php _e('Separate with commas', 'cielos'); ?></small>
         </p>
 
         <?php

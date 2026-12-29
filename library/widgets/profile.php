@@ -26,9 +26,9 @@ class Cielos_Profile_Widget extends WP_Widget {
     public function __construct() {
         parent::__construct(
             'cielos_profile',
-            CIELOS_WIDGET_PREFIX . __('プロフィール', 'cielos'),
+            CIELOS_WIDGET_PREFIX . __('Profile', 'cielos'),
             array(
-                'description' => __('著者のプロフィールを表示します。', 'cielos'),
+                'description' => __('Shows the profile of the author.', 'cielos'),
                 'classname'   => 'cielos-profile-widget',
             ),
             array('width' => 400, 'height' => 400)
@@ -119,7 +119,7 @@ class Cielos_Profile_Widget extends WP_Widget {
                 <!-- プロフィールリンク -->
                 <?php if ($profile_url) : ?>
                     <a href="<?php echo esc_url($profile_url); ?>" class="cielos-profile-link block w-full text-center mt-4 px-4 py-2 bg-[var(--c-primary)] text-white rounded-lg hover:bg-[var(--c-primary-dark)] transition-colors text-sm font-medium">
-                        <?php _e('プロフィールを見る', 'cielos'); ?>
+                        <?php _e('View profile', 'cielos'); ?>
                     </a>
                 <?php endif; ?>
             </div>
@@ -216,7 +216,7 @@ class Cielos_Profile_Widget extends WP_Widget {
                 <!-- プロフィールリンク -->
                 <?php if ($profile_url) : ?>
                     <a href="<?php echo esc_url($profile_url); ?>" class="cielos-profile-link flex-shrink-0 px-6 py-3 bg-[var(--c-primary)] text-white rounded-lg hover:bg-[var(--c-primary-dark)] transition-colors font-medium">
-                        <?php _e('詳細を見る', 'cielos'); ?>
+                        <?php _e('View details', 'cielos'); ?>
                     </a>
                 <?php endif; ?>
             </div>
@@ -309,34 +309,34 @@ class Cielos_Profile_Widget extends WP_Widget {
         $instance = wp_parse_args((array) $instance, $defaults);
 
         $layouts = array(
-            self::LAYOUT_CARD    => __('カード型', 'cielos'),
-            self::LAYOUT_SIDEBAR => __('コンパクト', 'cielos'),
-            self::LAYOUT_BANNER  => __('バナー型', 'cielos'),
+            self::LAYOUT_CARD    => __('Card', 'cielos'),
+            self::LAYOUT_SIDEBAR => __('Compact', 'cielos'),
+            self::LAYOUT_BANNER  => __('Banner', 'cielos'),
         );
         ?>
 
         <p>
-            <label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('ウィジェットタイトル:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" placeholder="<?php _e('空欄でタイトル非表示', 'cielos'); ?>" />
+            <label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Widget title:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" placeholder="<?php _e('Leave empty to hide the title', 'cielos'); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('name'); ?>"><?php _e('名前:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('name'); ?>"><?php _e('Name:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('name'); ?>" name="<?php echo $this->get_field_name('name'); ?>" type="text" value="<?php echo esc_attr($instance['name']); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('description'); ?>"><?php _e('説明:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('description'); ?>"><?php _e('Description:', 'cielos'); ?></label>
             <textarea class="widefat" id="<?php echo $this->get_field_id('description'); ?>" name="<?php echo $this->get_field_name('description'); ?>" rows="4"><?php echo esc_textarea($instance['description']); ?></textarea>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('avatar_id'); ?>"><?php _e('アバター画像ID:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('avatar_id'); ?>" name="<?php echo $this->get_field_name('avatar_id'); ?>" type="number" value="<?php echo esc_attr($instance['avatar_id']); ?>" placeholder="<?php _e('メディアライブラリのID', 'cielos'); ?>" />
+            <label for="<?php echo $this->get_field_id('avatar_id'); ?>"><?php _e('Avatar image ID:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo $this->get_field_id('avatar_id'); ?>" name="<?php echo $this->get_field_name('avatar_id'); ?>" type="number" value="<?php echo esc_attr($instance['avatar_id']); ?>" placeholder="<?php _e('ID in the media library', 'cielos'); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('layout'); ?>"><?php _e('レイアウト:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('layout'); ?>"><?php _e('Layout:', 'cielos'); ?></label>
             <select class="widefat" id="<?php echo $this->get_field_id('layout'); ?>" name="<?php echo $this->get_field_name('layout'); ?>">
                 <?php foreach ($layouts as $value => $label) : ?>
                     <option value="<?php echo esc_attr($value); ?>" <?php selected($instance['layout'], $value); ?>><?php echo esc_html($label); ?></option>
@@ -345,7 +345,7 @@ class Cielos_Profile_Widget extends WP_Widget {
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('profile_url'); ?>"><?php _e('プロフィールページURL:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('profile_url'); ?>"><?php _e('Profile page URL:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('profile_url'); ?>" name="<?php echo $this->get_field_name('profile_url'); ?>" type="url" value="<?php echo esc_url($instance['profile_url']); ?>" placeholder="https://" />
         </p>
 
@@ -353,31 +353,31 @@ class Cielos_Profile_Widget extends WP_Widget {
 
         <p>
             <input type="checkbox" id="<?php echo $this->get_field_id('show_sns'); ?>" name="<?php echo $this->get_field_name('show_sns'); ?>" value="1" <?php checked($instance['show_sns'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_sns'); ?>"><?php _e('SNSリンクを表示', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('show_sns'); ?>"><?php _e('Show social links', 'cielos'); ?></label>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('sns_twitter'); ?>"><?php _e('Twitter ユーザー名:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('sns_twitter'); ?>"><?php _e('Twitter username:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('sns_twitter'); ?>" name="<?php echo $this->get_field_name('sns_twitter'); ?>" type="text" value="<?php echo esc_attr($instance['sns_twitter']); ?>" placeholder="<?php esc_attr_e( 'Without @', 'cielos' ); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('sns_facebook'); ?>"><?php _e('Facebook ユーザー名:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('sns_facebook'); ?>"><?php _e('Facebook username:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('sns_facebook'); ?>" name="<?php echo $this->get_field_name('sns_facebook'); ?>" type="text" value="<?php echo esc_attr($instance['sns_facebook']); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('sns_instagram'); ?>"><?php _e('Instagram ユーザー名:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('sns_instagram'); ?>"><?php _e('Instagram username:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('sns_instagram'); ?>" name="<?php echo $this->get_field_name('sns_instagram'); ?>" type="text" value="<?php echo esc_attr($instance['sns_instagram']); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('sns_youtube'); ?>"><?php _e('YouTube チャンネル:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('sns_youtube'); ?>"><?php _e('YouTube channel:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('sns_youtube'); ?>" name="<?php echo $this->get_field_name('sns_youtube'); ?>" type="text" value="<?php echo esc_attr($instance['sns_youtube']); ?>" placeholder="<?php esc_attr_e( 'channel/ or @username', 'cielos' ); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('sns_github'); ?>"><?php _e('GitHub ユーザー名:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('sns_github'); ?>"><?php _e('GitHub username:', 'cielos'); ?></label>
             <input class="widefat" id="<?php echo $this->get_field_id('sns_github'); ?>" name="<?php echo $this->get_field_name('sns_github'); ?>" type="text" value="<?php echo esc_attr($instance['sns_github']); ?>" />
         </p>
 
