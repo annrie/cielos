@@ -36,7 +36,6 @@ require_once 'library/hero.php';
 require_once 'library/customizer.php';
 require_once 'library/cielos.php';
 require_once 'library/class-related-posts-scoring.php';  // 関連記事（スコアリング方式）
-require_once 'cielos-block.php';
 
 /* -------------------------------------------------------------------------- */
 /* Theme textdomain */
@@ -264,7 +263,6 @@ add_action('wp_head', function () {
 // === 超シンプル Vite ローダー（DevはHMR、ProdはmanifestからJS+CSS） ===
 add_action('wp_enqueue_scripts', function () {
   // ← ここに必要なエントリキーを列挙（manifest のキー名）
-  // Note: block editor scripts are handled by cielos-block.php (editor context only)
   $entries = ['src/main.ts'];
 
   // --- Dev(HMR)検出（起動してるなら CSS <link> は出ません／HMRが挿入します） ---
@@ -381,7 +379,7 @@ add_action('wp_enqueue_scripts', function () {
  *
  * 使い方：
  * add_action('wp_head', function () {
- *   cielos_preload_vite(['src/main.ts', 'src/blocks/my-block-editor.ts']);
+ *   cielos_preload_vite(['src/main.ts']);
  * }, 8);
  */
 function cielos_preload_vite(array $entries, bool $only_prod = true): void {

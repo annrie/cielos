@@ -1,4 +1,7 @@
 import { createApp } from 'vue'
+// CSS は、読み込んだ順に並び、後のものが勝つ。見出しの装飾 → 部品 → animate.css → index.css → UnoCSS の順を保つ
+import './assets/css/heading-styles.css'
+// eslint-disable-next-line perfectionist/sort-imports -- 上の CSS を部品より先に読むため、並べ替えない
 import App from './App.vue'
 import BackToTop from './components/BackToTop.vue'
 import CommentPagination from './components/CommentPagination.vue'
@@ -36,8 +39,8 @@ import SidebarFull from './components/SidebarFull.vue'
 import SidebarTop from './components/SidebarTop.vue'
 
 import 'animate.css'
-import '~/uno-entry'
 import './assets/css/index.css'
+import '~/uno-entry'
 // Vanilla JS utilities (side-effect imports)
 import './assets/js/lang-tabs.js'
 import './assets/js/sidebar-icons.js'
