@@ -1452,3 +1452,148 @@ msgstr "息をかけて夜へ"
 
 msgid "Back to top"
 msgstr "トップへ戻る"
+
+msgid "Vue 3 ready"
+msgstr "Vue 3対応"
+
+msgid "Type-safe with the Composition API and TypeScript"
+msgstr "Composition APIとTypeScriptで型安全"
+
+msgid "Fast styling with atomic CSS"
+msgstr "アトミックCSSで高速スタイリング"
+
+msgid "Very fast"
+msgstr "超高速"
+
+msgid "Instant HMR with Vite"
+msgstr "Viteビルドで瞬時のHMR"
+
+msgid "WordPress × Vue.js"
+msgstr "WordPress × Vue.js テーマ"
+
+msgid "View demo"
+msgstr "デモを見る"
+
+msgid "Possibilities as wide as the sky, for your website."
+msgstr "空のように広がる可能性を、あなたのウェブサイトに。"
+
+msgctxt "above the site name in the Split Diagonal hero"
+msgid "A modern"
+msgstr "モダンな"
+
+msgctxt "below the site name in the Split Diagonal hero"
+msgid "theme"
+msgstr "テーマ"
+
+msgid "A WordPress theme powered by Vue.js."
+msgstr "次世代のWordPressテーマで、あなたのサイトを一新しましょう。Vue.jsの力でインタラクティブな体験を。"
+
+msgid "Ready"
+msgstr "設計済み"
+
+msgid "Design tokens"
+msgstr "デザイントークン"
+
+msgid "Fast"
+msgstr "高速"
+
+msgid "Safe"
+msgstr "安全"
+
+msgid "Typed code"
+msgstr "型付き実装"
+
+msgid "Build a consistent UI quickly with ready-made tokens"
+msgstr "設計済みトークンで一貫したUIを高速構築"
+
+msgid "A WordPress theme that brings together translucent design and modern front-end technology."
+msgstr "透明感のあるデザインと、最新のフロントエンド技術が融合した WordPress テーマ。"
+
+msgctxt "Build a … theme"
+msgid "beautiful"
+msgstr "美しい"
+
+msgctxt "Build a … theme"
+msgid "fast"
+msgstr "速い"
+
+msgctxt "Build a … theme"
+msgid "flexible"
+msgstr "柔軟な"
+
+msgctxt "Build a … theme"
+msgid "modern"
+msgstr "モダンな"
+
+msgid "Build a %s theme"
+msgstr "%s テーマを作ろう"
+
+msgid "WordPress theme"
+msgstr "WordPress テーマ"
+
+msgid "A refined WordPress theme that makes the most of typography. The letters themselves become the design."
+msgstr "タイポグラフィの力を最大限に活かした、洗練されたWordPressテーマ。文字そのものがデザインになる。"
+
+msgid "Scroll to explore a world with depth. Parallax draws you in."
+msgstr "奥行きのある世界観を、スクロールで体験する。パララックスが生み出す没入感。"
+
+msgid "A theme for the sky"
+msgstr "空 の テ ー マ"
+
+msgid "Quiet design where white space speaks. Only what you need, beautifully placed."
+msgstr "余白が語る、静寂のデザイン。必要なものだけを、美しく配置する。"
+
+msgid "Responsive"
+msgstr "レスポンシブ"
+
+msgid "A design that looks good on every device"
+msgstr "あらゆるデバイスで美しく表示されるデザイン"
+
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+msgid "Supports reduced motion and dark mode"
+msgstr "動きを減らす設定と、ダークモードに対応"
+
+msgid "High performance"
+msgstr "ハイパフォーマンス"
+
+msgid "A lightweight design for comfortable page speed"
+msgstr "軽量設計で快適な表示速度を実現"
+
+msgid "Security"
+msgstr "セキュリティ"
+
+msgid "Open source, so anyone can check the code"
+msgstr "コードを公開しているので、誰でも中身を確かめられる"
+
+msgid "New version released"
+msgstr "新バージョンリリース"
+
+msgid "Explore the features on interactive cards. Hover over a card to take a closer look."
+msgstr "インタラクティブなカードで機能を探索。ホバーして詳細を確認しましょう。"
+
+msgid "The immersion of a movie, on the web. Cinematic visuals that captivate your visitors."
+msgstr "映画のような没入感を、ウェブに。シネマティックなビジュアルで訪問者を魅了する。"
+
+msgid "Design system"
+msgstr "デザインシステム"
+
+msgctxt "above the site name in the Geometric hero"
+msgid "Geometric"
+msgstr "幾何学的な"
+
+msgid "Refined design woven from simple shapes. Geometric patterns give the space its rhythm."
+msgstr "シンプルな図形が織りなす洗練されたデザイン。幾何学模様が空間にリズムを生み出す。"
+
+msgid "The experience begins when you scroll. Content appears step by step to tell your story."
+msgstr "スクロールで体験が始まる。段階的に現れるコンテンツで、ストーリーを伝える。"
+
+msgid "Free, open source, GPL licensed"
+msgstr "無料・オープンソース・GPLライセンス"
+
+msgid "As beautiful as an aurora, flowing like a wave. The wonder of nature, captured on the web."
+msgstr "オーロラのように美しく、波のように流れるデザイン。自然の神秘をウェブに閉じ込めた。"
+
+msgid "%s theme"
+msgstr "%sテーマ"

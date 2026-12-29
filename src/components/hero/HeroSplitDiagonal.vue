@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,8 +11,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -57,7 +61,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="relative min-h-[100vh] overflow-hidden" aria-label="Split Diagonal Hero">
+  <section class="relative min-h-[100vh] overflow-hidden" :aria-label="t('Split Diagonal Hero')">
     <!-- Image Side -->
     <div
       class="absolute inset-0 md:left-[58%] transition-all duration-1200 ease-out"
@@ -85,7 +89,7 @@ onUnmounted(() => {
           Vue 3 + WordPress
         </div>
         <h1 class="inline-block md:block font-800 text-gray-900 dark:text-slate-50 leading-[1.05] mb-6 hero-split-readability">
-          <span class="block w-fit text-[clamp(2.4rem,4.6vw,4.8rem)]">モダンな</span>
+          <span class="block w-fit text-[clamp(2.4rem,4.6vw,4.8rem)]">{{ t('A modern') }}</span>
           <span class="hero-split-site-row block w-fit mt-2 md:mt-4 ml-10 md:ml-24">
             <img
               v-if="sunImage"
@@ -97,10 +101,10 @@ onUnmounted(() => {
               {{ siteName || 'Cielos' }}
             </span>
           </span>
-          <span class="block w-fit mt-4 md:mt-6 ml-20 md:ml-40 text-[clamp(2.6rem,5.1vw,5.3rem)]">テーマ</span>
+          <span class="block w-fit mt-4 md:mt-6 ml-20 md:ml-40 text-[clamp(2.6rem,5.1vw,5.3rem)]">{{ t('theme') }}</span>
         </h1>
         <p class="text-base md:text-lg text-gray-700 dark:text-slate-100 mb-8 leading-relaxed max-w-none whitespace-nowrap hero-split-readability">
-          {{ tagline || '次世代のWordPressテーマで、あなたのサイトを一新しましょう。Vue.jsの力でインタラクティブな体験を。' }}
+          {{ tagline || t('A WordPress theme powered by Vue.js.') }}
         </p>
         <div class="hero-cta-row">
           <a
@@ -117,7 +121,7 @@ onUnmounted(() => {
             class="hero-cta-secondary hero-cta-secondary--inverse"
           >
             <span class="i-carbon-play-outline" aria-hidden="true" />
-            デモを見る
+            {{ t('View demo') }}
           </a>
         </div>
 
@@ -128,10 +132,10 @@ onUnmounted(() => {
               class="font-700 text-gray-900 dark:text-slate-50 whitespace-nowrap leading-none"
               style="font-size: clamp(1.8rem, 2.6vw, 2.8rem);"
             >
-              設計済み
+              {{ t('Ready') }}
             </div>
             <div class="text-sm text-gray-500 dark:text-slate-100 whitespace-nowrap">
-              デザイントークン
+              {{ t('Design tokens') }}
             </div>
           </div>
           <div class="flex-1 min-w-0">
@@ -139,7 +143,7 @@ onUnmounted(() => {
               class="font-700 text-gray-900 dark:text-slate-50 whitespace-nowrap leading-none"
               style="font-size: clamp(1.8rem, 2.6vw, 2.8rem);"
             >
-              高速
+              {{ t('Fast') }}
             </div>
             <div class="text-sm text-gray-500 dark:text-slate-100 whitespace-nowrap">
               Vite + UnoCSS
@@ -150,10 +154,10 @@ onUnmounted(() => {
               class="font-700 text-gray-900 dark:text-slate-50 whitespace-nowrap leading-none"
               style="font-size: clamp(1.8rem, 2.6vw, 2.8rem);"
             >
-              安全
+              {{ t('Safe') }}
             </div>
             <div class="text-sm text-gray-500 dark:text-slate-100 whitespace-nowrap">
-              型付き実装
+              {{ t('Typed code') }}
             </div>
           </div>
         </div>
