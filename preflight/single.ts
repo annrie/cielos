@@ -31,6 +31,9 @@ body.single article footer,
 .single article footer,
 #single article footer {
   background-color: #f8f9fa !important;
+  padding-block: var(--footer-py) !important;
+  font-size: var(--footer-fs);
+  line-height: var(--footer-lh);
 }
 
 html.dark body.single article footer,

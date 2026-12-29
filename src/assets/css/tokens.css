@@ -1071,6 +1071,10 @@
   --prose-link:      var(--c-accent);
   --prose-link-hover:color-mix(in srgb, var(--c-accent) 88%, black 12%);
 
+  /* 一覧のカードの「続きを読む」。--c-primary のままだと白地で薄いので、黒を混ぜて濃くする */
+  --entry-more-fg:       color-mix(in srgb, var(--c-primary) 70%, black);
+  --entry-more-hover-fg: color-mix(in srgb, var(--c-primary) 55%, black);
+
   /* 引用・コード */
   --prose-quote-bc:  color-mix(in srgb, var(--c-border) 70%, transparent);
   --prose-quote-bg:  color-mix(in srgb, var(--c-panel) 96%, transparent);
@@ -1105,6 +1109,9 @@
 }
 .dark{
   --prose-link-hover: color-mix(in srgb, var(--c-accent) 88%, white 12%);
+
+  --entry-more-fg:       var(--c-primary);
+  --entry-more-hover-fg: var(--c-primary-light);
   --prose-quote-bg:   color-mix(in srgb, var(--c-panel) 92%, transparent);
   --prose-code-bg:    color-mix(in srgb, var(--c-panel) 90%, transparent);
   --table-th-bg:      color-mix(in srgb, var(--c-panel) 90%, transparent);

@@ -51,6 +51,14 @@ Install and activate the Breadcrumb NavXT plugin. The theme displays its breadcr
 
 == Changelog ==
 
+= 1.0.53 =
+* The skip link now appears on focus and moves to the content on every page
+* Submenus and the full-screen menu can be used from the keyboard, and close with Esc
+* Focused elements always have a visible outline
+* Submenus no longer run past the right edge of the window
+* Fixed the colors of link targets and of "Read more" in search results
+* Removed the unused Kitchen Sink page template
+
 = 1.0.52 =
 * Text in the heroes, the post list, and the widget settings can now be translated
 * Fixed the license shown in the Scroll Reveal hero (GPL, not MIT)

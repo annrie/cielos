@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.53
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.52...v1.0.53)
+
+### 🐛 バグ修正
+
+- **a11y:** ♿ キーボードだけで、メニューと本文を使えるようにする / Make menus and content fully usable from the keyboard ([6988474](https://github.com/annrie/cielos/commit/6988474))
+- **a11y:** ♿ 見本の一覧で選んだ項目を画面の中へ寄せ、審査の指摘を直す / Keep the focused showcase link in view and address review findings ([418644e](https://github.com/annrie/cielos/commit/418644e))
+- **ui:** 🐛 下の階層のメニューのはみ出しと Esc、見出しと検索結果の色を直す / Fix submenu overflow and Esc, target headings and search results ([256b747](https://github.com/annrie/cielos/commit/256b747))
+- **nav:** 🐛 古い header-minimal.php の写しでエラーを出さない / Avoid an error with old copies of header-minimal.php ([a3c60b6](https://github.com/annrie/cielos/commit/a3c60b6))
+- **search:** 🎨 「続きを読む」の色をトークンにする / Use design tokens for the "Read more" color ([d977208](https://github.com/annrie/cielos/commit/d977208))
+
+### 📖 ドキュメント
+
+- 📝 readme.txt に 1.0.53 の変更履歴を追加 / Add the 1.0.53 changelog to readme.txt ([af65c9a](https://github.com/annrie/cielos/commit/af65c9a))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- Style.css の Version を 1.0.52 に同期 ([e1ad643](https://github.com/annrie/cielos/commit/e1ad643))
+- 🔥 使っていない部品見本 kitchen-sink.php を削除 / Remove unused kitchen-sink.php ([74f99b5](https://github.com/annrie/cielos/commit/74f99b5))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.52
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.51...v1.0.52)

@@ -20,8 +20,8 @@ export const preflightA11y: Preflight = {
 }
 
 /* :target（目次クリック後）をうっすら強調・印刷では無効。本文全体（#main）は塗らない。
-   :where() で包むのは、id の分だけ指定が強くなって、色付きの見出しの背景まで消すのを防ぐため */
-:target:where(:not(#main)){
+   全体を :where() で包んで指定をいちばん弱くし、背景に色のある見出し（.heading09 など）は塗り替えない */
+:where(:target:not(#main)){
   background: var(--a11y-ring-weak);
 }
 @media print{
