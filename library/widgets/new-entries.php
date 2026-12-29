@@ -242,7 +242,7 @@ class Cielos_New_Entries_Widget extends WP_Widget {
      */
     public function form($instance) {
         $defaults = array(
-            'title'       => __('Latest posts', 'cielos'),
+            'title'       => '', // 訳を初期値にすると、管理画面の言語のまま保存されるので、下の placeholder で見せる
             'count'       => 5,
             'type'        => self::TYPE_DEFAULT,
             'show_date'   => 1,
@@ -264,7 +264,7 @@ class Cielos_New_Entries_Widget extends WP_Widget {
 
         <p>
             <label for="<?php echo $this->get_field_id('title'); ?>"><?php esc_html_e('Title:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" />
+            <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" placeholder="<?php esc_attr_e('Latest posts', 'cielos'); ?>" />
         </p>
 
         <p>

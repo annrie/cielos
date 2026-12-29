@@ -134,7 +134,7 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
         $defaults = array(
             'heading'     => '',
             'description' => '',
-            'button_text' => __('Learn more', 'cielos'),
+            'button_text' => '', // 訳を初期値にすると、管理画面の言語のまま保存されるので、下の placeholder で見せる
             'button_url'  => '',
             'button_new'  => 0,
             'image_id'    => 0,
@@ -163,7 +163,7 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
 
         <p>
             <label for="<?php echo $this->get_field_id('button_text'); ?>"><?php esc_html_e('Button text:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('button_text'); ?>" name="<?php echo $this->get_field_name('button_text'); ?>" type="text" value="<?php echo esc_attr($instance['button_text']); ?>" />
+            <input class="widefat" id="<?php echo $this->get_field_id('button_text'); ?>" name="<?php echo $this->get_field_name('button_text'); ?>" type="text" value="<?php echo esc_attr($instance['button_text']); ?>" placeholder="<?php esc_attr_e('Learn more', 'cielos'); ?>" />
         </p>
 
         <p>
