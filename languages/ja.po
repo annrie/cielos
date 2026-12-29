@@ -1350,10 +1350,10 @@ msgstr "夜の海辺のオフィスビル。灯った部屋の窓が「%s」の�
 msgid "An office building by the sea in the daytime. The lowered blinds spell \"%s\", and the glass reflects the summer sky"
 msgstr "昼の海辺のオフィスビル。下ろしたブラインドが「%s」の文字になっていて、ガラスに夏の空が映っている"
 
-msgid "Clean the windows for day"
+msgid "Clean for the day"
 msgstr "窓をふいて昼へ"
 
-msgid "Clean the windows for night"
+msgid "Clean for the night"
 msgstr "窓をふいて夜へ"
 
 msgid "An airport lounge at sunset. A plane is parked on the runway outside, and two people stand close together by the window, watching the sun sink into the sea"
@@ -1435,10 +1435,10 @@ msgstr "夜にする"
 msgid "White flowers in a glass bottle by a window overlooking the sea"
 msgstr "海の見える窓辺で、ガラスの瓶に活けた白い花"
 
-msgid "Hang the day cloth"
+msgid "Go to day"
 msgstr "昼の布に替える"
 
-msgid "Hang the night cloth"
+msgid "Go to night"
 msgstr "夜の布に替える"
 
 msgid "Two people seen from behind, walking along the beach after the rain under a yellow umbrella"

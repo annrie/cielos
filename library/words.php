@@ -43,8 +43,11 @@ function cielos_hero_words( $hero_type ) {
             'An office building by the sea at night. The lit windows spell "%s", and the sun is setting over the water beside it' => __( 'An office building by the sea at night. The lit windows spell "%s", and the sun is setting over the water beside it', 'cielos' ),
             /* translators: %s: site name */
             'An office building by the sea in the daytime. The lowered blinds spell "%s", and the glass reflects the summer sky' => __( 'An office building by the sea in the daytime. The lowered blinds spell "%s", and the glass reflects the summer sky', 'cielos' ),
-            'Clean the windows for day' => __( 'Clean the windows for day', 'cielos' ),
-            'Clean the windows for night' => __( 'Clean the windows for night', 'cielos' ),
+            // ゴンドラの板に入る文。長いとはみ出す
+            /* translators: Shown on a narrow board. Up to about 20 characters fit */
+            'Clean for the day' => __( 'Clean for the day', 'cielos' ),
+            /* translators: Shown on a narrow board. Up to about 20 characters fit */
+            'Clean for the night' => __( 'Clean for the night', 'cielos' ),
         ),
         'airport' => array(
             'An airport lounge at sunset. A plane is parked on the runway outside, and two people stand close together by the window, watching the sun sink into the sea' => __( 'An airport lounge at sunset. A plane is parked on the runway outside, and two people stand close together by the window, watching the sun sink into the sea', 'cielos' ),
@@ -82,8 +85,10 @@ function cielos_hero_words( $hero_type ) {
         ),
         'cloth' => array(
             'White flowers in a glass bottle by a window overlooking the sea' => __( 'White flowers in a glass bottle by a window overlooking the sea', 'cielos' ),
-            'Hang the day cloth' => __( 'Hang the day cloth', 'cielos' ),
-            'Hang the night cloth' => __( 'Hang the night cloth', 'cielos' ),
+            /* translators: Shown on a small tag. Up to about 12 characters fit on one line */
+            'Go to day' => __( 'Go to day', 'cielos' ),
+            /* translators: Shown on a small tag. Up to about 12 characters fit on one line */
+            'Go to night' => __( 'Go to night', 'cielos' ),
         ),
         'mist' => array(
             'Two people seen from behind, walking along the beach after the rain under a yellow umbrella' => __( 'Two people seen from behind, walking along the beach after the rain under a yellow umbrella', 'cielos' ),

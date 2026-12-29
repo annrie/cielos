@@ -91,7 +91,7 @@ watch([state, place, isNight], () => {
   isNightTag.value = isNight.value
 }, { flush: 'post' })
 
-const call = computed(() => isNightTag.value ? t('Hang the day cloth') : t('Hang the night cloth'))
+const call = computed(() => isNightTag.value ? t('Go to day') : t('Go to night'))
 
 /** マウスか指で布をなでると、風が起きる */
 let brushedAt: { x: number, y: number } | null = null

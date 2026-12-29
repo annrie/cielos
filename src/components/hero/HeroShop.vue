@@ -310,7 +310,7 @@ onUnmounted(() => {
           :class="{ 'is-closed': !sign.isOpen, 'is-alone': !sign.line, 'is-flipping': isFlipping }"
           :style="{ '--word': `${Math.min(27, 81 / emsOf(sign.state))}em` }"
         >
-          <b>{{ sign.state }}</b>{{ ' ' }}<small v-if="sign.line">{{ sign.line }}</small>
+          <b>{{ sign.state }}</b>{{ ' ' }}<small v-if="sign.line" :class="{ 'is-long': emsOf(sign.line) > 9 }">{{ sign.line }}</small>
         </span>
       </p>
 
@@ -573,7 +573,9 @@ onUnmounted(() => {
 .hero-shop__plate.is-closed { --face: var(--hero-shop-ink); --line: var(--hero-shop-paper); }
 .hero-shop__plate.is-alone { padding: 17em 0; }
 .hero-shop__plate > b { margin-right: -.04em; font-size: var(--word); font-weight: 900; line-height: 1.05; letter-spacing: .04em; }
-.hero-shop__plate > small { padding: 0 .45em; font-size: max(10.5em, 11px); text-align: center; text-wrap: balance; font-variant-numeric: tabular-nums; line-height: 1.2; letter-spacing: .03em; }
+.hero-shop__plate > small { font-size: max(10.5em, 11px); text-align: center; text-wrap: balance; font-variant-numeric: tabular-nums; line-height: 1.2; letter-spacing: .03em; }
+/* 英語など、札の幅いっぱいになる文だけ、縁から離す */
+.hero-shop__plate > .is-long { padding: 0 .45em; }
 .hero-shop__plate.is-flipping { animation: hero-shop-flip .6s cubic-bezier(.45, 0, .3, 1); }
 @keyframes hero-shop-flip {
   0% { transform: none; }

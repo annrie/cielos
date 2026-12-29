@@ -192,8 +192,8 @@ const call = computed(() => isNight.value ? t('Make it morning') : t('Make it ni
 
 .is-narrow .hero-window__get { padding: 13px 20px 14px; font-size: 14px; letter-spacing: .02em; }
 .is-narrow .hero-window__switch { gap: 12px; }
-/* 左のボタンに重ならないよう、長い文は折り返す */
-.is-narrow .hero-window__call { max-width: 76px; line-height: 1.35; text-align: right; text-wrap: balance; white-space: normal; }
+/* 左のボタンや添え書きに重ならないよう、長い文は折り返す */
+:is(.is-narrow, .is-short) .hero-window__call { max-width: 76px; line-height: 1.35; text-align: right; text-wrap: balance; white-space: normal; }
 /* 添え書きの行にはスイッチが無いので、右の AI ボタンの手前まで使う */
 .is-narrow .hero-window__stage .hero-window__lead { width: calc(100% + 76px); max-width: none; }
 .is-short .hero-window__foot { flex-direction: row-reverse; gap: 16px; align-items: center; justify-content: flex-end; }

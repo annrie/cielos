@@ -412,7 +412,7 @@ onUnmounted(() => {
           <path class="hero-building__deck" d="M6 56h238v36H6z" />
           <path class="hero-building__rail" d="M6 56h238M6 66h238" />
         </svg>
-        <span>{{ isNight ? t('Clean the windows for day') : t('Clean the windows for night') }}</span>
+        <span>{{ isNight ? t('Clean for the day') : t('Clean for the night') }}</span>
       </button>
 
       <div ref="groundEl" class="hero-building__ground">
