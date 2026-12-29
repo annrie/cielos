@@ -234,7 +234,8 @@
     const toggle = document.getElementById('fullscreen-nav-toggle')
     const nav = document.getElementById('fullscreen-nav')
     const close = document.getElementById('fullscreen-nav-close')
-    if (!toggle || !nav || !close)
+    // 子テーマに古い header-minimal.php の写しがあると、<dialog> ではないので showModal が無い
+    if (!toggle || !nav || !close || !nav.showModal)
       return
 
     toggle.addEventListener('click', () => nav.showModal())
