@@ -51,6 +51,12 @@ Install and activate the Breadcrumb NavXT plugin. The theme displays its breadcr
 
 == Changelog ==
 
+= 1.0.52 =
+* Text in the heroes, the post list, and the widget settings can now be translated
+* Fixed the license shown in the Scroll Reveal hero (GPL, not MIT)
+* Replaced two claims in the Interactive Cards hero with facts that can be checked
+* Removed outdated language files
+
 = 1.0.51 =
 * The theme is now licensed under GPLv2 or later as a whole
 * Added the sources and licenses of all bundled resources
