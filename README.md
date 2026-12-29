@@ -37,9 +37,9 @@
 
 A production-built theme zip is available from [Releases](https://github.com/annrie/cielos/releases/latest). Upload it via Appearance → Themes → Add New → Upload Theme.
 
-説明文・正規 URL・OGP などの SEO のタグは、テーマからは出しません。[Cielos Companion](https://github.com/annrie/cielos-companion) か、お使いの SEO プラグインを入れてください。v1.0.48 以前から更新するときは、**先にプラグインを有効にし、「外観 → カスタマイズ → サイト基本情報」で共有用の画像を選んでから、テーマを更新**します。画像を選ばないと、アイキャッチの無いページでは共有用の画像のタグが出ません。
+説明文・正規 URL・OGP などの SEO のタグと、独自ブロック（Uno テーマ見出しなど）は、テーマに入っていません。どちらもプラグイン [Cielos Companion](https://github.com/annrie/cielos-companion) にあります。SEO のタグだけなら、お使いの SEO プラグインでも構いません。v1.0.49 以前から更新するときは、**先にプラグインを有効にし、「外観 → カスタマイズ → サイト基本情報」で共有用の画像を選んでから、テーマを更新**します。画像を選ばないと、アイキャッチの無いページでは共有用の画像のタグが出ません。
 
-The theme does not print SEO tags such as the meta description, canonical URL and Open Graph tags. Use [Cielos Companion](https://github.com/annrie/cielos-companion) or the SEO plugin of your choice. When updating from v1.0.48 or older, **activate the plugin first, choose a share image under Appearance → Customize → Site Identity, then update the theme**. Without a share image, pages without a featured image get no image tags.
+SEO tags (meta description, canonical URL, Open Graph) and the custom blocks are not part of the theme. Both are in the [Cielos Companion](https://github.com/annrie/cielos-companion) plugin. For the SEO tags alone, any SEO plugin will do. When updating from v1.0.49 or older, **activate the plugin first, choose a share image under Appearance → Customize → Site Identity, then update the theme**. Without a share image, pages without a featured image get no image tags.
 
 解説記事があります。
 
@@ -63,14 +63,14 @@ Modern WordPress theme built with Vite, Vue 3, UnoCSS, and TypeScript.
 - **UnoCSS** (Wind4 プリセット) のユーティリティベースなスタイリング基盤
 - **Vue 3** (Composition API) によるインタラクティブなUIコンポーネント
 - **TypeScript** による型安全な開発
-- **WordPress Block Editor** 対応のカスタムブロック
+- **WordPress のブロックエディタ** に対応。見出しの装飾を27種類用意
 - **theme.json** (v3) によるフルサイトエディタ対応
 - **Noto Sans JP** を含む日本語最適化タイポグラフィ
 - **レスポンシブデザイン** & **アクセシビリティ対応**
 - **Anime.js** & **Animate.css** によるアニメーション
 - **Iconify** による豊富なアイコンセット
 
-ウィジェット機能は、[cocoon](https://wp-cocoon.com)を利用しています。
+ウィジェットは、[Cocoon](https://wp-cocoon.com) を参考にしています。
 
 ## 必要環境
 
@@ -138,7 +138,6 @@ pnpm archive
 cielos/
 ├── src/                    # フロントエンドソース
 │   ├── assets/             # 画像・フォント等のアセット
-│   ├── blocks/             # カスタムブロック
 │   ├── components/         # Vue コンポーネント
 │   ├── main.ts             # エントリーポイント
 │   └── App.vue             # ルートコンポーネント
@@ -200,12 +199,14 @@ A modern WordPress theme powered by Vite, UnoCSS, Vue 3, and TypeScript. Combine
 - **UnoCSS** (Wind4 preset) - Utility-first styling foundation
 - **Vue 3** (Composition API) - Interactive UI components
 - **TypeScript** - Type-safe development
-- **WordPress Block Editor** - Custom block support
+- **WordPress block editor** support, with 27 heading styles
 - **theme.json** (v3) - Full Site Editing compatible
 - **Japanese-optimized typography** with Noto Sans JP
 - **Responsive design** & **accessibility-ready**
 - **Anime.js** & **Animate.css** animations
 - **Iconify** icon sets
+
+The widgets are modeled on [Cocoon](https://wp-cocoon.com).
 
 ## Requirements
 
@@ -254,7 +255,6 @@ pnpm lint:fix
 cielos/
 ├── src/                    # Frontend source
 │   ├── assets/             # Images, fonts, etc.
-│   ├── blocks/             # Custom blocks
 │   ├── components/         # Vue components
 │   ├── main.ts             # Entry point
 │   └── App.vue             # Root component

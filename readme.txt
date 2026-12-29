@@ -22,7 +22,7 @@ Cielos is a modern, fast, and accessible WordPress theme designed for blogs, por
 * **TypeScript**: Full TypeScript support for better code quality
 * **Dark Mode**: Built-in dark mode support with system preference detection
 * **Accessibility Ready**: WCAG 2.1 compliant with skip links, ARIA attributes, and keyboard navigation
-* **Block Editor Support**: Full Gutenberg compatibility with custom block styles
+* **Block Editor Support**: Works with the WordPress block editor
 * **Responsive Design**: Mobile-first approach with fluid typography
 * **Performance Optimized**: Lazy loading, code splitting, and optimized asset delivery
 
