@@ -64,16 +64,16 @@ class Cielos_Widget_Display_Control {
         <div class="cielos-widget-display-control" style="margin-top: 15px; padding: 15px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px;">
             <p style="font-weight: bold; margin-bottom: 10px; color: #333;">
                 <span class="dashicons dashicons-visibility" style="vertical-align: middle;"></span>
-                <?php _e('Display settings', 'cielos'); ?>
+                <?php esc_html_e('Display settings', 'cielos'); ?>
             </p>
 
             <!-- ページタイプ -->
             <p style="margin-bottom: 10px;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('Show on these page types', 'cielos'); ?>
+                    <?php esc_html_e('Show on these page types', 'cielos'); ?>
                 </label>
                 <small style="color: #666; display: block; margin-bottom: 8px;">
-                    <?php _e('Leave empty to show on every page', 'cielos'); ?>
+                    <?php esc_html_e('Leave empty to show on every page', 'cielos'); ?>
                 </small>
                 <?php
                 $page_types = array(
@@ -104,10 +104,10 @@ class Cielos_Widget_Display_Control {
             <!-- カテゴリー -->
             <p style="margin-bottom: 10px;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('Show on these categories', 'cielos'); ?>
+                    <?php esc_html_e('Show on these categories', 'cielos'); ?>
                 </label>
                 <small style="color: #666; display: block; margin-bottom: 8px;">
-                    <?php _e('Applies to single posts and category archives. Leave empty for all categories', 'cielos'); ?>
+                    <?php esc_html_e('Applies to single posts and category archives. Leave empty for all categories', 'cielos'); ?>
                 </small>
                 <select multiple
                         name="<?php echo $widget->get_field_name('cielos_display'); ?>[categories][]"
@@ -127,7 +127,7 @@ class Cielos_Widget_Display_Control {
             <!-- 投稿タイプ -->
             <p style="margin-bottom: 10px;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('Show on these post types', 'cielos'); ?>
+                    <?php esc_html_e('Show on these post types', 'cielos'); ?>
                 </label>
                 <?php
                 $post_types = get_post_types(array('public' => true), 'objects');
@@ -148,7 +148,7 @@ class Cielos_Widget_Display_Control {
             <!-- デバイス -->
             <p style="margin-bottom: 10px;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('Devices', 'cielos'); ?>
+                    <?php esc_html_e('Devices', 'cielos'); ?>
                 </label>
                 <?php
                 $devices = array(
@@ -172,7 +172,7 @@ class Cielos_Widget_Display_Control {
             <!-- ログイン状態 -->
             <p style="margin-bottom: 10px;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('Login status', 'cielos'); ?>
+                    <?php esc_html_e('Login status', 'cielos'); ?>
                 </label>
                 <?php
                 $logged_options = array(
@@ -196,10 +196,10 @@ class Cielos_Widget_Display_Control {
             <!-- 除外ページID -->
             <p style="margin-bottom: 0;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('Page IDs to exclude', 'cielos'); ?>
+                    <?php esc_html_e('Page IDs to exclude', 'cielos'); ?>
                 </label>
                 <small style="color: #666; display: block; margin-bottom: 8px;">
-                    <?php _e('Separate with commas (for example 123,456,789)', 'cielos'); ?>
+                    <?php esc_html_e('Separate with commas (for example 123,456,789)', 'cielos'); ?>
                 </small>
                 <input type="text"
                        name="<?php echo $widget->get_field_name('cielos_display'); ?>[exclude_ids]"
