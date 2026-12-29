@@ -180,7 +180,7 @@ while (have_posts() ) :
 						</ul>
 						<!-- Badge -->
 						<h2 id="badge" class="docs-heading text-3xl font-bold mb-4"><a href="#badge" class="text-[var(--c-fg)] hover:underline">Badge</a></h2>
-						<div class="flex space-x-2">
+						<div class="flex gap-2">
 							<span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-[var(--c-bg)] text-[var(--c-fg)]">2</span>
 							<span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-[var(--c-success-light)] text-[var(--c-success)]">3</span>
 							<span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-[var(--c-danger-light)] text-[var(--c-danger)]">A</span>

@@ -287,18 +287,3 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
 add_action('widgets_init', function() {
     register_widget('Cielos_Popular_Entries_Widget');
 });
-
-/**
- * ページビューをカウント（シンプルな実装）
- * より高度な実装が必要な場合はプラグインを使用してください
- */
-add_action('wp_head', function() {
-    if (!is_single() || is_admin()) return;
-
-    $post_id = get_the_ID();
-    if (!$post_id) return;
-
-    $meta_key = apply_filters('cielos_popular_views_meta_key', 'post_views');
-    $count = (int) get_post_meta($post_id, $meta_key, true);
-    update_post_meta($post_id, $meta_key, $count + 1);
-});

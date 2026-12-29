@@ -138,9 +138,7 @@ pnpm oco
 - `MachakiPickup.vue` - 注目コンテンツピッカー
 - `Pagination.vue` - ページネーション UI
 - `SidebarTop.vue`, `SidebarBooks.vue`, `SidebarFull.vue` - サイドバーバリエーション
-- `Gallery.vue` - 画像ギャラリー
 - `Balloon.vue` - 吹き出し/ツールチップコンポーネント
-- `SocialShareButton.vue` - ソーシャルシェア UI
 
 **統合**:
 - `src/main.ts` - Vue アプリ初期化

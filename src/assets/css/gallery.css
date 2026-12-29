@@ -1,0 +1,41 @@
+/* [gallery] の並び。html5 の gallery に対応したテーマでは、WordPress は列の指定を出さない */
+.gallery {
+  --gallery-columns: 3;
+
+  display: grid;
+  grid-template-columns: repeat(min(var(--gallery-columns), 2), minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.gallery-columns-1 { --gallery-columns: 1; }
+.gallery-columns-2 { --gallery-columns: 2; }
+.gallery-columns-4 { --gallery-columns: 4; }
+.gallery-columns-5 { --gallery-columns: 5; }
+.gallery-columns-6 { --gallery-columns: 6; }
+.gallery-columns-7 { --gallery-columns: 7; }
+.gallery-columns-8 { --gallery-columns: 8; }
+.gallery-columns-9 { --gallery-columns: 9; }
+
+@media (min-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
+  }
+}
+
+.gallery .gallery-item {
+  margin: 0;
+}
+
+.gallery .gallery-item img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.gallery .gallery-caption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--c-muted);
+  text-align: center;
+}

@@ -30,12 +30,7 @@ require_once 'library/class-cielos-comments.php';
 require_once 'library/entry-meta.php';
 require_once 'library/sticky-posts.php';
 require_once 'library/responsive-images.php';
-require_once 'library/acf-options.php';
-require_once 'library/attachment-functions.php';
-require_once 'library/rest-api-endpoints.php';
-require_once 'library/string-to-slug.php';
 require_once 'library/ascii-permalinks.php';
-require_once 'library/phone-format.php';
 require_once 'library/woocommerce-support.php';
 require_once 'library/woocommerce-image-sizes.php';
 require_once 'library/remove-type.php';
@@ -149,63 +144,6 @@ function register_formatted_date_rest_field() {
     );
 }
 add_action('rest_api_init', 'register_formatted_date_rest_field');
-
-/**
- * Islands placeholder helper for SvgImage
- */
-function cielos_svg_image( array $args = [] ) {
-    $defaults = [
-        'id'      => 0,
-        'max_kb'  => 1024,
-        'sanitize'=> true,
-    ];
-    $args = wp_parse_args($args, $defaults);
-
-    $att_id = intval($args['id']);
-    if (!$att_id) {
-        return '';
-    }
-
-    $mime = get_post_mime_type($att_id);
-    if ($mime !== 'image/svg+xml') {
-        return '';
-    }
-
-    $path = get_attached_file($att_id);
-    if (!$path || !file_exists($path) || !is_readable($path)) {
-        return '';
-    }
-
-    $size_kb = ceil(filesize($path) / 1024);
-    if ($size_kb > $args['max_kb']) {
-        return '';
-    }
-
-    $svg = file_get_contents($path);
-    if ($svg === false || $svg === '') {
-        return '';
-    }
-
-    // 任意のサニタイズ
-    if ($args['sanitize'] && class_exists('\\enshrined\\svgSanitize\\Sanitizer')) {
-        $sanitizer = new \enshrined\svgSanitize\Sanitizer();
-        $clean = $sanitizer->sanitize($svg);
-        if ($clean) $svg = $clean;
-    }
-
-    return $svg;
-}
-
-
-/* -------------------------------------------------------------------------- */
-/* Allow SVG uploads site-wide */
-/* -------------------------------------------------------------------------- */
-function allow_svg_uploads( $mimes ) {
-    $mimes['svg'] = 'image/svg+xml';
-    return $mimes;
-}
-add_filter( 'upload_mimes', 'allow_svg_uploads' );
-
 
 // dist/.vite/manifest.json から "file" を拾って <link rel="preload"> を出す
 add_action('wp_head', function () {
@@ -438,75 +376,6 @@ add_action('wp_enqueue_scripts', function () {
 
 }, 30);
 
-add_action('wp_enqueue_scripts', function () {
-  wp_dequeue_script('mountSvgImages');
-  wp_deregister_script('mountSvgImages');
-
-}, 100);
-
-// 安全なファイル直読み（大きすぎるのも拒否）
-if (!function_exists('cielos_get_raw_svg')) {
-  function cielos_get_raw_svg(int $att_id, int $max_kb = 1536) {
-    $file = get_attached_file($att_id);
-    if (!$file || !file_exists($file)) {
-      return new WP_Error('svg_file_missing', 'SVG file not found.');
-    }
-    if (strtolower(pathinfo($file, PATHINFO_EXTENSION)) !== 'svg') {
-      return new WP_Error('not_svg', 'Attachment is not an SVG.');
-    }
-    if (filesize($file) > $max_kb * 1024) {
-      return new WP_Error('svg_too_large', 'SVG too large.');
-    }
-    $svg = file_get_contents($file);
-    if ($svg === false || trim($svg) === '') {
-      return new WP_Error('svg_empty', 'SVG is empty.');
-    }
-    // 先頭BOMなどを除去（フロントでも保険を入れているが一応）
-    $svg = preg_replace('/^\xEF\xBB\xBF/u', '', $svg);
-    return $svg;
-  }
-}
-
-// 生SVGを返すREST
-add_action('rest_api_init', function () {
-  register_rest_route('cielos/v1', '/svg-raw/(?P<id>\d+)', [
-    'methods'  => 'GET',
-    'callback' => function($req) {
-      $id  = (int) $req['id'];
-      $svg = cielos_get_raw_svg($id);
-
-      if (is_wp_error($svg)) {
-        return new WP_REST_Response(['error' => $svg->get_error_message()], 404);
-      }
-      return new WP_REST_Response($svg, 200, [
-        'Content-Type'              => 'image/svg+xml; charset=UTF-8',
-        'Cache-Control'             => 'public, max-age=31536000, immutable',
-        'X-Content-Type-Options'    => 'nosniff',
-      ]);
-    },
-    'permission_callback' => '__return_true',
-  ]);
-});
-
-add_action('init', function () {
-  add_shortcode('svg_raw', function($atts){
-    $id = intval($atts['id'] ?? 0);
-    $svg = cielos_get_raw_svg($id);
-    if (is_wp_error($svg)) {
-      return '<!-- svg_raw error: '.esc_html($svg->get_error_message()).' -->';
-    }
-    return $svg;
-  });
-});
-// 404を起こすCSS URLを正しいURLへ置換（と同時に script→style に修正）: 超後段で実行
-// プラグイン有効時だけこのCSSを止める（将来の再有効化に備えるならこちらもあり）
-add_action('wp_enqueue_scripts', function () {
-  if (wp_style_is('child-pages-shortcode-css', 'registered') || wp_style_is('child-pages-shortcode-css', 'enqueued')) {
-    wp_dequeue_style('child-pages-shortcode-css');
-    wp_deregister_style('child-pages-shortcode-css');
-  }
-}, PHP_INT_MAX);
-
 /**
  * Vite manifest を読んで、エントリと依存(Imports)の JS/CSS を <head> に preload する
  * - JS: <link rel="modulepreload">（モダン） / 互換を重視するなら as="script" も追加可
@@ -632,30 +501,6 @@ function cielos_output_favicons(): void {
   echo '<meta name="theme-color" content="#0b1220">' . "\n";
 }
 add_action('wp_head', 'cielos_output_favicons', 1);
-
-/* -------------------------------------------------------------------------- */
-/* Child Pagesショートコードで大きな画像サイズを使用 */
-/* -------------------------------------------------------------------------- */
-add_action('init', function() {
-    // プラグインのショートコードを削除
-    remove_shortcode('child_pages');
-
-    // カスタムショートコードを追加（デフォルトサイズを medium_large に変更）
-    add_shortcode('child_pages', function($atts, $content = null) {
-        // デフォルトサイズを medium_large に設定
-        if (!isset($atts['size'])) {
-            $atts['size'] = 'medium_large';
-        }
-
-        // 元のプラグインクラスのメソッドを呼び出す
-        global $child_pages_shortcode;
-        if (isset($child_pages_shortcode) && method_exists($child_pages_shortcode, 'shortcode')) {
-            return $child_pages_shortcode->shortcode($atts, $content);
-        }
-
-        return '';
-    });
-}, 20); // プラグインの init より後に実行
 
 /* -------------------------------------------------------------------------- */
 /* アイキャッチ代わりの見出し用ヘルパー                                          */
