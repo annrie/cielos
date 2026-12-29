@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cielos 1.0.50\n"
+"Project-Id-Version: Cielos 1.0.51\n"
 "Report-Msgid-Bugs-To: https://github.com/annrie/cielos/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T08:53:07+00:00\n"
+"POT-Creation-Date: 2026-12-29T10:59:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cielos\n"
@@ -190,7 +190,7 @@ msgid "(Edit)"
 msgstr ""
 
 #: library/class-cielos-mobile-walker.php:26
-msgid "サブメニューを開く"
+msgid "Open submenu"
 msgstr ""
 
 #: library/class-related-posts-scoring.php:177
@@ -538,108 +538,108 @@ msgid "Bottom right"
 msgstr ""
 
 #: library/display-widgets.php:67
-msgid "表示制御設定"
+msgid "Display settings"
 msgstr ""
 
 #: library/display-widgets.php:73
-msgid "表示するページタイプ"
+msgid "Show on these page types"
 msgstr ""
 
 #: library/display-widgets.php:76
-msgid "未選択の場合は全ページで表示"
+msgid "Leave empty to show on every page"
 msgstr ""
 
 #: library/display-widgets.php:80
-msgid "フロントページ"
+msgid "Front page"
 msgstr ""
 
 #: library/display-widgets.php:81
-msgid "投稿ページ（ブログ）"
+msgid "Posts page (blog)"
 msgstr ""
 
 #: library/display-widgets.php:82
-msgid "投稿（個別）"
+msgid "Single posts"
 msgstr ""
 
 #: library/display-widgets.php:83
-msgid "固定ページ"
+msgid "Pages"
 msgstr ""
 
 #: library/display-widgets.php:84
-msgid "アーカイブ"
+msgid "Archives"
 msgstr ""
 
 #: library/display-widgets.php:85
-msgid "カテゴリーページ"
+msgid "Category archives"
 msgstr ""
 
 #: library/display-widgets.php:86
-msgid "タグページ"
+msgid "Tag archives"
 msgstr ""
 
 #: library/display-widgets.php:87
-msgid "著者ページ"
+msgid "Author archives"
 msgstr ""
 
 #: library/display-widgets.php:88
-msgid "検索結果"
+msgid "Search results"
 msgstr ""
 
 #: library/display-widgets.php:89
 #: library/widget-areas.php:223
-msgid "404ページ"
+msgid "404 page"
 msgstr ""
 
 #: library/display-widgets.php:107
-msgid "表示するカテゴリー"
+msgid "Show on these categories"
 msgstr ""
 
 #: library/display-widgets.php:110
-msgid "投稿・カテゴリーページで有効。未選択は全カテゴリー"
+msgid "Applies to single posts and category archives. Leave empty for all categories"
 msgstr ""
 
 #: library/display-widgets.php:130
-msgid "表示する投稿タイプ"
+msgid "Show on these post types"
 msgstr ""
 
 #: library/display-widgets.php:151
-msgid "表示デバイス"
+msgid "Devices"
 msgstr ""
 
 #: library/display-widgets.php:155
-msgid "すべて"
+msgid "All devices"
 msgstr ""
 
 #: library/display-widgets.php:156
-msgid "PC のみ"
+msgid "Desktop only"
 msgstr ""
 
 #: library/display-widgets.php:157
-msgid "モバイルのみ"
+msgid "Mobile only"
 msgstr ""
 
 #: library/display-widgets.php:175
-msgid "ログイン状態"
+msgid "Login status"
 msgstr ""
 
 #: library/display-widgets.php:179
-msgid "すべてのユーザー"
+msgid "Everyone"
 msgstr ""
 
 #: library/display-widgets.php:180
-msgid "ログインユーザーのみ"
+msgid "Logged-in users only"
 msgstr ""
 
 #: library/display-widgets.php:181
-msgid "非ログインユーザーのみ"
+msgid "Logged-out visitors only"
 msgstr ""
 
 #: library/display-widgets.php:199
-msgid "除外するページID"
+msgid "Page IDs to exclude"
 msgstr ""
 
 #: library/display-widgets.php:202
-msgid "カンマ区切りで入力（例: 123,456,789）"
+msgid "Separate with commas (for example 123,456,789)"
 msgstr ""
 
 #: library/entry-meta.php:12
@@ -813,208 +813,208 @@ msgid "Red to purple"
 msgstr ""
 
 #: library/widget-areas.php:58
-msgid "サイドバー"
+msgid "Sidebar"
 msgstr ""
 
 #: library/widget-areas.php:59
-msgid "メインサイドバー。全ページに表示されます。"
+msgid "The main sidebar. Appears on every page."
 msgstr ""
 
 #: library/widget-areas.php:64
-msgid "サイドバー（追従）"
+msgid "Sidebar (sticky)"
 msgstr ""
 
 #: library/widget-areas.php:65
-msgid "スクロールに追従するサイドバーエリア。"
+msgid "A sidebar area that stays in view while scrolling."
 msgstr ""
 
 #: library/widget-areas.php:75
-msgid "投稿タイトル上"
+msgid "Above post title"
 msgstr ""
 
 #: library/widget-areas.php:76
-msgid "投稿タイトルの上に表示されます。（広告やCTAなど）"
+msgid "Appears above the post title, for example for ads or a call to action."
 msgstr ""
 
 #: library/widget-areas.php:81
-msgid "投稿タイトル下"
+msgid "Below post title"
 msgstr ""
 
 #: library/widget-areas.php:82
-msgid "投稿タイトルの下に表示されます。"
+msgid "Appears below the post title."
 msgstr ""
 
 #: library/widget-areas.php:87
-msgid "投稿本文上"
+msgid "Above post content"
 msgstr ""
 
 #: library/widget-areas.php:88
-msgid "投稿本文の上に表示されます。"
+msgid "Appears above the post content."
 msgstr ""
 
 #: library/widget-areas.php:93
-msgid "投稿本文中"
+msgid "Inside post content"
 msgstr ""
 
 #: library/widget-areas.php:94
-msgid "最初の見出しの手前に表示されます。"
+msgid "Appears just before the first heading."
 msgstr ""
 
 #: library/widget-areas.php:99
-msgid "投稿本文下"
+msgid "Below post content"
 msgstr ""
 
 #: library/widget-areas.php:100
-msgid "投稿本文の下に表示されます。"
+msgid "Appears below the post content."
 msgstr ""
 
 #: library/widget-areas.php:105
-msgid "投稿SNSボタン上"
+msgid "Above post share buttons"
 msgstr ""
 
 #: library/widget-areas.php:106
-msgid "SNSシェアボタンの上に表示されます。"
+msgid "Appears above the share buttons."
 msgstr ""
 
 #: library/widget-areas.php:111
-msgid "投稿SNSボタン下"
+msgid "Below post share buttons"
 msgstr ""
 
 #: library/widget-areas.php:112
-msgid "SNSシェアボタンの下に表示されます。"
+msgid "Appears below the share buttons."
 msgstr ""
 
 #: library/widget-areas.php:117
-msgid "投稿関連記事上"
+msgid "Above related posts"
 msgstr ""
 
 #: library/widget-areas.php:118
-msgid "関連記事セクションの上に表示されます。"
+msgid "Appears above the related posts section."
 msgstr ""
 
 #: library/widget-areas.php:123
-msgid "投稿関連記事下"
+msgid "Below related posts"
 msgstr ""
 
 #: library/widget-areas.php:124
-msgid "関連記事セクションの下に表示されます。"
+msgid "Appears below the related posts section."
 msgstr ""
 
 #: library/widget-areas.php:129
-msgid "投稿コメント上"
+msgid "Above post comments"
 msgstr ""
 
 #: library/widget-areas.php:130
-msgid "コメントセクションの上に表示されます。"
+msgid "Appears above the comments section."
 msgstr ""
 
 #: library/widget-areas.php:135
-msgid "投稿コメント下"
+msgid "Below post comments"
 msgstr ""
 
 #: library/widget-areas.php:136
-msgid "コメントセクションの下に表示されます。"
+msgid "Appears below the comments section."
 msgstr ""
 
 #: library/widget-areas.php:145
-msgid "固定ページタイトル上"
+msgid "Above page title"
 msgstr ""
 
 #: library/widget-areas.php:146
-msgid "固定ページのタイトル上に表示されます。"
+msgid "Appears above the page title."
 msgstr ""
 
 #: library/widget-areas.php:151
-msgid "固定ページタイトル下"
+msgid "Below page title"
 msgstr ""
 
 #: library/widget-areas.php:152
-msgid "固定ページのタイトル下に表示されます。"
+msgid "Appears below the page title."
 msgstr ""
 
 #: library/widget-areas.php:157
-msgid "固定ページ本文上"
+msgid "Above page content"
 msgstr ""
 
 #: library/widget-areas.php:158
-msgid "固定ページの本文上に表示されます。"
+msgid "Appears above the page content."
 msgstr ""
 
 #: library/widget-areas.php:163
-msgid "固定ページ本文下"
+msgid "Below page content"
 msgstr ""
 
 #: library/widget-areas.php:164
-msgid "固定ページの本文下に表示されます。"
+msgid "Appears below the page content."
 msgstr ""
 
 #: library/widget-areas.php:173
-msgid "インデックストップ"
+msgid "Top of post list"
 msgstr ""
 
 #: library/widget-areas.php:174
-msgid "投稿一覧ページの最上部に表示されます。"
+msgid "Appears at the top of the post list."
 msgstr ""
 
 #: library/widget-areas.php:179
-msgid "インデックスミドル"
+msgid "Middle of post list"
 msgstr ""
 
 #: library/widget-areas.php:180
-msgid "投稿一覧の途中（5件目の後など）に表示されます。"
+msgid "Appears partway through the post list, for example after the fifth post."
 msgstr ""
 
 #: library/widget-areas.php:185
-msgid "インデックスボトム"
+msgid "Bottom of post list"
 msgstr ""
 
 #: library/widget-areas.php:186
-msgid "投稿一覧ページの最下部（ページネーション前）に表示されます。"
+msgid "Appears at the bottom of the post list, before the pagination."
 msgstr ""
 
 #: library/widget-areas.php:195
-msgid "フッター（左）"
+msgid "Footer (left)"
 msgstr ""
 
 #: library/widget-areas.php:196
-msgid "フッターの左カラムに表示されます。"
+msgid "Appears in the left column of the footer."
 msgstr ""
 
 #: library/widget-areas.php:201
-msgid "フッター（中央）"
+msgid "Footer (center)"
 msgstr ""
 
 #: library/widget-areas.php:202
-msgid "フッターの中央カラムに表示されます。"
+msgid "Appears in the center column of the footer."
 msgstr ""
 
 #: library/widget-areas.php:207
-msgid "フッター（右）"
+msgid "Footer (right)"
 msgstr ""
 
 #: library/widget-areas.php:208
-msgid "フッターの右カラムに表示されます。"
+msgid "Appears in the right column of the footer."
 msgstr ""
 
 #: library/widget-areas.php:213
-msgid "フッター（モバイル用）"
+msgid "Footer (mobile)"
 msgstr ""
 
 #: library/widget-areas.php:214
-msgid "モバイル表示時のみ表示されるフッターエリア。"
+msgid "A footer area that appears only on mobile."
 msgstr ""
 
 #: library/widget-areas.php:224
-msgid "404エラーページに表示されます。"
+msgid "Appears on the 404 error page."
 msgstr ""
 
 #: library/widget-areas.php:229
 #: library/widgets/cta-box.php:30
-msgid "CTAボックス"
+msgid "Call to action box"
 msgstr ""
 
 #: library/widget-areas.php:230
-msgid "投稿末尾のCall-to-Actionエリア。"
+msgid "A call to action area at the end of posts."
 msgstr ""
 
 #: library/widget-areas.php:240
@@ -1022,7 +1022,7 @@ msgid "Sidebar widgets (Legacy)"
 msgstr ""
 
 #: library/widget-areas.php:241
-msgid "旧サイドバー。「サイドバー」への移行を推奨。"
+msgid "The old sidebar. Please move your widgets to \"Sidebar\"."
 msgstr ""
 
 #: library/widget-areas.php:246
@@ -1030,7 +1030,7 @@ msgid "Secondary Sidebar (Legacy)"
 msgstr ""
 
 #: library/widget-areas.php:247
-msgid "旧セカンダリサイドバー。"
+msgid "The old secondary sidebar."
 msgstr ""
 
 #: library/widget-areas.php:252
@@ -1038,7 +1038,7 @@ msgid "Footer widgets1 (Legacy)"
 msgstr ""
 
 #: library/widget-areas.php:253
-msgid "旧フッター1。「フッター（左）」への移行を推奨。"
+msgid "The old footer 1. Please move your widgets to \"Footer (left)\"."
 msgstr ""
 
 #: library/widget-areas.php:258
@@ -1046,7 +1046,7 @@ msgid "Footer widgets2 (Legacy)"
 msgstr ""
 
 #: library/widget-areas.php:259
-msgid "旧フッター2。「フッター（中央）」への移行を推奨。"
+msgid "The old footer 2. Please move your widgets to \"Footer (center)\"."
 msgstr ""
 
 #: library/widget-areas.php:264
@@ -1054,170 +1054,170 @@ msgid "Footer widgets3 (Legacy)"
 msgstr ""
 
 #: library/widget-areas.php:265
-msgid "旧フッター3。「フッター（右）」への移行を推奨。"
+msgid "The old footer 3. Please move your widgets to \"Footer (right)\"."
 msgstr ""
 
 #: library/widgets/cta-box.php:32
-msgid "アクションを促すボックスを表示します。"
+msgid "Shows a box that invites visitors to take action."
 msgstr ""
 
 #: library/widgets/cta-box.php:45
-#: library/widgets/cta-box.php:137
-msgid "詳しく見る"
+#: library/widgets/cta-box.php:166
+msgid "Learn more"
 msgstr ""
 
 #: library/widgets/cta-box.php:147
-msgid "標準"
+msgid "Standard"
 msgstr ""
 
 #: library/widgets/cta-box.php:148
-msgid "グラデーション"
+msgid "Gradient"
 msgstr ""
 
 #: library/widgets/cta-box.php:149
-msgid "アウトライン"
+msgid "Outline"
 msgstr ""
 
 #: library/widgets/cta-box.php:150
-msgid "ミニマル"
+msgid "Minimal"
 msgstr ""
 
 #: library/widgets/cta-box.php:155
-msgid "見出し:"
+msgid "Heading:"
 msgstr ""
 
 #: library/widgets/cta-box.php:160
-msgid "説明文:"
+msgid "Text:"
 msgstr ""
 
 #: library/widgets/cta-box.php:165
-msgid "ボタンテキスト:"
+msgid "Button text:"
 msgstr ""
 
 #: library/widgets/cta-box.php:170
-msgid "ボタンURL:"
+msgid "Button URL:"
 msgstr ""
 
 #: library/widgets/cta-box.php:176
-msgid "新しいタブで開く"
+msgid "Open in a new tab"
 msgstr ""
 
 #: library/widgets/cta-box.php:180
-msgid "画像ID:"
+msgid "Image ID:"
 msgstr ""
 
 #: library/widgets/cta-box.php:181
 #: library/widgets/profile.php:335
-msgid "メディアライブラリのID"
+msgid "ID in the media library"
 msgstr ""
 
 #: library/widgets/cta-box.php:182
-msgid "メディアライブラリの画像IDを入力"
+msgid "Enter the ID of an image in the media library"
 msgstr ""
 
 #: library/widgets/cta-box.php:186
-msgid "スタイル:"
+msgid "Style:"
 msgstr ""
 
 #: library/widgets/cta-box.php:196
-msgid "ボーダーを表示"
+msgid "Show border"
 msgstr ""
 
 #: library/widgets/new-entries.php:30
 #: library/widgets/new-entries.php:43
-#: library/widgets/new-entries.php:245
-msgid "新着記事"
+#: library/widgets/new-entries.php:267
+msgid "Latest posts"
 msgstr ""
 
 #: library/widgets/new-entries.php:32
-msgid "新着記事リストをサムネイル付きで表示します。"
+msgid "Shows a list of the latest posts with thumbnails."
 msgstr ""
 
 #: library/widgets/new-entries.php:258
-msgid "デフォルト"
+msgid "Default"
 msgstr ""
 
 #: library/widgets/new-entries.php:259
-msgid "大きなサムネイル"
+msgid "Large thumbnails"
 msgstr ""
 
 #: library/widgets/new-entries.php:260
 #: library/widgets/profile.php:312
-msgid "カード型"
+msgid "Card"
 msgstr ""
 
 #: library/widgets/new-entries.php:261
-msgid "シンプル（タイトルのみ）"
+msgid "Simple (titles only)"
 msgstr ""
 
 #: library/widgets/new-entries.php:266
 #: library/widgets/popular-entries.php:224
-msgid "タイトル:"
+msgid "Title:"
 msgstr ""
 
 #: library/widgets/new-entries.php:271
 #: library/widgets/popular-entries.php:229
-msgid "表示件数:"
+msgid "Number of posts:"
 msgstr ""
 
 #: library/widgets/new-entries.php:276
-msgid "表示タイプ:"
+msgid "Layout type:"
 msgstr ""
 
 #: library/widgets/new-entries.php:285
-msgid "並び順:"
+msgid "Order by:"
 msgstr ""
 
 #: library/widgets/new-entries.php:287
-msgid "投稿日"
+msgid "Published date"
 msgstr ""
 
 #: library/widgets/new-entries.php:288
-msgid "更新日"
+msgid "Modified date"
 msgstr ""
 
 #: library/widgets/new-entries.php:289
-msgid "ランダム"
+msgid "Random"
 msgstr ""
 
 #: library/widgets/new-entries.php:295
-msgid "日付を表示"
+msgid "Show date"
 msgstr ""
 
 #: library/widgets/new-entries.php:300
-msgid "カテゴリーを表示"
+msgid "Show category"
 msgstr ""
 
 #: library/widgets/new-entries.php:305
-msgid "先頭固定表示を含む"
+msgid "Include sticky posts"
 msgstr ""
 
 #: library/widgets/new-entries.php:309
 #: library/widgets/popular-entries.php:263
-msgid "表示カテゴリー:"
+msgid "Categories to include:"
 msgstr ""
 
 #: library/widgets/new-entries.php:310
 #: library/widgets/popular-entries.php:264
-msgid "未選択の場合は全カテゴリー"
+msgid "Leave empty for all categories"
 msgstr ""
 
 #: library/widgets/new-entries.php:323
-msgid "除外投稿ID:"
+msgid "Post IDs to exclude:"
 msgstr ""
 
 #: library/widgets/new-entries.php:325
-msgid "カンマ区切りで入力"
+msgid "Separate with commas"
 msgstr ""
 
 #: library/widgets/popular-entries.php:35
 #: library/widgets/popular-entries.php:48
-#: library/widgets/popular-entries.php:201
-msgid "人気記事"
+#: library/widgets/popular-entries.php:225
+msgid "Popular posts"
 msgstr ""
 
 #: library/widgets/popular-entries.php:37
-msgid "人気記事をランキング形式で表示します。"
+msgid "Shows popular posts as a ranking."
 msgstr ""
 
 #. translators: %s: number of comments.
@@ -1229,103 +1229,103 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: library/widgets/popular-entries.php:212
-msgid "コメント数"
+msgid "Number of comments"
 msgstr ""
 
 #: library/widgets/popular-entries.php:213
-msgid "ページビュー"
+msgid "Page views"
 msgstr ""
 
 #: library/widgets/popular-entries.php:217
-msgid "全期間"
+msgid "All time"
 msgstr ""
 
 #: library/widgets/popular-entries.php:218
-msgid "過去1ヶ月"
+msgid "Past month"
 msgstr ""
 
 #: library/widgets/popular-entries.php:219
-msgid "過去1週間"
+msgid "Past week"
 msgstr ""
 
 #: library/widgets/popular-entries.php:234
-msgid "集計方法:"
+msgid "Rank by:"
 msgstr ""
 
 #: library/widgets/popular-entries.php:240
-msgid "※ページビューで並べるには、カスタムフィールド \"post_views\" に閲覧数を記録するプラグインが必要です。記録が無いときは、コメント数で並べます。"
+msgid "Ranking by page views needs a plugin that saves view counts in the \"post_views\" custom field. Without that data, posts are ranked by number of comments."
 msgstr ""
 
 #: library/widgets/popular-entries.php:244
-msgid "集計期間:"
+msgid "Period:"
 msgstr ""
 
 #: library/widgets/popular-entries.php:254
-msgid "ランキングバッジを表示"
+msgid "Show rank badges"
 msgstr ""
 
 #: library/widgets/popular-entries.php:259
-msgid "カウントを表示"
+msgid "Show counts"
 msgstr ""
 
 #: library/widgets/profile.php:29
-msgid "プロフィール"
+msgid "Profile"
 msgstr ""
 
 #: library/widgets/profile.php:31
-msgid "著者のプロフィールを表示します。"
+msgid "Shows the profile of the author."
 msgstr ""
 
 #: library/widgets/profile.php:122
-msgid "プロフィールを見る"
+msgid "View profile"
 msgstr ""
 
 #: library/widgets/profile.php:219
-msgid "詳細を見る"
+msgid "View details"
 msgstr ""
 
 #: library/widgets/profile.php:313
-msgid "コンパクト"
+msgid "Compact"
 msgstr ""
 
 #: library/widgets/profile.php:314
-msgid "バナー型"
+msgid "Banner"
 msgstr ""
 
 #: library/widgets/profile.php:319
-msgid "ウィジェットタイトル:"
+msgid "Widget title:"
 msgstr ""
 
 #: library/widgets/profile.php:320
-msgid "空欄でタイトル非表示"
+msgid "Leave empty to hide the title"
 msgstr ""
 
 #: library/widgets/profile.php:324
-msgid "名前:"
+msgid "Name:"
 msgstr ""
 
 #: library/widgets/profile.php:329
-msgid "説明:"
+msgid "Description:"
 msgstr ""
 
 #: library/widgets/profile.php:334
-msgid "アバター画像ID:"
+msgid "Avatar image ID:"
 msgstr ""
 
 #: library/widgets/profile.php:339
-msgid "レイアウト:"
+msgid "Layout:"
 msgstr ""
 
 #: library/widgets/profile.php:348
-msgid "プロフィールページURL:"
+msgid "Profile page URL:"
 msgstr ""
 
 #: library/widgets/profile.php:356
-msgid "SNSリンクを表示"
+msgid "Show social links"
 msgstr ""
 
 #: library/widgets/profile.php:360
-msgid "Twitter ユーザー名:"
+msgid "Twitter username:"
 msgstr ""
 
 #: library/widgets/profile.php:361
@@ -1333,15 +1333,15 @@ msgid "Without @"
 msgstr ""
 
 #: library/widgets/profile.php:365
-msgid "Facebook ユーザー名:"
+msgid "Facebook username:"
 msgstr ""
 
 #: library/widgets/profile.php:370
-msgid "Instagram ユーザー名:"
+msgid "Instagram username:"
 msgstr ""
 
 #: library/widgets/profile.php:375
-msgid "YouTube チャンネル:"
+msgid "YouTube channel:"
 msgstr ""
 
 #: library/widgets/profile.php:376
@@ -1349,7 +1349,7 @@ msgid "channel/ or @username"
 msgstr ""
 
 #: library/widgets/profile.php:380
-msgid "GitHub ユーザー名:"
+msgid "GitHub username:"
 msgstr ""
 
 #. Template Name of the theme
@@ -1568,14 +1568,16 @@ msgstr ""
 msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
 msgstr ""
 
+#. translators: %s: publish date.
 #: template-parts/content-page.php:32
 #, php-format
-msgid "公開 %s"
+msgid "Published %s"
 msgstr ""
 
+#. translators: %s: last modified date.
 #: template-parts/content-page.php:34
 #, php-format
-msgid "更新 %s"
+msgid "Updated %s"
 msgstr ""
 
 #: template-parts/content-page.php:52

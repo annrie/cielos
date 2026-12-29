@@ -32,9 +32,9 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
     public function __construct() {
         parent::__construct(
             'cielos_popular_entries',
-            CIELOS_WIDGET_PREFIX . __('人気記事', 'cielos'),
+            CIELOS_WIDGET_PREFIX . __('Popular posts', 'cielos'),
             array(
-                'description' => __('人気記事をランキング形式で表示します。', 'cielos'),
+                'description' => __('Shows popular posts as a ranking.', 'cielos'),
                 'classname'   => 'cielos-popular-entries-widget',
             ),
             array('width' => 400, 'height' => 350)
@@ -45,7 +45,7 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
      * Widget output
      */
     public function widget($args, $instance) {
-        $title      = apply_filters('widget_title', empty($instance['title']) ? __('人気記事', 'cielos') : $instance['title']);
+        $title      = apply_filters('widget_title', empty($instance['title']) ? __('Popular posts', 'cielos') : $instance['title']);
         $count      = empty($instance['count']) ? 5 : absint($instance['count']);
         $method     = empty($instance['method']) ? self::METHOD_COMMENTS : $instance['method'];
         $period     = empty($instance['period']) ? self::PERIOD_ALL : $instance['period'];
@@ -198,7 +198,7 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
      */
     public function form($instance) {
         $defaults = array(
-            'title'      => __('人気記事', 'cielos'),
+            'title'      => '', // 訳を初期値にすると、管理画面の言語のまま保存されるので、下の placeholder で見せる
             'count'      => 5,
             'method'     => self::METHOD_COMMENTS,
             'period'     => self::PERIOD_ALL,
@@ -209,39 +209,39 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
         $instance = wp_parse_args((array) $instance, $defaults);
 
         $methods = array(
-            self::METHOD_COMMENTS => __('コメント数', 'cielos'),
-            self::METHOD_VIEWS    => __('ページビュー', 'cielos'),
+            self::METHOD_COMMENTS => __('Number of comments', 'cielos'),
+            self::METHOD_VIEWS    => __('Page views', 'cielos'),
         );
 
         $periods = array(
-            self::PERIOD_ALL   => __('全期間', 'cielos'),
-            self::PERIOD_MONTH => __('過去1ヶ月', 'cielos'),
-            self::PERIOD_WEEK  => __('過去1週間', 'cielos'),
+            self::PERIOD_ALL   => __('All time', 'cielos'),
+            self::PERIOD_MONTH => __('Past month', 'cielos'),
+            self::PERIOD_WEEK  => __('Past week', 'cielos'),
         );
         ?>
 
         <p>
-            <label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('タイトル:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" />
+            <label for="<?php echo $this->get_field_id('title'); ?>"><?php esc_html_e('Title:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" placeholder="<?php esc_attr_e('Popular posts', 'cielos'); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('count'); ?>"><?php _e('表示件数:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('count'); ?>"><?php esc_html_e('Number of posts:', 'cielos'); ?></label>
             <input id="<?php echo $this->get_field_id('count'); ?>" name="<?php echo $this->get_field_name('count'); ?>" type="number" value="<?php echo esc_attr($instance['count']); ?>" min="1" max="20" style="width: 60px;" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('method'); ?>"><?php _e('集計方法:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('method'); ?>"><?php esc_html_e('Rank by:', 'cielos'); ?></label>
             <select class="widefat" id="<?php echo $this->get_field_id('method'); ?>" name="<?php echo $this->get_field_name('method'); ?>">
                 <?php foreach ($methods as $value => $label) : ?>
                     <option value="<?php echo esc_attr($value); ?>" <?php selected($instance['method'], $value); ?>><?php echo esc_html($label); ?></option>
                 <?php endforeach; ?>
             </select>
-            <small style="color: #666;"><?php _e('※ページビューで並べるには、カスタムフィールド "post_views" に閲覧数を記録するプラグインが必要です。記録が無いときは、コメント数で並べます。', 'cielos'); ?></small>
+            <small style="color: #666;"><?php esc_html_e('Ranking by page views needs a plugin that saves view counts in the "post_views" custom field. Without that data, posts are ranked by number of comments.', 'cielos'); ?></small>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('period'); ?>"><?php _e('集計期間:', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('period'); ?>"><?php esc_html_e('Period:', 'cielos'); ?></label>
             <select class="widefat" id="<?php echo $this->get_field_id('period'); ?>" name="<?php echo $this->get_field_name('period'); ?>">
                 <?php foreach ($periods as $value => $label) : ?>
                     <option value="<?php echo esc_attr($value); ?>" <?php selected($instance['period'], $value); ?>><?php echo esc_html($label); ?></option>
@@ -251,17 +251,17 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
 
         <p>
             <input type="checkbox" id="<?php echo $this->get_field_id('show_rank'); ?>" name="<?php echo $this->get_field_name('show_rank'); ?>" value="1" <?php checked($instance['show_rank'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_rank'); ?>"><?php _e('ランキングバッジを表示', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('show_rank'); ?>"><?php esc_html_e('Show rank badges', 'cielos'); ?></label>
         </p>
 
         <p>
             <input type="checkbox" id="<?php echo $this->get_field_id('show_count'); ?>" name="<?php echo $this->get_field_name('show_count'); ?>" value="1" <?php checked($instance['show_count'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_count'); ?>"><?php _e('カウントを表示', 'cielos'); ?></label>
+            <label for="<?php echo $this->get_field_id('show_count'); ?>"><?php esc_html_e('Show counts', 'cielos'); ?></label>
         </p>
 
         <p>
-            <label><?php _e('表示カテゴリー:', 'cielos'); ?></label><br />
-            <small style="color: #666;"><?php _e('未選択の場合は全カテゴリー', 'cielos'); ?></small>
+            <label><?php esc_html_e('Categories to include:', 'cielos'); ?></label><br />
+            <small style="color: #666;"><?php esc_html_e('Leave empty for all categories', 'cielos'); ?></small>
             <select multiple name="<?php echo $this->get_field_name('categories'); ?>[]" style="width: 100%; height: 100px;">
                 <?php
                 $cats = get_categories(array('hide_empty' => false));

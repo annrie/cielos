@@ -64,29 +64,29 @@ class Cielos_Widget_Display_Control {
         <div class="cielos-widget-display-control" style="margin-top: 15px; padding: 15px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px;">
             <p style="font-weight: bold; margin-bottom: 10px; color: #333;">
                 <span class="dashicons dashicons-visibility" style="vertical-align: middle;"></span>
-                <?php _e('表示制御設定', 'cielos'); ?>
+                <?php esc_html_e('Display settings', 'cielos'); ?>
             </p>
 
             <!-- ページタイプ -->
             <p style="margin-bottom: 10px;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('表示するページタイプ', 'cielos'); ?>
+                    <?php esc_html_e('Show on these page types', 'cielos'); ?>
                 </label>
                 <small style="color: #666; display: block; margin-bottom: 8px;">
-                    <?php _e('未選択の場合は全ページで表示', 'cielos'); ?>
+                    <?php esc_html_e('Leave empty to show on every page', 'cielos'); ?>
                 </small>
                 <?php
                 $page_types = array(
-                    'front_page'  => __('フロントページ', 'cielos'),
-                    'home'        => __('投稿ページ（ブログ）', 'cielos'),
-                    'single'      => __('投稿（個別）', 'cielos'),
-                    'page'        => __('固定ページ', 'cielos'),
-                    'archive'     => __('アーカイブ', 'cielos'),
-                    'category'    => __('カテゴリーページ', 'cielos'),
-                    'tag'         => __('タグページ', 'cielos'),
-                    'author'      => __('著者ページ', 'cielos'),
-                    'search'      => __('検索結果', 'cielos'),
-                    '404'         => __('404ページ', 'cielos'),
+                    'front_page'  => __('Front page', 'cielos'),
+                    'home'        => __('Posts page (blog)', 'cielos'),
+                    'single'      => __('Single posts', 'cielos'),
+                    'page'        => __('Pages', 'cielos'),
+                    'archive'     => __('Archives', 'cielos'),
+                    'category'    => __('Category archives', 'cielos'),
+                    'tag'         => __('Tag archives', 'cielos'),
+                    'author'      => __('Author archives', 'cielos'),
+                    'search'      => __('Search results', 'cielos'),
+                    '404'         => __('404 page', 'cielos'),
                 );
                 foreach ($page_types as $key => $label) :
                     $checked = in_array($key, $display_settings['page_type']) ? 'checked' : '';
@@ -104,10 +104,10 @@ class Cielos_Widget_Display_Control {
             <!-- カテゴリー -->
             <p style="margin-bottom: 10px;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('表示するカテゴリー', 'cielos'); ?>
+                    <?php esc_html_e('Show on these categories', 'cielos'); ?>
                 </label>
                 <small style="color: #666; display: block; margin-bottom: 8px;">
-                    <?php _e('投稿・カテゴリーページで有効。未選択は全カテゴリー', 'cielos'); ?>
+                    <?php esc_html_e('Applies to single posts and category archives. Leave empty for all categories', 'cielos'); ?>
                 </small>
                 <select multiple
                         name="<?php echo $widget->get_field_name('cielos_display'); ?>[categories][]"
@@ -127,7 +127,7 @@ class Cielos_Widget_Display_Control {
             <!-- 投稿タイプ -->
             <p style="margin-bottom: 10px;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('表示する投稿タイプ', 'cielos'); ?>
+                    <?php esc_html_e('Show on these post types', 'cielos'); ?>
                 </label>
                 <?php
                 $post_types = get_post_types(array('public' => true), 'objects');
@@ -148,13 +148,13 @@ class Cielos_Widget_Display_Control {
             <!-- デバイス -->
             <p style="margin-bottom: 10px;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('表示デバイス', 'cielos'); ?>
+                    <?php esc_html_e('Devices', 'cielos'); ?>
                 </label>
                 <?php
                 $devices = array(
-                    'all'     => __('すべて', 'cielos'),
-                    'desktop' => __('PC のみ', 'cielos'),
-                    'mobile'  => __('モバイルのみ', 'cielos'),
+                    'all'     => __('All devices', 'cielos'),
+                    'desktop' => __('Desktop only', 'cielos'),
+                    'mobile'  => __('Mobile only', 'cielos'),
                 );
                 foreach ($devices as $key => $label) :
                     $checked = ($display_settings['device'] === $key) ? 'checked' : '';
@@ -172,13 +172,13 @@ class Cielos_Widget_Display_Control {
             <!-- ログイン状態 -->
             <p style="margin-bottom: 10px;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('ログイン状態', 'cielos'); ?>
+                    <?php esc_html_e('Login status', 'cielos'); ?>
                 </label>
                 <?php
                 $logged_options = array(
-                    'all'        => __('すべてのユーザー', 'cielos'),
-                    'logged_in'  => __('ログインユーザーのみ', 'cielos'),
-                    'logged_out' => __('非ログインユーザーのみ', 'cielos'),
+                    'all'        => __('Everyone', 'cielos'),
+                    'logged_in'  => __('Logged-in users only', 'cielos'),
+                    'logged_out' => __('Logged-out visitors only', 'cielos'),
                 );
                 foreach ($logged_options as $key => $label) :
                     $checked = ($display_settings['logged_in'] === $key) ? 'checked' : '';
@@ -196,10 +196,10 @@ class Cielos_Widget_Display_Control {
             <!-- 除外ページID -->
             <p style="margin-bottom: 0;">
                 <label style="font-weight: 600; display: block; margin-bottom: 5px;">
-                    <?php _e('除外するページID', 'cielos'); ?>
+                    <?php esc_html_e('Page IDs to exclude', 'cielos'); ?>
                 </label>
                 <small style="color: #666; display: block; margin-bottom: 8px;">
-                    <?php _e('カンマ区切りで入力（例: 123,456,789）', 'cielos'); ?>
+                    <?php esc_html_e('Separate with commas (for example 123,456,789)', 'cielos'); ?>
                 </small>
                 <input type="text"
                        name="<?php echo $widget->get_field_name('cielos_display'); ?>[exclude_ids]"
