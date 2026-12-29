@@ -4,14 +4,12 @@ export const preflightA11y: Preflight = {
   layer: 'preflights',
   getCSS: () => String.raw`
 /* ===== Focus visible: 主要インタラクティブ要素を可視化 ===== */
-:where(a, button, [role="button"], input, select, textarea, summary):focus{
-  outline: none;
-}
-:where(a, button, [role="button"], input, select, textarea, summary):focus-visible{
-  box-shadow:
-    0 0 0 var(--a11y-ring-offset) #0000,
-    0 0 0 calc(var(--a11y-ring-offset) + 2px) var(--a11y-ring);
-  border-color: transparent;
+/* 枠は outline で描き、内側にもう1本、逆の明るさの線を box-shadow で添える。地の色が明るくても暗くても、どちらかが見える。
+   同じ指定を2つ重ねているのは、部品の影のクラス（.shadow-lg など）に負けて、内側の線が消えるのを防ぐため */
+:focus-visible:focus-visible{
+  outline: 2px solid var(--a11y-ring);
+  outline-offset: var(--a11y-ring-offset);
+  box-shadow: 0 0 0 var(--a11y-ring-offset) var(--a11y-ring-gap);
 }
 
 /* キーボード操作で見出し内アンカーが分かるよう補助 */
@@ -21,8 +19,8 @@ export const preflightA11y: Preflight = {
   text-underline-offset: .18em;
 }
 
-/* :target（目次クリック後）をうっすら強調・印刷では無効 */
-:target{
+/* :target（目次クリック後）をうっすら強調・印刷では無効。本文全体（#main）は塗らない */
+:target:not(#main){
   background: var(--a11y-ring-weak);
 }
 @media print{
@@ -35,15 +33,18 @@ export const preflightA11y: Preflight = {
   color: var(--selection-fg);
 }
 
-/* スキップリンク（キーボードで最初にフォーカス可能） */
+/* 本文へ移動するリンク。キーボードで最初に選べる。選んだときだけ、画面の左上に出る */
 .skip-link{
-  position: fixed; left: 12px; top: 12px; z-index: 9999;
-  transform: translateY(-150%);
+  position: fixed; left: 12px; top: calc(12px + var(--wp-admin-bar-h, 0px)); z-index: 9999;
+  transform: translateY(calc(-100% - 5rem));
   transition: transform .15s ease;
-  padding: .5rem .75rem; border-radius: .5rem;
-  background: var(--skip-bg); color: var(--skip-fg); text-decoration: none;
+  padding: .75rem 1.25rem; border-radius: .5rem;
+  background: var(--skip-bg); color: var(--skip-fg) !important; /* 夜のリンク全体の色（.dark a）に負けないように */
+  font-weight: 700; text-decoration: none; text-shadow: none;
 }
 .skip-link:focus{ transform: translateY(0); }
+/* 移動した先の本文は、入れ物なので枠を付けない */
+#main:focus{ outline: none; box-shadow: none; }
 
 /* 低モーション環境の配慮：大きなアニメーションを抑制 */
 @media (prefers-reduced-motion: reduce){

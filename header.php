@@ -52,15 +52,7 @@ body.admin-bar #header{
   <body <?php body_class('bg-[var(--c-bg)] text-[var(--c-fg)] transition-colors duration-500'); ?>>
     <?php wp_body_open(); ?>
     <div class="site-wrapper">
-      <?php
-        /**
-         * Skip Links
-         */
-        ?>
-      <nav id="skip-links" class="sr-only focus:not-sr-only" aria-label="Skip links" data-smooth-scroll>
-        <a href="#main"><?php esc_html_e('Skip to content', 'cielos'); ?></a>
-        <a href="#menu"><?php esc_html_e('Skip to navigation', 'cielos'); ?></a>
-      </nav>
+      <a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'cielos' ); ?></a>
         <!-- ** Site Header ** -->
 <?php
 $header_pattern = get_theme_mod( 'cielos_header_pattern', 'default' );

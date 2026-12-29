@@ -226,10 +226,85 @@
   }
 
   // ========================================
+  // 4. Full-screen Menu（minimal ヘッダー）
+  // ========================================
+  // <dialog> なので、フォーカスを中に留めること、Esc で閉じること、
+  // 閉じた後に開くボタンへ戻ることは、ブラウザが受け持つ
+  const initFullscreenNav = () => {
+    const toggle = document.getElementById('fullscreen-nav-toggle')
+    const nav = document.getElementById('fullscreen-nav')
+    const close = document.getElementById('fullscreen-nav-close')
+    if (!toggle || !nav || !close)
+      return
+
+    toggle.addEventListener('click', () => nav.showModal())
+    close.addEventListener('click', () => nav.close())
+    // 余白を押したときと、リンクを選んだとき（同じページの中へ移るリンクもある）に閉じる
+    nav.addEventListener('click', (e) => {
+      if (e.target === nav || e.target.closest('a'))
+        nav.close()
+    })
+  }
+
+  // ========================================
+  // 5. Esc で閉じる（パソコンのサブメニューと、☰ のメニュー）
+  // ========================================
+  const initEscape = () => {
+    const menu = document.getElementById('menu')
+    const parents = menu ? Array.from(menu.querySelectorAll('li.menu-item-has-children')) : []
+
+    parents.forEach((li) => {
+      // Esc で閉じた印（data-closed）は、いったん離れて、次に来たときに外す
+      li.addEventListener('mouseenter', () => li.removeAttribute('data-closed'))
+      li.addEventListener('focusin', (e) => {
+        if (!li.contains(e.relatedTarget))
+          li.removeAttribute('data-closed')
+        // クリックで選んだだけのとき（data-pointer）は、マウスが離れたら閉じる
+        if (e.target.matches(':focus-visible'))
+          li.removeAttribute('data-pointer')
+        else
+          li.setAttribute('data-pointer', '')
+      })
+    })
+
+    document.addEventListener('keydown', (e) => {
+      // 日本語の変換を取り消す Esc では閉じない
+      if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented)
+        return
+
+      // 開いているサブメニューのうち、いちばん内側を閉じる
+      const active = document.activeElement
+      const open = parents.filter((li) => {
+        const sub = li.querySelector(':scope > ul')
+        return sub && getComputedStyle(sub).display !== 'none' && sub.getClientRects().length
+      })
+      const li = open[open.length - 1]
+      if (li) {
+        const link = li.querySelector(':scope > a')
+        if (link && li.contains(active))
+          link.focus()
+        li.setAttribute('data-closed', '')
+        return
+      }
+
+      const mobileMenu = document.getElementById('mobile-menu')
+      const hamburger = document.querySelector('[data-toggle="mobile-menu"]')
+      if (!mobileMenu || !hamburger || !mobileMenu.hasAttribute('data-open'))
+        return
+      if (mobileMenu.contains(active))
+        hamburger.focus()
+      mobileMenu.removeAttribute('data-open')
+      hamburger.setAttribute('aria-expanded', 'false')
+    })
+  }
+
+  // ========================================
   // 初期化
   // ========================================
   const init = () => {
     initThemeToggle()
+    initFullscreenNav()
+    initEscape()
 
     // 画面サイズ別初期化
     // 広い画面でもヒーロー「record」「sand」「weather」「building」「airport」はスマホ用の一覧を使うことがあるので、幅を問わず配線する

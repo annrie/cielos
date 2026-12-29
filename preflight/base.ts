@@ -18,7 +18,6 @@ html:focus-within{scroll-behavior:smooth}
 html{height:100%}
 body{margin:0;color:var(--c-fg);background:var(--c-panel);line-height:var(--lh-normal);letter-spacing:var(--track-normal);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 img,svg,video,canvas{max-width:100%;height:auto}
-:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
 
 /* ---------- Typography scale hooks (texts use utilities for clamp) ---------- */
 p{margin:1em 0}

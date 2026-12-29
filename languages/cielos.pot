@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T12:35:43+00:00\n"
+"POT-Creation-Date: 2026-12-29T13:54:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cielos\n"
@@ -153,12 +153,8 @@ msgstr ""
 msgid "Comments are closed."
 msgstr ""
 
-#: header.php:61
+#: header.php:55
 msgid "Skip to content"
-msgstr ""
-
-#: header.php:62
-msgid "Skip to navigation"
 msgstr ""
 
 #. translators: %1$s: link to menus, %2$s: link to customize.
@@ -2124,7 +2120,7 @@ msgstr ""
 
 #: template-parts/header-centered.php:63
 #: template-parts/header-default.php:56
-#: template-parts/header-minimal.php:59
+#: template-parts/header-minimal.php:63
 #: template-parts/header-split.php:84
 #: template-parts/header-transparent.php:60
 msgid "Main menu"
@@ -2143,15 +2139,15 @@ msgstr ""
 msgid "Site navigation"
 msgstr ""
 
-#: template-parts/header-minimal.php:42
+#: template-parts/header-minimal.php:46
 msgid "Open menu"
 msgstr ""
 
-#: template-parts/header-minimal.php:52
+#: template-parts/header-minimal.php:56
 msgid "Navigation"
 msgstr ""
 
-#: template-parts/header-minimal.php:54
+#: template-parts/header-minimal.php:58
 msgid "Close menu"
 msgstr ""
 

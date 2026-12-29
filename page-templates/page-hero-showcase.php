@@ -137,7 +137,7 @@ body[class*="page-template-page-hero-showcase"] .site-wrapper > * {
 html:has(body[class*="page-template-page-hero-showcase"]) {
   scroll-padding-top: 0;
 }
-body[class*="page-template-page-hero-showcase"] .hero-showcase-anchor {
+body[class*="page-template-page-hero-showcase"] :is(#main, .hero-showcase-anchor) {
   scroll-margin-top: calc(var(--hero-showcase-nav-top, 64px) + 66px);
 }
 
@@ -216,6 +216,7 @@ body[class*="page-template-page-hero-showcase"] .hero-showcase-nav .hero-showcas
 <?php endif; ?>
 
 <!-- Hero Section Showcase -->
+<main id="main" tabindex="-1">
 <?php
 foreach ($heroes as $hero) : ?>
 
@@ -232,6 +233,7 @@ foreach ($heroes as $hero) : ?>
 </div>
 
 <?php endforeach; ?>
+</main>
 
 <script>
 (() => {

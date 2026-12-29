@@ -21,7 +21,6 @@ nav#menu a:hover,
 nav#menu a:focus-visible{
   background-color: var(--header-hover-bg) !important;
   color: var(--header-hover-fg) !important;
-  outline: none;
 }
 
 /* 現在メニュー */

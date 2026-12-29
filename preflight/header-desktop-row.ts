@@ -106,7 +106,10 @@ export const preflightHeaderDesktopRow: Preflight = {
     position:relative !important;
   }
 
-  /* ========== hover時のみ表示（複数パターン対応） ========== */
+  /* ========== マウスを乗せたとき、キーボードで選んだときに表示（複数パターン対応） ==========
+     クリックで選んだだけのときは nav-control.js が data-pointer を付けるので、マウスが離れると閉じる。
+     :has(:focus-visible) は使わない。Chrome では、子へ移る瞬間に一覧が消えて、子を選べなくなる */
+  nav#menu li:focus-within:not([data-pointer]) > ul,
   nav#menu li:hover > ul,
   nav#menu li:hover > .menu,
   nav#menu li:hover > .vertical,
@@ -125,10 +128,16 @@ export const preflightHeaderDesktopRow: Preflight = {
     visibility:hidden !important;
   }
 
-  nav#menu .has-children:hover > ul,
-  nav#menu .menu-item-has-children:hover > ul{
+  nav#menu .has-children:is(:hover, :focus-within:not([data-pointer])) > ul,
+  nav#menu .menu-item-has-children:is(:hover, :focus-within:not([data-pointer])) > ul{
     display:block !important;
     visibility:visible !important;
+  }
+
+  /* Esc で閉じた後（nav-control.js が印を付ける）。#menu を重ねて、上の「開く」指定より必ず強くする */
+  nav#menu#menu li[data-closed] > ul{
+    display:none !important;
+    visibility:hidden !important;
   }
 
   /* ========== 孫メニュー：右側に表示 ========== */

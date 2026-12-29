@@ -106,7 +106,7 @@ html.dark .sub-menu {
     display: block;
   }
 
-  #menu .has-submenu:hover > a > .i-carbon-chevron-down {
+  #menu .has-submenu:is(:hover, :focus-within:not([data-pointer])):not([data-closed]) > a > .i-carbon-chevron-down {
     transform: rotate(180deg);
   }
 }
