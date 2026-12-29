@@ -100,11 +100,11 @@ pnpm oco
 **プロダクションモード**:
 - `dist/.vite/manifest.json` を読み込み（子テーマ優先、次に親テーマ）
 - ハッシュ付きアセットをエンキュー: `assets/[name]-[hash].js`, `assets/[name]-[hash].css`
-- エントリーポイント: `main`, `block`, `watcher`
 
 **ビルド設定**（`vite.config.ts`）:
 - 出力先: `dist/` ディレクトリ
-- エントリーポイント: `src/main.ts`, `src/blocks/my-block-editor.ts`
+- エントリーポイント: `src/main.ts`
+- CSS の順番: 読み込んだ順に並び、後のものが勝つ。`src/main.ts` の並び（見出しの装飾 → 部品 → animate.css → index.css → UnoCSS）を変えない
 - ベースパス: `/wp-content/themes/cielos/dist/`（プロダクション）
 - ターゲット: `es2018`（モダンブラウザ）
 
@@ -114,7 +114,8 @@ pnpm oco
 - PHP テンプレート: ルートの `*.php` ファイル（WordPress テンプレート階層）
 - カスタム Walker: `library/class-cielos-*-walker.php`（メニューレンダリング）
 - テーマ機能: `library/*.php`（モジュール化された機能）
-- ブロックエディタ: `cielos-block.php`, `src/blocks/`
+- 独自ブロック・SEO のタグ・`head` の整理: テーマには入れない（WordPress.org の必須条件）。プラグイン [Cielos Companion](https://github.com/annrie/cielos-companion) にある
+- 見出しの装飾（heading01〜heading13-9）: `src/assets/css/heading-styles.css`。編集画面用の写しがプラグインの `src/blocks/` にあるので、直すときは両方を直す
 
 **主要 WordPress ファイル**:
 - `functions.php` - メインテーマセットアップ、Vite 統合、スクリプトエンキュー

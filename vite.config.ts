@@ -1,19 +1,8 @@
 import path from 'node:path'
 import vue from '@vitejs/plugin-vue'
-import externalGlobals from 'rollup-plugin-external-globals'
 import UnoCSS from 'unocss/vite'
 import { defineConfig } from 'vite'
 import VueDevTools from 'vite-plugin-vue-devtools'
-
-// WordPress パッケージの外部依存マッピング
-const wpExternals: Record<string, string> = {
-  '@wordpress/blocks': 'wp.blocks',
-  '@wordpress/element': 'wp.element',
-  '@wordpress/block-editor': 'wp.blockEditor',
-  '@wordpress/components': 'wp.components',
-  '@wordpress/i18n': 'wp.i18n',
-  '@wordpress/data': 'wp.data',
-}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -63,12 +52,7 @@ export default defineConfig(({ mode }) => {
         },
         input: {
           main: 'src/main.ts',
-          block: 'src/blocks/my-block-editor.ts',
         },
-        // WordPress パッケージを外部依存として扱う
-        external: Object.keys(wpExternals),
-        // externalGlobals プラグインで WordPress 依存を変換
-        plugins: [externalGlobals(wpExternals)],
         output: {
           // functions.phpがmanifest.jsonを読むのでハッシュは維持
           entryFileNames: `assets/[name]-[hash].js`,

@@ -1,6 +1,6 @@
-# Cielos テーマ完全ガイド — セットアップからカスタムブロックスタイルの作成まで
+# Cielos テーマ完全ガイド — セットアップとカスタマイズ
 
-Vite + UnoCSS + Vue 3 + TypeScript で構築されたモダン WordPress テーマ「Cielos」の導入・カスタマイズ・カスタムブロック開発を、テーマ開発経験者向けに解説します。
+Vite + UnoCSS + Vue 3 + TypeScript で構築されたモダン WordPress テーマ「Cielos」の導入とカスタマイズを、テーマ開発経験者向けに解説します。
 
 ---
 
@@ -9,9 +9,8 @@ Vite + UnoCSS + Vue 3 + TypeScript で構築されたモダン WordPress テー�
 1. [はじめに](#はじめに)
 2. [セットアップ](#セットアップ)
 3. [テーマのカスタマイズ](#テーマのカスタマイズ)
-4. [既存ブロックへのスタイル追加](#既存ブロックへのスタイル追加)
-5. [カスタムブロックの新規作成](#カスタムブロックの新規作成)
-6. [まとめ](#まとめ)
+4. [見出しの装飾と独自ブロック](#見出しの装飾と独自ブロック)
+5. [まとめ](#まとめ)
 
 ---
 
@@ -96,14 +95,9 @@ function cielos_is_vite_dev(): bool {
 
 ### 4. エントリーポイント構成
 
-Cielos には 2 つのエントリーポイントがあります。
+エントリーポイントは `src/main.ts` の1つで、すべてのページで読み込まれます。
 
-| エントリー | 用途 | 読み込みタイミング |
-|-----------|------|-----------------|
-| `src/main.ts` | フロントエンド全体 | すべてのページ |
-| `src/blocks/my-block-editor.ts` | カスタムブロック | ブロックエディタのみ |
-
-`main.ts` は Vue アプリの初期化、各種コンポーネントのマウント、UnoCSS や Animate.css の読み込みを担当します。`my-block-editor.ts` はブロックエディタ内でのみ読み込まれ、カスタムブロックの登録を行います。
+`main.ts` は Vue アプリの初期化、各種コンポーネントのマウント、UnoCSS や Animate.css の読み込みを担当します。CSS は読み込んだ順に並び、後のものが優先されます。
 
 ### 5. 本番ビルドとデプロイ
 
@@ -266,285 +260,11 @@ Cielos は `theme.json` v3 を使用し、WordPress のフルサイトエディ�
 
 ---
 
-## 既存ブロックへのスタイル追加
+## 見出しの装飾と独自ブロック
 
-Cielos では 27 種類の見出しスタイルバリエーションが用意されています。独自のスタイルを追加する手順を解説します。
+Cielos には、見出しの装飾が27種類あります（`heading01`〜`heading13-9`）。見出しブロックの「高度な設定」→「追加 CSS クラス」にクラス名を入れると使えます。定義は `src/assets/css/heading-styles.css` にあります。
 
-### アーキテクチャ
-
-見出しブロックのスタイルシステムは以下の 2 ファイルで構成されています。
-
-```
-src/blocks/heading-styles.css       ← CSS スタイル定義
-src/blocks/my-block-editor.ts       ← STYLE_OPTIONS 配列（エディタ選択肢）
-```
-
-### ステップ 1: CSS クラスの定義
-
-`src/blocks/heading-styles.css` に新しいスタイルを追加します。既存スタイルの命名規則 (`heading01` ~ `heading13-9`) に従います。
-
-```css
-/* heading14 - 星マーク + 下線スタイル */
-h1.heading14, h2.heading14, h3.heading14,
-h4.heading14, h5.heading14, h6.heading14 {
-  position: relative;
-  padding-left: 1.5em;
-  padding-bottom: 0.5em;
-  border-bottom: 2px solid var(--c-primary);
-}
-
-h1.heading14::before, h2.heading14::before, h3.heading14::before,
-h4.heading14::before, h5.heading14::before, h6.heading14::before {
-  content: "\2605"; /* ★ */
-  position: absolute;
-  left: 0;
-  color: var(--c-accent);
-}
-```
-
-ポイント:
-- 必ず `h1` から `h6` まで全レベルに対応するセレクターを書く
-- 色はデザイントークン (`var(--c-primary)` 等) を参照する
-- ダークモードは CSS カスタムプロパティの切り替えで自動対応
-
-### ステップ 2: エディタの選択肢に登録
-
-`src/blocks/my-block-editor.ts` の `STYLE_OPTIONS` 配列に追加します。
-
-```ts
-// src/blocks/my-block-editor.ts:20-48
-const STYLE_OPTIONS = [
-  { label: 'Heading 01（上下破線-切り取り線）', value: 'heading01' },
-  { label: 'Heading 02（傾き-テープ）', value: 'heading02' },
-  // ... 既存の 27 スタイル ...
-  { label: 'Heading 14（星マーク+下線）', value: 'heading14' },  // 追加
-]
-```
-
-これだけで、ブロックエディタの「見出し設定」パネルから新しいスタイルを選択できるようになります。
-
-### ステップ 3: 確認
-
-```bash
-pnpm dev
-```
-
-ブロックエディタで「Uno テーマ見出し」ブロックを挿入し、右パネルの「スタイル」から新しいスタイルが選択できることを確認します。
-
----
-
-## カスタムブロックの新規作成
-
-Cielos では WordPress のブロックエディタ (React ベース) の中で Vue コンポーネントを動作させる独自のブリッジパターンを採用しています。ここでは「アラートブロック」を例に、新規カスタムブロックの作成手順を解説します。
-
-### アーキテクチャ概要
-
-```
-cielos-block.php              ← PHP: アセット登録 & ブロックタイプ登録
-  ↓ Vite manifest.json 参照
-src/blocks/my-block-editor.ts ← TS: registerBlockType() でブロック定義
-  ↓ Vue コンポーネント import
-src/blocks/AlertBlock.vue     ← Vue: エディタ表示用コンポーネント
-```
-
-PHP がブロックの WordPress 側登録を担当し、TypeScript がブロックのロジックを定義し、Vue がエディタ内のリッチ UI を担当します。
-
-### ステップ 1: Vue コンポーネントを作成する
-
-`src/blocks/AlertBlock.vue`:
-
-```vue
-<script setup lang="ts">
-defineProps<{
-  type?: 'info' | 'warning' | 'danger' | 'success'
-  content?: string
-}>()
-
-defineEmits<{
-  'update:content': [value: string]
-}>()
-</script>
-
-<template>
-  <div :class="['alert-block', `alert-${type || 'info'}`]">
-    <div class="alert-icon">
-      <span :class="`i-mdi-${
-        type === 'danger'  ? 'alert-circle' :
-        type === 'warning' ? 'alert' :
-        type === 'success' ? 'check-circle' :
-        'information'
-      }`" />
-    </div>
-    <div
-      class="alert-content"
-      contenteditable="true"
-      @input="$emit('update:content', ($event.target as HTMLElement).textContent || '')"
-      data-placeholder="テキストを入力..."
-    />
-  </div>
-</template>
-
-<style scoped>
-.alert-block {
-  display: flex;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  border-radius: 0.5rem;
-  border-left: 4px solid;
-}
-.alert-info    { background: #eff6ff; border-color: var(--c-primary); }
-.alert-warning { background: #fffbeb; border-color: var(--c-warning); }
-.alert-danger  { background: #fef2f2; border-color: var(--c-danger); }
-.alert-success { background: #f0fdf4; border-color: var(--c-success); }
-
-[contenteditable]:empty::before {
-  content: attr(data-placeholder);
-  color: var(--c-muted, #999);
-  pointer-events: none;
-}
-</style>
-```
-
-### ステップ 2: ブロックを TypeScript で登録する
-
-`src/blocks/my-block-editor.ts` に以下を追加します。これが Cielos の核心であるVue-React ブリッジパターンです。
-
-```ts
-import AlertBlock from './AlertBlock.vue'
-
-registerBlockType('uno/alert', {
-  title: 'アラートブロック',
-  description: '情報・警告・エラー・成功のアラート表示',
-  icon: 'warning',
-  category: 'design',
-  keywords: ['alert', 'notice', '通知'],
-
-  attributes: {
-    content:   { type: 'string', default: '' },
-    alertType: { type: 'string', default: 'info' },
-  },
-
-  edit: (props: any) => {
-    const { attributes, setAttributes } = props
-    const containerRef = useRef<HTMLDivElement | null>(null)
-    const appRef = useRef<ReturnType<typeof createApp> | null>(null)
-
-    // Vue アプリのマウント関数
-    const mountVueApp = () => {
-      if (appRef.current) appRef.current.unmount()
-      appRef.current = createApp({
-        render() {
-          return h(AlertBlock, {
-            type: attributes.alertType,
-            content: attributes.content,
-            'onUpdate:content': (v: string) => setAttributes({ content: v }),
-          })
-        },
-      })
-      if (containerRef.current) appRef.current.mount(containerRef.current)
-    }
-
-    // 初回マウント & クリーンアップ
-    useEffect(() => {
-      if (containerRef.current && !appRef.current) mountVueApp()
-      return () => {
-        if (appRef.current) { appRef.current.unmount(); appRef.current = null }
-      }
-    }, [])
-
-    // 属性変更時に再マウント
-    useEffect(() => {
-      if (appRef.current && containerRef.current) mountVueApp()
-    }, [attributes.alertType])
-
-    return createElement(
-      'div', null,
-      // InspectorControls: 右パネルの設定 UI
-      createElement(InspectorControls, null,
-        createElement(PanelBody, { title: 'アラート設定', initialOpen: true },
-          createElement(SelectControl, {
-            label: 'タイプ',
-            value: attributes.alertType,
-            options: [
-              { label: '情報', value: 'info' },
-              { label: '警告', value: 'warning' },
-              { label: 'エラー', value: 'danger' },
-              { label: '成功', value: 'success' },
-            ],
-            onChange: (v: string) => setAttributes({ alertType: v }),
-          })
-        )
-      ),
-      // Vue コンポーネントのマウントポイント
-      createElement('div', { ref: containerRef })
-    )
-  },
-
-  // save: フロントエンド出力は React の createElement で定義
-  save: ({ attributes }: any) => {
-    return createElement(
-      'div',
-      { className: `alert-block alert-${attributes.alertType}` },
-      createElement('p', null, attributes.content)
-    )
-  },
-})
-```
-
-**Vue-React ブリッジの仕組み:**
-
-1. `useRef` で DOM コンテナと Vue アプリインスタンスの参照を保持
-2. `useEffect` の初回実行で `createApp()` → `mount()` により Vue アプリをマウント
-3. 属性変更時は `useEffect` の依存配列で検知し、Vue アプリを再マウント
-4. `return` のクリーンアップ関数で `unmount()` を呼びメモリリークを防止
-5. `edit` (エディタ側) は Vue で実装し、`save` (フロント出力) は WordPress 標準の `createElement` で実装
-
-### ステップ 3: PHP でブロックタイプを登録する
-
-`cielos-block.php` の `$blocks` 配列に新しいブロック名を追加します。
-
-```php
-// cielos-block.php:100
-$blocks = ['uno/my-block', 'uno/theme-heading', 'uno/alert'];
-```
-
-これにより、Vite マニフェストから解決された JS/CSS が自動的にブロックエディタで読み込まれます。
-
-### ステップ 4: フロントエンド用 CSS を追加する
-
-`save` で出力される HTML に対応する CSS を追加します。`src/blocks/` ディレクトリに `alert-styles.css` を作成し、`my-block-editor.ts` で import します。
-
-```css
-/* src/blocks/alert-styles.css */
-.alert-block {
-  display: flex;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  border-radius: 0.5rem;
-  border-left: 4px solid;
-}
-.alert-info    { background: #eff6ff; border-color: var(--c-primary); }
-.alert-warning { background: #fffbeb; border-color: var(--c-warning); }
-.alert-danger  { background: #fef2f2; border-color: var(--c-danger); }
-.alert-success { background: #f0fdf4; border-color: var(--c-success); }
-```
-
-```ts
-// src/blocks/my-block-editor.ts に追加
-import './alert-styles.css'
-```
-
-### ステップ 5: 動作確認
-
-```bash
-pnpm dev
-```
-
-1. ブロックエディタを開く
-2. 「+」ボタンから「アラートブロック」を検索して挿入
-3. 右パネルの「アラート設定」からタイプを切り替え
-4. テキストを入力して保存
-5. フロントエンドで表示を確認
+選択肢から選べる「Uno テーマ見出し」などの独自ブロックは、プラグイン [Cielos Companion](https://github.com/annrie/cielos-companion) に移しました。装飾の足し方と、Vue で新しいブロックを作る手順は、プラグインの[ブロックの作り方](https://github.com/annrie/cielos-companion/blob/main/docs/custom-blocks.md)にあります。
 
 ---
 
@@ -556,10 +276,9 @@ pnpm dev
 |---------|------|---------|
 | ビルド | Vite | `vite.config.ts` |
 | スタイル | UnoCSS + CSS カスタムプロパティ | `uno.config.ts`, `tokens.css` |
-| UI | Vue 3 (Composition API) | `src/components/`, `src/blocks/` |
+| UI | Vue 3 (Composition API) | `src/components/` |
 | 型安全 | TypeScript | `tsconfig.json` |
 | WP 連携 | theme.json v3 + PHP | `theme.json`, `functions.php` |
-| ブロック | React-Vue ブリッジ | `cielos-block.php`, `my-block-editor.ts` |
 
 ### 開発フロー
 
@@ -576,8 +295,7 @@ pnpm dev
 - [ ] `theme.json` でカラーパレットとフォントを設定
 - [ ] `src/assets/css/tokens.css` でデザイントークンを定義
 - [ ] テンプレート内ではハードコードではなく CSS カスタムプロパティを使用
-- [ ] 新しい見出しスタイルは `heading-styles.css` + `STYLE_OPTIONS` の 2 箇所を更新
-- [ ] 新規ブロックは Vue コンポーネント → TS 登録 → PHP 登録 → フロント CSS の 4 ステップ
+- [ ] 見出しの装飾を足すときは、テーマとプラグインの `heading-styles.css` の両方を更新
 - [ ] ダークモードは CSS カスタムプロパティの自動切り替えに依存（個別対応は原則不要）
 
 Cielos テーマのモダンなアーキテクチャを活用して、効率的な WordPress テーマ開発をお楽しみください。
