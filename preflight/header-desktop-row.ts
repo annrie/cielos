@@ -149,7 +149,12 @@ export const preflightHeaderDesktopRow: Preflight = {
     margin-left:4px !important;
   }
 
-  /* 右端で画面外に出る場合は左側に表示 */
+  /* 右端で画面外に出る場合は左側に表示（印は nav-control.js が付ける）。
+     1段目の一覧は、親の項目の右端にそろえる */
+  nav#menu li > ul.sub-menu-left{
+    left:auto !important;
+    right:0 !important;
+  }
   nav#menu ul ul ul.sub-menu-left,
   nav#menu li ul ul.sub-menu-left{
     left:auto !important;
