@@ -4,11 +4,11 @@
  *
  * PHP Version >=7.0
  *
- * @category unomoon
- * @package.json  unomoon
+ * @category Theme
+ * @package  Cielos
  * @author   annrie <blastspinner @gmail.com>
- * @license  MIT
- * @link     https://unomoon.cielos.com
+ * @license  GPL-2.0-or-later
+ * @link     https://github.com/annrie/cielos
  */
 
 // プラグインが出す <script> / <style> / <link> の type="text/javascript|css" を消す（HTML5 では不要）。

@@ -1,14 +1,14 @@
 <?php
 /**
- * ACF Option Pages
+ * Theme supports
  *
  * PHP Version >=7.0
  *
- * @category unomoon
- * @package.json  unomoon
+ * @category Theme
+ * @package  Cielos
  * @author   annrie <blastspinner @gmail.com>
- * @license  MIT
- * @link     https://unomoon.cielos.com
+ * @license  GPL-2.0-or-later
+ * @link     https://github.com/annrie/cielos
  */
 
 if (! function_exists('cielos_theme_support')) :
@@ -250,42 +250,42 @@ add_theme_support(
 'editor-gradient-presets',
 array(
 array(
-'name'     => esc_html__( 'Purple to yellow', 'twentytwentyone' ),
+'name'     => esc_html__( 'Purple to yellow', 'cielos' ),
 'gradient' => 'linear-gradient(160deg, ' . $purple . ' 0%, ' . $yellow . ' 100%)',
 'slug'     => 'purple-to-yellow',
 ),
 array(
-'name'     => esc_html__( 'Yellow to purple', 'twentytwentyone' ),
+'name'     => esc_html__( 'Yellow to purple', 'cielos' ),
 'gradient' => 'linear-gradient(160deg, ' . $yellow . ' 0%, ' . $purple . ' 100%)',
 'slug'     => 'yellow-to-purple',
 ),
 array(
-'name'     => esc_html__( 'Green to yellow', 'twentytwentyone' ),
+'name'     => esc_html__( 'Green to yellow', 'cielos' ),
 'gradient' => 'linear-gradient(160deg, ' . $green . ' 0%, ' . $yellow . ' 100%)',
 'slug'     => 'green-to-yellow',
 ),
 array(
-'name'     => esc_html__( 'Yellow to green', 'twentytwentyone' ),
+'name'     => esc_html__( 'Yellow to green', 'cielos' ),
 'gradient' => 'linear-gradient(160deg, ' . $yellow . ' 0%, ' . $green . ' 100%)',
 'slug'     => 'yellow-to-green',
 ),
 array(
-'name'     => esc_html__( 'Red to yellow', 'twentytwentyone' ),
+'name'     => esc_html__( 'Red to yellow', 'cielos' ),
 'gradient' => 'linear-gradient(160deg, ' . $red . ' 0%, ' . $yellow . ' 100%)',
 'slug'     => 'red-to-yellow',
 ),
 array(
-'name'     => esc_html__( 'Yellow to red', 'twentytwentyone' ),
+'name'     => esc_html__( 'Yellow to red', 'cielos' ),
 'gradient' => 'linear-gradient(160deg, ' . $yellow . ' 0%, ' . $red . ' 100%)',
 'slug'     => 'yellow-to-red',
 ),
 array(
-'name'     => esc_html__( 'Purple to red', 'twentytwentyone' ),
+'name'     => esc_html__( 'Purple to red', 'cielos' ),
 'gradient' => 'linear-gradient(160deg, ' . $purple . ' 0%, ' . $red . ' 100%)',
 'slug'     => 'purple-to-red',
 ),
 array(
-'name'     => esc_html__( 'Red to purple', 'twentytwentyone' ),
+'name'     => esc_html__( 'Red to purple', 'cielos' ),
 'gradient' => 'linear-gradient(160deg, ' . $red . ' 0%, ' . $purple . ' 100%)',
 'slug'     => 'red-to-purple',
 ),

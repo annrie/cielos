@@ -15,7 +15,10 @@ if ($image_url && (!is_single() || is_singular('machaki'))):
       <!-- home.php: 記事一覧タイトル -->
       <h1 class="hero-page-title">
         <span class="hero-page-title-inner" style="background: rgba(0, 0, 0, 0.65);">
-          <i class="fas fa-newspaper fa-lg mr-9 ml-3" aria-hidden="true" style="vertical-align: middle;"></i><?php single_post_title(); ?>一覧
+          <i class="fas fa-newspaper fa-lg mr-9 ml-3" aria-hidden="true" style="vertical-align: middle;"></i><?php
+          /* translators: %s: title of the posts page. */
+          printf( esc_html__( '%s Archive', 'cielos' ), wp_kses_post( single_post_title( '', false ) ) );
+          ?>
         </span>
       </h1>
     <?php else: ?>

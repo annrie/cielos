@@ -3,7 +3,7 @@
  * The template for displaying 404 pages (not found)
  *
  * @package Cielos
- * @since   unomoon 1.0.0
+ * @since   Cielos 1.0.0
  */
 
 get_header(); ?>

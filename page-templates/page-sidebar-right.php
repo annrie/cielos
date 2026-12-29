@@ -4,8 +4,8 @@ Template Name: Right Sidebar
  * Template Post Type: post, page
  *
  * @package WordPress
- * @subpackage unomoon
- * @since unomoon 1.0.0
+ * @subpackage Cielos
+ * @since Cielos 1.0.0
 */
 
 get_header(); ?>

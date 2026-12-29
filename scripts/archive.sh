@@ -36,6 +36,9 @@ cp "${THEME_DIR}/style.css" "${TEMP_DIR}/${THEME_NAME}/" 2>/dev/null || true
 # readme.txt（WordPress.org の必須ファイル。無ければ set -e で止める）
 cp "${THEME_DIR}/readme.txt" "${TEMP_DIR}/${THEME_NAME}/"
 
+# LICENSE（GPL の全文。無ければ set -e で止める）
+cp "${THEME_DIR}/LICENSE" "${TEMP_DIR}/${THEME_NAME}/"
+
 # theme.json（グローバルスタイル・レイアウト設定。無いと本番だけ見た目がローカルとずれる）
 # 必須ファイルなので || true で握りつぶさず、無ければ set -e で止める
 cp "${THEME_DIR}/theme.json" "${TEMP_DIR}/${THEME_NAME}/"

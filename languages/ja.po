@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: unomoon\n"
+"Project-Id-Version: Cielos\n"
 "POT-Creation-Date: 2014-11-11 02:10+0900\n"
 "PO-Revision-Date: 2016-10-16 10:07+0200\n"
 "Last-Translator: \n"
@@ -634,3 +634,208 @@ msgstr "フッターのメニュー（プライバシーポリシーなど）"
 #: library/navigation.php
 msgid "Tracks on the Record hero"
 msgstr "レコードの帯の曲目（4つまで）"
+
+msgid "Category"
+msgstr "カテゴリー"
+
+msgid "Tag"
+msgstr "タグ"
+
+msgid "Daily Archives"
+msgstr "日別アーカイブ"
+
+msgid "Monthly Archives"
+msgstr "月別アーカイブ"
+
+msgid "Yearly Archives"
+msgstr "年別アーカイブ"
+
+msgid "Custom Taxonomy"
+msgstr "カスタム分類"
+
+msgid "Search Results"
+msgstr "検索結果"
+
+msgid "Author Archives"
+msgstr "著者アーカイブ"
+
+msgid "Blog Archives"
+msgstr "ブログアーカイブ"
+
+msgid "Blog"
+msgstr "ブログ"
+
+msgid "“%s”"
+msgstr "「%s」"
+
+msgid "RSS Feed"
+msgstr "RSS フィード"
+
+msgid "Categories"
+msgstr "カテゴリー"
+
+msgid "Tags"
+msgstr "タグ"
+
+msgid "Other Posts"
+msgstr "他の記事"
+
+msgid "Recent Posts"
+msgstr "最近の記事"
+
+msgid "Related Posts"
+msgstr "関連記事"
+
+msgid "Updated: %s"
+msgstr "更新: %s"
+
+msgid "Read more"
+msgstr "続きを読む"
+
+msgid "%s Archive"
+msgstr "%s一覧"
+
+msgid "Free"
+msgstr "0円"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Without @"
+msgstr "@なしで入力"
+
+msgid "channel/ or @username"
+msgstr "channel/ または @ユーザー名"
+
+msgid "Purple to yellow"
+msgstr "紫から黄"
+
+msgid "Yellow to purple"
+msgstr "黄から紫"
+
+msgid "Green to yellow"
+msgstr "緑から黄"
+
+msgid "Yellow to green"
+msgstr "黄から緑"
+
+msgid "Red to yellow"
+msgstr "赤から黄"
+
+msgid "Yellow to red"
+msgstr "黄から赤"
+
+msgid "Purple to red"
+msgstr "紫から赤"
+
+msgid "Red to purple"
+msgstr "赤から紫"
+
+msgid "Record Sleeve"
+msgstr "レコードの帯"
+
+msgid "Written in the Sand"
+msgstr "砂に書いた題字"
+
+msgid "Summer Weather Map"
+msgstr "夏の天気図"
+
+msgid "Office Windows"
+msgstr "ビルの窓"
+
+msgid "Departure Board"
+msgstr "空港の出発案内"
+
+msgid "Shop Sign"
+msgstr "お店の札"
+
+msgid "Window Light"
+msgstr "窓の光"
+
+msgid "Linen in the Wind"
+msgstr "風の布"
+
+msgid "Misted Glass"
+msgstr "曇りガラス"
+
+msgid "Record Sleeve — flip it over to switch between the day side and the night side"
+msgstr "レコードの帯 — 裏返すと、昼の面と夜の面が入れ替わる"
+
+msgid "Written in the Sand — a wave washes the title away and switches between noon and dusk"
+msgstr "砂に書いた題字 — 波が寄せると字が消え、昼と夕方が入れ替わる"
+
+msgid "Summer Weather Map — a passing front switches between noon and dusk"
+msgstr "夏の天気図 — 前線が通ると、昼と夕方が入れ替わる"
+
+msgid "Office Windows (for companies) — a window-cleaning gondola switches between day and night. The company name is fictional"
+msgstr "ビルの窓（会社向け）— 窓ふきのゴンドラが通ると、昼と夜が入れ替わる。社名は見本用の架空のもの"
+
+msgid "Departure Board (for companies) — a plane takes off and switches between day and night. The company name and the news are fictional"
+msgstr "空港の出発案内（会社向け）— 飛行機が離陸すると、昼と夜が入れ替わる。社名とお知らせは見本用の架空のもの"
+
+msgid "Shop Sign (for shops) — turn on the lights to switch between day and night. The sign on the door follows the opening hours. The shop name and the hours are fictional"
+msgstr "お店の札（お店向け）— 明かりをつけると、昼と夜が入れ替わる。扉の札は営業時間に合わせて返る。店名と営業時間は見本用の架空のもの"
+
+msgid "Window Light (photo) — press the wall switch and the sun goes down. One photo is enough; the theme makes the night colors"
+msgstr "窓の光（写真が主役）— 壁のスイッチを押すと、日が傾いて夜になる。写真は1枚でよく、夜の色はテーマが作る"
+
+msgid "Linen in the Wind (photo) — pull the rope to bring in the night cloth. One photo is enough; the theme makes the night colors. The shop name is fictional"
+msgstr "風の布（写真が主役）— ロープをたぐると、白い麻の布が流れて夜の布が届く。写真は1枚でよく、夜の色はテーマが作る。店名は見本用の架空のもの"
+
+msgid "Misted Glass (photo) — the photo shows through the name written on a misted window. Breathe on it to turn it to night. One photo is enough; the theme makes the night colors. The shop name is fictional"
+msgstr "曇りガラス（写真が主役）— 曇った窓に指で書いた店名と、手で拭いた所から写真が見える。息をかけると夜になる。写真は1枚でよく、夜の色はテーマが作る。店名は見本用の架空のもの"
+
+msgid "Sorano Industries"
+msgstr "株式会社空野工業"
+
+msgid "Closed for the New Year holidays"
+msgstr "年末年始の休業のお知らせ"
+
+msgid "Our new seaside factory is complete"
+msgstr "海辺の新しい工場が完成しました"
+
+msgid "Meet us at the career fair"
+msgstr "合同説明会に出展します"
+
+msgid "Notice"
+msgstr "重要"
+
+msgid "News"
+msgstr "事業"
+
+msgid "Careers"
+msgstr "採用"
+
+msgid "Aozora Bakery"
+msgstr "あおぞら製パン所"
+
+msgid "Fresh bread in a town by the sea"
+msgstr "海辺の町の、焼きたてパン"
+
+msgid "Sora Flowers"
+msgstr "そらの花店"
+
+msgid "Seasonal flowers, gathered under the sky"
+msgstr "空の下で束ねる、季節の花"
+
+msgid "Cafe Amayadori"
+msgstr "喫茶 雨やどり"
+
+msgid "Window seats and dark roast coffee"
+msgstr "窓ぎわの席と、深煎りのコーヒー"
+
+msgctxt "daily archives date format"
+msgid "F j, Y"
+msgstr "Y年n月j日"
+
+msgctxt "monthly archives date format"
+msgid "F Y"
+msgstr "Y年n月"
+
+msgctxt "yearly archives date format"
+msgid "Y"
+msgstr "Y年"
+
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s コメント"

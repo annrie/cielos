@@ -3,7 +3,7 @@
  * The default template for displaying blog content
  *
  * @package Cielos
- * @since unomoon 1.0.0
+ * @since Cielos 1.0.0
  */
 
 ?>
@@ -14,7 +14,10 @@
       <?php if (get_the_date() !== get_the_modified_date()) : ?>
         <div class="text-sm text-[var(--c-muted)] mb-2 hidden md:block">
           <time datetime="<?php echo get_the_date('c'); ?>" class="block text-[var(--c-primary)] font-medium text-lg"><?php echo get_the_date('Y.m.d'); ?></time>
-          <time datetime="<?php echo get_the_modified_date('c'); ?>" class="block text-xs mt-1">更新: <?php echo get_the_modified_date('Y.m.d'); ?></time>
+          <time datetime="<?php echo get_the_modified_date('c'); ?>" class="block text-xs mt-1"><?php
+            /* translators: %s: modified date. */
+            printf( esc_html__( 'Updated: %s', 'cielos' ), esc_html( get_the_modified_date( 'Y.m.d' ) ) );
+            ?></time>
         </div>
       <?php else : ?>
         <div class="text-sm text-[var(--c-muted)] mb-2 hidden md:block">
@@ -68,7 +71,7 @@
           </div>
         <?php endif; ?>
         <a href="<?php the_permalink(); ?>" class="inline-flex items-center gap-1 text-[var(--c-primary)] hover:text-[var(--c-primary-dark)] font-medium transition-colors duration-200 ml-auto">
-          続きを読む <i class="i-carbon-arrow-right"></i>
+          <?php esc_html_e( 'Read more', 'cielos' ); ?> <i class="i-carbon-arrow-right"></i>
         </a>
       </footer>
     </div>

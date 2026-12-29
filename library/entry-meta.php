@@ -3,7 +3,7 @@
  * Entry meta information for posts
  *
  * @package Cielos
- * @since   unomoon 1.0.0
+ * @since   Cielos 1.0.0
  */
 
 if (! function_exists('cielos_entry_meta')) :
