@@ -247,15 +247,38 @@
   }
 
   // ========================================
-  // 5. Esc で閉じる（パソコンのサブメニューと、☰ のメニュー）
+  // 5. パソコンのサブメニューの置き場所と、Esc で閉じる処理（☰ のメニューも）
   // ========================================
-  const initEscape = () => {
+  // 開いた一覧が画面の右へはみ出すときは、左へ出す（位置は preflight/header-desktop-row.ts が決める）
+  const placeSubmenu = (li) => {
+    const sub = li.querySelector(':scope > ul')
+    if (!sub)
+      return
+    sub.classList.remove('sub-menu-left')
+    sub.style.translate = ''
+    const over = sub.getBoundingClientRect().right - document.documentElement.clientWidth
+    if (over <= 0)
+      return
+    sub.classList.add('sub-menu-left')
+    const left = sub.getBoundingClientRect().left
+    if (left >= 0)
+      return
+    // 左にも収まらないときは、はみ出しの小さいほうに置いて、はみ出す分だけ内側へずらす
+    if (-left > over)
+      sub.classList.remove('sub-menu-left')
+    sub.style.translate = `${-left > over ? -over : -left}px`
+  }
+
+  const initSubmenus = () => {
     const menu = document.getElementById('menu')
     const parents = menu ? Array.from(menu.querySelectorAll('li.menu-item-has-children')) : []
 
     parents.forEach((li) => {
       // Esc で閉じた印（data-closed）は、いったん離れて、次に来たときに外す
-      li.addEventListener('mouseenter', () => li.removeAttribute('data-closed'))
+      li.addEventListener('mouseenter', () => {
+        li.removeAttribute('data-closed')
+        placeSubmenu(li)
+      })
       li.addEventListener('focusin', (e) => {
         if (!li.contains(e.relatedTarget))
           li.removeAttribute('data-closed')
@@ -264,6 +287,7 @@
           li.removeAttribute('data-pointer')
         else
           li.setAttribute('data-pointer', '')
+        placeSubmenu(li)
       })
     })
 
@@ -272,11 +296,12 @@
       if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented)
         return
 
-      // 開いているサブメニューのうち、いちばん内側を閉じる
+      // 開いているサブメニューのうち、いちばん内側を閉じる。
+      // 閉じた一覧は visibility で隠れているだけのことがあるので、display では見分けられない
       const active = document.activeElement
       const open = parents.filter((li) => {
         const sub = li.querySelector(':scope > ul')
-        return sub && getComputedStyle(sub).display !== 'none' && sub.getClientRects().length
+        return sub && getComputedStyle(sub).visibility === 'visible' && sub.getClientRects().length
       })
       const li = open[open.length - 1]
       if (li) {
@@ -304,7 +329,7 @@
   const init = () => {
     initThemeToggle()
     initFullscreenNav()
-    initEscape()
+    initSubmenus()
 
     // 画面サイズ別初期化
     // 広い画面でもヒーロー「record」「sand」「weather」「building」「airport」はスマホ用の一覧を使うことがあるので、幅を問わず配線する

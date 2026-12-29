@@ -18,7 +18,9 @@ export const preflightFooter: Preflight = {
 .footer-nav { display:flex; flex-wrap:wrap; gap:.5rem .75rem; }
 .footer-nav ul{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem .75rem; }
 
-footer, .site-footer, #site-footer{
+/* 対象はサイトのフッター（body の直下）だけ。記事やカードの中の <footer> には当てない。
+   :where(body) と書くのは、footer だけのときと指定の強さを変えないため */
+:where(body) > footer, .site-footer, #site-footer{
   display:block !important;
   position:relative !important;
   z-index:1 !important;
@@ -30,42 +32,42 @@ footer, .site-footer, #site-footer{
   line-height: var(--footer-lh);
   border-top: 1px solid var(--footer-border);
 }
-footer a{ color:inherit; opacity:.9; text-decoration:none; }
-footer a:hover{ color:var(--footer-link-hover); opacity:1; text-decoration:underline; }
+:where(body) > footer a{ color:inherit; opacity:.9; text-decoration:none; }
+:where(body) > footer a:hover{ color:var(--footer-link-hover); opacity:1; text-decoration:underline; }
 
 /* ===== Footer widgets styling ===== */
 /* Reset widget backgrounds to transparent in footer */
-footer .widget,
-footer .widget-title,
-footer .widgettitle,
-footer .textwidget,
-footer .footer-widget-area{
+:where(body) > footer .widget,
+:where(body) > footer .widget-title,
+:where(body) > footer .widgettitle,
+:where(body) > footer .textwidget,
+:where(body) > footer .footer-widget-area{
   background: transparent !important;
   border-color: var(--footer-border, rgba(255,255,255,0.15)) !important;
 }
 
 /* Ensure all widget text inherits footer foreground color */
-footer .widget,
-footer .widget-title,
-footer .widgettitle,
-footer .textwidget,
-footer .widget ul,
-footer .widget li,
-footer .widget p,
-footer .widget span,
-footer .footer-widget-area,
-footer .footer-widget-area *:not(a){
+:where(body) > footer .widget,
+:where(body) > footer .widget-title,
+:where(body) > footer .widgettitle,
+:where(body) > footer .textwidget,
+:where(body) > footer .widget ul,
+:where(body) > footer .widget li,
+:where(body) > footer .widget p,
+:where(body) > footer .widget span,
+:where(body) > footer .footer-widget-area,
+:where(body) > footer .footer-widget-area *:not(a){
   color: var(--footer-fg) !important;
 }
 
 /* Widget links in footer */
-footer .widget a,
-footer .footer-widget-area a{
+:where(body) > footer .widget a,
+:where(body) > footer .footer-widget-area a{
   color: var(--footer-fg) !important;
   opacity: .85;
 }
-footer .widget a:hover,
-footer .footer-widget-area a:hover{
+:where(body) > footer .widget a:hover,
+:where(body) > footer .footer-widget-area a:hover{
   color: var(--footer-link-hover, #fff) !important;
   opacity: 1;
 }
