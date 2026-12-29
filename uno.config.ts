@@ -18,7 +18,7 @@ import {
 } from 'unocss'
 import { presetExtra } from 'unocss-preset-extra'
 import transformerAlias from 'unocss-transformer-alias'
-import { preflight404, preflightA11y, preflightArchive, preflightAuthor, preflightBase, preflightBiblio, preflightBreadcrumbs, preflightCallout, preflightChildPages, preflightComments, preflightContent, preflightDocs, preflightFeatureGrid, preflightFooter, preflightFooterVisibilityGuard, preflightForms, preflightHeader, preflightHeaderDesktopRow, preflightHeroFeature, preflightHeroPage, preflightLayout, preflightMobileMenu, preflightNavSolid, preflightPostCover, preflightPrint, preflightRelated, preflightSearch, preflightSections, preflightSidebar, preflightSingle, preflightStickyFooter, preflightSyntax, preflightThemeIcons, preflightThemeTransition, preflightTop, preflightWpAdmin, tabsPreflight, tokensPreflight } from './preflight'
+import { preflight404, preflightA11y, preflightArchive, preflightAuthor, preflightBase, preflightBiblio, preflightBreadcrumbs, preflightCallout, preflightComments, preflightContent, preflightDocs, preflightFeatureGrid, preflightFooter, preflightFooterVisibilityGuard, preflightForms, preflightHeader, preflightHeaderDesktopRow, preflightHeroFeature, preflightHeroPage, preflightLayout, preflightMobileMenu, preflightNavSolid, preflightPostCover, preflightPrint, preflightRelated, preflightSearch, preflightSections, preflightSidebar, preflightSingle, preflightStickyFooter, preflightSyntax, preflightThemeIcons, preflightThemeTransition, preflightTop, preflightWpAdmin, tabsPreflight, tokensPreflight } from './preflight'
 
 import compatShortcuts from './shortcuts/compat'
 import { componentShortcuts, namesFromComponentShortcuts } from './shortcuts/components'
@@ -689,7 +689,6 @@ export default defineConfig({
     preflightSearch,
     preflightComments,
     preflightBreadcrumbs,
-    preflightChildPages,
     preflight404,
     preflightSidebar,
     preflightPrint,

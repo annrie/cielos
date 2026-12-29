@@ -17,7 +17,7 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
      * 集計方法
      */
     const METHOD_COMMENTS = 'comments';  // コメント数
-    const METHOD_VIEWS    = 'views';     // ページビュー（要カスタムフィールド）
+    const METHOD_VIEWS    = 'views';     // ページビュー（記録は別のプラグインが行う）
 
     /**
      * 期間
@@ -87,6 +87,14 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
         }
 
         $query = new WP_Query($query_args);
+
+        // 閲覧数の記録はプラグインの役目。記録が1件も無いときは、コメント数で並べる
+        if ($method === self::METHOD_VIEWS && !$query->have_posts()) {
+            $method = self::METHOD_COMMENTS;
+            unset($query_args['meta_key']);
+            $query_args['orderby'] = 'comment_count';
+            $query = new WP_Query($query_args);
+        }
 
         if (!$query->have_posts()) {
             return;
@@ -226,7 +234,7 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
                     <option value="<?php echo esc_attr($value); ?>" <?php selected($instance['method'], $value); ?>><?php echo esc_html($label); ?></option>
                 <?php endforeach; ?>
             </select>
-            <small style="color: #666;"><?php _e('※ページビューにはカスタムフィールド "post_views" が必要です', 'cielos'); ?></small>
+            <small style="color: #666;"><?php _e('※ページビューで並べるには、カスタムフィールド "post_views" に閲覧数を記録するプラグインが必要です。記録が無いときは、コメント数で並べます。', 'cielos'); ?></small>
         </p>
 
         <p>
@@ -286,19 +294,4 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
 // ウィジェット登録
 add_action('widgets_init', function() {
     register_widget('Cielos_Popular_Entries_Widget');
-});
-
-/**
- * ページビューをカウント（シンプルな実装）
- * より高度な実装が必要な場合はプラグインを使用してください
- */
-add_action('wp_head', function() {
-    if (!is_single() || is_admin()) return;
-
-    $post_id = get_the_ID();
-    if (!$post_id) return;
-
-    $meta_key = apply_filters('cielos_popular_views_meta_key', 'post_views');
-    $count = (int) get_post_meta($post_id, $meta_key, true);
-    update_post_meta($post_id, $meta_key, $count + 1);
 });

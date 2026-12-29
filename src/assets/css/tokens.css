@@ -44,6 +44,11 @@
   --sidebar-w: 300px;     /* サイドバーの幅 */
   --content-max-w: 72ch;  /* 本文の最大幅（読みやすさ重視） */
   --container-w: min(1280px, 92vw);  /* コンテナ最大幅 */
+
+  /* [gallery] の並び */
+  --gallery-gap: 1rem;          /* 写真どうしの間隔 */
+  --gallery-my: 1.5rem;         /* 前後の余白 */
+  --gallery-caption-mt: 0.5rem; /* 写真と説明文の間隔 */
 }
 
 /* ===== Cielos セクション =====
