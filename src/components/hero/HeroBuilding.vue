@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { Art } from './building/scene'
 import type { MenuItem } from './building/windows'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { coreName, loadLettering } from './building/lettering'
 import { BuildingScene, SWAP_AT, TURN_SECONDS } from './building/scene'
 import { scenesFor } from './building/windows'
@@ -16,8 +18,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   menu?: MenuItem[]
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const root = document.documentElement
@@ -56,8 +60,8 @@ const shops = computed(() => {
 /** メニューが無いときに見せる、人影だけの窓 */
 const emptyShops = scenesFor(['', '', '', ''])
 const alt = computed(() => isNight.value
-  ? `夜の海辺のオフィスビル。灯った部屋の窓が「${core.value}」の文字になっていて、隣の海に日が沈んでいく`
-  : `昼の海辺のオフィスビル。下ろしたブラインドが「${core.value}」の文字になっていて、ガラスに夏の空が映っている`)
+  ? t('An office building by the sea at night. The lit windows spell "%s", and the sun is setting over the water beside it', core.value)
+  : t('An office building by the sea in the daytime. The lowered blinds spell "%s", and the glass reflects the summer sky', core.value))
 
 let scene: BuildingScene | null = null
 let turning: { seconds: number, toNight: boolean, done: () => void } | null = null
@@ -271,7 +275,7 @@ function fit() {
 
 /** 窓の絵を出せないとき(canvas の記憶域が足りないなど)は、壁の色だけにする。社名は看板で読める */
 function goPlain(error: unknown) {
-  console.warn('[HeroBuilding] 窓の絵を出せません:', error)
+  console.warn('[HeroBuilding] Could not draw the windows:', error)
   scene?.dispose()
   scene = null
   isReady.value = false
@@ -294,7 +298,7 @@ async function loadFont() {
     await loadLettering(core.value)
   }
   catch (error) {
-    console.warn('[HeroBuilding] 書体を読めません:', error)
+    console.warn('[HeroBuilding] Could not load the font:', error)
   }
 }
 
@@ -408,7 +412,7 @@ onUnmounted(() => {
           <path class="hero-building__deck" d="M6 56h238v36H6z" />
           <path class="hero-building__rail" d="M6 56h238M6 66h238" />
         </svg>
-        <span>窓をふいて{{ isNight ? '昼へ' : '夜へ' }}</span>
+        <span>{{ isNight ? t('Clean for the day') : t('Clean for the night') }}</span>
       </button>
 
       <div ref="groundEl" class="hero-building__ground">

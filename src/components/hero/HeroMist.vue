@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import type { OwnPhoto, PhotoSettings } from './photo/settings'
 import { computed, onMounted, ref, watch } from 'vue'
+import { wordsOf } from '../../words'
 import { loadLetters } from './building/lettering'
 import { layer } from './drawing'
 import { buttonOf } from './heroButton'
@@ -20,12 +22,14 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   photo?: PhotoSettings
+  words?: Words
 }>()
 
-const OWN: OwnPhoto = { file: 'photo-umbrella', alt: '雨上がりの海辺を、黄色い傘に入って歩く2人の後ろ姿', focus: [0.5, 0.5], night: 'moon' }
 /** 指で書いた字に見えるよう、欧文も丸い書体にする */
 const FONT = { family: 'Zen Maru Gothic', weight: '700', stack: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif' }
 
+const t = wordsOf(props.words)
+const OWN: OwnPhoto = { file: 'photo-umbrella', alt: t('Two people seen from behind, walking along the beach after the rain under a yellow umbrella'), focus: [0.5, 0.5], night: 'moon' }
 const cta = buttonOf(props.button)
 const name = props.siteName || 'cielos'
 const photo = photoOf(props.photo, OWN, props.themeUri)
@@ -69,7 +73,7 @@ watch([state, isNight], shadeFlat)
 // 縦長の画面で文が長いと、店名と写真の場所がなくなる。トップでは、そのぶん画面より長くする(photo.css)
 watch(place, at => stageEl.value?.closest<HTMLElement>('.section-hero')?.style.setProperty('--hero-photo-least', `${at?.least ?? 0}px`))
 
-const call = computed(() => isNight.value ? '息をかけて昼へ' : '息をかけて夜へ')
+const call = computed(() => isNight.value ? t('Breathe on the glass for day') : t('Breathe on the glass for night'))
 
 /** マウスや指でなでると、曇りが拭ける */
 let rubbed: [number, number] | null = null

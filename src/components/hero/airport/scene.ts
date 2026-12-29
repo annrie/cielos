@@ -36,7 +36,7 @@ export interface Spec {
   clear: number // 上に重なるヘッダーの高さ
   name: string
   tagline: string
-  call: string // 案内標識の文言
+  callEms: number // 案内標識の文言の長さ。昼と夜の長いほう(emsOf)
   departures: Departure[]
 }
 
@@ -93,7 +93,7 @@ export class AirportScene {
   constructor(private canvas: HTMLCanvasElement, private art: Art, private isCalm: () => boolean) {
     const g = canvas.getContext('2d')
     if (!g)
-      throw new Error('canvas を使えません')
+      throw new Error('Could not get a 2D canvas context')
     this.g = g
     this.paint = { day: readPaint('airport-day', COLOURS), night: readPaint('airport-night', COLOURS) }
     this.common = readPaint('airport', COMMON)
@@ -250,14 +250,14 @@ export class AirportScene {
     this.releasePlates()
     this.paintPlates(plan)
     const place = { left: rest, top: wheel - jetHigh, width: jet, height: jetHigh }
-    return { lead, rows, jet: place, sign: this.hangSign(plan, place, spec.call.length) }
+    return { lead, rows, jet: place, sign: this.hangSign(plan, place, spec.callEms) }
   }
 
   /** 案内標識を板から吊るす所。飛行機と2人になるべくかからない窓を選ぶ */
-  private hangSign({ width: W, scale: u, tall, low, foot, posts }: Plan, jet: Box, letters: number) {
+  private hangSign({ width: W, scale: u, tall, low, foot, posts }: Plan, jet: Box, ems: number) {
     const size = tall ? clamp(16 * u, 15, 22) : clamp(21 * u, 15, 34)
     const drop = low ? 8 : tall ? 12 : Math.max(12, 24 * u)
-    const width = (letters * 1.06 + 3.9) * size
+    const width = (ems * 1.06 + 3.9) * size
     const height = Math.max(44, size * 2.5)
     const people = this.people()
     const nose = jet.left + jet.width

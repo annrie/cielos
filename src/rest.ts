@@ -1,6 +1,8 @@
+import type { Words } from './words'
+
 declare global {
   interface Window {
-    cielosRest?: { root: string }
+    cielosRest?: { root: string, words?: Words }
   }
 }
 

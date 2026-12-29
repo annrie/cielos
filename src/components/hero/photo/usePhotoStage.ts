@@ -213,7 +213,7 @@ export function usePhotoStage<Place>({ kind, photo, stage, foot, canvas, loadFon
       return
     try {
       if (!picture.value?.isReadable)
-        throw new Error('写真を WebGL に渡せません')
+        throw new Error('Could not pass the photo to WebGL')
       scene = open(canvas.value, picture.value.image)
       scene.settle(isDark())
       fit(true)
@@ -223,7 +223,7 @@ export function usePhotoStage<Place>({ kind, photo, stage, foot, canvas, loadFon
       wake()
     }
     catch (error) {
-      console.warn(`[hero] ${kind}: 写真と普通の文字で見せます:`, error)
+      console.warn(`[hero] ${kind}: Showing the photo and plain text instead:`, error)
       scene = null
       state.value = 'flat'
       fit(true)
@@ -236,7 +236,7 @@ export function usePhotoStage<Place>({ kind, photo, stage, foot, canvas, loadFon
       return
     isPrepared = true
     fit()
-    const fonts = loadFonts().catch(error => console.warn(`[hero] ${kind}: 書体を読めません:`, error))
+    const fonts = loadFonts().catch(error => console.warn(`[hero] ${kind}: Could not load the font:`, error))
     const loaded = loadPhoto(photo.src).then((result) => {
       picture.value = result
       // 書体がまだでも、届いた写真は見せる

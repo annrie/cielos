@@ -48,7 +48,7 @@ export class ClothScene implements PhotoScene<ClothPlace> {
   constructor(private canvas: HTMLCanvasElement, private parts: Parts) {
     const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true })
     if (!gl)
-      throw new Error('WebGL2 を使えません')
+      throw new Error('WebGL2 is not available')
     this.gl = gl
     const program = link(gl, VERTEX, FRAGMENT)
     gl.useProgram(program)

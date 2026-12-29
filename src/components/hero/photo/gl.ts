@@ -9,13 +9,13 @@ export function link(gl: Gl, vertex: string, fragment: string, attribute = 'a') 
     gl.shaderSource(shader, source)
     gl.compileShader(shader)
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-      throw new Error(gl.getShaderInfoLog(shader) || 'シェーダーを組み立てられません')
+      throw new Error(gl.getShaderInfoLog(shader) || 'Could not compile a shader')
     gl.attachShader(program, shader)
   }
   gl.bindAttribLocation(program, 0, attribute)
   gl.linkProgram(program)
   if (!gl.getProgramParameter(program, gl.LINK_STATUS))
-    throw new Error(gl.getProgramInfoLog(program) || 'シェーダーをつなげられません')
+    throw new Error(gl.getProgramInfoLog(program) || 'Could not link a shader program')
   return program
 }
 

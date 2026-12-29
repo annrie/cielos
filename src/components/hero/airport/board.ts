@@ -1,4 +1,5 @@
 // 案内板に出す言葉。社名の行の分け方と、お知らせの題のマスへの割り付け
+import type { Translate } from '../../../words'
 import type { MenuItem } from '../building/windows'
 import { coreName, isLatinName, pieces, split } from '../building/lettering'
 import { isSafe } from '../heroButton'
@@ -20,7 +21,7 @@ export function readNews(json: string | undefined): NewsItem[] {
     return items.filter(({ title, url }) => title && url && isSafe(url)).slice(0, 3)
   }
   catch (error) {
-    console.warn('[hero] お知らせの設定を読めません:', error)
+    console.warn('[hero] Could not read the news settings:', error)
     return []
   }
 }
@@ -35,11 +36,11 @@ export interface Departure {
 }
 
 /** お知らせがあればお知らせ、無ければメニューを「1番 事業内容」の形で並べる */
-export function departuresOf(news: NewsItem[], menu: MenuItem[]): Departure[] {
+export function departuresOf(news: NewsItem[], menu: MenuItem[], t: Translate): Departure[] {
   if (news.length)
     return news.map(({ title, url, date, day, kind }) => ({ slot: day ?? '', date, title, kind: kind ?? '', link: { href: url } }))
   return menu.map(({ label, url, newTab }, i) => ({
-    slot: `${i + 1}番`,
+    slot: t('No.%s', i + 1),
     title: label,
     kind: '',
     link: { href: url, ...(newTab && { target: '_blank', rel: 'noopener' }) },

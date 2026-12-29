@@ -28,7 +28,7 @@ get_header(); ?>
 <div class="container mx-auto px-4 py-8">
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-5">
     <main id="main" class="lg:col-span-2" role="main" tabindex="-1">
-      <div id="post-list-app" data-show-title="false" data-layout="list"></div>
+      <div id="post-list-app"></div>
 
       <?php
       // Pagination handled by Vue component

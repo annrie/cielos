@@ -9,8 +9,8 @@ export interface HeroButton {
 
 /** 子テーマが古い front.php を持っていて、data-button が無いときに使う。library/hero.php の既定値と揃える */
 const DEFAULT_BUTTON: HeroButton = {
-  lead: '0円',
-  label: 'ダウンロード',
+  lead: 'Free',
+  label: 'Download',
   url: 'https://github.com/annrie/cielos',
   newTab: true,
 }
@@ -23,7 +23,7 @@ export function readButton(json: string | undefined): HeroButton | null {
   }
   catch (error) {
     // ここで止まるとページのほかの部品も動かなくなる。よそのサイトに既定のリンクを出さないよう、ボタンは消す
-    console.warn('[hero] ボタンの設定を読めません:', error)
+    console.warn('[hero] Could not read the button settings:', error)
     return null
   }
 }
@@ -47,7 +47,7 @@ export function readGuides(json: string | undefined): Record<string, string> {
     return Object.fromEntries(Object.entries<string>(JSON.parse(json || '{}') ?? {}).filter(([, url]) => url && isSafe(url)))
   }
   catch (error) {
-    console.warn('[hero] 記事のリンクを読めません:', error)
+    console.warn('[hero] Could not read the guide links:', error)
     return {}
   }
 }

@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { MenuItem } from './building/windows'
 import type { HeroButton } from './heroButton'
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 import { fitLine, fitSceneMenu, setTheme, shrinkToFit } from './useHeroScene'
 import './scene.css'
@@ -14,8 +16,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   menu?: MenuItem[]
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 // 裏返しの長さ。引く・盤が滑り出る → 真横まで → ひと呼吸 → 裏まで → 戻る。
@@ -58,20 +62,20 @@ const image = (file: string) => `${props.themeUri || ''}/src/assets/images/hero/
 const faces = computed(() => [
   {
     id: 'night' as Side,
-    label: '夜の面',
+    label: t('Night side'),
     image: image('record-night.webp'),
     width: 1536,
     height: 1024,
-    alt: '夕日の沈む海を、浜辺に並んで座って眺める二人の後ろ姿',
+    alt: t('Two people sitting side by side on the beach, seen from behind, watching the sun set over the sea'),
     no: 'B',
   },
   {
     id: 'day' as Side,
-    label: '昼の面',
+    label: t('Day side'),
     image: image('record-day.webp'),
     width: 2000,
     height: 1333,
-    alt: '真夏の昼の海を、浜辺に並んで座って眺める二人の後ろ姿',
+    alt: t('Two people sitting side by side on the beach, seen from behind, looking out at the sea on a midsummer day'),
     no: 'A',
   },
 ])
@@ -289,7 +293,7 @@ onUnmounted(() => {
                 {{ obiText }}
               </p>
               <p class="hero-record__obi-sub">
-                昼の面と夜の面、両面収録
+                {{ t('Day on one side, night on the other') }}
               </p>
               <a v-if="cta" class="hero-record__buy" v-bind="cta.link">
                 <b v-if="cta.lead">{{ cta.lead }}</b><span v-if="cta.label">{{ cta.label }}</span>
@@ -300,7 +304,7 @@ onUnmounted(() => {
       </div>
 
       <button class="hero-record__flip" type="button" @click="flip">
-        <span>裏返して</span><span>{{ side === 'night' ? '昼の面へ' : '夜の面へ' }}</span>
+        {{ side === 'night' ? t('Flip to the day side') : t('Flip to the night side') }}
       </button>
     </div>
   </div>
@@ -517,13 +521,13 @@ onUnmounted(() => {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: .08em;
+  text-wrap: balance;
   writing-mode: vertical-rl;
   translate: 50% -50%;
   cursor: pointer;
   transition: opacity 260ms;
 }
 .is-day .hero-record__flip { right: calc(100% - var(--peek) * .5); }
-.hero-record__flip span { display: inline-block; }
 .hero-record__flip:hover { background: var(--hero-record-paper-hover); }
 .hero-record__table .hero-record__flip:focus-visible { outline-color: var(--hero-record-obi); }
 

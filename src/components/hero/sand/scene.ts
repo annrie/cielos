@@ -121,7 +121,7 @@ export class SandScene {
     // 止まっている間は波打ち際から沖だけを描き直すので、残りの砂を保っておく
     const gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true })
     if (!gl)
-      throw new Error('WebGL を使えません')
+      throw new Error('WebGL is not available')
     this.gl = gl
 
     const program = this.link()
@@ -262,12 +262,12 @@ export class SandScene {
       gl.shaderSource(shader, source)
       gl.compileShader(shader)
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-        throw new Error(gl.getShaderInfoLog(shader) || 'シェーダーを組み立てられません')
+        throw new Error(gl.getShaderInfoLog(shader) || 'Could not compile a shader')
       gl.attachShader(program, shader)
     }
     gl.linkProgram(program)
     if (!gl.getProgramParameter(program, gl.LINK_STATUS))
-      throw new Error(gl.getProgramInfoLog(program) || 'シェーダーをつなげられません')
+      throw new Error(gl.getProgramInfoLog(program) || 'Could not link a shader program')
     return program
   }
 

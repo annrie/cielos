@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import type { ShopSettings, Sign } from './shop/hours'
 import type { Place } from './shop/layout'
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowReactive, shallowRef } from 'vue'
+import { emsOf, wordsOf } from '../../words'
 import { isLatinName, loadLetters } from './building/lettering'
 import { layer } from './drawing'
 import { buttonOf } from './heroButton'
@@ -19,8 +21,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   shop?: ShopSettings
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 const name = props.siteName || 'cielos'
 const shop = props.shop ?? readShop(undefined)
@@ -47,15 +51,15 @@ const stageEl = ref<HTMLElement>()
 const leadEl = ref<HTMLElement>()
 const faceEl = ref<HTMLElement>()
 
-const call = computed(() => isNight.value ? '明かりを消して昼へ' : '明かりをつけて夜へ')
+const call = computed(() => isNight.value ? t('Turn off the lights') : t('Turn on the lights'))
 const alt = computed(() => isNight.value
-  ? '日の暮れた商店街。明かりのついた店の中から店の人が手を振り、歩道の2人が寄り添って見ている'
-  : '海辺の町の店先。大きなガラスに夏の空と海が映り、歩道の2人が寄り添って見ている')
+  ? t('A shopping street after sunset. The shopkeeper waves from inside the lit shop, and two people close together on the sidewalk look in')
+  : t('A shop front in a seaside town. The big window reflects the summer sky and the sea, and two people close together on the sidewalk look in'))
 const image = (loaded: HTMLImageElement | null) => loaded ? `url("${loaded.src}")` : 'none'
 
 // ===== 札 =====
 
-const signNow = () => signOf(shop, shopTime(shop.zone), isNight.value)
+const signNow = () => signOf(shop, shopTime(shop.zone), isNight.value, t)
 const sign = shallowRef<Sign>(signNow())
 const isFlipping = ref(false)
 const flipTimers: number[] = []
@@ -168,7 +172,7 @@ async function loadFont(text: string, weight: string, family = FONT) {
     await loadLetters(text, weight, family)
   }
   catch (error) {
-    console.warn('[HeroShop] 書体を読めません:', error)
+    console.warn('[HeroShop] Could not load the font:', error)
   }
 }
 
@@ -190,8 +194,8 @@ async function prepare() {
   // 字は、大きさを測ってから置くので先に読む
   const fonts = Promise.all([
     isLatinName(name) ? loadFont(name, '400', 'Lobster') : loadFont(name, '900'),
-    loadFont(`営業中${cta?.lead ?? ''}`, '900'),
-    loadFont(`明${props.tagline ?? ''}${cta?.label ?? ''}`, '700'),
+    loadFont(sign.value.state + (cta?.lead ?? ''), '900'),
+    loadFont(call.value + sign.value.line + (props.tagline ?? '') + (cta?.label ?? ''), '700'),
   ])
   await Promise.race([fonts, new Promise(done => setTimeout(done, WAIT))])
   if (isGone)
@@ -304,9 +308,9 @@ onUnmounted(() => {
         <span
           class="hero-shop__plate"
           :class="{ 'is-closed': !sign.isOpen, 'is-alone': !sign.line, 'is-flipping': isFlipping }"
-          :style="{ '--word': `${Math.min(27, 81 / sign.state.length)}em` }"
+          :style="{ '--word': `${Math.min(27, 81 / emsOf(sign.state))}em` }"
         >
-          <b>{{ sign.state }}</b>{{ ' ' }}<small v-if="sign.line">{{ sign.line }}</small>
+          <b>{{ sign.state }}</b>{{ ' ' }}<small v-if="sign.line" :class="{ 'is-long': emsOf(sign.line) > 9 }">{{ sign.line }}</small>
         </span>
       </p>
 
@@ -569,7 +573,9 @@ onUnmounted(() => {
 .hero-shop__plate.is-closed { --face: var(--hero-shop-ink); --line: var(--hero-shop-paper); }
 .hero-shop__plate.is-alone { padding: 17em 0; }
 .hero-shop__plate > b { margin-right: -.04em; font-size: var(--word); font-weight: 900; line-height: 1.05; letter-spacing: .04em; }
-.hero-shop__plate > small { font-size: max(10.5em, 11px); font-variant-numeric: tabular-nums; line-height: 1.2; letter-spacing: .03em; }
+.hero-shop__plate > small { font-size: max(10.5em, 11px); text-align: center; text-wrap: balance; font-variant-numeric: tabular-nums; line-height: 1.2; letter-spacing: .03em; }
+/* 英語など、札の幅いっぱいになる文だけ、縁から離す */
+.hero-shop__plate > .is-long { padding: 0 .45em; }
 .hero-shop__plate.is-flipping { animation: hero-shop-flip .6s cubic-bezier(.45, 0, .3, 1); }
 @keyframes hero-shop-flip {
   0% { transform: none; }

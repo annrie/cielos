@@ -2,23 +2,22 @@
 import axios from 'axios'
 import { onMounted, ref, watch } from 'vue'
 import { restUrl } from '../rest'
+import { wordsOf } from '../words'
 
 const props = withDefaults(defineProps<{
   page?: number
-  showTitle?: boolean
-  layout?: 'grid' | 'list'
   termId?: string
   termType?: string
   /** 絞り込むカテゴリID（カンマ区切り）。空なら全記事を出す */
   categories?: string
 }>(), {
   page: 1,
-  showTitle: true,
-  layout: 'grid',
   termId: '',
   termType: '',
   categories: '',
 })
+
+const t = wordsOf(window.cielosRest?.words)
 
 interface Post {
   id: number
@@ -37,7 +36,6 @@ interface Post {
 }
 
 const posts = ref<Post[]>([])
-const blogCategoryLink = ref('/archives/category/blog/') // Set a static link
 
 async function fetchPosts(page: number = 1) {
   try {
@@ -125,53 +123,7 @@ watch(() => props.page, (newPage) => {
 
 <template>
   <div>
-    <!-- タイトルセクション（showTitle が true の場合のみ表示） -->
-    <div v-if="showTitle" class="flex justify-between items-center latest-columns-title-style mb-10">
-      <h2 id="latest-columns-title">
-        <a :href="blogCategoryLink" class="block text-inherit no-underline">
-          <i class="fas fa-edit fa-lg mr-3" aria-hidden="true" />新着コラム
-        </a>
-      </h2>
-      <span class="hidden sm:block">
-        <a :href="blogCategoryLink" class="text-sm archive-link-button-style">
-          <i class="fas fa-arrow-right" />コラム一覧
-        </a>
-      </span>
-    </div>
-
-    <!-- グリッドレイアウト -->
-    <div v-if="layout === 'grid'" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <article v-for="post in posts" :key="post.id" class="p-4 border border-[var(--c-border)] rounded-lg bg-[var(--c-panel)]">
-        <h3 class="update-title !text-2xl">
-          <a :href="post.link" :title="post.title.rendered" class="text-[var(--c-fg)] no-underline">
-            {{ post.title.rendered }}
-          </a>
-        </h3>
-        <time class="entry-date text-[var(--c-muted)]" :datetime="post.date.split('T')[0]">
-          {{ post.formatted_date }}
-        </time>
-        <div class="grid grid-cols-12 gap-x-4">
-          <div class="col-span-12 lg:col-span-6 flex justify-center">
-            <a v-if="post.featured_media_url" :href="post.link">
-              <figure class="w-full">
-                <img :src="post.featured_media_url" :alt="post.title.rendered" :title="post.title.rendered" class="w-full h-auto rounded-md border border-[var(--c-border)]" loading="lazy" decoding="async">
-              </figure>
-            </a>
-          </div>
-          <div class="col-span-12 lg:col-span-6 flex flex-col">
-            <div class="text-[var(--c-fg)]" v-html="post.excerpt.rendered" />
-            <span class="mt-auto self-end">
-              <a :href="post.link" class="text-[var(--c-primary)]">
-                <i class="fas fa-arrow-right" /> 続きを読む
-              </a>
-            </span>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <!-- リストレイアウト（1カラム、横並び） -->
-    <div v-else class="mt-6">
+    <div class="mt-6">
       <article v-for="post in posts" :key="post.id" class="mb-8 last:mb-0 border border-[var(--c-border)] rounded-lg bg-[var(--c-panel)] overflow-hidden">
         <div class="flex flex-col lg:flex-row">
           <!-- サムネイル（モバイル:上、デスクトップ:左） -->
@@ -254,7 +206,7 @@ watch(() => props.page, (newPage) => {
 
             <div class="flex justify-end">
               <a :href="post.link" class="inline-flex items-center gap-2 px-4 py-2 bg-sky-700 !text-white rounded hover:bg-sky-800 hover:!text-white transition-colors text-sm font-medium">
-                続きを読む
+                {{ t('Read more') }}
                 <i class="fas fa-arrow-right" aria-hidden="true" />
               </a>
             </div>
