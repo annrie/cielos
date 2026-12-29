@@ -1481,7 +1481,7 @@ msgctxt "above the site name in the Split Diagonal hero"
 msgid "A modern"
 msgstr "モダンな"
 
-msgctxt "below or beside the site name"
+msgctxt "below the site name in the Split Diagonal hero"
 msgid "theme"
 msgstr "テーマ"
 
@@ -1594,3 +1594,6 @@ msgstr "無料・オープンソース・GPLライセンス"
 
 msgid "As beautiful as an aurora, flowing like a wave. The wonder of nature, captured on the web."
 msgstr "オーロラのように美しく、波のように流れるデザイン。自然の神秘をウェブに閉じ込めた。"
+
+msgid "%s theme"
+msgstr "%sテーマ"

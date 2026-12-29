@@ -113,7 +113,7 @@ function cielos_hero_words( $hero_type ) {
         'split-diagonal' => array(
             'Split Diagonal Hero' => __( 'Split Diagonal Hero', 'cielos' ),
             'A modern' => _x( 'A modern', 'above the site name in the Split Diagonal hero', 'cielos' ),
-            'theme' => _x( 'theme', 'below or beside the site name', 'cielos' ),
+            'theme' => _x( 'theme', 'below the site name in the Split Diagonal hero', 'cielos' ),
             'A WordPress theme powered by Vue.js.' => __( 'A WordPress theme powered by Vue.js.', 'cielos' ),
             'View demo' => __( 'View demo', 'cielos' ),
             'Ready' => __( 'Ready', 'cielos' ),
@@ -157,6 +157,8 @@ function cielos_hero_words( $hero_type ) {
             'View demo' => __( 'View demo', 'cielos' ),
         ),
         'interactive-cards' => array(
+            /* translators: %s: site name */
+            '%s theme' => __( '%s theme', 'cielos' ),
             'Responsive' => __( 'Responsive', 'cielos' ),
             'A design that looks good on every device' => __( 'A design that looks good on every device', 'cielos' ),
             'Accessibility' => __( 'Accessibility', 'cielos' ),
@@ -167,7 +169,6 @@ function cielos_hero_words( $hero_type ) {
             'Open source, so anyone can check the code' => __( 'Open source, so anyone can check the code', 'cielos' ),
             'Interactive Cards Hero' => __( 'Interactive Cards Hero', 'cielos' ),
             'New version released' => __( 'New version released', 'cielos' ),
-            'theme' => _x( 'theme', 'below or beside the site name', 'cielos' ),
             'Explore the features on interactive cards. Hover over a card to take a closer look.' => __( 'Explore the features on interactive cards. Hover over a card to take a closer look.', 'cielos' ),
             'View demo' => __( 'View demo', 'cielos' ),
         ),

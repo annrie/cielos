@@ -16,6 +16,8 @@ const props = defineProps<{
 
 const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
+// サイト名の前と後の文。単語の間の空白も、訳の側で決める
+const [before, after] = t('%s theme', '\n').split('\n')
 
 const isVisible = ref(false)
 const activeCard = ref(-1)
@@ -102,6 +104,7 @@ const cards = [
           {{ t('New version released') }}
         </div>
         <h1 class="hero-interactive-title text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-800 text-gray-900 dark:text-white leading-tight mb-4">
+          <span v-if="before" class="hero-interactive-theme-word text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">{{ before }}</span>
           <span class="hero-interactive-site-row">
             <img
               v-if="sunImage"
@@ -113,7 +116,7 @@ const cards = [
               {{ siteName || 'Cielos' }}
             </span>
           </span>
-          <span class="hero-interactive-theme-word text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">{{ t('theme') }}</span>
+          <span v-if="after" class="hero-interactive-theme-word text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">{{ after }}</span>
         </h1>
         <p class="text-lg md:text-xl text-gray-500 dark:text-gray-200 max-w-2xl mx-auto">
           {{ tagline || t('Explore the features on interactive cards. Hover over a card to take a closer look.') }}

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T11:57:46+00:00\n"
+"POT-Creation-Date: 2026-12-29T12:04:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cielos\n"
@@ -1608,11 +1608,11 @@ msgstr ""
 #: library/words.php:146
 #: library/words.php:151
 #: library/words.php:157
-#: library/words.php:172
-#: library/words.php:178
-#: library/words.php:185
-#: library/words.php:189
-#: library/words.php:195
+#: library/words.php:173
+#: library/words.php:179
+#: library/words.php:186
+#: library/words.php:190
+#: library/words.php:196
 msgid "View demo"
 msgstr ""
 
@@ -1634,8 +1634,7 @@ msgid "A modern"
 msgstr ""
 
 #: library/words.php:116
-#: library/words.php:170
-msgctxt "below or beside the site name"
+msgctxt "below the site name in the Split Diagonal hero"
 msgid "theme"
 msgstr ""
 
@@ -1737,126 +1736,132 @@ msgstr ""
 msgid "Quiet design where white space speaks. Only what you need, beautifully placed."
 msgstr ""
 
-#: library/words.php:160
-msgid "Responsive"
-msgstr ""
-
+#. translators: %s: site name
 #: library/words.php:161
-msgid "A design that looks good on every device"
+#, php-format
+msgid "%s theme"
 msgstr ""
 
 #: library/words.php:162
-msgid "Accessibility"
+msgid "Responsive"
 msgstr ""
 
 #: library/words.php:163
-msgid "Supports reduced motion and dark mode"
+msgid "A design that looks good on every device"
 msgstr ""
 
 #: library/words.php:164
-msgid "High performance"
+msgid "Accessibility"
 msgstr ""
 
 #: library/words.php:165
-msgid "A lightweight design for comfortable page speed"
+msgid "Supports reduced motion and dark mode"
 msgstr ""
 
 #: library/words.php:166
-msgid "Security"
+msgid "High performance"
 msgstr ""
 
 #: library/words.php:167
-msgid "Open source, so anyone can check the code"
+msgid "A lightweight design for comfortable page speed"
 msgstr ""
 
 #: library/words.php:168
-msgid "Interactive Cards Hero"
+msgid "Security"
 msgstr ""
 
 #: library/words.php:169
-msgid "New version released"
+msgid "Open source, so anyone can check the code"
+msgstr ""
+
+#: library/words.php:170
+msgid "Interactive Cards Hero"
 msgstr ""
 
 #: library/words.php:171
+msgid "New version released"
+msgstr ""
+
+#: library/words.php:172
 msgid "Explore the features on interactive cards. Hover over a card to take a closer look."
 msgstr ""
 
-#: library/words.php:175
+#: library/words.php:176
 msgid "Cinematic Hero"
 msgstr ""
 
-#: library/words.php:176
+#: library/words.php:177
 msgid "WordPress Theme"
 msgstr ""
 
-#: library/words.php:177
+#: library/words.php:178
 msgid "The immersion of a movie, on the web. Cinematic visuals that captivate your visitors."
 msgstr ""
 
-#: library/words.php:181
+#: library/words.php:182
 msgid "Geometric Hero"
 msgstr ""
 
-#: library/words.php:182
+#: library/words.php:183
 msgid "Design system"
 msgstr ""
 
-#: library/words.php:183
+#: library/words.php:184
 msgctxt "above the site name in the Geometric hero"
 msgid "Geometric"
 msgstr ""
 
-#: library/words.php:184
+#: library/words.php:185
 msgid "Refined design woven from simple shapes. Geometric patterns give the space its rhythm."
 msgstr ""
 
-#: library/words.php:188
+#: library/words.php:189
 msgid "The experience begins when you scroll. Content appears step by step to tell your story."
 msgstr ""
 
-#: library/words.php:190
+#: library/words.php:191
 msgid "Free, open source, GPL licensed"
 msgstr ""
 
-#: library/words.php:193
+#: library/words.php:194
 msgid "Aurora Wave Hero"
 msgstr ""
 
-#: library/words.php:194
+#: library/words.php:195
 msgid "As beautiful as an aurora, flowing like a wave. The wonder of nature, captured on the web."
 msgstr ""
 
-#: library/words.php:208
+#: library/words.php:209
 #: template-parts/content-blog.php:74
 #: template-parts/content.php:47
 msgid "Read more"
 msgstr ""
 
-#: library/words.php:209
+#: library/words.php:210
 msgid "Back to top"
 msgstr ""
 
-#: library/words.php:210
+#: library/words.php:211
 msgid "Pagination"
 msgstr ""
 
-#: library/words.php:211
+#: library/words.php:212
 msgid "First page"
 msgstr ""
 
-#: library/words.php:212
+#: library/words.php:213
 msgid "Previous page"
 msgstr ""
 
-#: library/words.php:213
+#: library/words.php:214
 msgid "Next page"
 msgstr ""
 
-#: library/words.php:214
+#: library/words.php:215
 msgid "Last page"
 msgstr ""
 
-#: library/words.php:215
+#: library/words.php:216
 msgid "Comment Pagination"
 msgstr ""
 
