@@ -299,6 +299,10 @@ foreach ($heroes as $hero) : ?>
   };
 
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const centerLink = (link) => {
+    const { left, width } = link.getBoundingClientRect();
+    strip.scrollBy({ left: left + width / 2 - strip.getBoundingClientRect().left - strip.clientWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
   let current = -1;
   const updateCurrent = () => {
     const middle = window.innerHeight / 2;
@@ -311,13 +315,16 @@ foreach ($heroes as $hero) : ?>
       if (i === index) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
-    const { left, width } = links[index].getBoundingClientRect();
-    strip.scrollBy({ left: left + width / 2 - strip.getBoundingClientRect().left - strip.clientWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+    centerLink(links[index]);
   };
 
   updateFade();
   updateCurrent();
   strip.addEventListener('scroll', updateFade, { passive: true });
+  // キーボードで選んだリンクも中央へ寄せる。クリックのときは、押している途中に動かないよう、そのままにする
+  strip.addEventListener('focusin', (e) => {
+    if (e.target.matches('.hero-showcase-nav-link:focus-visible')) centerLink(e.target);
+  });
   window.addEventListener('resize', updateFade, { passive: true });
   window.addEventListener('scroll', updateCurrent, { passive: true });
   // 見本が描かれてページの高さが変わったら、数え直す

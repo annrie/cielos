@@ -18,8 +18,8 @@ $theme_uri = get_template_directory_uri();
 html.dark .site-branding-icon .site-logo-light{display:none}
 html.dark .site-branding-icon .site-logo-dark{display:block}
 @media (max-width:1023.98px){.site-branding-icon .site-logo-light,.site-branding-icon .site-logo-dark{height:calc(var(--logo-h,48px) + 14px)}}
-.fullscreen-nav{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:4.5rem 1rem;border:0;overflow-y:auto;background:var(--header-bg);opacity:0;transition:opacity .3s ease,display .3s allow-discrete,overlay .3s allow-discrete}
-.fullscreen-nav[open]{display:flex;opacity:1}
+.fullscreen-nav{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:4.5rem 1rem;border:0;overflow-y:auto;background:var(--header-bg);opacity:0;pointer-events:none;transition:opacity .3s ease,display .3s allow-discrete,overlay .3s allow-discrete}
+.fullscreen-nav[open]{display:flex;opacity:1;pointer-events:auto}
 @starting-style{.fullscreen-nav[open]{opacity:0}}
 .fullscreen-nav nav{margin:auto}
 .fullscreen-nav .menu{display:flex;flex-direction:column;align-items:center;gap:1.5rem;list-style:none;margin:0;padding:0;text-align:center}

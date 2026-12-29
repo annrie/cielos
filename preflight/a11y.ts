@@ -19,8 +19,9 @@ export const preflightA11y: Preflight = {
   text-underline-offset: .18em;
 }
 
-/* :target（目次クリック後）をうっすら強調・印刷では無効。本文全体（#main）は塗らない */
-:target:not(#main){
+/* :target（目次クリック後）をうっすら強調・印刷では無効。本文全体（#main）は塗らない。
+   :where() で包むのは、id の分だけ指定が強くなって、色付きの見出しの背景まで消すのを防ぐため */
+:target:where(:not(#main)){
   background: var(--a11y-ring-weak);
 }
 @media print{
