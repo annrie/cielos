@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.49
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.48...v1.0.49)
+
+### ♻️ リファクタリング
+
+- SEO のタグと head の処理を Cielos Companion に移す ([9b4ba01](https://github.com/annrie/cielos/commit/9b4ba01))
+
+### 📖 ドキュメント
+
+- 更新の手順に、共有用の画像を選ぶことを足す ([82d5a5d](https://github.com/annrie/cielos/commit/82d5a5d))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.48に同期 ([aeb8379](https://github.com/annrie/cielos/commit/aeb8379))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.48
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.47...v1.0.48)

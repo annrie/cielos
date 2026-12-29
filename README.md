@@ -37,6 +37,10 @@
 
 A production-built theme zip is available from [Releases](https://github.com/annrie/cielos/releases/latest). Upload it via Appearance → Themes → Add New → Upload Theme.
 
+説明文・正規 URL・OGP などの SEO のタグは、テーマからは出しません。[Cielos Companion](https://github.com/annrie/cielos-companion) か、お使いの SEO プラグインを入れてください。v1.0.48 以前から更新するときは、**先にプラグインを有効にし、「外観 → カスタマイズ → サイト基本情報」で共有用の画像を選んでから、テーマを更新**します。画像を選ばないと、アイキャッチの無いページでは共有用の画像のタグが出ません。
+
+The theme does not print SEO tags such as the meta description, canonical URL and Open Graph tags. Use [Cielos Companion](https://github.com/annrie/cielos-companion) or the SEO plugin of your choice. When updating from v1.0.48 or older, **activate the plugin first, choose a share image under Appearance → Customize → Site Identity, then update the theme**. Without a share image, pages without a featured image get no image tags.
+
 解説記事があります。
 
 - [cielos のトップページを、自分の店や会社のものにする](https://cielos.phantomoon.com/cielos-hero-customize/): 名前とボタンの変え方、絵の選び方。コードは書きません
