@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.51
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.50...v1.0.51)
+
+### 🐛 バグ修正
+
+- **theme-check:** Theme Check の必須7件を直す ([fe60a44](https://github.com/annrie/cielos/commit/fe60a44))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- Style.css の Version を 1.0.50 に同期 ([cd78861](https://github.com/annrie/cielos/commit/cd78861))
+- **wporg:** WordPress.org の人の審査に向けて、ライセンス・出所・翻訳・名前を直す ([a121886](https://github.com/annrie/cielos/commit/a121886))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.50
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.49...v1.0.50)
