@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.48
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.47...v1.0.48)
+
+### 🐛 バグ修正
+
+- 閲覧数の記録が無いとき、人気記事をコメント数で並べる ([6479fda](https://github.com/annrie/cielos/commit/6479fda))
+
+### ♻️ リファクタリング
+
+- 使っていないプラグイン領域の機能をテーマから削除 ([e54a070](https://github.com/annrie/cielos/commit/e54a070))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- 🔖 style.cssのテーマバージョンを1.0.47に同期 ([d066ed5](https://github.com/annrie/cielos/commit/d066ed5))
+
+### 🎨 コードスタイル
+
+- ギャラリーの余白と文字サイズをトークンで指定 ([78604db](https://github.com/annrie/cielos/commit/78604db))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.47
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.46...v1.0.47)
