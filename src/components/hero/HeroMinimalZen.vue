@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,8 +11,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -50,7 +54,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="hero-surface-soft relative min-h-[100vh] bg-[#faf9f6] dark:bg-[#23364d] overflow-hidden flex items-center" aria-label="Minimal Zen Hero">
+  <section class="hero-surface-soft relative min-h-[100vh] bg-[#faf9f6] dark:bg-[#23364d] overflow-hidden flex items-center" :aria-label="t('Minimal Zen Hero')">
     <!-- Subtle Texture -->
     <div class="absolute inset-0 opacity-[0.015] hero-noise" />
 
@@ -83,9 +87,9 @@ onUnmounted(() => {
         class="transition-all duration-1200 delay-300 ease-out"
         :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
       >
-        <!-- Japanese Vertical Accent -->
+        <!-- Accent -->
         <p class="text-sm tracking-[0.5em] text-gray-400 dark:text-gray-300 mb-12 font-300">
-          空 の テ ー マ
+          {{ t('A theme for the sky') }}
         </p>
 
         <h1 class="hero-minimal-zen-title text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-200 text-gray-800 dark:text-gray-200 leading-none mb-8 tracking-tight">
@@ -95,7 +99,7 @@ onUnmounted(() => {
         <div class="w-16 h-px bg-gray-300 dark:bg-gray-700 mx-auto mb-8" />
 
         <p class="hero-minimal-zen-tagline text-lg md:text-xl text-gray-500 dark:text-gray-200 max-w-lg mx-auto mb-12 leading-relaxed font-300">
-          {{ tagline || '余白が語る、静寂のデザイン。必要なものだけを、美しく配置する。' }}
+          {{ tagline || t('Quiet design where white space speaks. Only what you need, beautifully placed.') }}
         </p>
 
         <div class="hero-cta-row justify-center">
@@ -112,7 +116,7 @@ onUnmounted(() => {
             :href="demoUrl"
             class="hero-cta-secondary"
           >
-            デモを見る
+            {{ t('View demo') }}
             <span class="i-carbon-arrow-right" aria-hidden="true" />
           </a>
         </div>

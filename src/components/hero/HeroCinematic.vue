@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,8 +11,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -58,14 +62,14 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="hero-surface-soft relative min-h-[100vh] bg-slate-100 dark:bg-black overflow-hidden flex flex-col" aria-label="Cinematic Hero">
+  <section class="hero-surface-soft relative min-h-[100vh] bg-slate-100 dark:bg-black overflow-hidden flex flex-col" :aria-label="t('Cinematic Hero')">
     <!-- Letterbox Top -->
     <div class="h-[9vh] md:h-[12vh] bg-white/80 dark:bg-black relative z-20 flex items-end px-5 md:px-16 pb-3 md:pb-4 border-b border-slate-200/70 dark:border-black/0 backdrop-blur-sm">
       <div
         class="flex items-center justify-between w-full transition-all duration-1000 ease-out"
         :class="isVisible ? 'opacity-100' : 'opacity-0'"
       >
-        <span class="text-slate-600 dark:text-white/30 text-xs tracking-[0.3em] uppercase">WordPress Theme</span>
+        <span class="text-slate-600 dark:text-white/30 text-xs tracking-[0.3em] uppercase">{{ t('WordPress Theme') }}</span>
         <span class="text-slate-500 dark:text-white/30 text-xs tracking-wider">{{ currentYear }}</span>
       </div>
     </div>
@@ -110,7 +114,7 @@ onUnmounted(() => {
             </span>
           </h1>
           <p class="text-base sm:text-lg md:text-xl text-slate-800 dark:text-white/70 max-w-xl md:max-w-none mx-auto leading-relaxed font-300 md:whitespace-nowrap">
-            {{ tagline || '映画のような没入感を、ウェブに。シネマティックなビジュアルで訪問者を魅了する。' }}
+            {{ tagline || t('The immersion of a movie, on the web. Cinematic visuals that captivate your visitors.') }}
           </p>
 
           <!-- Bottom Bar -->
@@ -131,7 +135,7 @@ onUnmounted(() => {
               :href="demoUrl"
               class="hidden md:inline-flex items-center gap-2 text-slate-700 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors font-400"
             >
-              デモを見る
+              {{ t('View demo') }}
               <span class="i-carbon-arrow-right text-sm" aria-hidden="true" />
             </a>
           </div>
@@ -151,7 +155,7 @@ onUnmounted(() => {
           <span class="text-slate-500 dark:text-white/20 text-xs">Vite</span>
         </div>
         <a v-if="demoUrl" :href="demoUrl" class="text-slate-600 dark:text-white/30 text-xs hover:text-slate-900 dark:hover:text-white/60 transition-colors">
-          デモを見る →
+          {{ t('View demo') }} →
         </a>
       </div>
     </div>

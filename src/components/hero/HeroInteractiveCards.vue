@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,8 +11,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -52,29 +56,29 @@ onUnmounted(() => {
 const cards = [
   {
     icon: 'i-carbon-application-web',
-    title: 'レスポンシブ',
-    desc: 'あらゆるデバイスで美しく表示されるデザイン',
+    title: t('Responsive'),
+    desc: t('A design that looks good on every device'),
     color: 'from-blue-500 to-cyan-400',
     bg: 'bg-blue-500/10',
   },
   {
     icon: 'i-carbon-accessibility',
-    title: 'アクセシビリティ',
-    desc: 'WCAG 2.1 AA準拠のインクルーシブデザイン',
+    title: t('Accessibility'),
+    desc: t('Supports reduced motion and dark mode'),
     color: 'from-green-500 to-emerald-400',
     bg: 'bg-green-500/10',
   },
   {
     icon: 'i-carbon-flash',
-    title: 'ハイパフォーマンス',
-    desc: '軽量設計で快適な表示速度を実現',
+    title: t('High performance'),
+    desc: t('A lightweight design for comfortable page speed'),
     color: 'from-amber-500 to-orange-400',
     bg: 'bg-amber-500/10',
   },
   {
     icon: 'i-carbon-security',
-    title: 'セキュリティ',
-    desc: 'エンタープライズグレードの堅牢なセキュリティ',
+    title: t('Security'),
+    desc: t('Open source, so anyone can check the code'),
     color: 'from-purple-500 to-pink-400',
     bg: 'bg-purple-500/10',
   },
@@ -82,7 +86,7 @@ const cards = [
 </script>
 
 <template>
-  <section class="hero-surface-soft relative min-h-[100vh] bg-gray-50 dark:bg-slate-900 overflow-hidden flex items-center" aria-label="Interactive Cards Hero">
+  <section class="hero-surface-soft relative min-h-[100vh] bg-gray-50 dark:bg-slate-900 overflow-hidden flex items-center" :aria-label="t('Interactive Cards Hero')">
     <!-- Background Pattern -->
     <div class="absolute inset-0 hero-dot-pattern opacity-[0.03]" />
 
@@ -95,7 +99,7 @@ const cards = [
       >
         <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800 text-sm text-gray-600 dark:text-gray-200 mb-6">
           <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          新バージョンリリース
+          {{ t('New version released') }}
         </div>
         <h1 class="hero-interactive-title text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-800 text-gray-900 dark:text-white leading-tight mb-4">
           <span class="hero-interactive-site-row">
@@ -109,10 +113,10 @@ const cards = [
               {{ siteName || 'Cielos' }}
             </span>
           </span>
-          <span class="hero-interactive-theme-word text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">テーマ</span>
+          <span class="hero-interactive-theme-word text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">{{ t('theme') }}</span>
         </h1>
         <p class="text-lg md:text-xl text-gray-500 dark:text-gray-200 max-w-2xl mx-auto">
-          {{ tagline || 'インタラクティブなカードで機能を探索。ホバーして詳細を確認しましょう。' }}
+          {{ tagline || t('Explore the features on interactive cards. Hover over a card to take a closer look.') }}
         </p>
       </div>
 
@@ -175,7 +179,7 @@ const cards = [
             :href="demoUrl"
             class="hero-cta-secondary"
           >
-            デモを見る
+            {{ t('View demo') }}
             <span class="i-carbon-arrow-right" aria-hidden="true" />
           </a>
         </div>

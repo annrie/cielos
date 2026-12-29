@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Words } from '../../words'
 import type { HeroButton } from './heroButton'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { wordsOf } from '../../words'
 import { buttonOf } from './heroButton'
 
 const props = defineProps<{
@@ -9,8 +11,10 @@ const props = defineProps<{
   themeUri?: string
   button?: HeroButton | null
   demoUrl?: string
+  words?: Words
 }>()
 
+const t = wordsOf(props.words)
 const cta = buttonOf(props.button)
 
 const isVisible = ref(false)
@@ -72,7 +76,7 @@ onUnmounted(() => {
   <section
     ref="sectionRef"
     class="hero-surface-soft relative min-h-[100vh] overflow-hidden bg-sky-50 dark:bg-slate-900"
-    aria-label="Parallax Layers Hero"
+    :aria-label="t('Parallax Layers Hero')"
   >
     <!-- Layer 1: Far Background -->
     <div
@@ -131,7 +135,7 @@ onUnmounted(() => {
           </span>
         </h1>
         <p class="text-xl md:text-2xl text-slate-600 dark:text-indigo-200/80 max-w-2xl mx-auto mb-10 leading-relaxed">
-          {{ tagline || '奥行きのある世界観を、スクロールで体験する。パララックスが生み出す没入感。' }}
+          {{ tagline || t('Scroll to explore a world with depth. Parallax draws you in.') }}
         </p>
         <div class="hero-cta-row justify-center">
           <a
@@ -147,7 +151,7 @@ onUnmounted(() => {
             :href="demoUrl"
             class="hero-cta-secondary hero-cta-secondary--inverse"
           >
-            デモを見る
+            {{ t('View demo') }}
             <span class="i-carbon-arrow-right" aria-hidden="true" />
           </a>
         </div>

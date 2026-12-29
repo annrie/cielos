@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T11:48:50+00:00\n"
+"POT-Creation-Date: 2026-12-29T11:57:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cielos\n"
@@ -1572,37 +1572,291 @@ msgstr ""
 msgid "Breathe on the glass for night"
 msgstr ""
 
+#: library/words.php:99
+#: library/words.php:126
+msgid "Vue 3 ready"
+msgstr ""
+
+#: library/words.php:100
+#: library/words.php:127
+msgid "Type-safe with the Composition API and TypeScript"
+msgstr ""
+
+#: library/words.php:101
+msgid "Fast styling with atomic CSS"
+msgstr ""
+
+#: library/words.php:102
+#: library/words.php:130
+msgid "Very fast"
+msgstr ""
+
+#: library/words.php:103
+#: library/words.php:131
+msgid "Instant HMR with Vite"
+msgstr ""
+
+#: library/words.php:104
 #: library/words.php:109
+msgid "WordPress × Vue.js"
+msgstr ""
+
+#: library/words.php:105
+#: library/words.php:111
+#: library/words.php:118
+#: library/words.php:134
+#: library/words.php:146
+#: library/words.php:151
+#: library/words.php:157
+#: library/words.php:172
+#: library/words.php:178
+#: library/words.php:185
+#: library/words.php:189
+#: library/words.php:195
+msgid "View demo"
+msgstr ""
+
+#: library/words.php:108
+msgid "Gradient Mesh Hero"
+msgstr ""
+
+#: library/words.php:110
+msgid "Possibilities as wide as the sky, for your website."
+msgstr ""
+
+#: library/words.php:114
+msgid "Split Diagonal Hero"
+msgstr ""
+
+#: library/words.php:115
+msgctxt "above the site name in the Split Diagonal hero"
+msgid "A modern"
+msgstr ""
+
+#: library/words.php:116
+#: library/words.php:170
+msgctxt "below or beside the site name"
+msgid "theme"
+msgstr ""
+
+#: library/words.php:117
+msgid "A WordPress theme powered by Vue.js."
+msgstr ""
+
+#: library/words.php:119
+msgid "Ready"
+msgstr ""
+
+#: library/words.php:120
+msgid "Design tokens"
+msgstr ""
+
+#: library/words.php:121
+msgid "Fast"
+msgstr ""
+
+#: library/words.php:122
+msgid "Safe"
+msgstr ""
+
+#: library/words.php:123
+msgid "Typed code"
+msgstr ""
+
+#: library/words.php:128
+msgid "UnoCSS Design Tokens"
+msgstr ""
+
+#: library/words.php:129
+msgid "Build a consistent UI quickly with ready-made tokens"
+msgstr ""
+
+#: library/words.php:132
+msgid "Glassmorphism Hero"
+msgstr ""
+
+#: library/words.php:133
+msgid "A WordPress theme that brings together translucent design and modern front-end technology."
+msgstr ""
+
+#: library/words.php:137
+msgctxt "Build a … theme"
+msgid "beautiful"
+msgstr ""
+
+#: library/words.php:138
+msgctxt "Build a … theme"
+msgid "fast"
+msgstr ""
+
+#: library/words.php:139
+msgctxt "Build a … theme"
+msgid "flexible"
+msgstr ""
+
+#: library/words.php:140
+msgctxt "Build a … theme"
+msgid "modern"
+msgstr ""
+
+#. translators: %s: one of "beautiful", "fast", "flexible", or "modern"
+#: library/words.php:142
+#, php-format
+msgid "Build a %s theme"
+msgstr ""
+
+#: library/words.php:143
+msgid "Typography Hero"
+msgstr ""
+
+#: library/words.php:144
+msgid "WordPress theme"
+msgstr ""
+
+#: library/words.php:145
+msgid "A refined WordPress theme that makes the most of typography. The letters themselves become the design."
+msgstr ""
+
+#: library/words.php:149
+msgid "Parallax Layers Hero"
+msgstr ""
+
+#: library/words.php:150
+msgid "Scroll to explore a world with depth. Parallax draws you in."
+msgstr ""
+
+#: library/words.php:154
+msgid "Minimal Zen Hero"
+msgstr ""
+
+#: library/words.php:155
+msgid "A theme for the sky"
+msgstr ""
+
+#: library/words.php:156
+msgid "Quiet design where white space speaks. Only what you need, beautifully placed."
+msgstr ""
+
+#: library/words.php:160
+msgid "Responsive"
+msgstr ""
+
+#: library/words.php:161
+msgid "A design that looks good on every device"
+msgstr ""
+
+#: library/words.php:162
+msgid "Accessibility"
+msgstr ""
+
+#: library/words.php:163
+msgid "Supports reduced motion and dark mode"
+msgstr ""
+
+#: library/words.php:164
+msgid "High performance"
+msgstr ""
+
+#: library/words.php:165
+msgid "A lightweight design for comfortable page speed"
+msgstr ""
+
+#: library/words.php:166
+msgid "Security"
+msgstr ""
+
+#: library/words.php:167
+msgid "Open source, so anyone can check the code"
+msgstr ""
+
+#: library/words.php:168
+msgid "Interactive Cards Hero"
+msgstr ""
+
+#: library/words.php:169
+msgid "New version released"
+msgstr ""
+
+#: library/words.php:171
+msgid "Explore the features on interactive cards. Hover over a card to take a closer look."
+msgstr ""
+
+#: library/words.php:175
+msgid "Cinematic Hero"
+msgstr ""
+
+#: library/words.php:176
+msgid "WordPress Theme"
+msgstr ""
+
+#: library/words.php:177
+msgid "The immersion of a movie, on the web. Cinematic visuals that captivate your visitors."
+msgstr ""
+
+#: library/words.php:181
+msgid "Geometric Hero"
+msgstr ""
+
+#: library/words.php:182
+msgid "Design system"
+msgstr ""
+
+#: library/words.php:183
+msgctxt "above the site name in the Geometric hero"
+msgid "Geometric"
+msgstr ""
+
+#: library/words.php:184
+msgid "Refined design woven from simple shapes. Geometric patterns give the space its rhythm."
+msgstr ""
+
+#: library/words.php:188
+msgid "The experience begins when you scroll. Content appears step by step to tell your story."
+msgstr ""
+
+#: library/words.php:190
+msgid "Free, open source, GPL licensed"
+msgstr ""
+
+#: library/words.php:193
+msgid "Aurora Wave Hero"
+msgstr ""
+
+#: library/words.php:194
+msgid "As beautiful as an aurora, flowing like a wave. The wonder of nature, captured on the web."
+msgstr ""
+
+#: library/words.php:208
 #: template-parts/content-blog.php:74
 #: template-parts/content.php:47
 msgid "Read more"
 msgstr ""
 
-#: library/words.php:110
+#: library/words.php:209
 msgid "Back to top"
 msgstr ""
 
-#: library/words.php:111
+#: library/words.php:210
 msgid "Pagination"
 msgstr ""
 
-#: library/words.php:112
+#: library/words.php:211
 msgid "First page"
 msgstr ""
 
-#: library/words.php:113
+#: library/words.php:212
 msgid "Previous page"
 msgstr ""
 
-#: library/words.php:114
+#: library/words.php:213
 msgid "Next page"
 msgstr ""
 
-#: library/words.php:115
+#: library/words.php:214
 msgid "Last page"
 msgstr ""
 
-#: library/words.php:116
+#: library/words.php:215
 msgid "Comment Pagination"
 msgstr ""
 
