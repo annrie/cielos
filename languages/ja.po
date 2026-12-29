@@ -188,7 +188,7 @@ msgstr "お探しのコンテンツを見つけられませんでした。検索
 msgid "Continue reading..."
 msgstr "続きを読む..."
 
-#: hero.php:40 kitchen-sink.php:739 page-full.php:19 page-sidebar-left.php:21
+#: hero.php:40 page-full.php:19 page-sidebar-left.php:21
 #: page.php:18 single.php:27 woocommerce.php:18
 msgid "Pages:"
 msgstr "ページ:"
