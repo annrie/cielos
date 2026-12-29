@@ -165,7 +165,6 @@ cielos/
 | `page-hero-showcase.php` | ヒーローショーケース |
 | `page-sidebar-left.php` | 左サイドバー |
 | `page-sidebar-right.php` | 右サイドバー |
-| `kitchen-sink.php` | スタイル一覧 |
 
 ## テーマカラー
 

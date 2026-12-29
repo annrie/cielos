@@ -601,6 +601,8 @@ onUnmounted(() => {
   transition: transform 360ms cubic-bezier(.2, .8, .2, 1);
 }
 .hero-building__get:hover .hero-building__door { transform: rotateY(-24deg); }
+/* 扉がリンクの上に重なっていて、リンクに付けた目印は隠れるので、扉の内側に付ける */
+.hero-building__get:focus-visible .hero-building__door { box-shadow: inset 0 0 0 5px var(--hero-building-ink); }
 .hero-building__door::after {
   position: absolute;
   top: 32%;

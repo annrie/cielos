@@ -227,10 +227,6 @@ html.dark #single article footer {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-:where(body.single, .single, #single) .post-content a:focus{
-  outline: none;
-  box-shadow: 0 0 0 var(--ring-width) var(--ring-color);
-}
 /* ===== single: structure ===== */
 :where(body.single, .single, #single) .post-header{ margin: 0 0 1rem; }
 :where(body.single, .single, #single) .post-title{ margin: 0; }

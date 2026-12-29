@@ -1333,7 +1333,8 @@
 
 :root{
   /* Focus ring */
-  --a11y-ring:      color-mix(in srgb, var(--c-accent) 40%, transparent);
+  --a11y-ring:      #0f172a;  /* 選んでいる所の枠。白い地でも、青いヘッダーの上でも見える濃さ */
+  --a11y-ring-gap:  #fff;     /* 枠と部品のあいだの線。濃い地の上では、こちらが見える */
   --a11y-ring-weak: color-mix(in srgb, var(--c-accent) 25%, transparent);
   --a11y-ring-offset: 2px;
 
@@ -1342,8 +1343,8 @@
   --selection-fg: var(--c-fg);
 
   /* skip link */
-  --skip-bg: var(--c-accent);
-  --skip-fg: var(--c-fg-inv, #fff);
+  --skip-bg: var(--c-fg);
+  --skip-fg: var(--c-bg);
 
   /* <kbd> 表示 */
   --kbd-bg:  color-mix(in srgb, var(--c-panel) 96%, transparent);
@@ -1351,7 +1352,8 @@
   --kbd-bc:  var(--c-border);
 }
 .dark{
-  --a11y-ring:      color-mix(in srgb, var(--c-accent) 55%, transparent);
+  --a11y-ring:      #f8fafc;
+  --a11y-ring-gap:  #020617;
   --a11y-ring-weak: color-mix(in srgb, var(--c-accent) 35%, transparent);
   --selection-bg:   color-mix(in srgb, var(--c-accent) 32%, transparent);
 }

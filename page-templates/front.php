@@ -22,9 +22,9 @@ $hero_class = in_array( $hero_type, cielos_hero_scene_types(), true )
 ?>
 
 <!-- ===== Hero Section ===== -->
-<section class="section-hero<?php echo esc_attr($hero_class); ?>">
+<main id="main" class="section-hero<?php echo esc_attr($hero_class); ?>" tabindex="-1">
   <?php cielos_hero_mount( $hero_type ); ?>
-</section>
+</main>
 
 <?php
 get_footer();

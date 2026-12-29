@@ -92,13 +92,11 @@ export const preflightNavSolid: Preflight = {
     list-style:none; margin:0; padding:0;
   }
 
-  /* サブメニューは初期閉。hover/focus-within時だけ開く */
+  /* サブメニューは初期閉。開く条件は header-desktop-row.ts にまとめてある */
   #header-desktop nav#menu li{ position:relative }
   #header-desktop nav#menu ul ul{
     display:none; position:absolute; top:100%; left:0;
   }
-  #header-desktop nav#menu li:hover>ul,
-  #header-desktop nav#menu li:focus-within>ul{ display:block }
 }
 `,
 }

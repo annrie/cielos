@@ -25,7 +25,7 @@
 
     <?php if ( has_post_thumbnail() ) : ?>
         <div class="post-thumbnail mb-4">
-            <a href="<?php the_permalink(); ?>">
+            <a href="<?php the_permalink(); ?>" class="block">
                 <?php the_post_thumbnail('large', ['class' => 'w-full h-auto rounded-lg shadow-md','loading'=>'lazy','decoding'=>'async']); ?>
             </a>
         </div>
