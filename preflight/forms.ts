@@ -152,10 +152,6 @@ label > .Label{ margin-left: 5px; }
     0 4px 9px rgba(0,0,0,.18),
     inset 0 2px 4px rgba(0,0,0,.18);
 }
-:is(.mw_wp_form,.uno_wp_form,.unomoon_form) :where(input[type="submit"], button[type="submit"]):focus-visible{
-  outline: 2px solid color-mix(in srgb, var(--c-accent, #2563eb) 55%, white);
-  outline-offset: 3px;
-}
 :is(.mw_wp_form,.uno_wp_form,.unomoon_form) :where(input[type="submit"], button[type="submit"]):disabled{
   cursor: not-allowed;
   opacity: .72;

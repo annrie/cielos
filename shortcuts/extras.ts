@@ -736,7 +736,6 @@ export const extrasShortcuts: UserShortcuts = [
   ['no-link-url', ''], // a 要素自身に付けて URL 併記を抑止
 
   /* A11y helpers */
-  ['skip-link', 'fixed left-3 top-3 z-9999 -translate-y-150% transition-transform duration-150 ease-in-out px-3 py-2 rounded bg-[var(--skip-bg)] [color:var(--skip-fg)] no-underline focus:translate-y-0'],
   ['focus-ring', 'focus-visible:shadow-[0_0_0_calc(var(--a11y-ring-offset)+2px)_var(--a11y-ring)] focus-visible:border-transparent outline-none'],
 
   /* コードブロックのヘッダUI（任意） */

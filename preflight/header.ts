@@ -21,7 +21,6 @@ nav#menu a:hover,
 nav#menu a:focus-visible{
   background-color: var(--header-hover-bg) !important;
   color: var(--header-hover-fg) !important;
-  outline: none;
 }
 
 /* 現在メニュー */
@@ -59,6 +58,10 @@ nav#menu .sub-menu a:focus-visible{
   #theme-toggle-desktop:hover{
     background-color: var(--header-hover-bg, rgba(255,255,255,.14)) !important;
     color: var(--header-hover-fg, #fff) !important;
+  }
+  /* 上の「薄い枠」が、目印の内側の線（a11y.ts）に勝ってしまうので、選んだときは戻す */
+  #theme-toggle-desktop:focus-visible{
+    box-shadow: 0 0 0 var(--a11y-ring-offset) var(--a11y-ring-gap);
   }
 }
 
