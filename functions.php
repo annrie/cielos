@@ -551,13 +551,14 @@ function cielos_cover_eyebrow( ?int $post_id = null ): string {
 function cielos_tech_logo_class( string $name ): string {
     $key = strtolower( preg_replace( '/[\s.]+/', '', $name ) );
 
-    $map = array(
+    // 技術名は大文字・小文字を区別せずに引く。
+    $map = array_change_key_case( array(
         'unocss'      => 'i-logos-unocss',
         'vue'         => 'i-logos-vue',
         'vue3'        => 'i-logos-vue',
         'vite'        => 'i-logos-vitejs',
         'vitejs'      => 'i-logos-vitejs',
-        'wordpress'   => 'i-logos-wordpress-icon',
+        'WordPress'   => 'i-logos-wordpress-icon',
         'typescript'  => 'i-logos-typescript-icon',
         'javascript'  => 'i-logos-javascript',
         'php'         => 'i-logos-php',
@@ -566,7 +567,7 @@ function cielos_tech_logo_class( string $name ): string {
         'node'        => 'i-logos-nodejs',
         'tailwindcss' => 'i-logos-tailwindcss',
         'tailwind'    => 'i-logos-tailwindcss',
-    );
+    ) );
 
     return $map[ $key ] ?? '';
 }
