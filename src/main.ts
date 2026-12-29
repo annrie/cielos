@@ -34,9 +34,6 @@ import { readPhoto } from './components/hero/photo/settings'
 import { readShop } from './components/hero/shop/hours'
 import Pagination from './components/Pagination.vue'
 import PostList from './components/PostList.vue'
-import SidebarBooks from './components/SidebarBooks.vue'
-import SidebarFull from './components/SidebarFull.vue'
-import SidebarTop from './components/SidebarTop.vue'
 
 import 'animate.css'
 import './assets/css/index.css'
@@ -100,25 +97,6 @@ if (paginationElement && typeof window.cielosPagination !== 'undefined') {
     totalPages: window.cielosPagination.totalPages,
     base: window.cielosPagination.base,
   }).mount(paginationElement)
-}
-
-// Mount SidebarTop component if data is available
-if (typeof window.sidebarTopData !== 'undefined') {
-  createApp(SidebarTop, {
-    sidebarData: window.sidebarTopData,
-  }).mount('#sidebar-top-vue-app')
-}
-
-// Mount SidebarFull component
-const sidebarFullAppElement = document.getElementById('sidebar-full-vue-app')
-if (sidebarFullAppElement) {
-  createApp(SidebarFull).mount(sidebarFullAppElement)
-}
-
-// Mount SidebarBooks component
-const sidebarBooksAppElement = document.getElementById('sidebar-books-vue-app')
-if (sidebarBooksAppElement) {
-  createApp(SidebarBooks).mount(sidebarBooksAppElement)
 }
 
 // Mount SidebarGeneral component if data is available

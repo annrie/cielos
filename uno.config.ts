@@ -290,7 +290,6 @@ export default defineConfig({
     'i-carbon-book', // 僭越図書館（固定ページ）
     'i-carbon-rss', // RSSフィード
     'i-carbon-launch', // 外部リンク
-    'i-twemoji-classical-building', // page-machaki.php タイトル 🏛️
     // Bibliography pages (page-id-3136など) で使用されるクラス
     'grid',
     'grid-cols-1',

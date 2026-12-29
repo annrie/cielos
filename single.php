@@ -3,7 +3,7 @@
  * The template for displaying all single posts and attachments
  *
  * @package Cielos
- * @since   unomoon 1.0.0
+ * @since   Cielos 1.0.0
  */
 
 get_header(); ?>
@@ -26,7 +26,7 @@ endif;
 
           // スコアリングベースの関連記事を表示
           if (function_exists('cielos_display_related_posts')) {
-              cielos_display_related_posts(get_the_ID(), 6, '関連記事');
+              cielos_display_related_posts(get_the_ID(), 6);
           }
 
           the_post_navigation();

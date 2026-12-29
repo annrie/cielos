@@ -1,12 +1,15 @@
 <?php
 /**
- * Clean up WordPress defaults
+ * WooCommerce support
  *
- * @package.json FoundationPress
- * @since FoundationPress 1.0.0
+ * Based on FoundationPress by Ole Fredrik Lie (https://github.com/olefredrik/FoundationPress), MIT License.
+ *
+ * @package Cielos
+ * @since   Cielos 1.0.0
  */
 
-function foundationpress_add_woocommerce_support() {     add_theme_support(
+function cielos_add_woocommerce_support() {
+    add_theme_support(
         'woocommerce',
         array(
 
@@ -21,4 +24,4 @@ function foundationpress_add_woocommerce_support() {     add_theme_support(
         )
     );
 }
-add_action('after_setup_theme', 'foundationpress_add_woocommerce_support');
+add_action('after_setup_theme', 'cielos_add_woocommerce_support');

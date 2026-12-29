@@ -1,9 +1,11 @@
 <?php
 /**
- * Clean up WordPress defaults
+ * WooCommerce image sizes
  *
- * @package.json FoundationPress
- * @since FoundationPress 1.0.0
+ * Based on FoundationPress by Ole Fredrik Lie (https://github.com/olefredrik/FoundationPress), MIT License.
+ *
+ * @package Cielos
+ * @since   Cielos 1.0.0
  */
 
 add_filter(

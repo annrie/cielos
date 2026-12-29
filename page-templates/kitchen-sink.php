@@ -4,8 +4,8 @@ Template Name: Kitchen Sink
  * Template Post Type: post, page
  *
  * @package WordPress
- * @subpackage unomoon
- * @since unomoon 1.0
+ * @subpackage Cielos
+ * @since Cielos 1.0.0
 */
 
 get_header(); ?>
@@ -852,7 +852,7 @@ while (have_posts() ) :
 					<div class="title-bar">
 						<div class="title-bar-left">
 							<button class="menu-icon" type="button"></button>
-							<span class="title-bar-title">unomoon</span>
+							<span class="title-bar-title">Cielos</span>
 						</div>
 						<div class="title-bar-right">
 							<button class="menu-icon" type="button"></button>

@@ -3,7 +3,7 @@
  * The sidebar containing the main widget area
  *
  * @package Cielos
- * @since unomoon 1.0.0
+ * @since Cielos 1.0.0
  */
 ?>
 
@@ -16,7 +16,7 @@
     <div class="rss-link bg-[var(--c-panel)] border border-[var(--c-border)] rounded-lg p-4 shadow-sm">
       <a href="<?php echo get_category_feed_link($cat); ?>" class="flex items-center gap-2 text-sm font-semibold text-[var(--c-primary)] hover:text-[var(--c-primary-dark)] hover:underline transition-colors duration-200">
         <i class="i-carbon-rss text-orange-500"></i>
-        <span>RSS フィード</span>
+        <span><?php esc_html_e( 'RSS Feed', 'cielos' ); ?></span>
       </a>
     </div>
     <?php endif; ?>
@@ -34,7 +34,8 @@
     <div class="widget widget_categories mt-6">
       <h3 class="widget-title">
         <i class="i-carbon-folder" aria-hidden="true"></i>
-        カテゴリー
+        <?php esc_html_e( 'Categories', 'cielos' ); ?>
+
       </h3>
       <ul>
         <?php foreach ($categories as $category) : ?>
@@ -57,7 +58,8 @@
     <div class="widget widget_tag_cloud mt-6">
       <h3 class="widget-title">
         <i class="i-carbon-tag" aria-hidden="true"></i>
-        タグ
+        <?php esc_html_e( 'Tags', 'cielos' ); ?>
+
       </h3>
       <ul class="tag-list">
         <?php foreach ($tags as $tag) : ?>
@@ -79,7 +81,7 @@
     <div class="widget widget_recent_entries mt-6">
       <h3 class="widget-title">
         <i class="i-carbon-document" aria-hidden="true"></i>
-        <?php echo is_singular('post') ? '他の記事' : '最近の記事'; ?>
+        <?php echo is_singular('post') ? esc_html__( 'Other Posts', 'cielos' ) : esc_html__( 'Recent Posts', 'cielos' ); ?>
       </h3>
       <ul>
         <?php foreach ($recent as $r) : ?>

@@ -358,7 +358,7 @@ class Cielos_Profile_Widget extends WP_Widget {
 
         <p>
             <label for="<?php echo $this->get_field_id('sns_twitter'); ?>"><?php _e('Twitter ユーザー名:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('sns_twitter'); ?>" name="<?php echo $this->get_field_name('sns_twitter'); ?>" type="text" value="<?php echo esc_attr($instance['sns_twitter']); ?>" placeholder="@なしで入力" />
+            <input class="widefat" id="<?php echo $this->get_field_id('sns_twitter'); ?>" name="<?php echo $this->get_field_name('sns_twitter'); ?>" type="text" value="<?php echo esc_attr($instance['sns_twitter']); ?>" placeholder="<?php esc_attr_e( 'Without @', 'cielos' ); ?>" />
         </p>
 
         <p>
@@ -373,7 +373,7 @@ class Cielos_Profile_Widget extends WP_Widget {
 
         <p>
             <label for="<?php echo $this->get_field_id('sns_youtube'); ?>"><?php _e('YouTube チャンネル:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('sns_youtube'); ?>" name="<?php echo $this->get_field_name('sns_youtube'); ?>" type="text" value="<?php echo esc_attr($instance['sns_youtube']); ?>" placeholder="channel/ または @ユーザー名" />
+            <input class="widefat" id="<?php echo $this->get_field_id('sns_youtube'); ?>" name="<?php echo $this->get_field_name('sns_youtube'); ?>" type="text" value="<?php echo esc_attr($instance['sns_youtube']); ?>" placeholder="<?php esc_attr_e( 'channel/ or @username', 'cielos' ); ?>" />
         </p>
 
         <p>

@@ -38,23 +38,23 @@ get_header(); ?>
             <span class="font-medium">
               <?php
               if (is_category()) {
-                echo 'カテゴリー';
+                esc_html_e( 'Category', 'cielos' );
               } elseif (is_tag()) {
-                echo 'タグ';
+                esc_html_e( 'Tag', 'cielos' );
               } elseif (is_day()) {
-                echo '日別アーカイブ';
+                esc_html_e( 'Daily Archives', 'cielos' );
               } elseif (is_month()) {
-                echo '月別アーカイブ';
+                esc_html_e( 'Monthly Archives', 'cielos' );
               } elseif (is_year()) {
-                echo '年別アーカイブ';
+                esc_html_e( 'Yearly Archives', 'cielos' );
               } elseif (is_tax()) {
-                echo 'カスタム分類';
+                esc_html_e( 'Custom Taxonomy', 'cielos' );
               } elseif (is_search()) {
-                echo '検索結果';
+                esc_html_e( 'Search Results', 'cielos' );
               } elseif (is_author()) {
-                echo '著者アーカイブ';
+                esc_html_e( 'Author Archives', 'cielos' );
               } else {
-                echo 'ブログアーカイブ';
+                esc_html_e( 'Blog Archives', 'cielos' );
               }
               ?>
             </span>
@@ -67,19 +67,20 @@ get_header(); ?>
             } elseif (is_tag()) {
               single_tag_title();
             } elseif (is_day()) {
-              echo get_the_date('Y年n月j日');
+              echo esc_html( get_the_date( _x( 'F j, Y', 'daily archives date format', 'cielos' ) ) );
             } elseif (is_month()) {
-              echo get_the_date('Y年n月');
+              echo esc_html( get_the_date( _x( 'F Y', 'monthly archives date format', 'cielos' ) ) );
             } elseif (is_year()) {
-              echo get_the_date('Y年');
+              echo esc_html( get_the_date( _x( 'Y', 'yearly archives date format', 'cielos' ) ) );
             } elseif (is_tax()) {
               single_term_title();
             } elseif (is_search()) {
-              echo '「' . get_search_query() . '」';
+              /* translators: %s: search query. */
+              printf( esc_html__( '“%s”', 'cielos' ), get_search_query() );
             } elseif (is_author()) {
               echo esc_html(get_the_author_meta('display_name', get_query_var('author')));
             } else {
-              echo 'ブログ';
+              esc_html_e( 'Blog', 'cielos' );
             }
             ?></h1>
 
