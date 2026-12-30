@@ -45,7 +45,10 @@
             ?>
                 <small><?php echo wp_kses_post($copyright_text); ?></small>
             <?php else : ?>
-                <small>Copyright &copy; <?php bloginfo('name'); ?> All rights reserved.</small>
+                <small><?php
+                    /* translators: %s: site name. */
+                    printf(esc_html__('Copyright &copy; %s All rights reserved.', 'cielos'), esc_html(get_bloginfo('name', 'display')));
+                ?></small>
             <?php endif; ?>
         </div>
     </div>

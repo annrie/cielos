@@ -58,7 +58,10 @@ if (!class_exists('Cielos_Comments')) :
                                 <cite class="fn font-bold text-[var(--c-fg)] not-italic"><?php echo get_comment_author_link(); ?></cite>
                                 <time datetime="<?php comment_time('c'); ?>" class="text-sm text-[var(--c-muted)] ml-2">
                                     <a href="<?php echo htmlspecialchars(get_comment_link($comment->comment_ID)); ?>" class="hover:underline">
-                                        <?php printf('%1$s at %2$s', get_comment_date(),  get_comment_time()); ?>
+                                        <?php
+                                        /* translators: 1: comment date, 2: comment time. */
+                                        printf(esc_html__('%1$s at %2$s', 'cielos'), esc_html(get_comment_date()), esc_html(get_comment_time()));
+                                        ?>
                                     </a>
                                 </time>
                             </div>

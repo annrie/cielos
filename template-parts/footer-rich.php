@@ -66,7 +66,10 @@ $theme_uri = get_template_directory_uri();
                     echo wp_kses_post($copyright_text);
                 else :
                 ?>
-                    &copy; <?php echo date('Y'); ?> <?php bloginfo('name'); ?>. All rights reserved.
+                    <?php
+                    /* translators: 1: year, 2: site name. */
+                    printf(esc_html__('&copy; %1$s %2$s. All rights reserved.', 'cielos'), esc_html(date('Y')), esc_html(get_bloginfo('name', 'display')));
+                    ?>
                 <?php endif; ?>
             </small>
             <?php if (has_nav_menu('privacy-nav')) : ?>

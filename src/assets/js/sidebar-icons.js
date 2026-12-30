@@ -85,7 +85,8 @@
     })
 
     categoriesWidgets.forEach((widget) => {
-      const links = widget.querySelectorAll('ul li a')
+      // サイドバー全体（aside）も拾うので、中にあるタグの一覧は除く
+      const links = widget.querySelectorAll('ul:not(.tag-list) li a')
 
       links.forEach((link) => {
         // カスタムエントリーウィジェット内のリンクはスキップ

@@ -183,7 +183,10 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
                                 printf( esc_html( _n( '%s comment', '%s comments', $count_value, 'cielos' ) ), esc_html( number_format( $count_value ) ) );
                                 ?>
                             <?php else : ?>
-                                <?php echo number_format($count_value); ?> PV
+                                <?php
+                                /* translators: %s: number of page views. */
+                                printf( esc_html__( '%s PV', 'cielos' ), esc_html( number_format( $count_value ) ) );
+                                ?>
                             <?php endif; ?>
                         </span>
                     <?php endif; ?>
