@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T08:15:51+00:00\n"
+"POT-Creation-Date: 2026-12-30T10:51:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cielos\n"
@@ -681,6 +681,26 @@ msgstr ""
 
 #: library/navigation.php:30
 msgid "Tracks on the Record hero"
+msgstr ""
+
+#: library/posts-pager.php:71
+msgid "Pagination"
+msgstr ""
+
+#: library/posts-pager.php:74
+msgid "First page"
+msgstr ""
+
+#: library/posts-pager.php:75
+msgid "Previous page"
+msgstr ""
+
+#: library/posts-pager.php:89
+msgid "Next page"
+msgstr ""
+
+#: library/posts-pager.php:90
+msgid "Last page"
 msgstr ""
 
 #: library/responsive-images.php:76
@@ -1781,36 +1801,10 @@ msgid "As beautiful as an aurora, flowing like a wave. The wonder of nature, cap
 msgstr ""
 
 #: library/words.php:209
-#: template-parts/content-blog.php:74
-#: template-parts/content.php:47
-msgid "Read more"
-msgstr ""
-
-#: library/words.php:210
 msgid "Back to top"
 msgstr ""
 
-#: library/words.php:211
-msgid "Pagination"
-msgstr ""
-
-#: library/words.php:212
-msgid "First page"
-msgstr ""
-
-#: library/words.php:213
-msgid "Previous page"
-msgstr ""
-
-#: library/words.php:214
-msgid "Next page"
-msgstr ""
-
-#: library/words.php:215
-msgid "Last page"
-msgstr ""
-
-#: library/words.php:216
+#: library/words.php:210
 msgid "Comment Pagination"
 msgstr ""
 
@@ -2001,6 +1995,12 @@ msgstr ""
 #: template-parts/content-blog.php:19
 #, php-format
 msgid "Updated: %s"
+msgstr ""
+
+#: template-parts/content-blog.php:74
+#: template-parts/content.php:47
+#: template-parts/post-list.php:93
+msgid "Read more"
 msgstr ""
 
 #: template-parts/content-none.php:16

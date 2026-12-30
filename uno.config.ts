@@ -230,7 +230,7 @@ export default defineConfig({
     'layout-2col',
     'layout-2col-rev',
     // 記事本文（DB内）で使う見出しスタイル。スキャン対象外なので明示する
-    // REST 経由で出すロゴクラス。テンプレートに literal が無いので明示する
+    // PHP（cielos_tech_logo_class）が技術名から選ぶロゴクラス
     'i-logos-unocss',
     'i-logos-vue',
     'i-logos-vitejs',

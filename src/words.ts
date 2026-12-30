@@ -4,6 +4,13 @@
 export type Words = Record<string, string>
 export type Translate = (text: string, ...values: (string | number)[]) => string
 
+declare global {
+  interface Window {
+    /** ヒーローのほかの部品が出す文。functions.php が渡す */
+    cielosWords?: Words
+  }
+}
+
 export function readWords(json: string | undefined): Words {
   try {
     return JSON.parse(json || '{}') ?? {}

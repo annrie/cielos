@@ -200,19 +200,13 @@ function cielos_hero_words( $hero_type ) {
 }
 
 /**
- * ヒーローのほかの部品（記事一覧・ページ送り・トップへ戻るボタン）が出す文。functions.php が cielosRest で渡す
+ * ヒーローのほかの部品（トップへ戻るボタン・コメントのページ送り）が出す文。functions.php が cielosWords で渡す
  *
  * @return array 英語 => 訳。訳が英語のままのものは入れない
  */
 function cielos_site_words() {
     return cielos_translated_words( array(
-        'Read more' => __( 'Read more', 'cielos' ),
         'Back to top' => __( 'Back to top', 'cielos' ),
-        'Pagination' => __( 'Pagination', 'cielos' ),
-        'First page' => __( 'First page', 'cielos' ),
-        'Previous page' => __( 'Previous page', 'cielos' ),
-        'Next page' => __( 'Next page', 'cielos' ),
-        'Last page' => __( 'Last page', 'cielos' ),
         'Comment Pagination' => __( 'Comment Pagination', 'cielos' ),
     ) );
 }

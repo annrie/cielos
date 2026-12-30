@@ -32,8 +32,6 @@ import HeroWeather from './components/hero/HeroWeather.vue'
 import HeroWindow from './components/hero/HeroWindow.vue'
 import { readPhoto } from './components/hero/photo/settings'
 import { readShop } from './components/hero/shop/hours'
-import Pagination from './components/Pagination.vue'
-import PostList from './components/PostList.vue'
 import { readWords } from './words'
 
 import 'animate.css'
@@ -68,33 +66,6 @@ if (commentPaginationEl && typeof window.cielosCommentPagination !== 'undefined'
 
 // Mount BackToTop component
 createApp(BackToTop).mount('#cielos-back-to-top')
-
-// Mount PostList component
-const postListElement = document.getElementById('post-list-app')
-if (postListElement) {
-  const page = Number.parseInt(window.cielosPagination?.currentPage || '1')
-  const termId = postListElement.dataset.termId || ''
-  const termType = postListElement.dataset.termType || ''
-  // data-categories が無ければ絞り込まない（投稿一覧は全記事を出す）
-  const categories = postListElement.dataset.categories || ''
-
-  createApp(PostList, {
-    page,
-    termId,
-    termType,
-    categories,
-  }).mount(postListElement)
-}
-
-// Mount Pagination component
-const paginationElement = document.getElementById('pagination-app')
-if (paginationElement && typeof window.cielosPagination !== 'undefined') {
-  createApp(Pagination, {
-    currentPage: window.cielosPagination.currentPage,
-    totalPages: window.cielosPagination.totalPages,
-    base: window.cielosPagination.base,
-  }).mount(paginationElement)
-}
 
 // Mount SidebarGeneral component if data is available
 // if (typeof window.sidebarGeneralData !== 'undefined') {
