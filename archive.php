@@ -95,46 +95,7 @@ get_header(); ?>
         </div>
       </header>
 
-      <?php
-      // 現在のカテゴリ/タグ/タームのIDを取得
-      $term_id = '';
-      $term_type = '';
-      if (is_category()) {
-          $term_id = get_queried_object_id();
-          $term_type = 'category';
-      } elseif (is_tag()) {
-          $term_id = get_queried_object_id();
-          $term_type = 'tag';
-      } elseif (is_tax()) {
-          $term_id = get_queried_object_id();
-          $term_type = get_queried_object()->taxonomy;
-      }
-      ?>
-      <div id="post-list-app" data-term-id="<?php echo esc_attr($term_id); ?>" data-term-type="<?php echo esc_attr($term_type); ?>"></div>
-
-      <?php
-      // Pagination handled by Vue component
-      global $wp_query;
-      $current_page = max(1, get_query_var('paged'));
-      $total_pages = $wp_query->max_num_pages;
-
-      if ($total_pages > 1) :
-        // Get base URL for pagination
-        $base_url = get_pagenum_link(1);
-        if (strpos($base_url, '?') !== false) {
-          $base_url = preg_replace('/\?.*/', '', $base_url);
-        }
-        $base_url = trailingslashit($base_url) . 'page/%#%/';
-        ?>
-        <script>
-        window.unomoonPagination = {
-          currentPage: <?php echo esc_js($current_page); ?>,
-          totalPages: <?php echo esc_js($total_pages); ?>,
-          base: <?php echo wp_json_encode($base_url); ?>
-        };
-        </script>
-        <div id="pagination-app"></div>
-      <?php endif; ?>
+      <?php get_template_part('template-parts/post-list'); ?>
 
       <?php else : ?>
       <?php get_template_part('template-parts/content', 'none'); ?>

@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { wordsOf } from '../words'
 
-const t = wordsOf(window.cielosRest?.words)
+const t = wordsOf(window.cielosWords)
 
 const showButton = ref(false)
 
