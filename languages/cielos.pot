@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cielos 1.0.53\n"
+"Project-Id-Version: Cielos 1.0.54\n"
 "Report-Msgid-Bugs-To: https://github.com/annrie/cielos/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T15:10:47+00:00\n"
+"POT-Creation-Date: 2026-12-30T08:15:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cielos\n"
@@ -157,6 +157,13 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
+#: header.php:69
+#: home.php:22
+#: page.php:20
+#: template-parts/featured-image.php:39
+msgid "Breadcrumb"
+msgstr ""
+
 #. translators: %1$s: link to menus, %2$s: link to customize.
 #: library/cielos.php:23
 #, php-format
@@ -175,11 +182,17 @@ msgstr ""
 msgid "<a href=\"%s\">Customize</a>"
 msgstr ""
 
-#: library/class-cielos-comments.php:81
+#. translators: 1: comment date, 2: comment time.
+#: library/class-cielos-comments.php:63
+#, php-format
+msgid "%1$s at %2$s"
+msgstr ""
+
+#: library/class-cielos-comments.php:84
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: library/class-cielos-comments.php:87
+#: library/class-cielos-comments.php:90
 #: template-parts/content-page.php:48
 #: template-parts/content-single.php:86
 msgid "(Edit)"
@@ -638,16 +651,6 @@ msgstr ""
 msgid "Separate with commas (for example 123,456,789)"
 msgstr ""
 
-#: library/entry-meta.php:12
-#, php-format
-msgid "<i class=\"fas fa-calendar\" aria-hidden=\"true\"></i> %1$s"
-msgstr ""
-
-#: library/entry-meta.php:14
-#, php-format
-msgid "<i class=\"fas fa-calendar-alt\" aria-hidden=\"true\"></i> %1$s"
-msgstr ""
-
 #: library/entry-meta.php:16
 msgid "Written by"
 msgstr ""
@@ -680,131 +683,75 @@ msgstr ""
 msgid "Tracks on the Record hero"
 msgstr ""
 
-#: library/navigation.php:68
-msgid "mobile-nav"
+#: library/responsive-images.php:76
+msgctxt "image size name"
+msgid "XSmall"
 msgstr ""
 
-#: library/theme-support.php:133
-msgid "Primary"
+#: library/responsive-images.php:77
+msgctxt "image size name"
+msgid "MediumLarge"
 msgstr ""
 
-#: library/theme-support.php:138
-msgid "Secondary"
+#: library/responsive-images.php:78
+msgctxt "image size name"
+msgid "Medium"
 msgstr ""
 
-#: library/theme-support.php:143
-msgid "Success"
+#: library/responsive-images.php:79
+msgctxt "image size name"
+msgid "Small"
 msgstr ""
 
-#: library/theme-support.php:148
-msgid "Warning"
+#: library/responsive-images.php:80
+msgctxt "image size name"
+msgid "Large"
 msgstr ""
 
-#: library/theme-support.php:153
-msgid "Alert"
+#: library/responsive-images.php:81
+msgctxt "image size name"
+msgid "XLarge"
 msgstr ""
 
-#: library/theme-support.php:158
-msgid "Black"
+#: library/responsive-images.php:82
+msgctxt "image size name"
+msgid "XXLarge"
 msgstr ""
 
-#: library/theme-support.php:163
-msgid "Light gray"
+#: library/responsive-images.php:83
+msgctxt "image size name"
+msgid "Full"
 msgstr ""
 
-#: library/theme-support.php:168
-msgid "Medium gray"
-msgstr ""
-
-#: library/theme-support.php:172
-msgid "Dark gray"
-msgstr ""
-
-#: library/theme-support.php:177
-msgid "Gray"
-msgstr ""
-
-#: library/theme-support.php:182
-msgid "Green"
-msgstr ""
-
-#: library/theme-support.php:187
-msgid "Jis green"
-msgstr ""
-
-#: library/theme-support.php:192
-msgid "Blue"
-msgstr ""
-
-#: library/theme-support.php:197
-msgid "Jis blue"
-msgstr ""
-
-#: library/theme-support.php:202
-msgid "Purple"
-msgstr ""
-
-#: library/theme-support.php:207
-msgid "Red"
-msgstr ""
-
-#: library/theme-support.php:212
-msgid "Jis red"
-msgstr ""
-
-#: library/theme-support.php:217
-msgid "Orange"
-msgstr ""
-
-#: library/theme-support.php:222
-msgid "Jis orange"
-msgstr ""
-
-#: library/theme-support.php:227
-msgid "Yellow"
-msgstr ""
-
-#: library/theme-support.php:232
-msgid "Jis yellow"
-msgstr ""
-
-#: library/theme-support.php:237
-msgid "Jis magenta"
-msgstr ""
-
-#: library/theme-support.php:242
-msgid "White"
-msgstr ""
-
-#: library/theme-support.php:253
+#: library/theme-support.php:114
 msgid "Purple to yellow"
 msgstr ""
 
-#: library/theme-support.php:258
+#: library/theme-support.php:119
 msgid "Yellow to purple"
 msgstr ""
 
-#: library/theme-support.php:263
+#: library/theme-support.php:124
 msgid "Green to yellow"
 msgstr ""
 
-#: library/theme-support.php:268
+#: library/theme-support.php:129
 msgid "Yellow to green"
 msgstr ""
 
-#: library/theme-support.php:273
+#: library/theme-support.php:134
 msgid "Red to yellow"
 msgstr ""
 
-#: library/theme-support.php:278
+#: library/theme-support.php:139
 msgid "Yellow to red"
 msgstr ""
 
-#: library/theme-support.php:283
+#: library/theme-support.php:144
 msgid "Purple to red"
 msgstr ""
 
-#: library/theme-support.php:288
+#: library/theme-support.php:149
 msgid "Red to purple"
 msgstr ""
 
@@ -1147,12 +1094,12 @@ msgid "Simple (titles only)"
 msgstr ""
 
 #: library/widgets/new-entries.php:266
-#: library/widgets/popular-entries.php:224
+#: library/widgets/popular-entries.php:227
 msgid "Title:"
 msgstr ""
 
 #: library/widgets/new-entries.php:271
-#: library/widgets/popular-entries.php:229
+#: library/widgets/popular-entries.php:232
 msgid "Number of posts:"
 msgstr ""
 
@@ -1189,12 +1136,12 @@ msgid "Include sticky posts"
 msgstr ""
 
 #: library/widgets/new-entries.php:309
-#: library/widgets/popular-entries.php:263
+#: library/widgets/popular-entries.php:266
 msgid "Categories to include:"
 msgstr ""
 
 #: library/widgets/new-entries.php:310
-#: library/widgets/popular-entries.php:264
+#: library/widgets/popular-entries.php:267
 msgid "Leave empty for all categories"
 msgstr ""
 
@@ -1208,7 +1155,7 @@ msgstr ""
 
 #: library/widgets/popular-entries.php:35
 #: library/widgets/popular-entries.php:48
-#: library/widgets/popular-entries.php:225
+#: library/widgets/popular-entries.php:228
 msgid "Popular posts"
 msgstr ""
 
@@ -1224,43 +1171,49 @@ msgid_plural "%s comments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: library/widgets/popular-entries.php:212
+#. translators: %s: number of page views.
+#: library/widgets/popular-entries.php:188
+#, php-format
+msgid "%s PV"
+msgstr ""
+
+#: library/widgets/popular-entries.php:215
 msgid "Number of comments"
 msgstr ""
 
-#: library/widgets/popular-entries.php:213
+#: library/widgets/popular-entries.php:216
 msgid "Page views"
 msgstr ""
 
-#: library/widgets/popular-entries.php:217
+#: library/widgets/popular-entries.php:220
 msgid "All time"
 msgstr ""
 
-#: library/widgets/popular-entries.php:218
+#: library/widgets/popular-entries.php:221
 msgid "Past month"
 msgstr ""
 
-#: library/widgets/popular-entries.php:219
+#: library/widgets/popular-entries.php:222
 msgid "Past week"
 msgstr ""
 
-#: library/widgets/popular-entries.php:234
+#: library/widgets/popular-entries.php:237
 msgid "Rank by:"
 msgstr ""
 
-#: library/widgets/popular-entries.php:240
+#: library/widgets/popular-entries.php:243
 msgid "Ranking by page views needs a plugin that saves view counts in the \"post_views\" custom field. Without that data, posts are ranked by number of comments."
 msgstr ""
 
-#: library/widgets/popular-entries.php:244
+#: library/widgets/popular-entries.php:247
 msgid "Period:"
 msgstr ""
 
-#: library/widgets/popular-entries.php:254
+#: library/widgets/popular-entries.php:257
 msgid "Show rank badges"
 msgstr ""
 
-#: library/widgets/popular-entries.php:259
+#: library/widgets/popular-entries.php:262
 msgid "Show counts"
 msgstr ""
 
@@ -2082,6 +2035,11 @@ msgstr ""
 
 #: template-parts/content-page.php:52
 #: template-parts/content-single.php:92
+msgid "Page navigation"
+msgstr ""
+
+#: template-parts/content-page.php:52
+#: template-parts/content-single.php:92
 msgid "Pages:"
 msgstr ""
 
@@ -2095,7 +2053,15 @@ msgstr ""
 msgid "%s Archive"
 msgstr ""
 
-#: template-parts/footer-band.php:66
+#. translators: 1: year, 2: site name.
+#: template-parts/footer-band.php:61
+#: template-parts/footer-centered.php:63
+#: template-parts/footer-rich.php:71
+#, php-format
+msgid "&copy; %1$s %2$s. All rights reserved."
+msgstr ""
+
+#: template-parts/footer-band.php:69
 msgid "Legal"
 msgstr ""
 
@@ -2103,7 +2069,13 @@ msgstr ""
 msgid "Footer navigation"
 msgstr ""
 
-#: template-parts/footer-rich.php:73
+#. translators: %s: site name.
+#: template-parts/footer-default.php:50
+#, php-format
+msgid "Copyright &copy; %s All rights reserved."
+msgstr ""
+
+#: template-parts/footer-rich.php:76
 msgid "Footer links"
 msgstr ""
 
@@ -2153,4 +2125,174 @@ msgstr ""
 
 #: template-parts/header-theme-toggle.php:20
 msgid "Toggle theme"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Panel"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Foreground"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Border"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary Light"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary Dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent Light"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent Dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Success"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Danger"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Warning"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Info"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Sans Serif"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Monospace"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "2X Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "3X Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Tiny"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "X-Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "X-Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XX-Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Large"
 msgstr ""

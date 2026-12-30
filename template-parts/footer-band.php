@@ -56,7 +56,10 @@
                     echo '<small>' . wp_kses_post($copyright_text) . '</small>';
                 else :
                 ?>
-                    <small>&copy; <?php echo date('Y'); ?> <?php bloginfo('name'); ?>. All rights reserved.</small>
+                    <small><?php
+                        /* translators: 1: year, 2: site name. */
+                        printf(esc_html__('&copy; %1$s %2$s. All rights reserved.', 'cielos'), esc_html(date('Y')), esc_html(get_bloginfo('name', 'display')));
+                    ?></small>
                 <?php endif; ?>
             </div>
 

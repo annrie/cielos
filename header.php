@@ -64,11 +64,11 @@ get_template_part( 'template-parts/header', $header_pattern );
         $image_url_header = get_the_post_thumbnail_url(null, 'full');
         $show_hero_like = ($image_url_header && !is_single());
         if (!is_front_page() && !is_page() && !is_home() && !$show_hero_like) : ?>
-          <nav aria-label="breadcrumb" class="breadcrumb-nav container mx-auto px-4 pt-4 pb-3">
+          <div class="breadcrumb-nav container mx-auto px-4 pt-4 pb-3">
             <?php if (function_exists('bcn_display')) : ?>
-              <div class="breadcrumb-navxt text-sm bg-[var(--crumb-bg)] border border-[var(--crumb-bc)] px-3 py-1.5 rounded inline-flex">
+              <nav aria-label="<?php esc_attr_e('Breadcrumb', 'cielos'); ?>" class="breadcrumb-navxt text-sm bg-[var(--crumb-bg)] border border-[var(--crumb-bc)] px-3 py-1.5 rounded inline-flex">
                 <?php bcn_display(); ?>
-              </div>
+              </nav>
             <?php endif; ?>
-          </nav>
+          </div>
         <?php endif;

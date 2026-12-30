@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.54
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.53...v1.0.54)
+
+### 🚀 新機能
+
+- **i18n:** 日本語訳をすべてそろえる / Complete the Japanese translation ([30331c8](https://github.com/annrie/cielos/commit/30331c8))
+
+### 🐛 バグ修正
+
+- **i18n:** 直書きの文を翻訳関数に通す / Wrap the remaining hard-coded text in translation functions ([741fca9](https://github.com/annrie/cielos/commit/741fca9))
+- サイドバーのタグ名にフォルダーの絵を付けない / Stop adding folder icons to sidebar tags ([c06d1ba](https://github.com/annrie/cielos/commit/c06d1ba))
+
+### 📖 ドキュメント
+
+- 📝 readme.txt に 1.0.54 の変更履歴を追加 / Add the 1.0.54 changelog to readme.txt ([f2d1dfd](https://github.com/annrie/cielos/commit/f2d1dfd))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- Style.css の Version を 1.0.53 に同期 ([e5e8b7a](https://github.com/annrie/cielos/commit/e5e8b7a))
+
+### 🎨 コードスタイル
+
+- サイドバーのタグ名から # を外し、1つ目の項目のずれを直す / Remove the "#" from sidebar tags and align the first one ([e3cb0fc](https://github.com/annrie/cielos/commit/e3cb0fc))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.53
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.52...v1.0.53)

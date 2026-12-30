@@ -51,6 +51,13 @@ Install and activate the Breadcrumb NavXT plugin. The theme displays its breadcr
 
 == Changelog ==
 
+= 1.0.54 =
+* All text shown by the theme can now be translated, including the breadcrumb, footer, and comment dates
+* Completed the Japanese translation, including the color and size names in the editor
+* The breadcrumb is a navigation landmark only when it has content
+* Removed the "#" and the folder icon from the tags in the sidebar
+* Removed the unused editor color palette (theme.json defines the colors)
+
 = 1.0.53 =
 * The skip link now appears on focus and moves to the content on every page
 * Submenus and the full-screen menu can be used from the keyboard, and close with Esc
