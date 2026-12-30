@@ -45,10 +45,13 @@
     }
 
     // 「最近の投稿」と「最新情報」ウィジェットを探す（カスタムウィジェットは除外）
+    // 最近の記事の欄は、見出しの文がページや言語で変わるので、class でも見分ける
     const recentPostsWidgets = Array.from(document.querySelectorAll('aside, .widget, [class*="widget"]')).filter((el) => {
       // カスタムウィジェットは除外
       if (isCustomEntryWidget(el))
         return false
+      if (el.classList.contains('widget_recent_entries'))
+        return true
 
       const title = el.querySelector('.widget-title, h3, h4')
       return title && (

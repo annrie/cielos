@@ -135,13 +135,14 @@ pnpm oco
 **コンポーネント配置**: `src/components/`
 
 **主要コンポーネント**:
-- `PostList.vue` - 投稿リスト（フロントページで使用）
-- `Pagination.vue` - ページネーション UI
-- `Balloon.vue` - 吹き出し/ツールチップコンポーネント
+- `hero/*.vue` - トップページの Hero（21種類）
+- `BackToTop.vue` - ページの先頭へ戻るボタン
+- `CommentPagination.vue` - コメントのページ送り
+
+記事一覧とそのページ送りは Vue ではなく、PHP（`template-parts/post-list.php` と `library/posts-pager.php`）で出す。
 
 **統合**:
 - `src/main.ts` - Vue アプリ初期化
-- `home.php` - Vue コンポーネント使用（移行進行中）
 
 ## UnoCSS 使用パターン
 

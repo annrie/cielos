@@ -4,7 +4,7 @@
  * - Dev: Vite HMR (@vite/client + /src/main.ts) when localhost:5173 is available and WP_ENVIRONMENT_TYPE is local or development
  * - Prod: dist/.vite/manifest.json from child theme first, then parent theme
  * - Adds type="module" and defer on main bundle
- * - Localizes pagination data expected by main.ts
+ * - Passes translated words and comment pagination data to main.ts
  * - Keeps your existing includes and useful filters
  */
 
@@ -34,6 +34,7 @@ require_once 'library/woocommerce-image-sizes.php';
 require_once 'library/remove-type.php';
 require_once 'library/words.php';
 require_once 'library/hero.php';
+require_once 'library/posts-pager.php';
 require_once 'library/customizer.php';
 require_once 'library/cielos.php';
 require_once 'library/class-related-posts-scoring.php';  // 関連記事（スコアリング方式）
@@ -96,52 +97,6 @@ function cielos_add_featured_image_to_pages_api($response, $post, $request) {
     return $response;
 }
 add_filter('rest_prepare_page', 'cielos_add_featured_image_to_pages_api', 10, 3);
-
-/* -------------------------------------------------------------------------- */
-/* Register formatted_date rest field */
-/* -------------------------------------------------------------------------- */
-function cielos_register_formatted_date_rest_field() {
-    register_rest_field(
-        'post',
-        'formatted_date',
-        array(
-            'get_callback' => function($object, $field_name, $request) {
-                return get_the_date('Y.m.d (D)', $object['id']);
-            },
-            'update_callback' => null,
-            'schema' => null,
-        )
-    );
-
-    // 更新日も同じ書式で返す。登録が無いと Vue 側が toLocaleDateString へ
-    // フォールバックし、「2026.09.12 (土)」と「2026年9月12日」が並んで出る
-    register_rest_field(
-        'post',
-        'formatted_modified',
-        array(
-            'get_callback' => function($object, $field_name, $request) {
-                return get_the_modified_date('Y.m.d (D)', $object['id']);
-            },
-            'update_callback' => null,
-            'schema' => null,
-        )
-    );
-
-    // 公開日と更新日が同じ日かどうか。時刻まで比べると公開直後でも
-    // 秒がずれて「更新日」が出てしまうので、日付単位で判定する
-    register_rest_field(
-        'post',
-        'is_modified',
-        array(
-            'get_callback' => function($object, $field_name, $request) {
-                return get_the_date('Y-m-d', $object['id']) !== get_the_modified_date('Y-m-d', $object['id']);
-            },
-            'update_callback' => null,
-            'schema' => null,
-        )
-    );
-}
-add_action('rest_api_init', 'cielos_register_formatted_date_rest_field');
 
 // dist/.vite/manifest.json から "file" を拾って <link rel="preload"> を出す
 add_action('wp_head', function () {
@@ -346,19 +301,8 @@ add_action('wp_enqueue_scripts', function () {
     return;
   }
 
-  // REST API の起点。ドメインは付けない（www の有無などが違っても、同じオリジンとして読めるように）
-  wp_localize_script($handle, 'cielosRest', array(
-    'root'  => wp_make_link_relative(rest_url()),
-    'words' => (object) cielos_site_words(),
-  ));
-
-  global $wp_query;
-
-  wp_localize_script($handle, 'cielosPagination', array(
-    'currentPage' => max(1, get_query_var('paged')),
-    'totalPages'  => max(0, intval($wp_query->max_num_pages) - 1),
-    'base'        => get_permalink(get_option('page_for_posts')) . user_trailingslashit('page/%#%/', 'paged'),
-  ));
+  // 部品（Vue）が出す文の訳
+  wp_localize_script($handle, 'cielosWords', cielos_site_words());
 
   // Comment pagination data (single posts/pages only)
   if (is_singular() && (comments_open() || get_comments_number())) {
@@ -573,20 +517,3 @@ function cielos_tech_logo_class( string $name ): string {
 
     return $map[ $key ] ?? '';
 }
-
-/**
- * REST API の投稿に、アイキャッチ代わりの表示用フィールドを足す。
- * 一覧は Vue（PostList）が REST から描くので、PHP 側のヘルパーが使えない。
- */
-add_action( 'rest_api_init', function () {
-    register_rest_field( 'post', 'cielos_cover', array(
-        'get_callback' => function ( $object ) {
-            $eyebrow = function_exists( 'cielos_cover_eyebrow' ) ? cielos_cover_eyebrow( $object['id'] ) : '';
-            return array(
-                'eyebrow' => $eyebrow,
-                'logo'    => $eyebrow ? cielos_tech_logo_class( $eyebrow ) : '',
-            );
-        },
-        'schema'       => null,
-    ) );
-} );

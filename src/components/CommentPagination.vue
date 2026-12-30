@@ -8,7 +8,7 @@ const props = defineProps<{
   links: string[]
 }>()
 
-const t = wordsOf(window.cielosRest?.words)
+const t = wordsOf(window.cielosWords)
 
 const processedLinks = computed(() => {
   return props.links.map((link) => {

@@ -77,7 +77,7 @@ for (const type of Object.keys(lists)) {
     problems.push(`library/words.php の ${type}: src/main.ts に無い種類です`)
 }
 
-const site = ['BackToTop', 'PostList', 'Pagination', 'CommentPagination'].flatMap(component => wordsIn(fileOf(component)))
+const site = ['BackToTop', 'CommentPagination'].flatMap(component => wordsIn(fileOf(component)))
 count += compare('ヒーローのほか', site, listed(sitePart.match(/cielos_translated_words\( array\(\n(.*?)^ {4}\) \);$/ms)[1], 'ヒーローのほか'))
 
 if (!heroes.length || !count)
