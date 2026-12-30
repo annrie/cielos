@@ -15,13 +15,13 @@ get_header(); ?>
 <?php get_template_part('template-parts/featured-image'); ?>
 
 <!-- Breadcrumb Navigation -->
-<nav aria-label="breadcrumb" class="breadcrumb-nav container mx-auto px-4 pt-8 pb-3">
+<div class="breadcrumb-nav container mx-auto px-4 pt-8 pb-3">
   <?php if (function_exists('bcn_display')) : ?>
-    <div class="breadcrumb-navxt text-sm bg-[var(--c-bg)] px-3 py-1.5 rounded inline-flex">
+    <nav aria-label="<?php esc_attr_e('Breadcrumb', 'cielos'); ?>" class="breadcrumb-navxt text-sm bg-[var(--c-bg)] px-3 py-1.5 rounded inline-flex">
       <?php bcn_display(); ?>
-    </div>
+    </nav>
   <?php endif; ?>
-</nav>
+</div>
 
 <div class="container mx-auto px-4 py-8">
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-5">

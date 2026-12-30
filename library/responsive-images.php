@@ -73,14 +73,14 @@ function cielos_custom_sizes($sizes)
     return array_merge(
         $sizes,
         array(
-            'xsmall'       => 'XSmall',
-            'medium_large' => 'MediumLarge',
-            'medium'       => 'Medium',
-            'small'        => 'Small',
-            'large'        => 'Large',
-            'xlarge'       => 'XLarge',
-            'xxlarge'      => 'XXLarge',
-            'full'         => 'Full',
+            'xsmall'       => _x('XSmall', 'image size name', 'cielos'),
+            'medium_large' => _x('MediumLarge', 'image size name', 'cielos'),
+            'medium'       => _x('Medium', 'image size name', 'cielos'),
+            'small'        => _x('Small', 'image size name', 'cielos'),
+            'large'        => _x('Large', 'image size name', 'cielos'),
+            'xlarge'       => _x('XLarge', 'image size name', 'cielos'),
+            'xxlarge'      => _x('XXLarge', 'image size name', 'cielos'),
+            'full'         => _x('Full', 'image size name', 'cielos'),
         )
     );
 }

@@ -14,7 +14,7 @@
     <?php esc_attr_e('Search', 'cielos'); ?>
   </label>
   <input type="text" class="widget-search-input"
-    value="" name="s" id="s" aria-label="Search" placeholder="<?php esc_attr_e('Search', 'cielos'); ?>">
+    value="" name="s" id="s" aria-label="<?php esc_attr_e('Search', 'cielos'); ?>" placeholder="<?php esc_attr_e('Search', 'cielos'); ?>">
   <button type="submit" id="searchsubmit" class="widget-search-button">
     <?php esc_attr_e('Search', 'cielos'); ?>
   </button>

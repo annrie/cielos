@@ -34,11 +34,11 @@ if ($image_url && (!is_single() || is_singular('machaki'))):
 <?php
 // Hero が出ているページでは、パンくずをヒーロー直下に出す
 if ($image_url && (!is_single() || is_singular('machaki')) && !is_front_page() && !is_page() && !is_home()) : ?>
-  <nav aria-label="breadcrumb" class="breadcrumb-nav container mx-auto px-4 pt-4 pb-3">
+  <div class="breadcrumb-nav container mx-auto px-4 pt-4 pb-3">
     <?php if (function_exists('bcn_display')) : ?>
-      <div class="breadcrumb-navxt text-sm bg-[var(--c-bg)] px-3 py-1.5 rounded inline-flex">
+      <nav aria-label="<?php esc_attr_e('Breadcrumb', 'cielos'); ?>" class="breadcrumb-navxt text-sm bg-[var(--c-bg)] px-3 py-1.5 rounded inline-flex">
         <?php bcn_display(); ?>
-      </div>
+      </nav>
     <?php endif; ?>
-  </nav>
+  </div>
 <?php endif; ?>

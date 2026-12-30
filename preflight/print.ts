@@ -30,7 +30,7 @@ export const preflightPrint: Preflight = {
   /* UI系は非表示（ヘッダー/フッター/サイド/ナビ/パンくず/ページネーション等） */
   header, .site-header, #site-header,
   footer, .site-footer, #site-footer,
-  nav, .breadcrumbs, #breadcrumbs,
+  nav, .breadcrumb-nav, .breadcrumbs, #breadcrumbs,
   aside, .sidebar, #sidebar,
   .docs-sidenav, .docs-toc,
   .pager, .site-cta,
