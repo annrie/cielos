@@ -170,14 +170,13 @@ export const preflightCallout: Preflight = {
 
 /* タグは横並びのピル */
 .sidebar .tag-list{ display: flex; flex-wrap: wrap; gap: 0.375rem; }
-.sidebar .tag-list li + li{ margin-top: 0; }
+.sidebar .tag-list li, .sidebar .tag-list li + li{ margin-top: 0; }
 .sidebar .tag-list li > a{
   padding: 0.25rem 0.625rem;
   border: 1px solid var(--c-border);
   border-radius: 999px;
   font-size: 0.8125rem;
 }
-.sidebar .tag-list li > a::before{ content: '#'; color: var(--c-muted); margin-right: 0.125rem; }
 .sidebar .tag-list li > a:hover{ border-color: var(--c-primary); }
 
 /* 他の記事：日付を小さく添える */
