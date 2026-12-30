@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.0.55
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.54...v1.0.55)
+
+### 🐛 バグ修正
+
+- **sidebar:** 🐛 最近の記事の欄の絵を、フォルダーから書類に直す / Show document icons in the recent posts box ([392e868](https://github.com/annrie/cielos/commit/392e868))
+- **archive:** 🐛 記事一覧とページ送りを PHP で出し、件数・ページ数・行き先を正しくする / Render the post list and pagination in PHP ([860c4f0](https://github.com/annrie/cielos/commit/860c4f0))
+
+### 📖 ドキュメント
+
+- 📝 readme.txt に 1.0.55 の変更履歴を追加 / Add the 1.0.55 changelog to readme.txt ([39ffda0](https://github.com/annrie/cielos/commit/39ffda0))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- Style.css の Version を 1.0.54 に同期 ([a5cc59c](https://github.com/annrie/cielos/commit/a5cc59c))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.54
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.53...v1.0.54)

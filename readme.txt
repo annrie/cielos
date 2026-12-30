@@ -51,6 +51,13 @@ Install and activate the Breadcrumb NavXT plugin. The theme displays its breadcr
 
 == Changelog ==
 
+= 1.0.55 =
+* The post list follows the "Blog pages show at most" setting, and its pagination reaches every page
+* Pagination on category, tag, date, and author archives stays inside the archive
+* Date and author archives list only their own posts
+* The post list works without JavaScript, and special characters in titles display correctly
+* The recent posts box in the sidebar shows document icons instead of folders
+
 = 1.0.54 =
 * All text shown by the theme can now be translated, including the breadcrumb, footer, and comment dates
 * Completed the Japanese translation, including the color and size names in the editor
