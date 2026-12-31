@@ -32,6 +32,8 @@ overrides:
   katex@<0.18.2: ^0.18.2
   lodash@>=4.0.0 <=4.17.23: ^4.18.1
   minimatch@<3.1.4: ^3.1.4
+  # 11 系: GHSA-69rp-mmxg-f33g(@isaacs/nonrecursive-glob-match 1.1.11 以上も要る)・GHSA-p9q2-3w37-w9wr に対応。eslint 経由で開発用。2026-12-31
+  minimatch@>=11.0.0 <11.0.31: ^11.0.31
   picomatch@<2.3.2: ^2.3.2
   picomatch@>=4.0.0 <4.0.4: ^4.0.4
   # postcss-selector-parser: 細工されたセレクターで解析が二乗時間になる(GHSA-67xj-gfww-g738)。2026-12-23
