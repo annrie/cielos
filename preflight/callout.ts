@@ -50,7 +50,7 @@ export const preflightCallout: Preflight = {
   width: 1.25rem;
   height: 1.25rem;
   border-radius: 50%;
-  background: var(--c-primary);
+  background: var(--c-primary-solid);
   color: #fff;
   font-size: 0.75rem;
   font-weight: 700;
@@ -67,6 +67,7 @@ export const preflightCallout: Preflight = {
 .callout--warn .callout__title::before{
   content: '!';
   background: var(--c-accent);
+  color: var(--c-accent-fg);
   font-style: normal;
 }
 

@@ -111,9 +111,9 @@
  */
 :root {
   /* ボタン（Primary） */
-  --btn-bg: var(--c-primary);
+  --btn-bg: var(--c-primary-solid);
   --btn-fg: #fff;
-  --btn-hover-bg: var(--c-primary-dark);
+  --btn-hover-bg: var(--c-primary-solid-hover);
   --btn-radius: 0.5rem;           /* 8px */
   --btn-shadow: 0 1px 2px rgba(0,0,0,0.05);
   --btn-shadow-hover: 0 4px 6px -1px rgba(0,0,0,0.1);
@@ -124,14 +124,14 @@
 
   /* ボタン（Secondary / Outline） */
   --btn-outline-bg: transparent;
-  --btn-outline-fg: var(--c-primary);
-  --btn-outline-border: var(--c-primary);
-  --btn-outline-hover-bg: var(--c-primary);
+  --btn-outline-fg: var(--c-primary-solid);
+  --btn-outline-border: var(--c-primary-solid);
+  --btn-outline-hover-bg: var(--c-primary-solid);
   --btn-outline-hover-fg: #fff;
 
   /* ボタン（Accent / CTA） */
   --btn-accent-bg: var(--c-accent);
-  --btn-accent-fg: #fff;
+  --btn-accent-fg: var(--c-accent-fg);
   --btn-accent-hover-bg: var(--c-accent-dark);
 
   /* カード */
@@ -150,7 +150,7 @@
   --link-hover-decoration: underline;
 
   /* バッジ */
-  --badge-bg: var(--c-primary);
+  --badge-bg: var(--c-primary-solid);
   --badge-fg: #fff;
   --badge-radius: 9999px;         /* pill shape */
   --badge-px: 0.625rem;
@@ -159,7 +159,7 @@
 
   /* バッジ（Accent） */
   --badge-accent-bg: var(--c-accent);
-  --badge-accent-fg: #fff;
+  --badge-accent-fg: var(--c-accent-fg);
 
   /* 入力フィールド */
   --input-bg: var(--c-panel);
@@ -175,6 +175,9 @@
 .dark {
   --btn-shadow: 0 1px 2px rgba(0,0,0,0.2);
   --btn-shadow-hover: 0 4px 6px -1px rgba(0,0,0,0.3);
+  /* 暗い地の上では、もとの明るい青のほうが読める */
+  --btn-outline-fg: var(--c-primary);
+  --btn-outline-border: var(--c-primary);
 
   --card-shadow: 0 1px 3px rgba(0,0,0,0.2);
   --card-shadow-hover: 0 10px 15px -3px rgba(0,0,0,0.3);
@@ -196,11 +199,17 @@
   --c-primary: #0ea5e9;      /* sky-500 */
   --c-primary-light: #38bdf8; /* sky-400 */
   --c-primary-dark: #0284c7;  /* sky-600 */
+  /* 白い文字を載せる地の色。--c-primary のままでは明暗の差が 2.8:1 しかなく、読みにくい。
+     残す割合は、選ばれた色に合わせて library/customizer.php が決める（白い文字で 4.8:1 以上） */
+  --c-primary-share: 73%;
+  --c-primary-solid: color-mix(in srgb, var(--c-primary) var(--c-primary-share), black);
+  --c-primary-solid-hover: color-mix(in srgb, var(--c-primary-solid) 85%, black);
 
   /* Accent: 太陽・暖かみ（アンバー） */
   --c-accent: #f59e0b;       /* amber-500 */
   --c-accent-light: #fbbf24; /* amber-400 */
   --c-accent-dark: #d97706;  /* amber-600 */
+  --c-accent-fg: #0f172a;    /* 差し色の上の文字。選ばれた色に合わせて library/customizer.php が白か濃紺にする */
 
   /* セマンティックカラー（状態表示用） */
   --c-success: #22c55e;        /* green-500 */
@@ -941,7 +950,7 @@
   --archive-tag-bg: color-mix(in srgb, var(--c-panel) 92%, transparent);
   --archive-tag-fg: var(--c-fg);
   --archive-badge-bg: var(--c-accent);
-  --archive-badge-fg: var(--c-fg-inv, #fff);
+  --archive-badge-fg: var(--c-accent-fg);
 
   /* メディアオーバーレイ（上に向かう薄いグラデ） */
   --archive-media-overlay: linear-gradient(to top, rgba(0,0,0,.30), transparent 36%);
@@ -951,7 +960,7 @@
   --archive-pager-fg: var(--c-fg);
   --archive-pager-bc: var(--c-border);
   --archive-pager-bg-current: var(--c-accent);
-  --archive-pager-fg-current: var(--c-fg-inv, #fff);
+  --archive-pager-fg-current: var(--c-accent-fg);
 }
 .dark{
   --archive-card-bg:        color-mix(in srgb, var(--c-panel) 92%, transparent);
@@ -1116,13 +1125,13 @@
 :root{
   /* フォーム内 必須バッジ */
   --badge-required-bg: var(--c-accent);
-  --badge-required-fg: var(--c-fg-inv, #fff);
+  --badge-required-fg: var(--c-accent-fg);
   --badge-required-bc: color-mix(in srgb, var(--badge-required-bg) 60%, black);
 }
 .dark{
   /* ダークでもアクセント基準のまま。必要なら微調整 */
   --badge-required-bg: var(--c-accent);
-  --badge-required-fg: var(--c-fg-inv, #fff);
+  --badge-required-fg: var(--c-accent-fg);
   --badge-required-bc: color-mix(in srgb, var(--badge-required-bg) 55%, black);
 }
 
@@ -1134,7 +1143,7 @@
 
   /* クエリ表示バッジ */
   --search-badge-bg: var(--c-accent);
-  --search-badge-fg: var(--c-fg-inv, #fff);
+  --search-badge-fg: var(--c-accent-fg);
 
   /* ハイライト（<mark>） */
   --search-mark-bg:  color-mix(in srgb, var(--c-accent) 22%, transparent);
@@ -1168,7 +1177,7 @@
 
   /* 返信ボタン */
   --comment-reply-bg:  var(--c-accent);
-  --comment-reply-fg:  var(--c-fg-inv, #fff);
+  --comment-reply-fg:  var(--c-accent-fg);
 
   /* 承認待ち */
   --comment-mod-bg:    color-mix(in srgb, var(--c-accent) 18%, transparent);

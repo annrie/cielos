@@ -107,7 +107,7 @@ class Cielos_Profile_Widget extends WP_Widget {
 
                 <!-- プロフィールリンク -->
                 <?php if ($profile_url) : ?>
-                    <a href="<?php echo esc_url($profile_url); ?>" class="cielos-profile-link block w-full text-center mt-4 px-4 py-2 bg-[var(--c-primary)] text-white rounded-lg hover:bg-[var(--c-primary-dark)] transition-colors text-sm font-medium">
+                    <a href="<?php echo esc_url($profile_url); ?>" class="cielos-profile-link block w-full text-center mt-4 px-4 py-2 bg-[var(--c-primary-solid)] text-white rounded-lg hover:bg-[var(--c-primary-solid-hover)] transition-colors text-sm font-medium">
                         <?php esc_html_e('View profile', 'cielos'); ?>
                     </a>
                 <?php endif; ?>
@@ -192,7 +192,7 @@ class Cielos_Profile_Widget extends WP_Widget {
 
                 <!-- プロフィールリンク -->
                 <?php if ($profile_url) : ?>
-                    <a href="<?php echo esc_url($profile_url); ?>" class="cielos-profile-link flex-shrink-0 px-6 py-3 bg-[var(--c-primary)] text-white rounded-lg hover:bg-[var(--c-primary-dark)] transition-colors font-medium">
+                    <a href="<?php echo esc_url($profile_url); ?>" class="cielos-profile-link flex-shrink-0 px-6 py-3 bg-[var(--c-primary-solid)] text-white rounded-lg hover:bg-[var(--c-primary-solid-hover)] transition-colors font-medium">
                         <?php esc_html_e('View details', 'cielos'); ?>
                     </a>
                 <?php endif; ?>

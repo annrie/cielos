@@ -377,11 +377,57 @@ function cielos_sanitize_weekdays( $value ) {
 }
 
 /**
- * The colors chosen in the customizer
+ * Relative luminance of a hex color (WCAG 2), optionally mixed with black
+ *
+ * @param string $hex   Color such as #0ea5e9 or #09f.
+ * @param float  $share How much of the color to keep. 1 keeps it as is, 0 is black.
+ */
+function cielos_luminance( $hex, $share = 1.0 ) {
+    $hex = ltrim( $hex, '#' );
+    if ( 3 === strlen( $hex ) ) {
+        $hex = preg_replace( '/(.)/', '$1$1', $hex );
+    }
+    $luminance = 0;
+    foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $weight ) {
+        $value      = hexdec( substr( $hex, $i * 2, 2 ) ) / 255 * $share;
+        $luminance += $weight * ( $value <= 0.03928 ? $value / 12.92 : pow( ( $value + 0.055 ) / 1.055, 2.4 ) );
+    }
+    return $luminance;
+}
+
+/**
+ * How much of the color to keep so that white text on it reaches 4.8:1, in percent
+ */
+function cielos_solid_share( $hex ) {
+    for ( $percent = 100; $percent > 0; $percent-- ) {
+        if ( 1.05 / ( cielos_luminance( $hex, $percent / 100 ) + 0.05 ) >= 4.8 ) {
+            break;
+        }
+    }
+    return $percent;
+}
+
+/**
+ * The text color that is easier to read on the color: white or dark navy
+ */
+function cielos_text_on( $hex ) {
+    $luminance = cielos_luminance( $hex ) + 0.05;
+    return 1.05 / $luminance >= $luminance / ( cielos_luminance( '#0f172a' ) + 0.05 ) ? '#fff' : '#0f172a';
+}
+
+/**
+ * The colors chosen in the customizer, and the button colors that go with them
  */
 function cielos_customizer_css() {
     $primary = sanitize_hex_color( get_theme_mod( 'cielos_primary_color', '#0ea5e9' ) );
     $accent  = sanitize_hex_color( get_theme_mod( 'cielos_accent_color', '#f59e0b' ) );
-    wp_add_inline_style( 'cielos-style', ':root{' . ( $primary ? "--c-primary:$primary;" : '' ) . ( $accent ? "--c-accent:$accent;" : '' ) . '}' );
+    $css     = '';
+    if ( $primary ) {
+        $css .= "--c-primary:$primary;--c-primary-share:" . cielos_solid_share( $primary ) . '%;';
+    }
+    if ( $accent ) {
+        $css .= "--c-accent:$accent;--c-accent-fg:" . cielos_text_on( $accent ) . ';';
+    }
+    wp_add_inline_style( 'cielos-style', ':root{' . $css . '}' );
 }
 add_action( 'wp_enqueue_scripts', 'cielos_customizer_css', 30 );
