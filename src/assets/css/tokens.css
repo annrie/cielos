@@ -1094,6 +1094,7 @@
   --footer-py: clamp(.9rem, .6rem + 1vw, 1.5rem);
   --footer-fs: 0.9375rem;
   --footer-lh: 1.6;
+  --footer-aside-clear: 4rem;     /* 狭い画面で、AI で問い合わせるボタンをよけるための下の余白 */
 
   /* コンテナ幅 */
   --container-w: min(1320px, 92vw);

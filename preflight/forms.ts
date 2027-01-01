@@ -127,7 +127,7 @@ label > .Label{ margin-left: 5px; }
     linear-gradient(180deg,
       color-mix(in srgb, var(--c-accent, #2563eb) 92%, white) 0%,
       var(--c-accent, #2563eb) 100%);
-  color: var(--c-accent-fg, #fff);
+  color: var(--c-accent-fg);
   box-shadow:
     0 10px 18px rgba(0,0,0,.18),
     inset 0 1px 0 rgba(255,255,255,.24);
