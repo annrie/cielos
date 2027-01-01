@@ -43,7 +43,7 @@
 
     <!-- Bottom bar -->
     <div class="border-t border-[var(--footer-fg)]/10">
-        <div class="max-w-screen-xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="max-w-screen-xl mx-auto px-18 sm:pl-4 2xl:pr-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <small class="opacity-70">
                 <?php
                 $copyright_text = get_theme_mod('cielos_copyright_text', '');
