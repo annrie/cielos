@@ -297,6 +297,76 @@ const css = String.raw`
   color: var(--btn-outline-fg);
 }
 
+/* ===== 夜の表示: 背景の色を選んだブロック =====
+   選んだ色は夜も変わらない。文字だけ夜の明るい色にすると読めなくなるので、中の文字と部品を昼の色に戻す */
+.dark :where(.has-background, .wp-block-cover.is-light):where(:not(.has-foreground-background-color, .has-muted-background-color, .has-primary-dark-background-color, .has-danger-background-color)){
+  --c-fg: var(--wp--preset--color--foreground);
+  --c-muted: var(--wp--preset--color--muted);
+  --c-panel: var(--wp--preset--color--panel);
+  --c-bg: var(--wp--preset--color--background);
+  --c-border: var(--wp--preset--color--line);
+  --c-primary-dark: var(--wp--preset--color--primary-dark);
+  --c-accent-dark: var(--wp--preset--color--accent-dark);
+  --btn-outline-fg: var(--c-primary-solid);
+  /* 見出し・太字・番号などの、昼の色 */
+  --un-prose-headings: #101828;
+  --un-prose-lead: #101828;
+  --un-prose-bold: #101828;
+  --un-prose-counters: #101828;
+  --un-prose-bullets: #101828;
+  --un-prose-quotes: #101828;
+  --un-prose-captions: #101828;
+  --un-prose-code: #101828;
+  --un-prose-pre-bg: #1e2939;
+  --un-prose-pre-code: #e5e7eb;
+  /* 上の色から作る色。<html> で計算が済んだ夜の値が届くので、ここで作り直す */
+  --content-quote-bg: color-mix(in srgb, var(--c-panel) 92%, transparent);
+  --content-code-bg: var(--c-panel);
+  --prose-quote-bg: color-mix(in srgb, var(--c-panel) 96%, transparent);
+  --prose-quote-bc: color-mix(in srgb, var(--c-border) 70%, transparent);
+  --prose-code-fg: var(--c-fg);
+  --prose-code-bg: color-mix(in srgb, var(--c-panel) 96%, transparent);
+  --prose-code-bc: var(--c-border);
+  --prose-hr: var(--c-border);
+  --table-bg: var(--c-panel);
+  --table-bc: var(--c-border);
+  --table-th-bg: color-mix(in srgb, var(--c-panel) 96%, transparent);
+  --table-stripe-bg: color-mix(in srgb, var(--c-panel) 98%, transparent);
+  --table-caption-fg: var(--c-muted);
+  --caption-fg: var(--c-muted);
+  --form-bg: var(--c-panel);
+  --form-fg: var(--c-fg);
+  --form-bc: var(--c-border);
+}
+.dark .has-background:not(.has-text-color, .wp-element-button){
+  color: var(--c-fg);
+}
+/* パレットの濃い4色では、夜の明るい文字のほうが読める。明るいグループの中に置いても読めるように、色をはっきり決める */
+.dark :is(.has-foreground-background-color, .has-muted-background-color, .has-primary-dark-background-color, .has-danger-background-color):not(.has-text-color, .wp-element-button){
+  color: #f1f5f9;
+  --un-prose-headings: #fff;
+  --un-prose-lead: #fff;
+  --un-prose-bold: #fff;
+  --un-prose-counters: #fff;
+  --un-prose-bullets: #fff;
+  --un-prose-quotes: #fff;
+  --un-prose-captions: #fff;
+}
+/* 文字の色も選んだブロックでは、見出しや太字もその色に合わせる */
+.dark :is(.has-background.has-text-color, .has-background .has-text-color){
+  --un-prose-headings: currentColor;
+  --un-prose-lead: currentColor;
+  --un-prose-bold: currentColor;
+  --un-prose-counters: currentColor;
+  --un-prose-bullets: currentColor;
+  --un-prose-quotes: currentColor;
+  --un-prose-captions: currentColor;
+}
+/* リンクは下線で見分ける。リンクの色を選んだブロックでは、WordPress があとから出す指定が勝つ */
+.dark :where(.has-background, .wp-block-cover.is-light) a:where(:not(.wp-element-button)){
+  color: inherit;
+}
+
 /* リスト */
 :where(.entry-content, .page-content, .main-content) ul,
 :where(.entry-content, .page-content, .main-content) ol{
