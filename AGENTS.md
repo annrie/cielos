@@ -322,9 +322,9 @@ pnpm lint
 ```javascript
 // サブメニュー閉状態
 ({
-  subClosed: getComputedStyle(document.querySelector('#mobile-menu li[aria-expanded="false"] > ul')).display,
-  subPosition: getComputedStyle(document.querySelector('#mobile-menu li[aria-expanded="false"] > ul')).position,
-  subLeft: getComputedStyle(document.querySelector('#mobile-menu li[aria-expanded="false"] > ul')).left
+  subClosed: getComputedStyle(document.querySelector('#mobile-menu li[data-expanded="false"] > ul')).display,
+  subPosition: getComputedStyle(document.querySelector('#mobile-menu li[data-expanded="false"] > ul')).position,
+  subLeft: getComputedStyle(document.querySelector('#mobile-menu li[data-expanded="false"] > ul')).left
 })
 // 期待値: {subClosed:"none", subPosition:"absolute", subLeft:"-9999px"}
 ```
