@@ -62,93 +62,82 @@ const css = String.raw`
   box-shadow: var(--machaki-censor-shadow);
 }
 
-:where(#post-2412, .term-sf) .entry-content h2{
+:where(.term-sf) .entry-content h2{
   border-style: solid;
   border-color: var(--machaki-label-sf-bg);
   border-width: 0 0 1px 5px;
 }
-:where(#post-2412, .term-sf) .entry-content h3{
+:where(.term-sf) .entry-content h3{
   border-left: 4px solid var(--machaki-label-sf-bg);
   border-bottom: 1px solid var(--machaki-label-sf-bg);
 }
-:where(#post-2412, .term-sf) .censor-button{
+:where(.term-sf) .censor-button{
   background: var(--machaki-label-sf-bg);
 }
 
-:where(#post-2414, .term-adv) .entry-content h2{
+:where(.term-adv) .entry-content h2{
   border-style: solid;
   border-color: var(--machaki-label-adv-bg);
   border-width: 0 0 1px 5px;
 }
-:where(#post-2414, .term-adv) .entry-content h3{
+:where(.term-adv) .entry-content h3{
   border-left: 4px solid var(--machaki-label-adv-bg);
   border-bottom: 1px solid var(--machaki-label-adv-bg);
 }
-:where(#post-2414, .term-adv) .censor-button{
+:where(.term-adv) .censor-button{
   background: var(--machaki-label-adv-bg);
 }
-:where(#post-2414) dt{
-  margin-bottom: 1rem;
-}
 
-:where(#post-2416, .term-mys) .entry-content h2{
+:where(.term-mys) .entry-content h2{
   border-style: solid;
   border-color: var(--machaki-label-mys-bg);
   border-width: 0 0 1px 5px;
 }
-:where(#post-2416, .term-mys) .entry-content h3{
+:where(.term-mys) .entry-content h3{
   border-left: 4px solid var(--machaki-label-mys-bg);
   border-bottom: 1px solid var(--machaki-label-mys-bg);
 }
-:where(#post-2416, .term-mys) .censor-button{
+:where(.term-mys) .censor-button{
   background: var(--machaki-label-mys-bg);
 }
 
-:where(#post-2418, .term-jedi, .tem-jedi) .entry-content h2{
+:where(.term-jedi, .tem-jedi) .entry-content h2{
   border-style: solid;
   border-color: var(--machaki-label-denki-bg);
   border-width: 0 0 1px 5px;
 }
-:where(#post-2418, .term-jedi, .tem-jedi) .entry-content h3{
+:where(.term-jedi, .tem-jedi) .entry-content h3{
   border-left: 4px solid var(--machaki-label-denki-bg);
   border-bottom: 1px solid var(--machaki-label-denki-bg);
 }
-:where(#post-2418, .term-jedi, .tem-jedi) .censor-button{
+:where(.term-jedi, .tem-jedi) .censor-button{
   background: var(--machaki-label-denki-bg);
 }
 
-:where(#post-2544, .term-horror) .entry-content h2{
+:where(.term-horror) .entry-content h2{
   border-style: solid;
   border-color: var(--machaki-label-kimyo-bg);
   border-width: 0 0 1px 5px;
 }
-:where(#post-2544, .term-horror) .entry-content h3{
+:where(.term-horror) .entry-content h3{
   border-left: 4px solid var(--machaki-label-kimyo-bg);
   border-bottom: 1px solid var(--machaki-label-kimyo-bg);
 }
-:where(#post-2544, .term-horror) .censor-button{
+:where(.term-horror) .censor-button{
   background: var(--machaki-label-kimyo-bg);
 }
 
-:where(#post-2805, #post-2410, .term-short) .entry-content h2{
+:where(.term-short) .entry-content h2{
   border-style: solid;
   border-color: var(--c-primary);
   border-width: 0 0 1px 5px;
 }
-:where(#post-2805, #post-2410, .term-short) .entry-content h3{
+:where(.term-short) .entry-content h3{
   border-left: 4px solid var(--c-primary);
   border-bottom: 1px solid var(--c-primary);
 }
-:where(#post-2805, #post-2410, .term-short) .censor-button{
+:where(.term-short) .censor-button{
   background: var(--c-primary);
-}
-
-#post-2412 h1.entry-title{
-  padding: .3125rem 1.25rem;
-  text-shadow: var(--machaki-title-shadow);
-}
-.page-id-2410 .featured-hero{
-  margin-top: -2rem;
 }
 
 /* ===== Taxonomy genre tables ===== */
@@ -413,32 +402,6 @@ body.single-machaki .entry-content h3::before{
   background: var(--hd10-before-bg);
   border-radius: 9999px;
   box-shadow: inset 1px 1px 1px #777;
-}
-
-/* bibliography ページは heading10 スタイルをリセット（!important で強制） */
-#post-3136 .entry-content h3,
-#post-4279 .entry-content h3,
-#post-3395 .entry-content h3,
-#post-3467 .entry-content h3{
-  position: static !important;
-  display: block !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  font-size: 1.5rem !important;
-  font-weight: 700 !important;
-  line-height: 1.2 !important;
-  min-height: 2.2em !important;
-  color: inherit !important;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-}
-#post-3136 .entry-content h3::before,
-#post-4279 .entry-content h3::before,
-#post-3395 .entry-content h3::before,
-#post-3467 .entry-content h3::before{
-  content: none !important;
-  display: none !important;
 }
 
 /* h4 は下線グラデのみの見出し */
@@ -713,460 +676,6 @@ body.single-machaki .entry-content h2{ padding-left: 1rem; }
   .hero-feature .machaki-hero-book img{ width: min(26vw, 280px); }
 }
 
-:where(#post-3136, #post-4279, #post-3395, #post-3467, #post-2412, #post-2416, #post-2414, #post-2418, #post-2544, #post-2805) ul.machaki_shorts_lists{
-  margin-bottom: 1rem;
-  list-style: none;
-  padding-left: 0;
-}
-.parent-pageid-2410 article#post-3136 ul.machaki_shorts_lists > li,
-.parent-pageid-2410 article#post-4279 ul.machaki_shorts_lists > li,
-.parent-pageid-2410 article#post-3395 ul.machaki_shorts_lists > li,
-.parent-pageid-2410 article#post-3467 ul.machaki_shorts_lists > li,
-.parent-pageid-2410 article#post-2412 ul.machaki_shorts_lists > li,
-.parent-pageid-2410 article#post-2416 ul.machaki_shorts_lists > li,
-.parent-pageid-2410 article#post-2414 ul.machaki_shorts_lists > li,
-.parent-pageid-2410 article#post-2418 ul.machaki_shorts_lists > li,
-.parent-pageid-2410 article#post-2544 ul.machaki_shorts_lists > li,
-.parent-pageid-2410 article#post-2805 ul.machaki_shorts_lists > li{
-  display: inline-block;
-  margin-right: 0.5rem;
-  margin-bottom: 0.25rem;
-  margin-top: 0;
-  padding-left: .5rem;
-  background: var(--machaki-short-arrow) no-repeat left center;
-  background-size: .5rem;
-  vertical-align: top;
-  max-width: 100%;
-}
-
-.parent-pageid-2410 article#post-3136 ul.machaki_shorts_lists > li > a,
-.parent-pageid-2410 article#post-4279 ul.machaki_shorts_lists > li > a,
-.parent-pageid-2410 article#post-3395 ul.machaki_shorts_lists > li > a,
-.parent-pageid-2410 article#post-3467 ul.machaki_shorts_lists > li > a,
-.parent-pageid-2410 article#post-2412 ul.machaki_shorts_lists > li > a,
-.parent-pageid-2410 article#post-2416 ul.machaki_shorts_lists > li > a,
-.parent-pageid-2410 article#post-2414 ul.machaki_shorts_lists > li > a,
-.parent-pageid-2410 article#post-2418 ul.machaki_shorts_lists > li > a,
-.parent-pageid-2410 article#post-2544 ul.machaki_shorts_lists > li > a,
-.parent-pageid-2410 article#post-2805 ul.machaki_shorts_lists > li > a{
-  word-break: break-word;
-  overflow-wrap: break-word;
-  white-space: normal;
-  display: inline;
-}
-
-.parent-pageid-2410 article#post-3136 dl.machaki_shorts_lists dd li,
-.parent-pageid-2410 article#post-4279 dl.machaki_shorts_lists dd li,
-.parent-pageid-2410 article#post-3395 dl.machaki_shorts_lists dd li,
-.parent-pageid-2410 article#post-3467 dl.machaki_shorts_lists dd li,
-.parent-pageid-2410 article#post-2412 dl.machaki_shorts_lists dd li,
-.parent-pageid-2410 article#post-2416 dl.machaki_shorts_lists dd li,
-.parent-pageid-2410 article#post-2414 dl.machaki_shorts_lists dd li,
-.parent-pageid-2410 article#post-2418 dl.machaki_shorts_lists dd li,
-.parent-pageid-2410 article#post-2544 dl.machaki_shorts_lists dd li,
-.parent-pageid-2410 article#post-2805 dl.machaki_shorts_lists dd li{
-  display: inline-block;
-  margin-right: 0.5rem;
-  margin-bottom: 0.25rem;
-  margin-top: 0;
-  padding-left: .5rem;
-  background: var(--machaki-short-arrow) no-repeat left center;
-  background-size: .5rem;
-  vertical-align: top;
-}
-:where(#post-3136, #post-4279, #post-3395, #post-3467, #post-2412, #post-2416, #post-2414, #post-2418, #post-2544, #post-2805) dl.machaki_shorts_lists dt{
-  margin: 1rem 0 0 1rem;
-  padding: .1875rem .3125rem;
-  background: var(--machaki-dl-bg);
-  color: var(--machaki-dl-fg);
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467, #post-2412, #post-2416, #post-2414, #post-2418, #post-2544, #post-2805) dl.machaki_shorts_lists dt a{
-  color: #fff;
-  text-decoration: underline;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467, #post-2412, #post-2416, #post-2414, #post-2418, #post-2544, #post-2805) dl.machaki_shorts_lists dd{
-  margin-top: 0;
-  margin-left: 0;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467, #post-2412, #post-2416, #post-2414, #post-2418, #post-2544, #post-2805) dl.machaki_shorts_lists dd ul{
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* ===== Bibliography page (#post-3136) grid list reset ===== */
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content ol,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content ul{
-  margin: 0;
-  padding: 0 0 0 1.5rem;
-  list-style: none;
-  counter-reset: item;
-}
-
-#post-3136 .entry-content ol > li:not([value]),
-#post-4279 .entry-content ol > li:not([value]),
-#post-3395 .entry-content ol > li:not([value]),
-#post-3467 .entry-content ol > li:not([value]),
-#post-3136 .entry-content ul > li:not([value]),
-#post-4279 .entry-content ul > li:not([value]),
-#post-3395 .entry-content ul > li:not([value]),
-#post-3467 .entry-content ul > li:not([value]){
-  margin: 0 0 2rem 0;
-  counter-increment: item;
-  align-self: start;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.5rem;
-}
-
-/* li counter styling using ::before */
-#post-3136 .entry-content ol > li:not([value])::before,
-#post-4279 .entry-content ol > li:not([value])::before,
-#post-3395 .entry-content ol > li:not([value])::before,
-#post-3467 .entry-content ol > li:not([value])::before{
-  content: counter(item) '. ';
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--c-fg);
-  grid-column: 1;
-}
-
-#post-3136 .entry-content ol > li:not([value]) > *,
-#post-4279 .entry-content ol > li:not([value]) > *,
-#post-3395 .entry-content ol > li:not([value]) > *,
-#post-3467 .entry-content ol > li:not([value]) > *{
-  grid-column: 2;
-}
-
-/* h3 title styling in bibliography grid */
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content ol h3{
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  min-height: 2.2em;
-  display: block;
-}
-
-/* h3 small element styling */
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content ol h3 small{
-  margin-left: 10px;
-  color: #777;
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-shadow: none;
-}
-
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content ol h3 small{
-  color: #999;
-}
-
-/* Special styling for li[value] items */
-#post-3136 .entry-content ol > li[value],
-#post-4279 .entry-content ol > li[value],
-#post-3395 .entry-content ol > li[value],
-#post-3467 .entry-content ol > li[value]{
-  list-style-type: none !important;
-  font-style: italic;
-}
-
-#post-3136 .entry-content ol > li[value] h3,
-#post-4279 .entry-content ol > li[value] h3,
-#post-3395 .entry-content ol > li[value] h3,
-#post-3467 .entry-content ol > li[value] h3{
-  font-size: 1.125rem !important;
-}
-
-/* Label badges in bibliography grid */
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label{
-  display: inline-flex;
-  align-items: center;
-  gap: .25rem;
-  margin-left: .5rem;
-  padding: .333rem .5rem;
-  font-size: var(--machaki-label-font-size);
-  line-height: 1;
-  color: var(--machaki-label-base-fg);
-  background: var(--machaki-label-sf-bg);
-  border-radius: .25rem;
-  text-shadow: var(--machaki-label-shadow-strong);
-  white-space: nowrap;
-  vertical-align: middle;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label.sfsub{
-  background: var(--machaki-label-sf-bg);
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label.advsub{
-  background: var(--machaki-label-adv-bg);
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label.myssub{
-  background: var(--machaki-label-mys-bg);
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label.horrorsub,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label.kimyosub{
-  background: var(--machaki-label-kimyo-bg);
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label.denkisub,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label.jedisub{
-  background: var(--machaki-label-denki-bg);
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label.sussub{
-  background: var(--machaki-label-sus-bg);
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label.normal,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content .Label.normalsub{
-  background: var(--machaki-label-normal-bg);
-  color: var(--machaki-label-normal-fg);
-  text-shadow: var(--machaki-label-normal-shadow);
-}
-
-/* Genre-specific h3 link colors */
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.sf a{
-  color: var(--machaki-label-sf-bg);
-  text-decoration: none;
-}
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.sf a:hover{
-  text-decoration: underline;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.adv a{
-  color: var(--machaki-label-adv-bg);
-  text-decoration: none;
-}
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.adv a:hover{
-  text-decoration: underline;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.mys a{
-  color: var(--machaki-label-mys-bg);
-  text-decoration: none;
-}
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.mys a:hover{
-  text-decoration: underline;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.other a,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.kimyo a,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.horror a{
-  color: var(--machaki-label-kimyo-bg);
-  text-decoration: none;
-}
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.kimyo a:hover,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.horror a:hover{
-  text-decoration: underline;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.denki a,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.jedi a{
-  color: var(--machaki-label-denki-bg);
-  text-decoration: none;
-}
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.denki a:hover,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.jedi a:hover{
-  text-decoration: underline;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.sus a{
-  color: var(--machaki-label-sus-bg);
-  text-decoration: none;
-}
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.sus a:hover{
-  text-decoration: underline;
-}
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.short a{
-  color: var(--machaki-label-sus-bg);
-  text-decoration: none;
-}
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content h3.short a:hover{
-  text-decoration: underline;
-}
-
-/* Dark mode: brighter colors for WCAG 2.2 (AA) compliance */
-.dark #post-3136 .entry-content h3.sf a,
-.dark #post-4279 .entry-content h3.sf a,
-.dark #post-3395 .entry-content h3.sf a,
-.dark #post-3467 .entry-content h3.sf a{
-  color: #a385ff !important;
-}
-
-.dark #post-3136 .entry-content h3.adv a,
-.dark #post-4279 .entry-content h3.adv a,
-.dark #post-3395 .entry-content h3.adv a,
-.dark #post-3467 .entry-content h3.adv a{
-  color: #d98fd9 !important;
-}
-
-.dark #post-3136 .entry-content h3.mys a,
-.dark #post-4279 .entry-content h3.mys a,
-.dark #post-3395 .entry-content h3.mys a,
-.dark #post-3467 .entry-content h3.mys a{
-  color: #ff6b6b !important;
-}
-
-.dark #post-3136 .entry-content h3.kimyo a,
-.dark #post-4279 .entry-content h3.kimyo a,
-.dark #post-3395 .entry-content h3.kimyo a,
-.dark #post-3467 .entry-content h3.kimyo a,
-.dark #post-3136 .entry-content h3.horror a,
-.dark #post-4279 .entry-content h3.horror a,
-.dark #post-3395 .entry-content h3.horror a,
-.dark #post-3467 .entry-content h3.horror a,
-.dark #post-3136 .entry-content h3.short a,
-.dark #post-4279 .entry-content h3.short a,
-.dark #post-3395 .entry-content h3.short a,
-.dark #post-3467 .entry-content h3.short a{
-  color: #aaa !important;
-}
-
-.dark #post-3136 .entry-content h3.denki a,
-.dark #post-4279 .entry-content h3.denki a,
-.dark #post-3395 .entry-content h3.denki a,
-.dark #post-3467 .entry-content h3.denki a,
-.dark #post-3136 .entry-content h3.jedi a,
-.dark #post-4279 .entry-content h3.jedi a,
-.dark #post-3395 .entry-content h3.jedi a,
-.dark #post-3467 .entry-content h3.jedi a{
-  color: #6fc96f !important;
-}
-
-.dark #post-3136 .entry-content h3.sus a,
-.dark #post-4279 .entry-content h3.sus a,
-.dark #post-3395 .entry-content h3.sus a,
-.dark #post-3467 .entry-content h3.sus a{
-  color: #5bc0ff !important;
-}
-
-/* ===== Bibliography page (#post-3136) table styles ===== */
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table{
-  width: 100%;
-  margin-bottom: 2rem;
-  border-spacing: 0;
-  border-collapse: separate;
-  table-layout: fixed;
-  border-radius: 0.375rem;
-  overflow: hidden;
-}
-
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table{
-  border: 1px solid color-mix(in srgb, var(--c-accent-lightcyan) 40%, transparent) !important;
-}
-
-/* Ruby tag spacing fix */
-.parent-pageid-2410 article#post-3136 .entry-content ruby,
-.parent-pageid-2410 article#post-4279 .entry-content ruby,
-.parent-pageid-2410 article#post-3395 .entry-content ruby,
-.parent-pageid-2410 article#post-3467 .entry-content ruby{
-  display: ruby;
-  ruby-position: over;
-}
-
-.parent-pageid-2410 article#post-3136 .entry-content rt,
-.parent-pageid-2410 article#post-4279 .entry-content rt,
-.parent-pageid-2410 article#post-3395 .entry-content rt,
-.parent-pageid-2410 article#post-3467 .entry-content rt{
-  display: ruby-text;
-  font-size: 0.5em;
-  line-height: 0.8;
-  margin: 0;
-  padding: 0;
-  vertical-align: top;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table thead th{
-  padding: .5rem;
-  border-bottom: 1px solid var(--c-border);
-  background: color-mix(in srgb, var(--hd-accent) 10%, transparent);
-  color: var(--c-fg);
-  font-size: .875rem;
-  font-weight: 700;
-  text-align: center;
-}
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table thead th{
-  border-bottom: 1px solid color-mix(in srgb, var(--c-accent-lightcyan) 40%, transparent) !important;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table thead th:nth-child(1),
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table tbody th{
-  width: 40%;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table thead th:nth-child(2),
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table tbody td:nth-child(1){
-  width: 30%;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table thead th:nth-child(3),
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table tbody td:nth-child(2){
-  width: 30%;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table tbody th{
-  position: relative;
-  padding: 10px;
-  background: color-mix(in srgb, var(--machaki-dl-bg) 75%, transparent);
-  color: var(--machaki-dl-fg);
-  font-weight: 700;
-  text-align: left;
-  vertical-align: middle;
-  white-space: normal;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table tbody th > a{
-  color: var(--c-panel);
-  text-decoration: underline;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table tbody th::after{
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  margin-top: -8px;
-  border: solid transparent;
-  border-width: 8px;
-  border-left-color: color-mix(in srgb, var(--machaki-dl-bg) 75%, transparent);
-  pointer-events: none;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table tbody td{
-  padding: 0 0 0 15px;
-  background: #f0f0f0;
-  color: var(--c-fg);
-  border-bottom: 1px solid var(--c-border);
-  font-size: .875rem;
-  vertical-align: middle;
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: break-word;
-}
-
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table tbody td{
-  background: #2a2a2a;
-  border-bottom: 1px solid color-mix(in srgb, var(--c-accent-lightcyan) 40%, transparent) !important;
-}
-
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table thead th{
-  border-bottom: 2px solid #ddd;
-}
-
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table tbody th > a{
-  color: #fff !important;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .entry-content table tbody tr:last-child td{
-  border-bottom: none;
-}
-
 /* ===== Machaki archive table (taxonomy-genre listing) ===== */
 .machaki-archive-table table{
   width: 100%;
@@ -1322,136 +831,6 @@ html.dark body.tax-genre article footer{
   :where(.biblio, #biblio, body.biblio) .biblio-item{
     grid-template-columns: 1fr;
   }
-}
-
-/* ===== Bibliography pagination ===== */
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 3rem;
-  padding: 1.5rem 0;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li{
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border-radius: 0.375rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  background: color-mix(in srgb, var(--c-panel) 90%, transparent);
-  color: var(--c-fg);
-  border: 1px solid var(--c-border);
-  line-height: 1;
-  vertical-align: middle;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li > a{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 0.5rem 0.75rem;
-  color: inherit;
-  text-decoration: none;
-  line-height: 1;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.pagination-previous > a::before{
-  content: '‹ ';
-  margin-right: 0.25rem;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.pagination-next > a::after{
-  content: ' ›';
-  margin-left: 0.25rem;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li:not(.current):not(.disabled):not(.dots):hover{
-  background: var(--c-accent);
-  color: #fff;
-  border-color: var(--c-accent);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.current{
-  background: #2199e8;
-  color: #fff;
-  border: 1px solid #2199e8;
-  font-weight: 700;
-  cursor: default;
-  padding: 0.5rem 0.75rem;
-  text-align: center;
-}
-
-/* Screen reader only text for "このページにいます" */
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination .screen-reader-text,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination .show-for-sr,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination .current > span{
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.dots{
-  color: var(--c-muted);
-  border: none;
-  background: transparent;
-  cursor: default;
-}
-
-/* Disabled state for pagination */
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.pagination-previous.disabled,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.pagination-next.disabled{
-  background: #e0e0e0 !important;
-  color: #999 !important;
-  border: 1px solid #d0d0d0 !important;
-  cursor: not-allowed !important;
-  opacity: 0.5;
-}
-
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.pagination-previous.disabled:hover,
-:where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.pagination-next.disabled:hover{
-  background: #e0e0e0 !important;
-  color: #999 !important;
-  cursor: not-allowed !important;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.pagination-previous.disabled,
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.pagination-next.disabled{
-  background: #3a3a3a !important;
-  color: #666 !important;
-  border: 1px solid #4a4a4a !important;
-}
-
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li:not(.current):not(.disabled):not(.dots){
-  background: color-mix(in srgb, var(--c-panel) 80%, transparent);
-}
-
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li:not(.current):not(.disabled):not(.dots):hover{
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-}
-
-.dark :where(#post-3136, #post-4279, #post-3395, #post-3467) .pagination li.current{
-  background: #2199e8;
-  border-color: #2199e8;
 }
 `
 export const preflightBiblio: Preflight = { getCSS: () => css }
