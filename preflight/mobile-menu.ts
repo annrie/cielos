@@ -43,8 +43,21 @@ export const preflightMobileMenu: Preflight = {
   #mobile-menu[data-open]{
     min-height:0;
     overflow-y:auto !important;
-    overscroll-behavior:contain;
   }
+
+  /* Default・Centered・Split は sticky で、フッターは .site-wrapper の外にある。フッターが見えている所で
+     メニューを開くと、高くなったヘッダーが☰ボタンごと画面の上へ押し出される。
+     開いている間は画面に固定し、本文が動かないよう、抜けた分の高さを .site-wrapper で補う */
+  #header:not(.header-transparent):has(#mobile-menu[data-open]){
+    position:fixed !important;
+    top:var(--wp-admin-bar-h, 0px) !important; left:0; right:0;
+  }
+  .site-wrapper:has(#header:not(.header-transparent) #mobile-menu[data-open]){
+    padding-top:var(--header-h-actual, var(--header-h, 64px));
+  }
+  /* 「動きを減らす」設定では、a11y.ts が全要素に 0.001ms の transition を付ける。
+     補いが一拍遅れると、ページが一瞬短くなり、Safari でスクロール位置がずれる */
+  .site-wrapper{ transition-property:none; }
 
   /* ========== 重複メニュー徹底除去 ========== */
   /* WPが nav 外に素の縦ULを出す場合は消す */
