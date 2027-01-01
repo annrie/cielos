@@ -61,6 +61,7 @@ fi
 # library/（PHP モジュール）
 if [ -d "${THEME_DIR}/library" ]; then
   cp -R "${THEME_DIR}/library" "${TEMP_DIR}/${THEME_NAME}/"
+  rm "${TEMP_DIR}/${THEME_NAME}/library/vite-dev.php" # 開発サーバーを探す処理。配布物には要らない
   log_info "  - library/ をコピー"
 fi
 
@@ -88,6 +89,12 @@ if [ -d "${THEME_DIR}/src" ]; then
   log_info "  - src/ をコピー"
 fi
 
+# dist/ の元のファイルとビルドの設定（WordPress.org は、圧縮したファイルの元も求める。無ければ set -e で止める）
+for name in preflight shortcuts package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json tsconfig.node.json vite.config.ts uno.config.ts; do
+  cp -R "${THEME_DIR}/${name}" "${TEMP_DIR}/${THEME_NAME}/"
+done
+log_info "  - ビルドの設定と preflight/・shortcuts/ をコピー"
+
 # public/（静的アセット）
 if [ -d "${THEME_DIR}/public" ]; then
   cp -R "${THEME_DIR}/public" "${TEMP_DIR}/${THEME_NAME}/"
@@ -97,6 +104,14 @@ fi
 # 不要ファイルを削除（念のため）
 find "${TEMP_DIR}" -name ".DS_Store" -delete 2>/dev/null || true
 find "${TEMP_DIR}" -name "*.map" -delete 2>/dev/null || true
+
+# WordPress.org は隠しファイルを受け付けない
+HIDDEN=$(find "${TEMP_DIR}/${THEME_NAME}" -name ".*")
+if [ -n "${HIDDEN}" ]; then
+  log_error "隠しファイルが入っています:"
+  echo "${HIDDEN}"
+  exit 1
+fi
 
 # ZIP作成
 log_info "ZIP アーカイブを作成中..."

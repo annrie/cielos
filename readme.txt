@@ -29,11 +29,15 @@ Cielos is a theme for blogs, small businesses, and shops. The front page opens w
 
 = Development =
 
-The source code is in the `src` folder and at https://github.com/annrie/cielos . The files in `dist` are built from it.
+The files in `dist` are built from the source code, which is included in this theme: `src`, `preflight` and `shortcuts`, with the build settings in `package.json`, `vite.config.ts` and `uno.config.ts`. It is also at https://github.com/annrie/cielos .
+
+To build the files in `dist` yourself, run `pnpm install` and then `pnpm build` in the theme folder.
+
+To use the development server with hot reloading:
 
 1. Clone the repository and run `pnpm install`
-2. Set `WP_ENVIRONMENT_TYPE` to `local` or `development` in `wp-config.php` (required for HMR)
-3. Run `pnpm dev` to start the development server, or `pnpm build` to create the production files
+2. Set `WP_ENVIRONMENT_TYPE` to `local` or `development` in `wp-config.php`
+3. Run `pnpm dev`
 
 == Frequently Asked Questions ==
 

@@ -81,23 +81,23 @@ define('WP_ENVIRONMENT_TYPE', 'development');</code></pre>
 
 <h3>3. Vite と WordPress の連携の仕組み</h3>
 
-<p>Cielos の最大の特徴は、Vite を WordPress と直接統合している点です。<code>functions.php</code> 内で以下のように切り替えています。</p>
+<p>Cielos の最大の特徴は、Vite を WordPress と直接統合している点です。<code>library/vite.php</code> で以下のように切り替えています。</p>
 
 <pre><code>開発時: 127.0.0.1:5173 への接続を検知 → HMR モード
-本番時: dist/.vite/manifest.json からビルド済みアセットを読み込み</code></pre>
+本番時: dist/manifest.json からビルド済みアセットを読み込み</code></pre>
 
 <p>具体的には <code>cielos_is_vite_dev()</code> 関数が開発サーバーの起動状態を検出します。</p>
 
-<pre><code class="language-php">// functions.php
-function cielos_is_vite_dev(): bool {
-    if (!in_array(wp_get_environment_type(), ['local', 'development'], true)) {
+<pre><code class="language-php">// library/vite-dev.php（配布する zip には入らない）
+function cielos_is_vite_dev() {
+    if ( ! in_array( wp_get_environment_type(), array( 'local', 'development' ), true ) ) {
         return false;
     }
-    $fp = @fsockopen('127.0.0.1', 5173, $errno, $errstr, 0.15);
-    if (!$fp) {
+    $server = @fsockopen( '127.0.0.1', 5173, $errno, $errstr, 0.15 );
+    if ( ! $server ) {
         return false;
     }
-    fclose($fp);
+    fclose( $server );
     return true;
 }</code></pre>
 
@@ -113,7 +113,7 @@ function cielos_is_vite_dev(): bool {
 
 <pre><code class="language-bash">pnpm build</code></pre>
 
-<p>ビルド成果物は <code>dist/</code> ディレクトリに出力されます。Vite のマニフェスト (<code>dist/.vite/manifest.json</code>) をもとに、<code>functions.php</code> 側が適切な JS/CSS ファイルを <code>wp_enqueue_script</code> / <code>wp_enqueue_style</code> で読み込みます。</p>
+<p>ビルド成果物は <code>dist/</code> ディレクトリに出力されます。Vite のマニフェスト (<code>dist/manifest.json</code>) をもとに、<code>library/vite.php</code> が適切な JS/CSS ファイルを <code>wp_enqueue_script</code> / <code>wp_enqueue_style</code> で読み込みます。</p>
 
 <p>テーマを配布する場合：</p>
 

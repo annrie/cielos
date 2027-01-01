@@ -67,26 +67,26 @@ define('WP_ENVIRONMENT_TYPE', 'development');
 
 ### 3. Vite と WordPress の連携の仕組み
 
-Cielos の最大の特徴は、Vite を WordPress と直接統合している点です。`functions.php` 内で以下のように切り替えています。
+Cielos の最大の特徴は、Vite を WordPress と直接統合している点です。`library/vite.php` で以下のように切り替えています。
 
 ```
 開発時: 127.0.0.1:5173 への接続を検知 → HMR モード
-本番時: dist/.vite/manifest.json からビルド済みアセットを読み込み
+本番時: dist/manifest.json からビルド済みアセットを読み込み
 ```
 
 具体的には `cielos_is_vite_dev()` 関数が開発サーバーの起動状態を検出します。
 
 ```php
-// functions.php
-function cielos_is_vite_dev(): bool {
-    if (!in_array(wp_get_environment_type(), ['local', 'development'], true)) {
+// library/vite-dev.php（配布する zip には入らない）
+function cielos_is_vite_dev() {
+    if ( ! in_array( wp_get_environment_type(), array( 'local', 'development' ), true ) ) {
         return false;
     }
-    $fp = @fsockopen('127.0.0.1', 5173, $errno, $errstr, 0.15);
-    if (!$fp) {
+    $server = @fsockopen( '127.0.0.1', 5173, $errno, $errstr, 0.15 );
+    if ( ! $server ) {
         return false;
     }
-    fclose($fp);
+    fclose( $server );
     return true;
 }
 ```
@@ -105,7 +105,7 @@ function cielos_is_vite_dev(): bool {
 pnpm build
 ```
 
-ビルド成果物は `dist/` ディレクトリに出力されます。Vite のマニフェスト (`dist/.vite/manifest.json`) をもとに、`functions.php` 側が適切な JS/CSS ファイルを `wp_enqueue_script` / `wp_enqueue_style` で読み込みます。
+ビルド成果物は `dist/` ディレクトリに出力されます。Vite のマニフェスト (`dist/manifest.json`) をもとに、`library/vite.php` が適切な JS/CSS ファイルを `wp_enqueue_script` / `wp_enqueue_style` で読み込みます。
 
 テーマを配布する場合：
 
