@@ -51,19 +51,20 @@ export const preflightMobileMenu: Preflight = {
     opacity:0 !important;
   }
 
-  /* ========== ハンバーガーボタン ========== */
+  /* ========== ハンバーガーボタン ==========
+     地の色は、隣の昼夜の切り替えボタン（template-parts/header-theme-toggle.php）と同じ変数を使う */
   [data-toggle="mobile-menu"]{
     display:inline-flex !important;
     align-items:center !important;
     justify-content:center !important;
     width:2.25rem !important;
     height:2.25rem !important;
-    background-color:color-mix(in srgb, currentColor 10%, transparent) !important;
+    background-color:var(--header-hover-bg) !important;
     border-radius:0.375rem !important;
     color:var(--header-fg, #fff) !important;
   }
   [data-toggle="mobile-menu"]:hover{
-    background-color:color-mix(in srgb, currentColor 15%, transparent) !important;
+    background-color:var(--header-active-bg) !important;
   }
   [data-toggle="mobile-menu"] svg{ color:currentColor !important; }
 
