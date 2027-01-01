@@ -1,6 +1,6 @@
 // preflight.content.ts
 import type { Preflight } from 'unocss'
-import { dayTokens } from './day-tokens'
+import { modeTokens } from './mode-tokens'
 
 const css = String.raw`
 /* ===== Content: structure & base spacing (page-agnostic) ===== */
@@ -299,9 +299,12 @@ const css = String.raw`
 }
 
 /* ===== 夜の表示: 背景の色を選んだブロック =====
-   選んだ色は夜も変わらない。文字だけ夜の明るい色にすると読めなくなるので、中は昼の表示と同じ色に戻す */
+   選んだ色は夜も変わらない。地が明るければ昼の色一式、暗ければ夜の色一式を、そのまま使う。
+   cielos-on-dark・cielos-on-mid・cielos-night-text は、選んだ色の明るさを見て library/color-mode.php が付ける。
+   パレットの4色は、印の付かない所（WordPress 6.1 以前など）のために、ここにも並べる */
 .dark :where(.has-background, .wp-block-cover.is-light){
-  ${dayTokens()}
+  color-scheme: light;
+  ${modeTokens('day')}
   /* 文章の書式（presetTypography）の、昼の色 */
   --un-prose-body: oklch(37.3% .034 259.733);
   --un-prose-lead: oklch(44.6% .03 256.802);
@@ -322,52 +325,76 @@ const css = String.raw`
   --un-prose-td-borders: oklch(92.8% .006 264.531);
   --un-prose-captions: oklch(55.1% .027 264.364);
 }
+/* 中くらいの明るさの地では、昼の文字の色でも足りないので、黒に近づける */
+.dark :where(.has-primary-dark-background-color, .has-danger-background-color, .cielos-on-mid){
+  --c-fg: #020617;
+  --c-muted: #020617;
+  --un-prose-lead: #020617;
+  --un-prose-bold: #020617;
+  --un-prose-counters: #020617;
+  --un-prose-bullets: #020617;
+  --un-prose-headings: #020617;
+  --un-prose-captions: #020617;
+}
+.dark :where(.has-foreground-background-color, .has-muted-background-color, .wp-block-cover:not(.is-light), .cielos-on-dark){
+  color-scheme: dark;
+  ${modeTokens('night')}
+  --c-fg: #fff;
+  --c-muted: #fff;
+  --un-prose-body: #fff;
+  --un-prose-lead: #fff;
+  --un-prose-links: #fff;
+  --un-prose-bold: #fff;
+  --un-prose-counters: #fff;
+  --un-prose-bullets: #fff;
+  --un-prose-headings: #fff;
+  --un-prose-quotes: #fff;
+  --un-prose-kbd: #fff;
+  --un-prose-kbd-shadows: #fff;
+  --un-prose-code: #fff;
+  --un-prose-captions: #fff;
+  --un-prose-hr: oklch(70.7% .022 261.325);
+  --un-prose-quote-borders: oklch(70.7% .022 261.325);
+  --un-prose-th-borders: oklch(70.7% .022 261.325);
+  --un-prose-td-borders: oklch(70.7% .022 261.325);
+  --un-prose-pre-code: oklch(87.2% .01 258.338);
+  --un-prose-pre-bg: rgb(0 0 0 / 50%);
+}
 .dark .has-background:not(.has-text-color, .wp-element-button, .wp-block-button__link){
   color: var(--c-fg);
 }
-/* パレットの濃い4色では、昼の文字より白のほうが読める */
-.dark :is(.has-foreground-background-color, .has-muted-background-color, .has-primary-dark-background-color, .has-danger-background-color):not(.has-text-color, .wp-element-button, .wp-block-button__link){
-  color: #fff;
-}
-/* この4色と、文字の色も選んだブロックの中では、表や引用の地を透明にして、文字の色を1つにそろえる */
-.dark :is(.has-foreground-background-color, .has-muted-background-color, .has-primary-dark-background-color, .has-danger-background-color, .has-background.has-text-color, .wp-block-cover.is-light.has-text-color){
-  --c-fg: currentColor;
-  --c-muted: currentColor;
-  --c-primary-dark: currentColor;
-  --c-accent-dark: currentColor;
-  --c-panel: transparent;
-  --c-bg: transparent;
-  /* 行の中の code は、昼と同じ白い札にする */
-  --prose-code-fg: var(--wp--preset--color--foreground);
-  --prose-code-bg: var(--wp--preset--color--panel);
-}
-.dark :is(.has-foreground-background-color, .has-muted-background-color, .has-primary-dark-background-color, .has-danger-background-color, .has-background.has-text-color, .has-background .has-text-color, .wp-block-cover.is-light.has-text-color){
-  --un-prose-headings: currentColor;
-  --un-prose-lead: currentColor;
-  --un-prose-bold: currentColor;
-  --un-prose-counters: currentColor;
-  --un-prose-bullets: currentColor;
-  --un-prose-quotes: currentColor;
-  --un-prose-captions: currentColor;
-  --un-prose-kbd: currentColor;
+.dark :is(.has-primary-dark-background-color, .has-danger-background-color, .cielos-on-mid) .callout__title{
+  color: inherit;
 }
 /* リンクは下線で見分ける。リンクの色を選んだブロックでは、WordPress があとから出す指定が勝つ */
 .dark :where(.has-background, .wp-block-cover.is-light) a:where(:not(.wp-element-button, .wp-block-button__link)){
   color: inherit;
 }
+/* 文字の色だけを選んだブロック。地が夜の色になるので、同じ色みのまま明るくした色を使う。自分の地を持つボタンと、色の付いた地の中は除く */
+.dark .cielos-night-text:not(:where(.has-background, .wp-block-cover) *, :is(.wp-element-button, .wp-block-button__link):not(.is-style-outline > *)){
+  color: var(--cielos-night-text) !important;
+}
 
-/* 輪郭のボタンの青は、暗い地では読みにくい。濃い4色の上では白、カバーと、文字の色も選んだブロックの中では、まわりの文字と同じ色にする。
-   濃いブロックの中に明るいブロックを入れたときのために、明るい地では青に戻す。
-   上の「昼の色に戻す」規則と同じ強さなので、その後ろに置く */
+/* 明るい文字を選んだブロックの中では、昼も、プルダウンの一覧を暗い地で開く */
+.cielos-on-dark.has-text-color{
+  color-scheme: dark;
+}
+
+/* 輪郭のボタン（昼も夜も）。青が読みにくい地の上では、黒か白にする。文字の色も選んだブロックの中では、まわりの文字と同じ色にする。
+   上の「色一式」と同じ強さなので、その後ろに置く */
 :where(.has-background, .wp-block-cover.is-light){
   --btn-outline-fg: var(--c-primary-solid);
   --btn-outline-border: var(--c-primary-solid);
 }
-:is(.has-foreground-background-color, .has-muted-background-color, .has-primary-dark-background-color, .has-danger-background-color){
+:is(.has-primary-dark-background-color, .has-danger-background-color, .cielos-on-mid){
+  --btn-outline-fg: #020617;
+  --btn-outline-border: #020617;
+}
+:is(.has-foreground-background-color, .has-muted-background-color, .wp-block-cover:not(.is-light), .cielos-on-dark){
   --btn-outline-fg: #fff;
   --btn-outline-border: #fff;
 }
-:is(.wp-block-cover:not(.is-light), .has-background.has-text-color){
+.has-background.has-text-color{
   --btn-outline-fg: currentColor;
   --btn-outline-border: currentColor;
 }

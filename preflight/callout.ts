@@ -81,6 +81,7 @@ export const preflightCallout: Preflight = {
 .callout--trap .callout__title::before{
   content: '?';
   background: var(--c-muted);
+  color: var(--c-fg-inv);
   font-style: normal;
 }
 
