@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.1.2
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.1.1...v1.1.2)
+
+### 🐛 バグ修正
+
+- **header:** 🐛 スマホのメニューボタンの地の色を、昼夜の切り替えボタンにそろえる / Match the mobile menu button background to the theme toggle ([8c4dfb0](https://github.com/annrie/cielos/commit/8c4dfb0))
+- **header:** 🐛 絵のないページでは、透明ヘッダーにも初めから色を敷く / Give the transparent header its solid color on pages without a hero ([66a30f6](https://github.com/annrie/cielos/commit/66a30f6))
+- **header:** 🐛 どのヘッダーの形でも、長いスマホのメニューを最後まで送れるようにする / Let long mobile menus scroll in every header layout ([8f6e0cb](https://github.com/annrie/cielos/commit/8f6e0cb))
+- **header:** 🐛 フッターの近くでメニューを開いても、☰ボタンが画面の外へ出ないようにする / Keep the menu button on screen when the menu opens near the footer ([66945df](https://github.com/annrie/cielos/commit/66945df))
+- **nav:** 🐛 アドレスバーの伸び縮みで、開いたメニューが閉じないようにする / Keep the mobile menu open when the address bar resizes the screen ([3978939](https://github.com/annrie/cielos/commit/3978939))
+
+### 📖 ドキュメント
+
+- 📝 1.1.2 の変更履歴と版の番号を足す / Add the 1.1.2 changelog and version ([bfb5922](https://github.com/annrie/cielos/commit/bfb5922))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.1.1
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.1.0...v1.1.1)

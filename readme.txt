@@ -61,6 +61,13 @@ Install and activate the Breadcrumb NavXT plugin. The theme displays its breadcr
 
 == Changelog ==
 
+= 1.1.2 =
+* With the Transparent header, pages without a hero show the header color from the start, so the logo is readable in light mode. The header no longer leaves the screen and comes back while you scroll
+* You can reach every item in a mobile menu that is taller than the screen. The menu scrolls inside itself
+* The mobile menu stays open when the address bar shows or hides, and its button stays on screen near the footer
+* Opening the mobile menu no longer pushes the page down. The menu opens over the page
+* The mobile menu button has the same background as the light and dark mode button next to it
+
 = 1.1.1 =
 * Faint text is easier to read in light and dark mode: buttons, the current menu item, labels, tags, post counts, callout titles, search fields, and the small text in every header and footer layout
 * Text inside blocks with a background color stays readable in dark mode
