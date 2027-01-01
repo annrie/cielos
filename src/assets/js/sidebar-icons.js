@@ -129,29 +129,5 @@
         }
       })
     })
-
-    // 「僭越図書館」ウィジェット（固定ページリスト）にアイコンを追加
-    const libraryWidgets = Array.from(document.querySelectorAll('aside, .widget, [class*="widget"]')).filter((el) => {
-      const title = el.querySelector('.widget-title, h3, h4')
-      return title && title.textContent.includes('僭越図書館')
-    })
-
-    libraryWidgets.forEach((widget) => {
-      const links = widget.querySelectorAll('ul li a')
-
-      links.forEach((link) => {
-        // カスタムエントリーウィジェット内のリンクはスキップ
-        if (isInsideCustomEntryWidget(link))
-          return
-
-        // 既に何らかのアイコンが追加されているかチェック
-        if (!link.querySelector('i[class*="i-carbon-"]')) {
-          const icon = document.createElement('i')
-          icon.className = 'i-carbon-book inline-block mr-2 text-[var(--c-accent)]'
-          icon.setAttribute('aria-hidden', 'true')
-          link.prepend(icon)
-        }
-      })
-    })
   }
 })()

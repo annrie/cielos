@@ -5,7 +5,6 @@ const css = String.raw`
 /* ===== Content: structure & base spacing (page-agnostic) ===== */
 
 /* Container classes for stable mobile display */
-.machaki,
 .panel {
   width: 100%;
   max-width: 100%;
@@ -24,12 +23,15 @@ const css = String.raw`
 :where(.entry-content, .page-content, .main-content)
   :where(h1,h2,h3,h4,h5,h6)
   :not([class*="heading"])
-  :not(.latest-columns-title-style)
-  :not(.machaki-group-title-style) {
+  :not(.latest-columns-title-style) {
   line-height: var(--lh-tight);
   letter-spacing: var(--track-tight);
   margin-top: 1.5rem;
   margin-bottom: .5rem;
+}
+
+:where(.entry-content) h2{
+  border-left-color: var(--c-primary);
 }
 
 /* Lists */
@@ -199,13 +201,12 @@ const css = String.raw`
 :where(.entry-content, .page-content, .main-content)
   :where(h1,h2,h3,h4,h5,h6)
   :not([class*="heading"])
-  :not(.latest-columns-title-style)
-  :not(.machaki-group-title-style){
+  :not(.latest-columns-title-style){
   /* 余白だけ（色やサイズは触らない） */
   margin: 1.25rem 0 .5rem;
 }
 
-/* page.php の h2 に heading04-3 スタイル（僭越図書館ページと同じ） */
+/* page.php の h2 に heading04-3 スタイル */
 .page-template-default :where(.entry-content) h2:not([class*="heading"]) {
   position: relative;
   padding-top: 1.25rem;
@@ -275,10 +276,6 @@ const css = String.raw`
   border-radius: 50%;
   box-shadow: inset 1px 1px 1px #777;
 }
-
-/* Genre-specific colors for censor-button (Light mode) */
-
-/* Dark mode colors for censor-button */
 
 /* リンク */
 :where(.entry-content, .page-content, .main-content) a{

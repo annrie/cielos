@@ -18,7 +18,7 @@ import {
 } from 'unocss'
 import { presetExtra } from 'unocss-preset-extra'
 import transformerAlias from 'unocss-transformer-alias'
-import { preflight404, preflightA11y, preflightArchive, preflightAuthor, preflightBase, preflightBiblio, preflightBreadcrumbs, preflightCallout, preflightComments, preflightContent, preflightDocs, preflightFeatureGrid, preflightFooter, preflightFooterVisibilityGuard, preflightForms, preflightHeader, preflightHeaderDesktopRow, preflightHeaderPatterns, preflightHeroFeature, preflightHeroPage, preflightLayout, preflightMobileMenu, preflightNavSolid, preflightPostCover, preflightPrint, preflightRelated, preflightSearch, preflightSections, preflightSidebar, preflightSingle, preflightStickyFooter, preflightSyntax, preflightThemeIcons, preflightThemeTransition, preflightTop, preflightWpAdmin, tabsPreflight, tokensPreflight } from './preflight'
+import { preflight404, preflightA11y, preflightArchive, preflightAuthor, preflightBase, preflightBreadcrumbs, preflightCallout, preflightComments, preflightContent, preflightDocs, preflightFeatureGrid, preflightFooter, preflightFooterVisibilityGuard, preflightForms, preflightHeader, preflightHeaderDesktopRow, preflightHeaderPatterns, preflightHeroFeature, preflightHeroPage, preflightLayout, preflightMobileMenu, preflightNavSolid, preflightPostCover, preflightPrint, preflightRelated, preflightSearch, preflightSections, preflightSidebar, preflightSingle, preflightStickyFooter, preflightSyntax, preflightThemeIcons, preflightThemeTransition, preflightTop, preflightWpAdmin, tabsPreflight, tokensPreflight } from './preflight'
 
 import compatShortcuts from './shortcuts/compat'
 import { componentShortcuts, namesFromComponentShortcuts } from './shortcuts/components'
@@ -203,7 +203,7 @@ export default defineConfig({
       ],
     },
     filesystem: [
-      '*.php', // テーマルートのPHPファイル（page.php, archive.php, page-machaki.phpなど）
+      '*.php', // テーマルートのPHPファイル（page.php, archive.php など）
       'app/**/*.php',
       'templates/**/*.{php,html}',
       'template-parts/**/*.php', // template-partsディレクトリ
@@ -287,10 +287,9 @@ export default defineConfig({
     'i-carbon-document', // 最近の投稿、最新情報
     'i-carbon-folder', // カテゴリー
     'i-carbon-calendar', // アーカイブ
-    'i-carbon-book', // 僭越図書館（固定ページ）
     'i-carbon-rss', // RSSフィード
     'i-carbon-launch', // 外部リンク
-    // Bibliography pages (page-id-3136など) で使用されるクラス
+    // 記事の本文で使われるクラス（本文はビルドのときに読めないため、ここに書く）
     'grid',
     'grid-cols-1',
     'grid-cols-3',
@@ -491,20 +490,6 @@ export default defineConfig({
 `,
     ],
     [
-      'machaki-group-title-style',
-      `relative w-full
-       bg-[image:var(--machaki-bg-stack)]
-       text-[var(--machaki-fg)]
-       text-[length:var(--machaki-title-fs)]
-       rounded-[var(--machaki-radius)]
-       border border-solid border-[var(--machaki-border)]
-       shadow-[var(--machaki-inset)]
-       px-[var(--machaki-title-px)] py-[var(--machaki-title-py)]
-       outline outline-1 outline-solid outline-[var(--machaki-outline)] outline-offset-[var(--machaki-outline-offset-y)]
-       hover:bg-[image:var(--machaki-bg-stack-hover)]
-       transition-colors duration-300`,
-    ],
-    [
       'icon-btn',
       'inline-block cursor-pointer select-none opacity-75 transition duration-200 ease-in-out hover:opacity-100 hover:text-teal-600 no-underline w-fit',
     ],
@@ -681,7 +666,6 @@ export default defineConfig({
     preflightArchive,
     preflightSingle,
     preflightDocs,
-    preflightBiblio,
     preflightFooter,
     preflightForms,
     preflightCallout,
@@ -1046,19 +1030,7 @@ export default defineConfig({
     ['latest-title-link-visited', { color: '#7c3aed' }, { layer: 'my-layer', selector: '.latest-columns-title-style a:visited' }],
     ['latest-title-link-active', { color: '#dc2626' }, { layer: 'my-layer', selector: '.latest-columns-title-style a:active' }],
 
-    // machaki 用（必要なら色違いで複製）
-    ['machaki-title-link', { 'color': 'rgb(47 79 79 / 0.9)', 'text-decoration': 'none' }, { layer: 'my-layer', selector: '.machaki-group-title-style a' }],
-    ['machaki-title-link-dark', { color: '#fff' }, { layer: 'my-layer', selector: '.dark .machaki-group-title-style a' }],
-    ['machaki-title-link-hover', { 'color': '#16a34a', 'text-decoration': 'underline' }, { layer: 'my-layer', selector: '.machaki-group-title-style a:hover, .machaki-group-title-style a:focus-visible' }],
-    ['machaki-title-link-visited', { color: '#7c3aed' }, { layer: 'my-layer', selector: '.machaki-group-title-style a:visited' }],
-    ['machaki-title-link-active', { color: '#dc2626' }, { layer: 'my-layer', selector: '.machaki-group-title-style a:active' }],
-    // #machaki-pickup に当てる本来のmixin相当（例）
-    ['machaki-pickup-style', {
-    // ここに本来のSCSSから移したプロパティを書く
-    // 例: 'scroll-margin-top': '6rem', '--gap':'1rem', など
-    }, { layer: 'my-layer', selector: '#machaki-pickup' }],
-
-    // #latest-columns も同様
+    // #latest-columns に当てる本来のmixin相当
     ['latest-columns-style', {
     // 必要なプロパティを移植
     }, { layer: 'my-layer', selector: '#latest-columns' }],

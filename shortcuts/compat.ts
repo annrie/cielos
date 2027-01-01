@@ -7,18 +7,12 @@ const compatShortcuts = [
   // ========== TOP: タイトル行 ==========
   // 旧・曖昧なクラス名 → 新スタイルに別名付与
   ['latest-title', 'latest-columns-title-style'],
-  ['machaki-title', 'machaki-group-title-style'],
 
   // セレクタブリッジ（テンプレの DOM そのままでも当たる）
   [
     'bridge-latest-title',
     'latest-columns-title-style',
     { selector: '#latest-columns > .flex, #latest-columns .section-title, .latest .section-title' },
-  ],
-  [
-    'bridge-machaki-title',
-    'machaki-group-title-style',
-    { selector: '#machaki-pickup > .flex, #machaki-pickup .section-title, .machaki .section-title' },
   ],
 
   // ========== ARCHIVE: カード / グリッド / ページネーション ==========

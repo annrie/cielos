@@ -15,26 +15,6 @@ export const extrasShortcuts: UserShortcuts = [
   [&>a]:flex [&>a]:items-center [&>a]:no-underline [&>a]:[color:inherit]
   [&>a]:whitespace-nowrap [&>a]:overflow-hidden [&>a]:[text-overflow:ellipsis]
 `],
-  ['machaki-group-title-style', `
-  relative w-full rounded-[var(--machaki-radius)]
-  px-[var(--machaki-title-px)] py-[var(--machaki-title-py)]
-  [background-image:var(--machaki-bg-stack)]
-  border border-solid [border-color:var(--machaki-border)]
-  [box-shadow:var(--machaki-inset)]
-  [color:var(--machaki-fg,#2a2a2a)] text-[var(--machaki-title-fs)] font-extrabold
-  leading-[var(--title-lh)] tracking-[var(--title-trk)]
-  [&>a]:inline-flex [&>a]:items-center [&>a]:no-underline [&>a]:[color:inherit] [&>a>i]:mr-3
-  after:absolute after:inset-0 after:rounded-[inherit]
-  after:translate-y-[var(--machaki-outline-offset-y)]
-  after:content-empty after:border after:border-solid
-  after:[border-color:var(--machaki-outline)]
-  [text-wrap:balance]
-  hover:[background-image:var(--machaki-bg-stack-hover)]
-  dark:hover:[background-image:var(--machaki-bg-stack-hover)]
-    whitespace-nowrap overflow-hidden [text-overflow:ellipsis]
-  [&>a]:flex [&>a]:items-center [&>a]:no-underline [&>a]:[color:inherit]
-  [&>a]:whitespace-nowrap [&>a]:overflow-hidden [&>a]:[text-overflow:ellipsis]
-`],
   [
     'archive-link-button-style',
     `inline-flex items-center gap-2 no-underline
@@ -88,7 +68,7 @@ export const extrasShortcuts: UserShortcuts = [
 `],
   ['top-meta', `[color:var(--c-muted)] text-[var(--fs-sm)] leading-[var(--lh-normal)]`],
   ['top-grid', `grid [grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))] gap-4`],
-  // 既存の “machaki”/“latest” タイトルスタイルはそのまま尊重でOK
+  // 既存の “latest” タイトルスタイルはそのまま尊重でOK
 
   // ── Archive: カード（一覧の1件） ─────────────────────
   ['archive-card', `
@@ -222,86 +202,6 @@ export const extrasShortcuts: UserShortcuts = [
 `],
   ['single-pn-prev', `single-pn text-left`],
   ['single-pn-next', `single-pn text-right`],
-
-  // ── Biblio: card（1エントリ） ─────────────────────────
-  ['biblio-card', `
-  rounded-[var(--radius-md)]
-  bg-[var(--c-panel)] [color:var(--c-fg)]
-  border border-solid [border-color:var(--c-border)]
-  [box-shadow:var(--shadow-1)]
-  p-3 md:p-4
-  hover:[box-shadow:var(--shadow-2)]
-`],
-
-  ['biblio-title-ui', `
-  font-bold leading-[var(--lh-tight)]
-`],
-
-  ['biblio-meta-ui', `
-  [color:var(--c-muted)] text-[var(--fs-sm)] leading-[var(--lh-normal)]
-`],
-
-  ['biblio-abstract-ui', `
-  leading-[var(--lh-relaxed)]
-`],
-
-  // ── Biblio: タグ ──────────────────────────────────────
-  ['biblio-tags-ui', `
-  flex flex-wrap gap-2
-`],
-  ['biblio-tag', `
-  inline-flex items-center gap-1
-  px-2 py-1 rounded-[var(--radius-md)]
-  border border-solid [border-color:var(--c-border)]
-  bg-[var(--biblio-tag-bg)] [color:var(--biblio-tag-fg)]
-  text-[var(--fs-sm)]
-`],
-
-  // ── Biblio: ヘッダー帯（任意） ────────────────────────
-  ['biblio-header-ui', `
-  rounded-[var(--radius-lg)] px-4 py-3
-  [background-image:var(--latest-bg-stack)]
-  border border-solid [border-color:var(--archbtn-border)]
-  [box-shadow:var(--latest-inset),var(--shadow-1)]
-`],
-
-  ['biblio-list', 'grid gap-[var(--biblio-gap)]'],
-
-  ['biblio-item', `
-  rounded-[var(--radius-lg)]
-  bg-[var(--biblio-item-bg)]
-  border border-solid [border-color:var(--biblio-item-bc)]
-  [box-shadow:var(--biblio-item-shadow)]
-  hover:bg-[var(--biblio-item-bg-hover)]
-  hover:[box-shadow:var(--biblio-item-shadow-hover)]
-  p-3 md:p-4
-`],
-
-  ['biblio-key', `
-  pr-3 md:pr-4 font-mono text-[var(--fs-sm)]
-  [color:var(--biblio-key-fg)]
-`],
-
-  ['biblio-body', `min-w-0`],
-
-  ['biblio-title', `
-  mb-1 font-extrabold leading-[var(--lh-tight)]
-  [color:var(--biblio-title-fg)]
-  [&>a]:[color:inherit] [&>a]:no-underline
-`],
-
-  ['biblio-meta', `
-  text-[var(--fs-sm)] leading-[var(--lh-normal)]
-  [color:var(--biblio-meta-fg)]
-`],
-
-  ['biblio-badges', 'mt-2 flex flex-wrap gap-2'],
-  ['biblio-badge', `
-  inline-flex items-center gap-1 px-2 py-[2px]
-  rounded-[var(--radius-sm)]
-  bg-[var(--biblio-badge-bg)] [color:var(--biblio-badge-fg)]
-  text-[var(--fs-xs)] font-bold
-`],
 
   /* ── Docs: パネル ─────────────────────────────────── */
   ['docs-panel', `

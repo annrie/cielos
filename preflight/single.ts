@@ -82,8 +82,7 @@ html.dark #single article footer {
 :where(body.single, .single, #single) .post-content
   :where(h1,h2,h3,h4,h5,h6)
   :not([class*="heading"])
-  :not(.latest-columns-title-style)
-  :not(.machaki-group-title-style) {
+  :not(.latest-columns-title-style) {
   line-height: var(--lh-tight);
   letter-spacing: var(--track-tight);
   margin-top: 1.5rem;
