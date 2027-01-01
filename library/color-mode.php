@@ -29,24 +29,56 @@ JS;
 add_action( 'wp_head', 'cielos_color_mode_script', 0 );
 
 /**
- * 夜の地（#1e2939）の上でも読めるまで、色に白を混ぜる。もともと読める色は、そのまま返す
+ * 色（#rrggbb）に、別の色を $share の割合（0〜1）だけ混ぜる
  */
-function cielos_night_text( $hex ) {
-    $night = cielos_luminance( '#1e2939' ) + 0.05;
-    for ( $white = 0; $white < 100; $white += 2 ) {
-        $mixed = '#';
-        foreach ( sscanf( $hex, '#%2x%2x%2x' ) as $value ) {
-            $mixed .= sprintf( '%02x', (int) round( $value + ( 255 - $value ) * $white / 100 ) );
-        }
-        if ( ( cielos_luminance( $mixed ) + 0.05 ) / $night >= 4.5 ) {
-            break;
-        }
+function cielos_mix( $hex, $with, $share ) {
+    $mixed = '#';
+    $with  = sscanf( $with, '#%2x%2x%2x' );
+    foreach ( sscanf( $hex, '#%2x%2x%2x' ) as $i => $value ) {
+        $mixed .= sprintf( '%02x', (int) round( $value + ( $with[ $i ] - $value ) * $share ) );
     }
     return $mixed;
 }
 
 /**
- * ブロックで選ばれた文字の色と背景の色（#rrggbb）。選ばれていないか、読み取れないときは空
+ * 2つの色（#rrggbb）の明暗の差。1〜21
+ */
+function cielos_contrast( $a, $b ) {
+    $a = cielos_luminance( $a ) + 0.05;
+    $b = cielos_luminance( $b ) + 0.05;
+    return max( $a, $b ) / min( $a, $b );
+}
+
+/**
+ * 暗い地の上でも読めるまで、文字の色に白を混ぜる。もともと読める色は、そのまま返す
+ */
+function cielos_night_text( $hex, $background ) {
+    for ( $white = 0; $white < 1; $white += 0.02 ) {
+        $mixed = cielos_mix( $hex, '#ffffff', $white );
+        if ( cielos_contrast( $mixed, $background ) >= 4.5 ) {
+            return $mixed;
+        }
+    }
+    return '#ffffff';
+}
+
+/**
+ * 背景の色に合わせて、中で使う色の種類を決める。明るい地なら空
+ */
+function cielos_background_mark( $background, $text ) {
+    if ( $text ) {
+        return cielos_luminance( $text ) > cielos_luminance( $background ) ? 'cielos-on-dark' : '';
+    }
+    // 白い文字が読める地。届かない地では、黒に近い文字が必ず 4.5 に届く
+    if ( cielos_contrast( '#ffffff', $background ) >= 4.5 ) {
+        return 'cielos-on-dark';
+    }
+    // 昼の文字の色（#334155）で足りるか
+    return cielos_contrast( '#334155', $background ) < 4.5 ? 'cielos-on-mid' : '';
+}
+
+/**
+ * ブロックで選ばれた文字の色（#rrggbb）と背景の色（#rrggbb。透明度があれば #rrggbbaa）。選ばれていないか、読み取れないときは空
  */
 function cielos_chosen_colors( $class, $style ) {
     static $palette = null;
@@ -70,9 +102,9 @@ function cielos_chosen_colors( $class, $style ) {
     }
     foreach ( $chosen as $key => $color ) {
         $hex = preg_match( '/^#[0-9a-f]{3,4}$/i', $color ) ? preg_replace( '/([0-9a-f])/i', '$1$1', $color ) : $color;
-        // 透明度の付いた色（#rrggbbaa）は、透明度を無視して判定する
-        $chosen[ $key ] = preg_match( '/^#(?:[0-9a-f]{6}|[0-9a-f]{8})$/i', $hex ) ? substr( $hex, 0, 7 ) : '';
+        $chosen[ $key ] = preg_match( '/^#(?:[0-9a-f]{6}|[0-9a-f]{8})$/i', $hex ) ? strtolower( $hex ) : '';
     }
+    $chosen['text'] = substr( $chosen['text'], 0, 7 );
     return $chosen;
 }
 
@@ -96,32 +128,39 @@ function cielos_mark_block_colors( $html ) {
         $has_background = $chosen['background'] || preg_match( '/(?:^|\s)has-background(?:\s|$)/', $class )
             || preg_match( '/background(?:-color)?\s*:(?!\s*rgba\(0,\s*0,\s*0,\s*0\))/i', $style );
 
-        if ( ! $has_background && $chosen['text'] ) {
-            $night = cielos_night_text( $chosen['text'] );
+        // 半透明の背景は、昼の地（白）と夜の地に重ねた色で考える
+        $text  = $chosen['text'];
+        $base  = substr( $chosen['background'], 0, 7 );
+        $alpha = 9 === strlen( $chosen['background'] ) ? hexdec( substr( $chosen['background'], 7 ) ) / 255 : 1;
+        $day   = $base ? cielos_mix( $base, '#ffffff', 1 - $alpha ) : '';
+        $night = $base ? cielos_mix( $base, '#1e2939', 1 - $alpha ) : '';
+
+        // 背景を選んでいないか、ほとんど透けているブロックでは、文字の下が夜の地になる
+        $is_bare    = ! $has_background || ( $night && $alpha < 0.5 && cielos_contrast( '#ffffff', $night ) >= 4.5 );
+        $night_text = $text && $is_bare ? cielos_night_text( $text, $night ? $night : '#1e2939' ) : $text;
+
+        $mark = '';
+        if ( $night ) {
+            $mark = cielos_background_mark( $night, $night_text );
+            if ( 'cielos-on-dark' === $mark && 'cielos-on-dark' !== cielos_background_mark( $day, $text ) ) {
+                // 昼は明るく、夜だけ暗くなる（ほとんど透けた背景）
+                $mark = 'cielos-on-night';
+            }
+        } elseif ( $has_background && $text && '#fff' !== cielos_text_on( $text ) ) {
+            // グラデーションなど、背景の色が分からないとき。明るい文字を選んだなら、地は暗い
+            $mark = 'cielos-on-dark';
+        }
+
+        if ( $night_text !== $text ) {
             // テーマの文字の色と補助の色には、夜の色がある
             if ( preg_match( '/(?:^|\s)has-(foreground|muted)-color(?:\s|$)/', $class, $m ) ) {
-                $night = 'foreground' === $m[1] ? 'var(--c-fg)' : 'var(--c-muted)';
+                $night_text = 'foreground' === $m[1] ? 'var(--c-fg)' : 'var(--c-muted)';
             }
-            if ( strtolower( $chosen['text'] ) !== $night ) {
-                $tags->add_class( 'cielos-night-text' );
-                $tags->set_attribute( 'style', ltrim( rtrim( $style, '; ' ) . ";--cielos-night-text:$night", ';' ) );
-            }
-        } elseif ( $has_background && 'MARK' !== $tags->get_tag() ) {
-            if ( $chosen['text'] ) {
-                // 明るい文字を選んだなら、地は暗い
-                $mark = '#fff' === cielos_text_on( $chosen['text'] ) ? '' : 'cielos-on-dark';
-            } elseif ( ! $chosen['background'] ) {
-                $mark = '';
-            } elseif ( 1.05 / ( cielos_luminance( $chosen['background'] ) + 0.05 ) >= 4.5 ) {
-                // 白い文字が読める。届かない地では、黒に近い文字が必ず 4.5 に届く
-                $mark = 'cielos-on-dark';
-            } else {
-                // 昼の文字の色（#334155）で足りるか
-                $mark = ( cielos_luminance( $chosen['background'] ) + 0.05 ) / ( cielos_luminance( '#334155' ) + 0.05 ) < 4.5 ? 'cielos-on-mid' : '';
-            }
-            if ( $mark ) {
-                $tags->add_class( $mark );
-            }
+            $tags->add_class( 'cielos-night-text' );
+            $tags->set_attribute( 'style', ltrim( rtrim( $style, '; ' ) . ";--cielos-night-text:$night_text", ';' ) );
+        }
+        if ( $mark && 'MARK' !== $tags->get_tag() ) {
+            $tags->add_class( $mark );
         }
     }
     return $tags->get_updated_html();

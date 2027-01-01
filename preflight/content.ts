@@ -1,6 +1,6 @@
 // preflight.content.ts
 import type { Preflight } from 'unocss'
-import { modeTokens } from './mode-tokens'
+import { modeTokens, PROSE_DAY } from './mode-tokens'
 
 const css = String.raw`
 /* ===== Content: structure & base spacing (page-agnostic) ===== */
@@ -301,29 +301,13 @@ const css = String.raw`
 /* ===== 夜の表示: 背景の色を選んだブロック =====
    選んだ色は夜も変わらない。地が明るければ昼の色一式、暗ければ夜の色一式を、そのまま使う。
    cielos-on-dark・cielos-on-mid・cielos-night-text は、選んだ色の明るさを見て library/color-mode.php が付ける。
-   パレットの4色は、印の付かない所（WordPress 6.1 以前など）のために、ここにも並べる */
+   パレットの4色は、印の付かない所（WordPress 6.1 以前など）のために、ここにも並べる。
+   印刷では背景の色が出ないので、画面だけに当てる */
+@media screen{
 .dark :where(.has-background, .wp-block-cover.is-light){
   color-scheme: light;
   ${modeTokens('day')}
-  /* 文章の書式（presetTypography）の、昼の色 */
-  --un-prose-body: oklch(37.3% .034 259.733);
-  --un-prose-lead: oklch(44.6% .03 256.802);
-  --un-prose-links: oklch(21% .034 264.665);
-  --un-prose-bold: oklch(21% .034 264.665);
-  --un-prose-counters: oklch(55.1% .027 264.364);
-  --un-prose-bullets: oklch(87.2% .01 258.338);
-  --un-prose-headings: oklch(21% .034 264.665);
-  --un-prose-hr: oklch(92.8% .006 264.531);
-  --un-prose-quotes: oklch(21% .034 264.665);
-  --un-prose-quote-borders: oklch(92.8% .006 264.531);
-  --un-prose-kbd: oklch(21% .034 264.665);
-  --un-prose-kbd-shadows: oklch(21% .034 264.665);
-  --un-prose-code: oklch(21% .034 264.665);
-  --un-prose-pre-code: oklch(92.8% .006 264.531);
-  --un-prose-pre-bg: oklch(27.8% .033 256.848);
-  --un-prose-th-borders: oklch(87.2% .01 258.338);
-  --un-prose-td-borders: oklch(92.8% .006 264.531);
-  --un-prose-captions: oklch(55.1% .027 264.364);
+  ${PROSE_DAY}
 }
 /* 中くらいの明るさの地では、昼の文字の色でも足りないので、黒に近づける */
 .dark :where(.has-primary-dark-background-color, .has-danger-background-color, .cielos-on-mid){
@@ -336,7 +320,7 @@ const css = String.raw`
   --un-prose-headings: #020617;
   --un-prose-captions: #020617;
 }
-.dark :where(.has-foreground-background-color, .has-muted-background-color, .wp-block-cover:not(.is-light), .cielos-on-dark){
+.dark :where(.has-foreground-background-color, .has-muted-background-color, .wp-block-cover:not(.is-light), .cielos-on-dark, .cielos-on-night){
   color-scheme: dark;
   ${modeTokens('night')}
   --c-fg: #fff;
@@ -370,9 +354,14 @@ const css = String.raw`
 .dark :where(.has-background, .wp-block-cover.is-light) a:where(:not(.wp-element-button, .wp-block-button__link)){
   color: inherit;
 }
-/* 文字の色だけを選んだブロック。地が夜の色になるので、同じ色みのまま明るくした色を使う。自分の地を持つボタンと、色の付いた地の中は除く */
-.dark .cielos-night-text:not(:where(.has-background, .wp-block-cover) *, :is(.wp-element-button, .wp-block-button__link):not(.is-style-outline > *)){
+/* 文字の色だけを選んだブロック。地が夜の色になるので、同じ色みのまま明るくした色を使う。自分の地を持つボタンとカバー、色の付いた地の中は除く */
+.dark .cielos-night-text:not(.wp-block-cover, :where(.has-background, .wp-block-cover) *, :is(.wp-element-button, .wp-block-button__link):not(.is-style-outline > *), :is(.wp-element-button, .wp-block-button__link):not(.is-style-outline > *) *){
   color: var(--cielos-night-text) !important;
+}
+
+/* 表のスタイル「ストライプ」の地は、WordPress が薄い灰色に固定している */
+.dark .wp-block-table.is-style-stripes tbody tr:nth-child(odd){
+  background-color: var(--table-stripe-bg);
 }
 
 /* 明るい文字を選んだブロックの中では、昼も、プルダウンの一覧を暗い地で開く */
@@ -390,13 +379,14 @@ const css = String.raw`
   --btn-outline-fg: #020617;
   --btn-outline-border: #020617;
 }
-:is(.has-foreground-background-color, .has-muted-background-color, .wp-block-cover:not(.is-light), .cielos-on-dark){
+:is(.has-foreground-background-color, .has-muted-background-color, .wp-block-cover:not(.is-light), .cielos-on-dark, .dark .cielos-on-night){
   --btn-outline-fg: #fff;
   --btn-outline-border: #fff;
 }
 .has-background.has-text-color{
   --btn-outline-fg: currentColor;
   --btn-outline-border: currentColor;
+}
 }
 
 /* リスト */

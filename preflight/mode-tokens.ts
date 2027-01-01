@@ -7,6 +7,28 @@ const CHOSEN = ['--c-primary', '--c-accent', '--c-accent-fg']
 /** 記事のブロックの中には出ない部品（ヘッダー・フッター・目次など） */
 const FRAME = /^--(?:header|nav|footer|hero|section|docs|crumb|sidebar|skip|title-grad)-/
 
+/** 文章の書式（presetTypography）の、昼の色。夜は dark:prose-invert が別の値にする */
+export const PROSE_DAY = [
+  '--un-prose-body: oklch(37.3% .034 259.733)',
+  '--un-prose-lead: oklch(44.6% .03 256.802)',
+  '--un-prose-links: oklch(21% .034 264.665)',
+  '--un-prose-bold: oklch(21% .034 264.665)',
+  '--un-prose-counters: oklch(55.1% .027 264.364)',
+  '--un-prose-bullets: oklch(87.2% .01 258.338)',
+  '--un-prose-headings: oklch(21% .034 264.665)',
+  '--un-prose-hr: oklch(92.8% .006 264.531)',
+  '--un-prose-quotes: oklch(21% .034 264.665)',
+  '--un-prose-quote-borders: oklch(92.8% .006 264.531)',
+  '--un-prose-kbd: oklch(21% .034 264.665)',
+  '--un-prose-kbd-shadows: oklch(21% .034 264.665)',
+  '--un-prose-code: oklch(21% .034 264.665)',
+  '--un-prose-pre-code: oklch(92.8% .006 264.531)',
+  '--un-prose-pre-bg: oklch(27.8% .033 256.848)',
+  '--un-prose-th-borders: oklch(87.2% .01 258.338)',
+  '--un-prose-td-borders: oklch(92.8% .006 264.531)',
+  '--un-prose-captions: oklch(55.1% .027 264.364)',
+].map(declaration => `${declaration};`).join('')
+
 /**
  * tokens.css の変数のうち、昼と夜で値が変わるものを全部、昼の値または夜の値で宣言する CSS を返す。
  * <html> で計算が済んだ値が子孫に届くので、ほかの変数から作る変数も、ここで作り直す。
