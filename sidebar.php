@@ -10,7 +10,7 @@
 <aside class="sidebar lg:col-span-1" id="side-nav">
   <div id="header-widget-area" class="space-y-6">
     <div class="widget-search">
-      <?php get_template_part('searchform'); ?>
+      <?php get_search_form(); ?>
     </div><!-- .widget-search end -->
     <?php if (is_category() ) : ?>
     <div class="rss-link bg-[var(--c-panel)] border border-[var(--c-border)] rounded-lg p-4 shadow-sm">

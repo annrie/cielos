@@ -1,12 +1,12 @@
 <?php
 /**
- * ACF Option Pages
+ * 先頭に固定した投稿のクラス
  *
  * PHP Version >=7.0
  *
  * @category Theme
  * @package  Cielos
- * @author   annrie <blastspinner @gmail.com>
+ * @author   annrie
  * @license  GPL-2.0-or-later
  * @link     https://github.com/annrie/cielos
  */

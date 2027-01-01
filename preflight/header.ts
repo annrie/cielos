@@ -201,7 +201,7 @@ html.dark #header .site-branding-icon .site-logo-dark{ display:block; }
   nav#menu :is(>ul, >div>ul){ display:flex !important; } /* UL を必ず表示 */
 }
 @media (min-width:1024px){
-  :root{ --title-lh:1.20; --latest-title-fs:2.25rem; --machaki-title-fs:2.25rem; }
+  :root{ --title-lh:1.20; --latest-title-fs:2.25rem; }
 }
 
 /* デフォルトは sun を表示、moon を隠す */

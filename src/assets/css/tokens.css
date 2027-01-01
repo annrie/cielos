@@ -722,25 +722,6 @@
   --linkbtn-border: #00000026;
   --linkbtn-shadow: 0 1px 1px rgba(0,0,0,.12);
 
-  /* ── まちゃき 見出し ─────────────────────────── */
-  --machaki-bg:       #dbf7f4;      /* ミント系 */
-  --machaki-fg:       #3b4f4d;      /* 深めのグリーン灰 */
-  --machaki-radius:   10px;
-  --machaki-border:   #00000022;    /* 表の枠 */
-  --machaki-inset:    inset 0 1px 0 #ffff99, 0 1px 0 #00000014;
-  --machaki-outline:  #0000;    /* 背面の薄枠 */
-  --machaki-outline-offset-y: 0px;  /* 下にずらす量 */
-  --machaki-bg-stack:
-    linear-gradient(to bottom, #e2fbf7 0%, #d6f4f0 100%),
-    radial-gradient(140% 70% at 50% -10%, rgba(255,255,255,.4) 0%, transparent 60%);
-
-  /* ★ 追加：hover 用（ライト） */
-  --machaki-bg-stack-hover:
-    linear-gradient(to bottom,
-      color-mix(in srgb, var(--c-panel, #fff) 94%, #fff),
-      color-mix(in srgb, var(--c-panel, #fff) 88%, #fff)
-    );
-
   /* Archive ボタン（ライト） */
   --archbtn-fg: #27464a;
   --archbtn-bg-from: #e8f6ff;      /* 上 */
@@ -778,23 +759,6 @@
       color-mix(in srgb, var(--c-panel, #2b3138) 94%, #0000),
       color-mix(in srgb, var(--c-panel, #1a1d22) 88%, #0000)
     );
-
-  --machaki-bg:#152024; --machaki-fg:#d9ebe8;
-  --machaki-border:#ffffff22; --machaki-inset: inset 0 1px 0 #ffffff12, 0 1px 0 #000066;
-  --machaki-outline:#00000040;
-  --machaki-outline-offset-y: 2px;
-  --machaki-bg-stack:
-    linear-gradient(to bottom, #1c272b 0%, #162023 55%, #121a1d 100%),
-    radial-gradient(155% 80% at 50% -12%, rgba(255,255,255,.08) 0%, transparent 60%),
-    linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 2px 100%);
-  /* ★ 追加：hover 用（ダーク） */
-  --machaki-bg-stack-hover:
-    linear-gradient(to bottom,
-      color-mix(in srgb, var(--c-panel, #1f2630) 94%, #0000),
-      color-mix(in srgb, var(--c-panel, #1f2630) 88%, #0000)
-    );
-
-    --machaki-inset: inset 0 1px 0 #ffffff18, 0 1px 0 #00000088;
 
   /* Archive ボタン（ダーク） */
   --archbtn-fg: #dfeaed;
@@ -845,39 +809,6 @@
 .dark{
   --single-hero-bg: color-mix(in srgb, var(--c-panel) 88%, transparent);
   --single-pn-bg: color-mix(in srgb, var(--c-panel) 90%, transparent);
-}
-
-:root{
-  /* Biblio: タグ色（ライト） */
-  --biblio-tag-bg: color-mix(in srgb, var(--c-panel) 96%, transparent);
-  --biblio-tag-fg: var(--c-fg);
-
-  /* list surface */
-  --biblio-item-bg: color-mix(in srgb, var(--c-panel) 98%, transparent);
-  --biblio-item-bg-hover: color-mix(in srgb, var(--c-panel) 96%, transparent);
-  --biblio-item-bc: var(--c-border);
-  --biblio-item-shadow: var(--shadow-1);
-  --biblio-item-shadow-hover: var(--shadow-2);
-
-  /* text */
-  --biblio-title-fg: var(--c-fg);
-  --biblio-meta-fg: var(--c-muted);
-  --biblio-key-fg:  var(--c-accent);
-
-  /* badge */
-  --biblio-badge-bg: var(--c-accent);
-  --biblio-badge-fg: var(--c-fg-inv,#fff);
-
-  /* spacing */
-  --biblio-gap: .75rem;
-  --biblio-key-w: 6rem; /* cite key 欄の幅 */
-}
-.dark{
-  /* ダークはやや濃いめの面にして可読性確保 */
-  --biblio-tag-bg: color-mix(in srgb, var(--c-panel) 88%, transparent);
-  --biblio-tag-fg: var(--c-fg);
-  --biblio-item-bg:        color-mix(in srgb, var(--c-panel) 92%, transparent);
-  --biblio-item-bg-hover:  color-mix(in srgb, var(--c-panel) 88%, transparent);
 }
 
 :root{
@@ -1030,9 +961,8 @@
 }
 
 :root{
-  /* latest / machaki タイトルのフォントサイズを流体に */
+  /* latest タイトルのフォントサイズを流体に */
   --latest-title-fs:  clamp(1.625rem, 1.2rem + 1vw, 2rem);
-  --machaki-title-fs: clamp(1.625rem, 1.15rem + 1vw, 1.875rem);
 
   /* 行間と字詰め（共通） */
   --title-lh:   var(--lh-tight);
@@ -1041,18 +971,13 @@
   /* 余白 */
   --latest-title-px: 1rem;
   --latest-title-py: .75rem;
-  --machaki-title-px: 1.25rem;
-  --machaki-title-py: .75rem;
 
   /* 文字色（フォールバック付き） */
   --latest-fg:  var(--c-fg);
-  --machaki-fg: var(--c-fg);
 
   /* 見出しまわりの縦リズム */
   --latest-title-mb: .5rem;
-  --machaki-title-mb: .5rem;
   --latest-meta-mt:  .25rem;
-  --machaki-meta-mt: .25rem;
 
   /* 字詰めをほんの少しだけタイトに */
   --title-trk: -0.01em; /* 既存の --title-trk を上書き */
@@ -1060,7 +985,6 @@
 .dark{
   /* ダーク時に少しだけコントラストを底上げ（必要十分の範囲） */
   --latest-fg:  color-mix(in srgb, var(--c-fg) 96%, white 4%);
-  --machaki-fg: color-mix(in srgb, var(--c-fg) 96%, white 4%);
 }
 
 :root{
@@ -1456,11 +1380,9 @@
 
   /* フォントサイズ（ベース：モバイル） */
   --latest-title-fs: 1.6rem;
-  --machaki-title-fs: 1.6rem;
 
   /* 文字色（ベースはテーマの前景色に従う） */
   --latest-title-fg: var(--c-fg, #111);
-  --machaki-title-fg: var(--c-fg, #111);
 
   /* Cielos: セカンダリアクセント（sky） */
   --hd-accentB: var(--c-primary);  /* sky-500 */
@@ -1469,7 +1391,6 @@
 
 .dark {
   --latest-title-fg: var(--c-fg-inv, #fff);
-  --machaki-title-fg: var(--c-fg-inv, #fff);
   --hd-fg:            #fff;
 }
 
@@ -1477,7 +1398,6 @@
 @media (min-width: 640px){
   :root{
     --latest-title-fs: 1.9rem;
-    --machaki-title-fs: 1.9rem;
   }
 }
 
@@ -1486,7 +1406,6 @@
   :root{
     --title-lh: 1.20;
     --latest-title-fs: 2.25rem;
-    --machaki-title-fs: 2.25rem;
   }
 }
 
@@ -1494,7 +1413,6 @@
 @media (min-width: 1280px){
   :root{
     --latest-title-fs: 2.5rem;
-    --machaki-title-fs: 2.5rem;
   }
 }
 
@@ -1502,22 +1420,18 @@
 :root{
   --title-lh: 1.25;
   --latest-title-fs: 1.6rem;
-  --machaki-title-fs: 1.6rem;
   --latest-title-fg: var(--c-fg, #111);
-  --machaki-title-fg: var(--c-fg, #111);
 }
 
 /* dark の色は tokens 側ではそのまま（#eee に固定はしない） */
 .dark {
   --latest-title-fg: var(--c-fg-inv, #fff);
-  --machaki-title-fg: var(--c-fg-inv, #fff);
 }
 
 /* ≥ sm */
 @media (min-width:640px){
   :root{
     --latest-title-fs: 1.9rem;
-    --machaki-title-fs: 1.9rem;
   }
 }
 
@@ -1526,7 +1440,6 @@
   :root{
     --title-lh: 1.20;
     --latest-title-fs: 2.25rem;
-    --machaki-title-fs: 2.25rem;
   }
 }
 
@@ -1594,13 +1507,6 @@
   /* サブタイトル */
   --hero-subtitle-fs: 0.9rem;
   --hero-subtitle-fg: rgba(255,255,255,.85);
-
-  /* Biblio 互換カラー（汎用） */
-  --biblio-entry-border: var(--c-primary);
-  --biblio-side-nav-bg: var(--c-primary);
-  --biblio-side-nav-fg: #e7e7e7;
-  --biblio-side-nav-link: #fff;
-  --biblio-side-nav-border: var(--c-border);
 
   /* オーバーレイ（中央は少し明るく周辺を暗く＝ビネット） */
   --hero-overlay:

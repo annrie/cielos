@@ -6,7 +6,7 @@ const css = String.raw`
 .hero-feature{ height: var(--hero-h) !important; }
 
 /* タイトル直下の間隔をやや詰める（必要な場合だけ） */
-:where(#latest-columns, #machaki-pickup) :where(h1,h2,h3){
+:where(#latest-columns) :where(h1,h2,h3){
   margin-bottom: .5rem;
 }
 
@@ -33,17 +33,6 @@ const css = String.raw`
 /* タイトルは既存ショートカット/トークンを優先利用（class化推奨） */
 #latest-columns #latest-columns-title{}
 
-/* -------- Machaki pickup -------- */
-#machaki-pickup #machaki-group-title{
-  width:100%;
-  margin-top:20px;
-  margin-bottom:0;
-  line-height:4.3125rem;
-  text-align:left;
-}
-
-#machaki-pickup article{ margin-bottom:0; }
-
 /* -------- Continue button -------- */
 .continue-button{ padding:0 0 3px 3px; margin-top:-15px; margin-bottom:15px; }
 .continue-button a{
@@ -68,7 +57,6 @@ const css = String.raw`
 }
 
 :where(#latest-columns) :is(h1,h2,h3){ color: var(--latest-title-fg); }
-:where(#machaki-pickup) :is(h1,h2,h3){ color: var(--machaki-title-fg); }
 
 /* latest の見出しサイズを強制（2remトークンを使用） */
 :where(#latest-columns) :is(h1,h2,h3){
@@ -79,13 +67,6 @@ const css = String.raw`
   & > a{ color: inherit; font: inherit; }
 }
 
-/* machaki の見出しサイズを強制（2remトークンを使用） */
-:where(#machaki-pickup) :is(h1,h2,h3){
-  font-size: var(--machaki-title-fs) !important;
-  line-height: var(--title-lh);
-  letter-spacing: var(--title-trk);
-  & > a{ color: inherit; font: inherit; }
-}
 /* latest: 見出し本人の余白＆字詰め */
 :where(#latest-columns) :is(h1,h2,h3){
   margin-bottom: var(--latest-title-mb);
@@ -94,14 +75,6 @@ const css = String.raw`
 }
 /* 見出し直下のメタ行の上マージン */
 :where(#latest-columns) .top-meta{ margin-top: var(--latest-meta-mt); }
-
-/* machaki: 同様に */
-:where(#machaki-pickup) :is(h1,h2,h3){
-  margin-bottom: var(--machaki-title-mb);
-  letter-spacing: var(--title-trk);
-  & > a{ color: inherit; font: inherit; }
-}
-:where(#machaki-pickup) .top-meta{ margin-top: var(--machaki-meta-mt); }
 `
 
 export const preflightTop: Preflight = {

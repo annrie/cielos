@@ -84,7 +84,7 @@ pnpm oco
 
 **ドメイン別 Preflight 構成**:
 - ベース: `preflight.base.ts`（コアリセット + スティッキーフッター）
-- ページタイプ: `preflight.top.ts`, `preflight.archive.ts`, `preflight.single.ts`, `preflight.docs.ts`, `preflight.biblio.ts`
+- ページタイプ: `preflight.top.ts`, `preflight.archive.ts`, `preflight.single.ts`, `preflight.docs.ts`
 - コンテンツ: `preflight.content.ts`（記事本文、テーブル、画像）
 - ナビゲーション: `preflight.header-desktop-row.ts`, `preflight.mobile-menu.ts`, `preflight.theme-icons.ts`
 - レイアウト: `preflight.layout-2col.ts`, `preflight.layout-2col-mobile-stack.ts`

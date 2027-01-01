@@ -41,6 +41,12 @@ To use the development server with hot reloading:
 
 == Frequently Asked Questions ==
 
+= How do I show a hero scene on the front page? =
+
+1. Create a page and choose the "Front" template for it.
+2. Go to Settings > Reading, choose "A static page", and select that page as the homepage.
+3. Go to Appearance > Customize and choose a hero scene.
+
 = Does this theme support WooCommerce? =
 
 Yes, Cielos includes basic WooCommerce support.
@@ -122,11 +128,10 @@ Cielos bundles the following third-party resources.
 = Code =
 
 * Vue.js, Copyright (c) 2018-present Yuxi (Evan) You, MIT License, https://github.com/vuejs/core
-* axios, Copyright (c) 2014-present Matt Zabriskie and Collaborators, MIT License, https://github.com/axios/axios
 * Animate.css 4.1.1, Copyright (c) 2020 Daniel Eden, MIT License, https://github.com/animate-css/animate.css
 * UnoCSS (generated CSS), Copyright (c) 2021-present Anthony Fu, MIT License, https://github.com/unocss/unocss
 * FoundationPress (parts of the menu walker and WooCommerce files), Ole Fredrik Lie, MIT License, https://github.com/olefredrik/FoundationPress
-* Cocoon (reference for the widget areas and the widget visibility settings), yhira, GNU General Public License, https://wp-cocoon.com/
+* Cocoon (reference for the widgets), yhira, GNU General Public License, https://wp-cocoon.com/
 * Twenty Twenty-One (editor color and gradient presets), Copyright the WordPress team, GPLv2 or later, https://wordpress.org/themes/twentytwentyone/
 
 = Fonts =

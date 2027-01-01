@@ -18,7 +18,6 @@
 $footer_pattern = get_theme_mod( 'cielos_footer_pattern', 'default' );
 get_template_part( 'template-parts/footer', $footer_pattern );
 ?>
-<div id="app"></div>
 <?php wp_footer(); ?>
 </body>
 
