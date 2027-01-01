@@ -2,6 +2,50 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.1.0
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.0.55...v1.1.0)
+
+### 🚀 新機能
+
+- ⚠️  どのサイトでも cielos の宣伝になっていた所をなくす ([e14b941](https://github.com/annrie/cielos/commit/e14b941))
+
+### 🐛 バグ修正
+
+- 横長のロゴのはみ出しと、古い front.php の写しのエラーを直す ([1b31569](https://github.com/annrie/cielos/commit/1b31569))
+- 出力のエスケープ漏れと、接頭辞のない名前を直す ([c8e4178](https://github.com/annrie/cielos/commit/c8e4178))
+- ⚠️  使っていないコードを消し、公式テスト用データで見つかった崩れを直す ([c19c85a](https://github.com/annrie/cielos/commit/c19c85a))
+- フッターのカレンダーと入力欄の文字、ウィジェットのリンクの折り返しを直す ([74da46e](https://github.com/annrie/cielos/commit/74da46e))
+- 別サイトの記事番号を指定した CSS を外す ([d1f7c9a](https://github.com/annrie/cielos/commit/d1f7c9a))
+
+### ♻️ リファクタリング
+
+- サイト名の大きさと、ロゴの幅の上限をトークンに移す ([953cb8f](https://github.com/annrie/cielos/commit/953cb8f))
+- Load the inline scripts and styles through WordPress ([36405bf](https://github.com/annrie/cielos/commit/36405bf))
+- Phantomoon 専用の CSS・別名・変数・処理を消す ([04c80e6](https://github.com/annrie/cielos/commit/04c80e6))
+
+### 📖 ドキュメント
+
+- 📝 readme.txt に 1.1.0 の変更履歴を追加し、style.css の版を上げる / Add the 1.1.0 changelog to readme.txt and bump style.css ([d98285f](https://github.com/annrie/cielos/commit/d98285f))
+
+### 📦 ビルド
+
+- **deps:** 🔒 minimatch 11.0.31 に上げ、脆弱性の警告を解消 / Bump minimatch to 11.0.31 to clear security alerts ([d4262f9](https://github.com/annrie/cielos/commit/d4262f9))
+- ビルドの一覧を隠しフォルダから出し、読み込みを library/vite.php にまとめる ([8f7546d](https://github.com/annrie/cielos/commit/8f7546d))
+
+### 🧹 ビルドプロセスまたは補助ツールの変更
+
+- Style.css の Version を 1.0.55 に同期 ([755b088](https://github.com/annrie/cielos/commit/755b088))
+
+#### ⚠️ Breaking Changes
+
+- ⚠️  どのサイトでも cielos の宣伝になっていた所をなくす ([e14b941](https://github.com/annrie/cielos/commit/e14b941))
+- ⚠️  使っていないコードを消し、公式テスト用データで見つかった崩れを直す ([c19c85a](https://github.com/annrie/cielos/commit/c19c85a))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.0.55
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.54...v1.0.55)
