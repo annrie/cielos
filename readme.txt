@@ -61,6 +61,20 @@ Install and activate the Breadcrumb NavXT plugin. The theme displays its breadcr
 
 == Changelog ==
 
+= 1.1.0 =
+* Widgets that had display conditions are now shown to everyone on every page. If a widget was limited to logged-in users, remove it or move it to a plugin before updating
+* Removed the built-in favicon. Choose a Site Icon under Settings > General before updating
+* The logo now comes from the Customizer, with an optional logo for dark mode. Without a logo, the site title is shown
+* The hero button appears only after you enter a link for it
+* Reduced the hero types to nine. A removed type falls back to "Record"
+* Moved the Hero Showcase page template to the Cielos Companion plugin 1.2.0. Install the plugin first if you use it
+* Removed the links to the author in the footer, the social links in the profile widget, the unused widget areas and menu location, and the unused header image screen
+* Renamed the "Border" color to "Line". Choose the color again in blocks that used it
+* New uploads use the WordPress sizes for "medium" and "large" images
+* Fixed deep submenus that widened the page, unreadable text on button blocks, and overflow from long words, captions, and tables
+* Fixed faint glowing text in dark mode
+* index.php lists posts
+
 = 1.0.55 =
 * The post list follows the "Blog pages show at most" setting, and its pagination reaches every page
 * Pagination on category, tag, date, and author archives stays inside the archive
