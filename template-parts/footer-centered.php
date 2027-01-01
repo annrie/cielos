@@ -39,7 +39,7 @@
 
         <!-- Copyright -->
         <div class="border-t border-[var(--footer-fg)]/15 pt-6 px-14">
-            <small class="opacity-60">
+            <small class="opacity-90">
                 <?php
                 $copyright_text = get_theme_mod('cielos_copyright_text', '');
                 if ($copyright_text) :

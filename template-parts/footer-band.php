@@ -47,7 +47,7 @@
 
     <!-- Lower band: dark bottom bar -->
     <div class="bg-[color-mix(in_srgb,var(--footer-bg)_85%,black)] text-[var(--footer-fg)] px-4 py-3">
-        <div class="max-w-screen-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 px-14 sm:pl-0 2xl:pr-0 text-xs opacity-70">
+        <div class="max-w-screen-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 px-14 sm:pl-0 2xl:pr-0 text-xs opacity-90">
             <!-- Copyright -->
             <div>
                 <?php
