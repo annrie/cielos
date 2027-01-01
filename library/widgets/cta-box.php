@@ -108,9 +108,9 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
                     $btn_classes = 'cielos-cta-button inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all';
 
                     if ($style === self::STYLE_GRADIENT) {
-                        $btn_classes .= ' bg-white text-[var(--c-primary)] hover:bg-white/90';
+                        $btn_classes .= ' bg-white text-[var(--c-primary-solid)] hover:bg-white/90';
                     } else {
-                        $btn_classes .= ' bg-[var(--c-primary)] text-white hover:bg-[var(--c-primary-dark)]';
+                        $btn_classes .= ' bg-[var(--c-primary-solid)] text-white hover:bg-[var(--c-primary-solid-hover)]';
                     }
                 ?>
                     <a href="<?php echo esc_url($button_url); ?>"

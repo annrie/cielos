@@ -196,7 +196,7 @@
       '.submenu-toggle-icon',
       '.submenu-toggle',
       'button[aria-controls]',
-      'li[aria-expanded] > div > button',
+      'li[data-expanded] > div > button',
     ]
 
     const allToggles = new Set()
@@ -218,9 +218,10 @@
         if (!li)
           return
 
-        const isExpanded = li.getAttribute('aria-expanded') === 'true'
-        const newExpanded = !isExpanded
-        li.setAttribute('aria-expanded', String(newExpanded))
+        // 開いているかは、CSS には li の data-expanded で、読み上げにはボタンの aria-expanded で伝える
+        const expanded = String(li.dataset.expanded !== 'true')
+        li.dataset.expanded = expanded
+        toggle.setAttribute('aria-expanded', expanded)
       })
     })
   }

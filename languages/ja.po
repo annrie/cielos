@@ -182,9 +182,11 @@ msgstr "コメントは現在承認待ちです。"
 msgid "(Edit)"
 msgstr "(編集)"
 
-#: library/class-cielos-mobile-walker.php:26
-msgid "Open submenu"
-msgstr "サブメニューを開く"
+#. translators: %s: menu item name.
+#: library/class-cielos-mobile-walker.php:28
+#, php-format
+msgid "%s submenu"
+msgstr "%s のサブメニュー"
 
 #: library/class-related-posts-scoring.php:177
 msgid "Related Posts"

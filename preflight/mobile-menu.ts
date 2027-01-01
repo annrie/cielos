@@ -121,7 +121,7 @@ export const preflightMobileMenu: Preflight = {
   /* ========== Walker 構造対応 ========== */
   /* コンテナ（div）：すべてのパターン */
   #mobile-menu li > div,
-  #mobile-menu li[aria-expanded] > div,
+  #mobile-menu li[data-expanded] > div,
   #mobile-menu li.has-submenu > div,
   #mobile-menu li.menu-item-has-children > div{
     display:flex !important;
@@ -170,7 +170,7 @@ export const preflightMobileMenu: Preflight = {
   #mobile-menu button[aria-controls],
   #mobile-menu li > div > button,
   #mobile-menu li > button,
-  #mobile-menu li[aria-expanded] > div > button{
+  #mobile-menu li[data-expanded] > div > button{
     flex:0 0 auto !important;
     flex-shrink:0 !important;
     display:inline-flex !important;
@@ -219,8 +219,8 @@ export const preflightMobileMenu: Preflight = {
     transition:transform 0.2s ease !important;
   }
 
-  #mobile-menu li[aria-expanded="true"] > div > .submenu-toggle-icon .chev,
-  #mobile-menu li[aria-expanded="true"] > div > .submenu-toggle .chev{
+  #mobile-menu li[data-expanded="true"] > div > .submenu-toggle-icon .chev,
+  #mobile-menu li[data-expanded="true"] > div > .submenu-toggle .chev{
     transform:rotate(180deg) !important;
   }
 
@@ -332,7 +332,7 @@ export const preflightMobileMenu: Preflight = {
   }
 
   /* サブメニューを持つLI要素 */
-  #mobile-menu li[aria-expanded]{
+  #mobile-menu li[data-expanded]{
     position:relative !important;
     display:block !important;
     text-align:left !important;
@@ -343,15 +343,15 @@ export const preflightMobileMenu: Preflight = {
   }
 
   /* サブメニューを持つLI内のdiv - 幅固定 */
-  #mobile-menu li[aria-expanded] > div{
+  #mobile-menu li[data-expanded] > div{
     width:100% !important;
     max-width:100% !important;
   }
 
-  /* aria-expanded時に表示（強化版、サブULの内側余白を控えめに） */
-  #mobile-menu li[aria-expanded="true"] > ul,
-  #mobile-menu li[aria-expanded="true"] > .menu,
-  #mobile-menu li[aria-expanded="true"] > .vertical{
+  /* data-expanded="true" のときに表示（強化版、サブULの内側余白を控えめに） */
+  #mobile-menu li[data-expanded="true"] > ul,
+  #mobile-menu li[data-expanded="true"] > .menu,
+  #mobile-menu li[data-expanded="true"] > .vertical{
     display:block !important;
     visibility:visible !important;
     opacity:1 !important;
@@ -378,12 +378,12 @@ export const preflightMobileMenu: Preflight = {
   }
 
   /* 確実な初期非表示 */
-  #mobile-menu li[aria-expanded="false"] > ul,
-  #mobile-menu li[aria-expanded="false"] > .menu,
-  #mobile-menu li[aria-expanded="false"] > .vertical,
-  #mobile-menu li:not([aria-expanded="true"]) > ul,
-  #mobile-menu li:not([aria-expanded="true"]) > .menu,
-  #mobile-menu li:not([aria-expanded="true"]) > .vertical{
+  #mobile-menu li[data-expanded="false"] > ul,
+  #mobile-menu li[data-expanded="false"] > .menu,
+  #mobile-menu li[data-expanded="false"] > .vertical,
+  #mobile-menu li:not([data-expanded="true"]) > ul,
+  #mobile-menu li:not([data-expanded="true"]) > .menu,
+  #mobile-menu li:not([data-expanded="true"]) > .vertical{
     display:none !important;
     visibility:hidden !important;
     opacity:0 !important;

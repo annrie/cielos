@@ -38,7 +38,7 @@
         </div>
         <?php endif; ?>
 
-        <div id="copyright" class="text-center border-t border-[var(--footer-fg)]/20 pt-6">
+        <div id="copyright" class="text-center border-t border-[var(--footer-fg)]/20 pt-6 px-14">
             <?php
             $copyright_text = get_theme_mod('cielos_copyright_text', '');
             if ($copyright_text) :

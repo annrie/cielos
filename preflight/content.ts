@@ -1,5 +1,6 @@
 // preflight.content.ts
 import type { Preflight } from 'unocss'
+import { modeTokens, PROSE_DAY } from './mode-tokens'
 
 const css = String.raw`
 /* ===== Content: structure & base spacing (page-agnostic) ===== */
@@ -295,6 +296,97 @@ const css = String.raw`
 }
 :is(.entry-content, .page-content, .main-content) .is-style-outline > .wp-block-button__link{
   color: var(--btn-outline-fg);
+}
+
+/* ===== 夜の表示: 背景の色を選んだブロック =====
+   選んだ色は夜も変わらない。地が明るければ昼の色一式、暗ければ夜の色一式を、そのまま使う。
+   cielos-on-dark・cielos-on-mid・cielos-night-text は、選んだ色の明るさを見て library/color-mode.php が付ける。
+   パレットの4色は、印の付かない所（WordPress 6.1 以前など）のために、ここにも並べる。
+   印刷では背景の色が出ないので、画面だけに当てる */
+@media screen{
+.dark :where(.has-background, .wp-block-cover.is-light){
+  color-scheme: light;
+  ${modeTokens('day')}
+  ${PROSE_DAY}
+}
+/* 中くらいの明るさの地では、昼の文字の色でも足りないので、黒に近づける */
+.dark :where(.has-primary-dark-background-color, .has-danger-background-color, .cielos-on-mid){
+  --c-fg: var(--on-mid-fg);
+  --c-muted: var(--on-mid-fg);
+  --un-prose-lead: var(--on-mid-fg);
+  --un-prose-bold: var(--on-mid-fg);
+  --un-prose-counters: var(--on-mid-fg);
+  --un-prose-bullets: var(--on-mid-fg);
+  --un-prose-headings: var(--on-mid-fg);
+  --un-prose-captions: var(--on-mid-fg);
+}
+.dark :where(.has-foreground-background-color, .has-muted-background-color, .wp-block-cover:not(.is-light), .cielos-on-dark, .cielos-on-night){
+  color-scheme: dark;
+  ${modeTokens('night')}
+  --c-fg: var(--on-dark-fg);
+  --c-muted: var(--on-dark-fg);
+  --un-prose-body: var(--on-dark-fg);
+  --un-prose-lead: var(--on-dark-fg);
+  --un-prose-links: var(--on-dark-fg);
+  --un-prose-bold: var(--on-dark-fg);
+  --un-prose-counters: var(--on-dark-fg);
+  --un-prose-bullets: var(--on-dark-fg);
+  --un-prose-headings: var(--on-dark-fg);
+  --un-prose-quotes: var(--on-dark-fg);
+  --un-prose-kbd: var(--on-dark-fg);
+  --un-prose-kbd-shadows: var(--on-dark-fg);
+  --un-prose-code: var(--on-dark-fg);
+  --un-prose-captions: var(--on-dark-fg);
+  --un-prose-hr: var(--on-dark-line);
+  --un-prose-quote-borders: var(--on-dark-line);
+  --un-prose-th-borders: var(--on-dark-line);
+  --un-prose-td-borders: var(--on-dark-line);
+  --un-prose-pre-code: var(--prose-day-mark);
+  --un-prose-pre-bg: var(--on-dark-pre);
+}
+.dark .has-background:not(.has-text-color, .wp-element-button, .wp-block-button__link){
+  color: var(--c-fg);
+}
+.dark :is(.has-primary-dark-background-color, .has-danger-background-color, .cielos-on-mid) .callout__title{
+  color: inherit;
+}
+/* リンクは下線で見分ける。リンクの色を選んだブロックでは、WordPress があとから出す指定が勝つ */
+.dark :where(.has-background, .wp-block-cover.is-light) a:where(:not(.wp-element-button, .wp-block-button__link)){
+  color: inherit;
+}
+/* 文字の色だけを選んだブロック。地が夜の色になるので、同じ色みのまま明るくした色を使う。自分の地を持つボタンとカバー、色の付いた地の中は除く */
+.dark .cielos-night-text:not(.wp-block-cover, :where(.has-background, .wp-block-cover) *, :is(.wp-element-button, .wp-block-button__link):not(.is-style-outline > *), :is(.wp-element-button, .wp-block-button__link):not(.is-style-outline > *) *){
+  color: var(--cielos-night-text) !important;
+}
+
+/* 表のスタイル「ストライプ」の地は、WordPress が薄い灰色に固定している */
+.dark .wp-block-table.is-style-stripes tbody tr:nth-child(odd){
+  background-color: var(--table-stripe-bg);
+}
+
+/* 明るい文字を選んだブロックの中では、昼も、プルダウンの一覧を暗い地で開く */
+.cielos-on-dark.has-text-color{
+  color-scheme: dark;
+}
+
+/* 輪郭のボタン（昼も夜も）。青が読みにくい地の上では、黒か白にする。文字の色も選んだブロックの中では、まわりの文字と同じ色にする。
+   上の「色一式」と同じ強さなので、その後ろに置く */
+:where(.has-background, .wp-block-cover.is-light){
+  --btn-outline-fg: var(--c-primary-solid);
+  --btn-outline-border: var(--c-primary-solid);
+}
+:is(.has-primary-dark-background-color, .has-danger-background-color, .cielos-on-mid){
+  --btn-outline-fg: var(--on-mid-fg);
+  --btn-outline-border: var(--on-mid-fg);
+}
+:is(.has-foreground-background-color, .has-muted-background-color, .wp-block-cover:not(.is-light), .cielos-on-dark, .dark .cielos-on-night){
+  --btn-outline-fg: var(--on-dark-fg);
+  --btn-outline-border: var(--on-dark-fg);
+}
+.has-background.has-text-color{
+  --btn-outline-fg: currentColor;
+  --btn-outline-border: currentColor;
+}
 }
 
 /* リスト */

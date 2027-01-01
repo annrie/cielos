@@ -1,4 +1,5 @@
 import type { Preflight } from 'unocss'
+import { modeTokens, PROSE_DAY } from './mode-tokens'
 
 export const preflightPrint: Preflight = {
   layer: 'preflights',
@@ -8,6 +9,19 @@ export const preflightPrint: Preflight = {
 
 /* ===== 全体の既定 ===== */
 @media print{
+  /* 紙は白いので、夜の表示のまま刷るときも、昼の色を使う */
+  .dark{
+    color-scheme: light;
+    ${modeTokens('day')}
+  }
+  .dark [class*="prose-invert"]{
+    ${PROSE_DAY.replaceAll(';', ' !important;')}
+  }
+  /* 夜のリンク全体の色（.dark a）に勝つ強さにする。色を選んだ所とボタンの形のリンクは、そちらが勝つ */
+  .dark body a{
+    color: var(--colors-blue-600);
+  }
+
   html, body{
     background: var(--print-bg) !important;
     color: var(--print-fg) !important;
@@ -33,7 +47,7 @@ export const preflightPrint: Preflight = {
   nav, .breadcrumb-nav, .breadcrumbs, #breadcrumbs,
   aside, .sidebar, #sidebar,
   .docs-sidenav, .docs-toc,
-  .pager, .site-cta,
+  .pager, .site-cta, .skip-link,
   .no-print{
     display: none !important;
   }

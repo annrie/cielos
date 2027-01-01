@@ -100,7 +100,7 @@ body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #heade
   html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu[data-open] { display: block !important; width: min(100%, 420px); max-height: calc(100dvh - 80px); margin-left: auto; overflow: auto; }
   html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu :is(ul, li) { display: block !important; margin: 0; padding: 0; list-style: none; }
   html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu a { display: block; height: auto; padding: .6rem 1rem; }
-  html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu li:not([aria-expanded="true"]) > ul { display: none !important; }
+  html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu li:not([data-expanded="true"]) > ul { display: none !important; }
   html.hero-scene-compact body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) #mobile-menu ul ul { position: static; min-width: 0; padding-left: 1rem; border: 0; background: transparent !important; box-shadow: none; }
 }
 
