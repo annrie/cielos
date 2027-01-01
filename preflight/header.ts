@@ -323,8 +323,8 @@ html.dark #theme-toggle-desktop svg[data-icon="moon"] { display:block !important
     display:none !important;
   }
   /* 開いた枝だけ展開（子孫も一括で開く） */
-  #mobile-menu li[aria-expanded="true"] > ul,
-  #mobile-menu li[aria-expanded="true"] ul{
+  #mobile-menu li[data-expanded="true"] > ul,
+  #mobile-menu li[data-expanded="true"] ul{
     display:block !important;
   }
 }

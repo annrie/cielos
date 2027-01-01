@@ -245,7 +245,7 @@ function cielos_is_vite_dev() {
 
 <p><code>&lt;html&gt;</code> 要素の <code>.dark</code> クラスで切り替えるクラスベース方式を採用しています。CSS カスタムプロパティがライト/ダークで自動的に切り替わるため、テンプレートでは特別な対応は不要です。</p>
 
-<pre><code class="language-html">&lt;!-- header.php 内の初期化スクリプト --&gt;
+<pre><code class="language-html">&lt;!-- library/color-mode.php が出す初期化スクリプト --&gt;
 &lt;script&gt;
 (() =&gt; {
   // 保存が禁止されたブラウザでは localStorage が例外を投げるので、そのときは OS の設定に従う

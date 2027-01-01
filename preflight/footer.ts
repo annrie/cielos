@@ -32,6 +32,11 @@ export const preflightFooter: Preflight = {
   line-height: var(--footer-lh);
   border-top: 1px solid var(--footer-border);
 }
+/* AI で問い合わせるボタンは幅が広く、狭い画面では最後の文に重なるので、その分だけ下を空ける
+   （「ページの先頭へ戻る」ボタンは、著作権の行の左右の余白でよけている） */
+@media (max-width: 1023.9px){
+  body:has(.aicp-widget) > footer > :last-child{ padding-bottom: var(--footer-aside-clear); }
+}
 :where(body) > footer a{ color:inherit; opacity:.9; text-decoration:none; }
 :where(body) > footer a:hover{ color:var(--footer-link-hover); opacity:1; text-decoration:underline; }
 

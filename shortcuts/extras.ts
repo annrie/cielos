@@ -443,7 +443,7 @@ export const extrasShortcuts: UserShortcuts = [
 `],
   ['site-cta', `
   inline-flex items-center h-9 px-4 rounded-[999px]
-  bg-[var(--c-accent)] [color:var(--c-fg-inv,#fff)]
+  bg-[var(--c-accent)] [color:var(--c-accent-fg)]
   hover:brightness-110
 `],
 

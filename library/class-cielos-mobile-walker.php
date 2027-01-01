@@ -14,7 +14,7 @@ class Cielos_Mobile_Walker extends Walker_Nav_Menu {
                  || in_array('has-submenu', $classes, true);
 
     $class_names = implode(' ', array_map('esc_attr', $classes));
-    $output .= '<li class="' . $class_names . '"' . ($has_children ? ' aria-expanded="false"' : '') . '>';
+    $output .= '<li class="' . $class_names . '"' . ($has_children ? ' data-expanded="false"' : '') . '>';
 
     // 行本体（ラベル＋トグル）
     $output .= '<div class="flex items-center justify-between w-full">';
@@ -23,7 +23,10 @@ class Cielos_Mobile_Walker extends Walker_Nav_Menu {
       : (string) $item->url;
     $output .= '<a class="submenu-label flex-1" href="' . esc_url($url) . '">' . esc_html($item->title) . '</a>';
     if ($has_children) {
-      $output .= '<button type="button" class="submenu-toggle-icon" aria-label="' . esc_attr__('Open submenu','cielos') . '">'
+      $output .= '<button type="button" class="submenu-toggle-icon" aria-expanded="false" aria-label="' . esc_attr(
+                  /* translators: %s: menu item name. */
+                  sprintf(__('%s submenu', 'cielos'), $item->title)
+                ) . '">'
                .   '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
                .     '<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />'
                .   '</svg>'

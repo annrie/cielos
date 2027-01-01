@@ -28,7 +28,7 @@ onUnmounted(() => {
   <transition name="fade">
     <button
       v-if="showButton"
-      class="back-to-top-btn fixed bottom-4 right-4 w-12 h-12 flex-center rounded-full bg-[var(--c-primary)] text-white shadow-lg dark:shadow-xl hover:bg-[var(--c-primary-dark)] z-[70]"
+      class="back-to-top-btn fixed bottom-4 right-4 w-12 h-12 flex-center rounded-full bg-[var(--c-primary-solid)] text-white shadow-lg dark:shadow-xl hover:bg-[var(--c-primary-solid-hover)] z-[70]"
       :aria-label="t('Back to top')"
       @click="scrollToTop"
     >
