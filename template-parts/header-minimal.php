@@ -10,18 +10,6 @@
  */
 
 ?>
-<style>
-.fullscreen-nav{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:4.5rem 1rem;border:0;overflow-y:auto;background:var(--header-bg);opacity:0;pointer-events:none;transition:opacity .3s ease,display .3s allow-discrete,overlay .3s allow-discrete}
-.fullscreen-nav[open]{display:flex;opacity:1;pointer-events:auto}
-@starting-style{.fullscreen-nav[open]{opacity:0}}
-.fullscreen-nav nav{margin:auto}
-.fullscreen-nav .menu{display:flex;flex-direction:column;align-items:center;gap:1.5rem;list-style:none;margin:0;padding:0;text-align:center}
-.fullscreen-nav .menu .sub-menu{position:static;display:flex;flex-direction:column;align-items:center;gap:.75rem;min-width:0;margin:.75rem 0 0;padding:0;border:0;background:none!important;box-shadow:none!important;color:inherit!important;list-style:none}
-.fullscreen-nav .menu a{font-size:1.5rem;font-weight:300;letter-spacing:.05em;color:var(--header-fg);text-decoration:none;transition:opacity .2s}
-.fullscreen-nav .menu .sub-menu a{font-size:1rem;font-weight:400;letter-spacing:normal}
-.fullscreen-nav .menu a:hover{opacity:.7}
-.fullscreen-nav__close{position:fixed;top:1rem;right:1rem}
-</style>
 <header id="header" class="min-h-[var(--header-h)] sticky top-0 z-10 bg-[var(--header-bg)] text-[var(--header-fg)] backdrop-blur">
   <div class="flex items-center justify-between px-4 py-2">
     <a rel="home" href="<?php echo esc_url(home_url('/')); ?>" class="flex items-center">

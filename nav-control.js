@@ -325,10 +325,24 @@
   }
 
   // ========================================
+  // 6. 透明なヘッダーの地色（transparent ヘッダー）
+  // ========================================
+  const initTransparentHeader = () => {
+    const header = document.querySelector('#header.header-transparent')
+    if (!header)
+      return
+
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 80)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+  }
+
+  // ========================================
   // 初期化
   // ========================================
   const init = () => {
     initThemeToggle()
+    initTransparentHeader()
     initFullscreenNav()
     initSubmenus()
 

@@ -10,12 +10,6 @@
  */
 
 ?>
-<style>
-#header.header-transparent{position:absolute!important;top:0;left:0;right:0;background:transparent!important;background-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
-#header.header-transparent.is-scrolled{position:fixed!important;background:var(--header-bg)!important;background-color:var(--header-bg)!important;box-shadow:0 1px 3px rgba(0,0,0,.1)!important;backdrop-filter:blur(12px)!important}
-body.admin-bar #header.header-transparent{top:46px!important}
-@media (min-width:783px){body.admin-bar #header.header-transparent{top:32px!important}}
-</style>
 <header id="header" class="header-transparent min-h-[var(--header-h)] z-10 text-white transition-all duration-300">
   <!-- Mobile ( < lg ) -->
   <div id="header-mobile" class="lg:hidden flex items-center justify-between px-4 py-2">
@@ -69,15 +63,3 @@ body.admin-bar #header.header-transparent{top:46px!important}
     ?>
   </nav>
 </header>
-
-<script>
-(function() {
-  var header = document.getElementById('header');
-  if (!header) return;
-  var onScroll = function() {
-    header.classList.toggle('is-scrolled', window.scrollY > 80);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
-</script>
