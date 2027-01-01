@@ -311,38 +311,38 @@ const css = String.raw`
 }
 /* 中くらいの明るさの地では、昼の文字の色でも足りないので、黒に近づける */
 .dark :where(.has-primary-dark-background-color, .has-danger-background-color, .cielos-on-mid){
-  --c-fg: #020617;
-  --c-muted: #020617;
-  --un-prose-lead: #020617;
-  --un-prose-bold: #020617;
-  --un-prose-counters: #020617;
-  --un-prose-bullets: #020617;
-  --un-prose-headings: #020617;
-  --un-prose-captions: #020617;
+  --c-fg: var(--on-mid-fg);
+  --c-muted: var(--on-mid-fg);
+  --un-prose-lead: var(--on-mid-fg);
+  --un-prose-bold: var(--on-mid-fg);
+  --un-prose-counters: var(--on-mid-fg);
+  --un-prose-bullets: var(--on-mid-fg);
+  --un-prose-headings: var(--on-mid-fg);
+  --un-prose-captions: var(--on-mid-fg);
 }
 .dark :where(.has-foreground-background-color, .has-muted-background-color, .wp-block-cover:not(.is-light), .cielos-on-dark, .cielos-on-night){
   color-scheme: dark;
   ${modeTokens('night')}
-  --c-fg: #fff;
-  --c-muted: #fff;
-  --un-prose-body: #fff;
-  --un-prose-lead: #fff;
-  --un-prose-links: #fff;
-  --un-prose-bold: #fff;
-  --un-prose-counters: #fff;
-  --un-prose-bullets: #fff;
-  --un-prose-headings: #fff;
-  --un-prose-quotes: #fff;
-  --un-prose-kbd: #fff;
-  --un-prose-kbd-shadows: #fff;
-  --un-prose-code: #fff;
-  --un-prose-captions: #fff;
-  --un-prose-hr: oklch(70.7% .022 261.325);
-  --un-prose-quote-borders: oklch(70.7% .022 261.325);
-  --un-prose-th-borders: oklch(70.7% .022 261.325);
-  --un-prose-td-borders: oklch(70.7% .022 261.325);
-  --un-prose-pre-code: oklch(87.2% .01 258.338);
-  --un-prose-pre-bg: rgb(0 0 0 / 50%);
+  --c-fg: var(--on-dark-fg);
+  --c-muted: var(--on-dark-fg);
+  --un-prose-body: var(--on-dark-fg);
+  --un-prose-lead: var(--on-dark-fg);
+  --un-prose-links: var(--on-dark-fg);
+  --un-prose-bold: var(--on-dark-fg);
+  --un-prose-counters: var(--on-dark-fg);
+  --un-prose-bullets: var(--on-dark-fg);
+  --un-prose-headings: var(--on-dark-fg);
+  --un-prose-quotes: var(--on-dark-fg);
+  --un-prose-kbd: var(--on-dark-fg);
+  --un-prose-kbd-shadows: var(--on-dark-fg);
+  --un-prose-code: var(--on-dark-fg);
+  --un-prose-captions: var(--on-dark-fg);
+  --un-prose-hr: var(--on-dark-line);
+  --un-prose-quote-borders: var(--on-dark-line);
+  --un-prose-th-borders: var(--on-dark-line);
+  --un-prose-td-borders: var(--on-dark-line);
+  --un-prose-pre-code: var(--prose-day-mark);
+  --un-prose-pre-bg: var(--on-dark-pre);
 }
 .dark .has-background:not(.has-text-color, .wp-element-button, .wp-block-button__link){
   color: var(--c-fg);
@@ -376,12 +376,12 @@ const css = String.raw`
   --btn-outline-border: var(--c-primary-solid);
 }
 :is(.has-primary-dark-background-color, .has-danger-background-color, .cielos-on-mid){
-  --btn-outline-fg: #020617;
-  --btn-outline-border: #020617;
+  --btn-outline-fg: var(--on-mid-fg);
+  --btn-outline-border: var(--on-mid-fg);
 }
 :is(.has-foreground-background-color, .has-muted-background-color, .wp-block-cover:not(.is-light), .cielos-on-dark, .dark .cielos-on-night){
-  --btn-outline-fg: #fff;
-  --btn-outline-border: #fff;
+  --btn-outline-fg: var(--on-dark-fg);
+  --btn-outline-border: var(--on-dark-fg);
 }
 .has-background.has-text-color{
   --btn-outline-fg: currentColor;

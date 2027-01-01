@@ -1018,6 +1018,21 @@
   /* pre/code の影 */
   --prose-pre-shadow: var(--shadow-1);
 
+  /* 文章の書式（UnoCSS の presetTypography）の昼の色。夜の表示でも、明るい地のブロックの中と印刷で使う */
+  --prose-day-ink:   oklch(21% .034 264.665);    /* 見出し・太字・リンク・コード */
+  --prose-day-body:  oklch(37.3% .034 259.733);
+  --prose-day-lead:  oklch(44.6% .03 256.802);
+  --prose-day-note:  oklch(55.1% .027 264.364);  /* 番号・説明 */
+  --prose-day-mark:  oklch(87.2% .01 258.338);   /* 点・表の見出しの線 */
+  --prose-day-line:  oklch(92.8% .006 264.531);
+  --prose-day-pre:   oklch(27.8% .033 256.848);  /* 整形済みの文の地 */
+
+  /* 背景の色を選んだブロックの中。暗い地と、中くらいの明るさの地（赤・濃い青など） */
+  --on-dark-fg:      #fff;
+  --on-dark-line:    oklch(70.7% .022 261.325);
+  --on-dark-pre:     rgb(0 0 0 / 50%);
+  --on-mid-fg:       #020617;
+
   /* 表（table） */
   --table-bc:        var(--c-border);
   --table-bg:        var(--c-panel);

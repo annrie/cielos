@@ -78,32 +78,61 @@ function cielos_background_mark( $background, $text ) {
 }
 
 /**
- * ブロックで選ばれた文字の色（#rrggbb）と背景の色（#rrggbb。透明度があれば #rrggbbaa）。選ばれていないか、読み取れないときは空
+ * CSS の値に出てくる色の平均（#rrggbbaa）。グラデーションは、この平均の明るさで考える。色が無ければ空
+ */
+function cielos_average_color( $css ) {
+    $css = preg_replace( '/url\([^)]*\)/i', '', $css );
+    preg_match_all( '/#([0-9a-f]+)|rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,\/]+([\d.]+)(%?))?\s*\)/i', $css, $found, PREG_SET_ORDER );
+    $sum   = array( 0, 0, 0, 0 );
+    $count = 0;
+    foreach ( $found as $color ) {
+        if ( '' !== $color[1] ) {
+            $hex = strlen( $color[1] ) < 5 ? preg_replace( '/(.)/', '$1$1', $color[1] ) : $color[1];
+            if ( ! in_array( strlen( $hex ), array( 6, 8 ), true ) ) {
+                continue;
+            }
+            $values = sscanf( str_pad( $hex, 8, 'f' ), '%2x%2x%2x%2x' );
+        } else {
+            $alpha  = isset( $color[5] ) ? $color[5] * ( $color[6] ? 2.55 : 255 ) : 255;
+            $values = array( $color[2], $color[3], $color[4], $alpha );
+        }
+        ++$count;
+        foreach ( $values as $i => $value ) {
+            $sum[ $i ] += min( 255, (float) $value );
+        }
+    }
+    return $count ? vsprintf( '#%02x%02x%02x%02x', array_map( fn( $total ) => (int) round( $total / $count ), $sum ) ) : '';
+}
+
+/**
+ * ブロックで選ばれた文字の色（#rrggbb）と背景の色（#rrggbbaa）。選ばれていないか、読み取れないときは空
  */
 function cielos_chosen_colors( $class, $style ) {
-    static $palette = null;
-    if ( null === $palette ) {
+    static $presets = null;
+    if ( null === $presets ) {
         // 同じ名前の色は、あとの組（default → theme → custom）が勝つ
-        $palette = array();
-        foreach ( (array) wp_get_global_settings( array( 'color', 'palette' ) ) as $colors ) {
-            $palette = array_merge( $palette, wp_list_pluck( (array) $colors, 'color', 'slug' ) );
+        $presets = array();
+        foreach ( array( 'palette' => 'color', 'gradients' => 'gradient' ) as $setting => $field ) {
+            $presets[ $field ] = array();
+            foreach ( (array) wp_get_global_settings( array( 'color', $setting ) ) as $group ) {
+                $presets[ $field ] = array_merge( $presets[ $field ], wp_list_pluck( (array) $group, $field, 'slug' ) );
+            }
         }
     }
     $chosen = array( 'text' => '', 'background' => '' );
     foreach ( preg_split( '/\s+/', $class ) as $name ) {
-        if ( preg_match( '/^has-(.+?)(-background)?-color$/', $name, $m ) && isset( $palette[ $m[1] ] ) ) {
-            $chosen[ empty( $m[2] ) ? 'text' : 'background' ] = $palette[ $m[1] ];
+        if ( preg_match( '/^has-(.+)-gradient-background$/', $name, $m ) ) {
+            $chosen['background'] = $presets['gradient'][ $m[1] ] ?? '';
+        } elseif ( preg_match( '/^has-(.+?)(-background)?-color$/', $name, $m ) && isset( $presets['color'][ $m[1] ] ) ) {
+            $chosen[ empty( $m[2] ) ? 'text' : 'background' ] = $presets['color'][ $m[1] ];
         }
     }
-    if ( preg_match_all( '/(?:^|;)\s*(color|background(?:-color)?)\s*:\s*(#[0-9a-f]+)/i', $style, $rules, PREG_SET_ORDER ) ) {
+    if ( preg_match_all( '/(?:^|;)\s*(color|background(?:-color|-image)?)\s*:([^;]+)/i', $style, $rules, PREG_SET_ORDER ) ) {
         foreach ( $rules as $rule ) {
             $chosen[ 'color' === strtolower( $rule[1] ) ? 'text' : 'background' ] = $rule[2];
         }
     }
-    foreach ( $chosen as $key => $color ) {
-        $hex = preg_match( '/^#[0-9a-f]{3,4}$/i', $color ) ? preg_replace( '/([0-9a-f])/i', '$1$1', $color ) : $color;
-        $chosen[ $key ] = preg_match( '/^#(?:[0-9a-f]{6}|[0-9a-f]{8})$/i', $hex ) ? strtolower( $hex ) : '';
-    }
+    $chosen         = array_map( 'cielos_average_color', $chosen );
     $chosen['text'] = substr( $chosen['text'], 0, 7 );
     return $chosen;
 }
@@ -124,14 +153,13 @@ function cielos_mark_block_colors( $html ) {
             continue;
         }
         $chosen = cielos_chosen_colors( $class, $style );
-        // 文字の色だけを選んだ行の中の印（mark）には、透明な背景が付いている
-        $has_background = $chosen['background'] || preg_match( '/(?:^|\s)has-background(?:\s|$)/', $class )
-            || preg_match( '/background(?:-color)?\s*:(?!\s*rgba\(0,\s*0,\s*0,\s*0\))/i', $style );
+        $has_background = $chosen['background'] || preg_match( '/(?:^|\s)has-background(?:\s|$)/', $class ) || str_contains( $style, 'background' );
 
-        // 半透明の背景は、昼の地（白）と夜の地に重ねた色で考える
+        // 半透明の背景は、昼の地（白）と夜の地に重ねた色で考える。
+        // 文字の色だけを選んだ行の中の印（mark）には、透明な背景が付いている
         $text  = $chosen['text'];
         $base  = substr( $chosen['background'], 0, 7 );
-        $alpha = 9 === strlen( $chosen['background'] ) ? hexdec( substr( $chosen['background'], 7 ) ) / 255 : 1;
+        $alpha = hexdec( substr( $chosen['background'], 7 ) ) / 255;
         $day   = $base ? cielos_mix( $base, '#ffffff', 1 - $alpha ) : '';
         $night = $base ? cielos_mix( $base, '#1e2939', 1 - $alpha ) : '';
 
@@ -147,7 +175,7 @@ function cielos_mark_block_colors( $html ) {
                 $mark = 'cielos-on-night';
             }
         } elseif ( $has_background && $text && '#fff' !== cielos_text_on( $text ) ) {
-            // グラデーションなど、背景の色が分からないとき。明るい文字を選んだなら、地は暗い
+            // 写真など、背景の色が分からないとき。明るい文字を選んだなら、地は暗い
             $mark = 'cielos-on-dark';
         }
 
