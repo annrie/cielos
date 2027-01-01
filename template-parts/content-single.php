@@ -105,8 +105,8 @@
           <i class="i-carbon-tag text-[var(--c-muted)]"></i>
           <div class="flex flex-wrap gap-2">
             <?php foreach ($tags as $tag) : ?>
-            <a href="<?php echo get_tag_link($tag->term_id); ?>" class="px-2 py-1 bg-[var(--c-bg)] text-[var(--c-muted)] rounded-md hover:bg-[var(--c-primary-light)] hover:text-[var(--c-primary-dark)] transition-colors duration-200 text-xs">
-              <?php echo $tag->name; ?>
+            <a href="<?php echo esc_url(get_tag_link($tag->term_id)); ?>" class="px-2 py-1 bg-[var(--c-bg)] text-[var(--c-muted)] rounded-md hover:bg-[var(--c-primary-light)] hover:text-[var(--c-primary-dark)] transition-colors duration-200 text-xs">
+              <?php echo esc_html($tag->name); ?>
             </a>
             <?php endforeach; ?>
           </div>

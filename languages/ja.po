@@ -609,7 +609,7 @@ msgstr "風の布（写真が主役）"
 msgid "Misted Glass (Your Photo Through a Window)"
 msgstr "曇りガラス（写真が主役）"
 
-#: library/hero.php:41
+#: library/hero.php:48
 #: library/widgets/cta-box.php:45
 #: library/widgets/cta-box.php:166
 msgid "Learn more"
@@ -655,45 +655,13 @@ msgstr "次のページ"
 msgid "Last page"
 msgstr "最後のページ"
 
-#: library/responsive-images.php:76
-msgctxt "image size name"
-msgid "XSmall"
-msgstr "特小"
+#: library/responsive-images.php:21
+msgid "640px wide"
+msgstr "幅640px"
 
-#: library/responsive-images.php:77
-msgctxt "image size name"
-msgid "MediumLarge"
-msgstr "中小"
-
-#: library/responsive-images.php:78
-msgctxt "image size name"
-msgid "Medium"
-msgstr "中"
-
-#: library/responsive-images.php:79
-msgctxt "image size name"
-msgid "Small"
-msgstr "小"
-
-#: library/responsive-images.php:80
-msgctxt "image size name"
-msgid "Large"
-msgstr "大"
-
-#: library/responsive-images.php:81
-msgctxt "image size name"
-msgid "XLarge"
-msgstr "特大"
-
-#: library/responsive-images.php:82
-msgctxt "image size name"
-msgid "XXLarge"
-msgstr "最大"
-
-#: library/responsive-images.php:83
-msgctxt "image size name"
-msgid "Full"
-msgstr "フルサイズ"
+#: library/responsive-images.php:22
+msgid "1200px wide"
+msgstr "幅1200px"
 
 #: library/site-logo.php:31
 msgid "Logo for dark mode"

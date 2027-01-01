@@ -70,6 +70,6 @@ function cielos_site_logo() {
     printf(
         '<span class="site-branding-icon%s">%s</span>',
         $dark ? ' has-dark-logo' : '',
-        $light . $dark // wp_get_attachment_image() がエスケープ済み
+        $light . $dark // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() がエスケープ済み
     );
 }

@@ -88,7 +88,7 @@ get_header(); ?>
             <?php $description = term_description(); ?>
             <?php if (!empty($description)) : ?>
               <div class="text-[var(--c-muted)] text-sm sm:text-base leading-relaxed mt-4">
-                <?php echo $description; ?>
+                <?php echo wp_kses_post($description); ?>
               </div>
             <?php endif; ?>
           <?php endif; ?>

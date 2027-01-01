@@ -4,7 +4,7 @@ $page_id = get_the_ID();
 // 通常の single では非表示だが、machaki の single は表示する
 if ($image_url && (!is_single() || is_singular('machaki'))):
 ?>
-<div class="relative hero-feature bg-cover bg-center w-full <?php echo is_front_page() ? '' : 'hero-page-' . $page_id; ?>" style="background-image:url('<?php echo esc_url($image_url); ?>')">
+<div class="relative hero-feature bg-cover bg-center w-full <?php echo is_front_page() ? '' : esc_attr('hero-page-' . $page_id); ?>" style="background-image:url('<?php echo esc_url($image_url); ?>')">
   <div class="absolute inset-0 hero-overlay"></div>
   <div class="hero-inner">
     <?php if (is_front_page()): ?>

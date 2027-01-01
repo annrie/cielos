@@ -13,7 +13,7 @@ get_header(); ?>
     <main id="main" class="lg:col-span-2" role="main" tabindex="-1">
       <header class="page-header mt-[-1rem] mb-40 border-b border-[var(--c-border)] pb-4">
         <h1 class="page-title text-4xl font-bold text-[var(--c-fg)]">
-          <?php _e('Search Results for', 'cielos'); ?> "<span class="text-[var(--c-primary)]"><?php echo get_search_query(); ?></span>"
+          <?php esc_html_e('Search Results for', 'cielos'); ?> "<span class="text-[var(--c-primary)]"><?php echo get_search_query(); ?></span>"
         </h1>
       </header>
 

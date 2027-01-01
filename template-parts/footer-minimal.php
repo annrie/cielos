@@ -20,7 +20,7 @@
             ?>
                 <small><?php echo wp_kses_post($copyright_text); ?></small>
             <?php else : ?>
-                <small>&copy; <?php echo date('Y'); ?> <?php bloginfo('name'); ?></small>
+                <small>&copy; <?php echo esc_html(wp_date('Y')); ?> <?php bloginfo('name'); ?></small>
             <?php endif; ?>
         </div>
     </div>

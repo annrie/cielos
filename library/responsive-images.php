@@ -1,90 +1,28 @@
 <?php
 /**
- * ACF Option Pages
+ * 画像の大きさと、srcset・sizes
  *
- * PHP Version >=7.0
- *
- * @category Theme
- * @package  Cielos
- * @author   annrie <blastspinner @gmail.com>
- * @license  GPL-2.0-or-later
- * @link     https://github.com/annrie/cielos
+ * @package Cielos
  */
 
-// Add additional image sizes
-add_image_size('xsmall', 300);
-add_image_size('small', 640);
-add_image_size('medium_large', 768);
-add_image_size('medium', 1024);
-add_image_size('large', 1200);
-add_image_size('xlarge', 1536);
-add_image_size('xxlarge', 2048);
-add_image_size('full', 2560);
-
-// Add custom sizes used in theme
-add_image_size('fp-small', 150, 150, true); // For sidebar thumbnails
-add_image_size('medium-hero', 600, 400, true); // For archive thumbnails
-
-// Remove medium large srcset image
-// add_filter(
-// 'intermediate_image_sizes',
-// function ( $sizes ) {
-// return array_diff( $sizes, array( 'medium_large' ) );
-// }
-// );
-
-// Adjust media library to new sizes
-// function ajust_media_library($response, $attachment, $meta)
-// {
-//     if (! empty($response)) {
-//         $sizes = array(
-//             'xsmall',
-//             'small', // WP default
-//             'medium', // WP default
-//             'large', // WP default
-//             'medium_large', // WP default
-//             'xlarge', // WP default
-//             'xxlarge', // WP default
-//             'full',
-//         );
-//         // $scount    = count($sizes) > 0;
-//         while (count($sizes) > 0) {
-//             $cur_size = array_pop($sizes);
-//             if (isset($response['sizes'][ $cur_size ])) {
-//                 $response['sizes']['medium'] = $response['sizes'][ $cur_size ];
-//             }
-//         }
-//     }
-//     return $response;
-// }
-
-// add_filter('wp_prepare_attachment_for_js', 'ajust_media_library', 999, 3);
-
-// Register the new image sizes for use in the add media modal in wp-admin
-function cielos_custom_sizes($sizes)
-{
-    // Unset WP Default sizes so they can be reordered with new custom sizes
-    unset($sizes['thumbnail']);
-    unset($sizes['medium']);
-    unset($sizes['medium_large']);
-    unset($sizes['large']);
-    unset($sizes['full']);
-
-    return array_merge(
-        $sizes,
-        array(
-            'xsmall'       => _x('XSmall', 'image size name', 'cielos'),
-            'medium_large' => _x('MediumLarge', 'image size name', 'cielos'),
-            'medium'       => _x('Medium', 'image size name', 'cielos'),
-            'small'        => _x('Small', 'image size name', 'cielos'),
-            'large'        => _x('Large', 'image size name', 'cielos'),
-            'xlarge'       => _x('XLarge', 'image size name', 'cielos'),
-            'xxlarge'      => _x('XXLarge', 'image size name', 'cielos'),
-            'full'         => _x('Full', 'image size name', 'cielos'),
-        )
-    );
+/**
+ * WordPress 本体の大きさ（300・768・1024・1536・2048px）の間を埋める。本体の名前は上書きしない
+ */
+function cielos_image_sizes() {
+    add_image_size( 'cielos-small', 640 );
+    add_image_size( 'cielos-wide', 1200 );
 }
-add_filter('image_size_names_choose', 'cielos_custom_sizes');
+add_action( 'after_setup_theme', 'cielos_image_sizes' );
+
+/**
+ * 画像を挿入するときの大きさの一覧に足す
+ */
+function cielos_custom_sizes( $sizes ) {
+    $sizes['cielos-small'] = __( '640px wide', 'cielos' );
+    $sizes['cielos-wide']  = __( '1200px wide', 'cielos' );
+    return $sizes;
+}
+add_filter( 'image_size_names_choose', 'cielos_custom_sizes' );
 
 // Add custom image sizes attribute to enhance responsive image functionality for content images
 function cielos_adjust_image_sizes_attr($sizes, $size)

@@ -80,7 +80,7 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
         }
         ?>
 
-        <div class="<?php echo implode(' ', $box_classes); ?>">
+        <div class="<?php echo esc_attr(implode(' ', $box_classes)); ?>">
             <?php if ($image_id) : ?>
                 <div class="cielos-cta-image">
                     <?php echo wp_get_attachment_image($image_id, 'medium_large', false, array(
@@ -114,7 +114,7 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
                     }
                 ?>
                     <a href="<?php echo esc_url($button_url); ?>"
-                       class="<?php echo $btn_classes; ?>"
+                       class="<?php echo esc_attr($btn_classes); ?>"
                        <?php echo $button_new ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
                         <?php echo esc_html($button_text); ?>
                         <i class="fas fa-arrow-right" aria-hidden="true"></i>
@@ -152,39 +152,39 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
         ?>
 
         <p>
-            <label for="<?php echo $this->get_field_id('heading'); ?>"><?php esc_html_e('Heading:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('heading'); ?>" name="<?php echo $this->get_field_name('heading'); ?>" type="text" value="<?php echo esc_attr($instance['heading']); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('heading')); ?>"><?php esc_html_e('Heading:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('heading')); ?>" name="<?php echo esc_attr($this->get_field_name('heading')); ?>" type="text" value="<?php echo esc_attr($instance['heading']); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('description'); ?>"><?php esc_html_e('Text:', 'cielos'); ?></label>
-            <textarea class="widefat" id="<?php echo $this->get_field_id('description'); ?>" name="<?php echo $this->get_field_name('description'); ?>" rows="4"><?php echo esc_textarea($instance['description']); ?></textarea>
+            <label for="<?php echo esc_attr($this->get_field_id('description')); ?>"><?php esc_html_e('Text:', 'cielos'); ?></label>
+            <textarea class="widefat" id="<?php echo esc_attr($this->get_field_id('description')); ?>" name="<?php echo esc_attr($this->get_field_name('description')); ?>" rows="4"><?php echo esc_textarea($instance['description']); ?></textarea>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('button_text'); ?>"><?php esc_html_e('Button text:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('button_text'); ?>" name="<?php echo $this->get_field_name('button_text'); ?>" type="text" value="<?php echo esc_attr($instance['button_text']); ?>" placeholder="<?php esc_attr_e('Learn more', 'cielos'); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('button_text')); ?>"><?php esc_html_e('Button text:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('button_text')); ?>" name="<?php echo esc_attr($this->get_field_name('button_text')); ?>" type="text" value="<?php echo esc_attr($instance['button_text']); ?>" placeholder="<?php esc_attr_e('Learn more', 'cielos'); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('button_url'); ?>"><?php esc_html_e('Button URL:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('button_url'); ?>" name="<?php echo $this->get_field_name('button_url'); ?>" type="url" value="<?php echo esc_url($instance['button_url']); ?>" placeholder="https://" />
+            <label for="<?php echo esc_attr($this->get_field_id('button_url')); ?>"><?php esc_html_e('Button URL:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('button_url')); ?>" name="<?php echo esc_attr($this->get_field_name('button_url')); ?>" type="url" value="<?php echo esc_url($instance['button_url']); ?>" placeholder="https://" />
         </p>
 
         <p>
-            <input type="checkbox" id="<?php echo $this->get_field_id('button_new'); ?>" name="<?php echo $this->get_field_name('button_new'); ?>" value="1" <?php checked($instance['button_new'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('button_new'); ?>"><?php esc_html_e('Open in a new tab', 'cielos'); ?></label>
+            <input type="checkbox" id="<?php echo esc_attr($this->get_field_id('button_new')); ?>" name="<?php echo esc_attr($this->get_field_name('button_new')); ?>" value="1" <?php checked($instance['button_new'], 1); ?> />
+            <label for="<?php echo esc_attr($this->get_field_id('button_new')); ?>"><?php esc_html_e('Open in a new tab', 'cielos'); ?></label>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('image_id'); ?>"><?php esc_html_e('Image ID:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('image_id'); ?>" name="<?php echo $this->get_field_name('image_id'); ?>" type="number" value="<?php echo esc_attr($instance['image_id']); ?>" placeholder="<?php esc_attr_e('ID in the media library', 'cielos'); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('image_id')); ?>"><?php esc_html_e('Image ID:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('image_id')); ?>" name="<?php echo esc_attr($this->get_field_name('image_id')); ?>" type="number" value="<?php echo esc_attr($instance['image_id']); ?>" placeholder="<?php esc_attr_e('ID in the media library', 'cielos'); ?>" />
             <small style="color: #666;"><?php esc_html_e('Enter the ID of an image in the media library', 'cielos'); ?></small>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('style'); ?>"><?php esc_html_e('Style:', 'cielos'); ?></label>
-            <select class="widefat" id="<?php echo $this->get_field_id('style'); ?>" name="<?php echo $this->get_field_name('style'); ?>">
+            <label for="<?php echo esc_attr($this->get_field_id('style')); ?>"><?php esc_html_e('Style:', 'cielos'); ?></label>
+            <select class="widefat" id="<?php echo esc_attr($this->get_field_id('style')); ?>" name="<?php echo esc_attr($this->get_field_name('style')); ?>">
                 <?php foreach ($styles as $value => $label) : ?>
                     <option value="<?php echo esc_attr($value); ?>" <?php selected($instance['style'], $value); ?>><?php echo esc_html($label); ?></option>
                 <?php endforeach; ?>
@@ -192,8 +192,8 @@ class Cielos_CTA_Box_Widget extends WP_Widget {
         </p>
 
         <p>
-            <input type="checkbox" id="<?php echo $this->get_field_id('show_border'); ?>" name="<?php echo $this->get_field_name('show_border'); ?>" value="1" <?php checked($instance['show_border'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_border'); ?>"><?php esc_html_e('Show border', 'cielos'); ?></label>
+            <input type="checkbox" id="<?php echo esc_attr($this->get_field_id('show_border')); ?>" name="<?php echo esc_attr($this->get_field_name('show_border')); ?>" value="1" <?php checked($instance['show_border'], 1); ?> />
+            <label for="<?php echo esc_attr($this->get_field_id('show_border')); ?>"><?php esc_html_e('Show border', 'cielos'); ?></label>
         </p>
 
         <?php

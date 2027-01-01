@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-01T03:06:10+00:00\n"
+"POT-Creation-Date: 2027-01-01T04:31:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cielos\n"
@@ -607,7 +607,7 @@ msgstr ""
 msgid "Misted Glass (Your Photo Through a Window)"
 msgstr ""
 
-#: library/hero.php:41
+#: library/hero.php:48
 #: library/widgets/cta-box.php:45
 #: library/widgets/cta-box.php:166
 msgid "Learn more"
@@ -653,44 +653,12 @@ msgstr ""
 msgid "Last page"
 msgstr ""
 
-#: library/responsive-images.php:76
-msgctxt "image size name"
-msgid "XSmall"
+#: library/responsive-images.php:21
+msgid "640px wide"
 msgstr ""
 
-#: library/responsive-images.php:77
-msgctxt "image size name"
-msgid "MediumLarge"
-msgstr ""
-
-#: library/responsive-images.php:78
-msgctxt "image size name"
-msgid "Medium"
-msgstr ""
-
-#: library/responsive-images.php:79
-msgctxt "image size name"
-msgid "Small"
-msgstr ""
-
-#: library/responsive-images.php:80
-msgctxt "image size name"
-msgid "Large"
-msgstr ""
-
-#: library/responsive-images.php:81
-msgctxt "image size name"
-msgid "XLarge"
-msgstr ""
-
-#: library/responsive-images.php:82
-msgctxt "image size name"
-msgid "XXLarge"
-msgstr ""
-
-#: library/responsive-images.php:83
-msgctxt "image size name"
-msgid "Full"
+#: library/responsive-images.php:22
+msgid "1200px wide"
 msgstr ""
 
 #: library/site-logo.php:31
