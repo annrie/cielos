@@ -274,12 +274,12 @@ class Cielos_Profile_Widget extends WP_Widget {
         if (empty($links)) return;
         ?>
 
-        <div class="cielos-profile-sns flex <?php echo $justify; ?> gap-3">
+        <div class="cielos-profile-sns flex <?php echo esc_attr($justify); ?> gap-3">
             <?php foreach ($links as $link) : ?>
                 <a href="<?php echo esc_url($link['url']); ?>"
                    target="_blank"
                    rel="noopener noreferrer"
-                   class="w-10 h-10 flex items-center justify-center rounded-full bg-[var(--c-bg)] text-[var(--c-muted)] <?php echo $link['color']; ?> transition-colors"
+                   class="w-10 h-10 flex items-center justify-center rounded-full bg-[var(--c-bg)] text-[var(--c-muted)] <?php echo esc_attr($link['color']); ?> transition-colors"
                    aria-label="<?php echo esc_attr($link['label']); ?>">
                     <i class="<?php echo esc_attr($link['icon']); ?>" aria-hidden="true"></i>
                 </a>
@@ -316,28 +316,28 @@ class Cielos_Profile_Widget extends WP_Widget {
         ?>
 
         <p>
-            <label for="<?php echo $this->get_field_id('title'); ?>"><?php esc_html_e('Widget title:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" placeholder="<?php esc_attr_e('Leave empty to hide the title', 'cielos'); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Widget title:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('title')); ?>" name="<?php echo esc_attr($this->get_field_name('title')); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" placeholder="<?php esc_attr_e('Leave empty to hide the title', 'cielos'); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('name'); ?>"><?php esc_html_e('Name:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('name'); ?>" name="<?php echo $this->get_field_name('name'); ?>" type="text" value="<?php echo esc_attr($instance['name']); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('name')); ?>"><?php esc_html_e('Name:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('name')); ?>" name="<?php echo esc_attr($this->get_field_name('name')); ?>" type="text" value="<?php echo esc_attr($instance['name']); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('description'); ?>"><?php esc_html_e('Description:', 'cielos'); ?></label>
-            <textarea class="widefat" id="<?php echo $this->get_field_id('description'); ?>" name="<?php echo $this->get_field_name('description'); ?>" rows="4"><?php echo esc_textarea($instance['description']); ?></textarea>
+            <label for="<?php echo esc_attr($this->get_field_id('description')); ?>"><?php esc_html_e('Description:', 'cielos'); ?></label>
+            <textarea class="widefat" id="<?php echo esc_attr($this->get_field_id('description')); ?>" name="<?php echo esc_attr($this->get_field_name('description')); ?>" rows="4"><?php echo esc_textarea($instance['description']); ?></textarea>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('avatar_id'); ?>"><?php esc_html_e('Avatar image ID:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('avatar_id'); ?>" name="<?php echo $this->get_field_name('avatar_id'); ?>" type="number" value="<?php echo esc_attr($instance['avatar_id']); ?>" placeholder="<?php esc_attr_e('ID in the media library', 'cielos'); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('avatar_id')); ?>"><?php esc_html_e('Avatar image ID:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('avatar_id')); ?>" name="<?php echo esc_attr($this->get_field_name('avatar_id')); ?>" type="number" value="<?php echo esc_attr($instance['avatar_id']); ?>" placeholder="<?php esc_attr_e('ID in the media library', 'cielos'); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('layout'); ?>"><?php esc_html_e('Layout:', 'cielos'); ?></label>
-            <select class="widefat" id="<?php echo $this->get_field_id('layout'); ?>" name="<?php echo $this->get_field_name('layout'); ?>">
+            <label for="<?php echo esc_attr($this->get_field_id('layout')); ?>"><?php esc_html_e('Layout:', 'cielos'); ?></label>
+            <select class="widefat" id="<?php echo esc_attr($this->get_field_id('layout')); ?>" name="<?php echo esc_attr($this->get_field_name('layout')); ?>">
                 <?php foreach ($layouts as $value => $label) : ?>
                     <option value="<?php echo esc_attr($value); ?>" <?php selected($instance['layout'], $value); ?>><?php echo esc_html($label); ?></option>
                 <?php endforeach; ?>
@@ -345,40 +345,40 @@ class Cielos_Profile_Widget extends WP_Widget {
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('profile_url'); ?>"><?php esc_html_e('Profile page URL:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('profile_url'); ?>" name="<?php echo $this->get_field_name('profile_url'); ?>" type="url" value="<?php echo esc_url($instance['profile_url']); ?>" placeholder="https://" />
+            <label for="<?php echo esc_attr($this->get_field_id('profile_url')); ?>"><?php esc_html_e('Profile page URL:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('profile_url')); ?>" name="<?php echo esc_attr($this->get_field_name('profile_url')); ?>" type="url" value="<?php echo esc_url($instance['profile_url']); ?>" placeholder="https://" />
         </p>
 
         <hr />
 
         <p>
-            <input type="checkbox" id="<?php echo $this->get_field_id('show_sns'); ?>" name="<?php echo $this->get_field_name('show_sns'); ?>" value="1" <?php checked($instance['show_sns'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_sns'); ?>"><?php esc_html_e('Show social links', 'cielos'); ?></label>
+            <input type="checkbox" id="<?php echo esc_attr($this->get_field_id('show_sns')); ?>" name="<?php echo esc_attr($this->get_field_name('show_sns')); ?>" value="1" <?php checked($instance['show_sns'], 1); ?> />
+            <label for="<?php echo esc_attr($this->get_field_id('show_sns')); ?>"><?php esc_html_e('Show social links', 'cielos'); ?></label>
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('sns_twitter'); ?>"><?php esc_html_e('Twitter username:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('sns_twitter'); ?>" name="<?php echo $this->get_field_name('sns_twitter'); ?>" type="text" value="<?php echo esc_attr($instance['sns_twitter']); ?>" placeholder="<?php esc_attr_e( 'Without @', 'cielos' ); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('sns_twitter')); ?>"><?php esc_html_e('Twitter username:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('sns_twitter')); ?>" name="<?php echo esc_attr($this->get_field_name('sns_twitter')); ?>" type="text" value="<?php echo esc_attr($instance['sns_twitter']); ?>" placeholder="<?php esc_attr_e( 'Without @', 'cielos' ); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('sns_facebook'); ?>"><?php esc_html_e('Facebook username:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('sns_facebook'); ?>" name="<?php echo $this->get_field_name('sns_facebook'); ?>" type="text" value="<?php echo esc_attr($instance['sns_facebook']); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('sns_facebook')); ?>"><?php esc_html_e('Facebook username:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('sns_facebook')); ?>" name="<?php echo esc_attr($this->get_field_name('sns_facebook')); ?>" type="text" value="<?php echo esc_attr($instance['sns_facebook']); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('sns_instagram'); ?>"><?php esc_html_e('Instagram username:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('sns_instagram'); ?>" name="<?php echo $this->get_field_name('sns_instagram'); ?>" type="text" value="<?php echo esc_attr($instance['sns_instagram']); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('sns_instagram')); ?>"><?php esc_html_e('Instagram username:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('sns_instagram')); ?>" name="<?php echo esc_attr($this->get_field_name('sns_instagram')); ?>" type="text" value="<?php echo esc_attr($instance['sns_instagram']); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('sns_youtube'); ?>"><?php esc_html_e('YouTube channel:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('sns_youtube'); ?>" name="<?php echo $this->get_field_name('sns_youtube'); ?>" type="text" value="<?php echo esc_attr($instance['sns_youtube']); ?>" placeholder="<?php esc_attr_e( 'channel/ or @username', 'cielos' ); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('sns_youtube')); ?>"><?php esc_html_e('YouTube channel:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('sns_youtube')); ?>" name="<?php echo esc_attr($this->get_field_name('sns_youtube')); ?>" type="text" value="<?php echo esc_attr($instance['sns_youtube']); ?>" placeholder="<?php esc_attr_e( 'channel/ or @username', 'cielos' ); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('sns_github'); ?>"><?php esc_html_e('GitHub username:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('sns_github'); ?>" name="<?php echo $this->get_field_name('sns_github'); ?>" type="text" value="<?php echo esc_attr($instance['sns_github']); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('sns_github')); ?>"><?php esc_html_e('GitHub username:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('sns_github')); ?>" name="<?php echo esc_attr($this->get_field_name('sns_github')); ?>" type="text" value="<?php echo esc_attr($instance['sns_github']); ?>" />
         </p>
 
         <?php

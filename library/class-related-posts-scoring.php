@@ -193,7 +193,7 @@ function cielos_display_related_posts(?int $post_id = null, int $count = 6, ?str
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <?php foreach ($related as $item) :
                 $rid = $item['post_id'];
-                $thumb_url = get_the_post_thumbnail_url($rid, 'medium');
+                $thumb_url = get_the_post_thumbnail_url($rid, 'medium_large');
             ?>
             <a href="<?php echo esc_url(get_permalink($rid)); ?>"
                class="related-post-card block bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow overflow-hidden">

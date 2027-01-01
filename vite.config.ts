@@ -38,7 +38,8 @@ export default defineConfig(({ mode }) => {
     build: {
       // 出力先を 'dist' に設定
       outDir: 'dist',
-      manifest: true,
+      // WordPress.org は隠しフォルダを受け付けないので、既定の dist/.vite/ には置かない。library/vite.php が読む
+      manifest: 'manifest.json',
       target: 'es2018',
       sourcemap: !isProd,
       minify: 'esbuild',
@@ -54,7 +55,7 @@ export default defineConfig(({ mode }) => {
           main: 'src/main.ts',
         },
         output: {
-          // functions.phpがmanifest.jsonを読むのでハッシュは維持
+          // library/vite.php が manifest.json を読むのでハッシュは維持
           entryFileNames: `assets/[name]-[hash].js`,
           chunkFileNames: `assets/[name]-[hash]-chunk.js`,
           assetFileNames: `assets/[name]-[hash].[ext]`,
