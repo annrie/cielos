@@ -31,6 +31,7 @@ require_once 'library/woocommerce-image-sizes.php';
 require_once 'library/site-logo.php';
 require_once 'library/words.php';
 require_once 'library/vite.php';
+require_once 'library/color-mode.php';
 require_once 'library/hero.php';
 require_once 'library/posts-pager.php';
 require_once 'library/customizer.php';
@@ -113,23 +114,14 @@ add_action('wp_head', function () {
 /* -------------------------------------------------------------------------- */
 /* 外部リンクアイコンのドメインフィルタ（自サイトはアイコンを外す） */
 /* -------------------------------------------------------------------------- */
-add_action('wp_head', function () {
-  $home = home_url('/');
-  $host = parse_url($home, PHP_URL_HOST);
+add_action('wp_enqueue_scripts', function () {
+  $host = wp_parse_url(home_url('/'), PHP_URL_HOST);
   if (!$host) return;
-  $host_www = (stripos($host, 'www.') === 0) ? substr($host, 4) : ('www.' . $host);
-  ?>
-  <style>
-  /* 自サイトへの絶対URL（https://example.com/... と https://www.example.com/...）には外部アイコンを付けない */
-  :where(.entry-content, .page-content, .main-content)
-    a[href^="https://"][href*="//<?php echo esc_js($host); ?>"]::after,
-  :where(.entry-content, .page-content, .main-content)
-    a[href^="https://"][href*="//<?php echo esc_js($host_www); ?>"]::after{
-      content: none !important;
-  }
-  </style>
-  <?php
-}, 11);
+  // 自サイトへの絶対URL（https://example.com/... と https://www.example.com/...）には外部アイコンを付けない
+  $host = esc_attr(preg_replace('/^www\./i', '', $host));
+  $link = ':where(.entry-content, .page-content, .main-content) a[href^="https://"]';
+  wp_add_inline_style('cielos-style', "{$link}[href*=\"//{$host}\"]::after,{$link}[href*=\"//www.{$host}\"]::after{content:none !important}");
+}, 30);
 
 /* -------------------------------------------------------------------------- */
 /* Favicon bundle (theme-local files)                                         */

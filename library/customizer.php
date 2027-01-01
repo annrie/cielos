@@ -377,18 +377,11 @@ function cielos_sanitize_weekdays( $value ) {
 }
 
 /**
- * Output custom CSS from customizer settings
+ * The colors chosen in the customizer
  */
 function cielos_customizer_css() {
-    $primary = get_theme_mod( 'cielos_primary_color', '#0ea5e9' );
-    $accent  = get_theme_mod( 'cielos_accent_color', '#f59e0b' );
-    ?>
-    <style id="cielos-customizer-css">
-        :root {
-            --c-primary: <?php echo esc_attr( $primary ); ?>;
-            --c-accent: <?php echo esc_attr( $accent ); ?>;
-        }
-    </style>
-    <?php
+    $primary = sanitize_hex_color( get_theme_mod( 'cielos_primary_color', '#0ea5e9' ) );
+    $accent  = sanitize_hex_color( get_theme_mod( 'cielos_accent_color', '#f59e0b' ) );
+    wp_add_inline_style( 'cielos-style', ':root{' . ( $primary ? "--c-primary:$primary;" : '' ) . ( $accent ? "--c-accent:$accent;" : '' ) . '}' );
 }
-add_action( 'wp_head', 'cielos_customizer_css', 100 );
+add_action( 'wp_enqueue_scripts', 'cielos_customizer_css', 30 );

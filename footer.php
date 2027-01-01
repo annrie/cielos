@@ -7,8 +7,6 @@
  */
 
 ?>
-<!-- Navigation Control - Clean navigation functionality -->
-<script src="<?php echo esc_url( get_template_directory_uri() . '/nav-control.js?ver=' . filemtime( get_template_directory() . '/nav-control.js' ) ); ?>" defer></script>
 <div id="top"></div>
 <div id="content-top"></div>
 </div>
@@ -22,11 +20,6 @@ get_template_part( 'template-parts/footer', $footer_pattern );
 ?>
 <div id="app"></div>
 <?php wp_footer(); ?>
-<!-- <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<script>
-AOS.init();
-</script>
--->
 </body>
 
 </html>
