@@ -33,6 +33,19 @@ export const preflightMobileMenu: Preflight = {
     display:block !important;
   }
 
+  /* ヘッダーは上に固定しているので、ページを送っても、画面からはみ出したメニューの続きが出てこない。
+     ヘッダーを画面の高さに収め、長いときは、開いたメニューの中を送れるようにする */
+  #header:has(#mobile-menu[data-open]){
+    display:flex; flex-direction:column;
+    max-height:calc(100dvh - var(--wp-admin-bar-h, 0px));
+  }
+  #header-mobile{ flex:none; }
+  #mobile-menu[data-open]{
+    min-height:0;
+    overflow-y:auto !important;
+    overscroll-behavior:contain;
+  }
+
   /* ========== 重複メニュー徹底除去 ========== */
   /* WPが nav 外に素の縦ULを出す場合は消す */
   header ul.vertical.menu:not(#mobile-menu ul),
