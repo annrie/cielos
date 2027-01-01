@@ -159,7 +159,10 @@ msgstr "コメントは受け付けていません。"
 msgid "Skip to content"
 msgstr "本文へ移動"
 
-#: header.php:69 home.php:22 page.php:20 template-parts/featured-image.php:39
+#: header.php:69
+#: home.php:22
+#: page.php:20
+#: template-parts/featured-image.php:39
 msgid "Breadcrumb"
 msgstr "パンくずリスト"
 
@@ -191,7 +194,8 @@ msgstr "%1$s %2$s"
 msgid "Your comment is awaiting moderation."
 msgstr "コメントは現在承認待ちです。"
 
-#: library/class-cielos-comments.php:90 template-parts/content-page.php:48
+#: library/class-cielos-comments.php:90
+#: template-parts/content-page.php:48
 #: template-parts/content-single.php:86
 msgid "(Edit)"
 msgstr "(編集)"
@@ -277,8 +281,8 @@ msgid "Default (3-column widgets)"
 msgstr "標準（ウィジェット3列）"
 
 #: library/customizer.php:104
-msgid "Minimal (Copyright + social)"
-msgstr "最小（著作権表示と SNS）"
+msgid "Minimal (Copyright only)"
+msgstr "最小（著作権表示だけ）"
 
 #: library/customizer.php:105
 msgid "Rich (Full-featured 5-column)"
@@ -309,238 +313,154 @@ msgid "Hero Component"
 msgstr "ヒーローの種類"
 
 #: library/customizer.php:136
-msgid "Select which hero component to display on the front page."
-msgstr "トップページに出すヒーローを選びます。"
-
-#: library/customizer.php:140
-msgid "Definitive (Week-based Effect)"
-msgstr "Definitive（週ごとに動きが変わる）"
-
-#: library/customizer.php:141
-msgid "Gradient Mesh"
-msgstr "Gradient Mesh（グラデーション）"
-
-#: library/customizer.php:142
-msgid "Split Diagonal"
-msgstr "Split Diagonal（斜めの分割）"
-
-#: library/customizer.php:143
-msgid "Glassmorphism"
-msgstr "Glassmorphism（すりガラス）"
-
-#: library/customizer.php:144
-msgid "Typography Bold"
-msgstr "Typography Bold（大きな文字）"
-
-#: library/customizer.php:145
-msgid "Parallax Layers"
-msgstr "Parallax Layers（奥行きのある重なり）"
-
-#: library/customizer.php:146
-msgid "Minimal Zen"
-msgstr "Minimal Zen（余白の多い画面）"
-
-#: library/customizer.php:147
-msgid "Interactive Cards"
-msgstr "Interactive Cards（動くカード）"
-
-#: library/customizer.php:148
-msgid "Cinematic Video/Image"
-msgstr "Cinematic（映画のような横長の画面）"
+msgid "Shown on pages that use the \"Front\" template."
+msgstr "テンプレートに「トップページ」を選んだ固定ページに出ます。"
 
 #: library/customizer.php:149
-msgid "Geometric Shapes"
-msgstr "Geometric Shapes（図形）"
-
-#: library/customizer.php:150
-msgid "Scroll Reveal"
-msgstr "Scroll Reveal（スクロールで現れる）"
-
-#: library/customizer.php:151
-msgid "Aurora Wave"
-msgstr "Aurora Wave（オーロラと波）"
-
-#: library/customizer.php:152
-msgid "Record (Day & Night Sides)"
-msgstr "レコードの帯"
-
-#: library/customizer.php:153
-msgid "Sand (Written on the Beach)"
-msgstr "砂に書いた題字"
-
-#: library/customizer.php:154
-msgid "Weather (Summer Weather Map)"
-msgstr "夏の天気図"
-
-#: library/customizer.php:155
-msgid "Building (Office Windows)"
-msgstr "ビルの窓（会社向け）"
-
-#: library/customizer.php:156
-msgid "Airport (Departure Board)"
-msgstr "空港の出発案内（会社向け）"
-
-#: library/customizer.php:157
-msgid "Shop (Open / Closed Sign)"
-msgstr "お店の札（お店向け）"
-
-#: library/customizer.php:158
-msgid "Window Light (Your Photo on the Wall)"
-msgstr "窓の光（写真が主役）"
-
-#: library/customizer.php:159
-msgid "Cloth in the Wind (Your Photo on Linen)"
-msgstr "風の布（写真が主役）"
-
-#: library/customizer.php:160
-msgid "Misted Glass (Your Photo Through a Window)"
-msgstr "曇りガラス（写真が主役）"
-
-#: library/customizer.php:171
 msgid "Button: large text"
 msgstr "ボタン: 大きい文字"
 
-#: library/customizer.php:172
-msgid "Used by Record and the heroes below it in the list. Up to about 4 characters looks best. Leave empty to hide it."
-msgstr "上の一覧で「レコードの帯」から下にある種類が使います。4文字くらいまでがきれいに収まります。空にすると出しません。"
+#: library/customizer.php:150
+msgid "Up to about 4 characters looks best. Leave empty to hide it."
+msgstr "4文字くらいまでがきれいに収まります。空にすると出しません。"
 
-#: library/customizer.php:182
+#: library/customizer.php:160
 msgid "Button: text"
 msgstr "ボタン: 文字"
 
-#: library/customizer.php:183
-msgid "Used by every hero. Up to about 10 characters looks best."
-msgstr "どのヒーローでも使います。10文字くらいまでがきれいに収まります。"
+#: library/customizer.php:161
+msgid "Up to about 10 characters looks best. The button appears when you enter a link below."
+msgstr "10文字くらいまでがきれいに収まります。下のリンク先を入れると、ボタンが出ます。"
 
-#: library/customizer.php:194
+#: library/customizer.php:172
 msgid "Button: link"
 msgstr "ボタン: リンク先"
 
-#: library/customizer.php:195
+#: library/customizer.php:173
 msgid "For example https://example.com/, /contact/ or tel:0312345678. Leave empty to hide the button."
 msgstr "例: https://example.com/、/contact/、tel:0312345678。空にすると、ボタンを出しません。"
 
-#: library/customizer.php:205
+#: library/customizer.php:183
 msgid "Button: open in a new tab"
 msgstr "ボタン: 新しいタブで開く"
 
-#: library/customizer.php:220
+#: library/customizer.php:198
 msgid "Shop: kind of shop"
 msgstr "お店: 種類"
 
-#: library/customizer.php:221
+#: library/customizer.php:199
 msgid "Changes the goods in front of the shop and on the shelves."
 msgstr "店先と棚に並ぶ品物が変わります。"
 
-#: library/customizer.php:232
+#: library/customizer.php:210
 msgid "Shop: opening time"
 msgstr "お店: 開店の時刻"
 
-#: library/customizer.php:233
+#: library/customizer.php:211
 msgid "The sign on the door follows these hours in the site timezone (Settings > General). Leave either time empty to show a greeting instead."
 msgstr "扉の札が、この時刻に合わせて返ります。時刻はサイトのタイムゾーン（設定 → 一般）で数えます。開店か閉店のどちらかを空にすると、代わりにあいさつを出します。"
 
-#: library/customizer.php:243
+#: library/customizer.php:221
 msgid "Shop: closing time"
 msgstr "お店: 閉店の時刻"
 
-#: library/customizer.php:253
+#: library/customizer.php:231
 msgid "Shop: closed on"
 msgstr "お店: 定休日"
 
-#: library/customizer.php:270
+#: library/customizer.php:248
 msgid "Photo: image"
 msgstr "写真: 画像"
 
-#: library/customizer.php:271
+#: library/customizer.php:249
 msgid "One daytime photo is enough; the night version is made from it. Landscape, 2000 pixels wide or more looks best. Without a photo, the sample that comes with the theme is shown."
 msgstr "昼に撮った写真が1枚あれば、夜の色はテーマが作ります。横長で、幅2000ピクセル以上がきれいに出ます。選ばないときは、テーマに付いている見本の写真を出します。"
 
-#: library/customizer.php:281
+#: library/customizer.php:259
 msgid "Photo: part to keep"
 msgstr "写真: 残す位置"
 
-#: library/customizer.php:282
+#: library/customizer.php:260
 msgid "The photo is cropped to fit the screen. Choose where the main subject is."
 msgstr "写真は画面の形に合わせて切り取ります。人物や商品など、見せたいものがある位置を選んでください。"
 
-#: library/customizer.php:293
+#: library/customizer.php:271
 msgid "Photo: color at night"
 msgstr "写真: 夜の色"
 
-#: library/customizer.php:294
+#: library/customizer.php:272
 msgid "Choose \"As it is\" for a photo taken at sunset or at night."
 msgstr "夕景や夜景の写真には「そのまま」を選んでください。"
 
-#: library/customizer.php:337
+#: library/customizer.php:309
 msgid "Bakery"
 msgstr "パン屋"
 
-#: library/customizer.php:338
+#: library/customizer.php:310
 msgid "Cafe"
 msgstr "喫茶店"
 
-#: library/customizer.php:339
+#: library/customizer.php:311
 msgid "Flower shop"
 msgstr "花屋"
 
-#: library/customizer.php:340
+#: library/customizer.php:312
 msgid "Bookshop"
 msgstr "本屋"
 
-#: library/customizer.php:341
+#: library/customizer.php:313
 msgid "Other"
 msgstr "そのほか"
 
-#: library/customizer.php:354
+#: library/customizer.php:326
 msgid "Automatic (chosen for each hero)"
 msgstr "おまかせ（種類ごとのおすすめ）"
 
-#: library/customizer.php:355
+#: library/customizer.php:327
 msgid "Moonlight"
 msgstr "月夜"
 
-#: library/customizer.php:356
+#: library/customizer.php:328
 msgid "Sunset glow"
 msgstr "夕焼け"
 
-#: library/customizer.php:357
+#: library/customizer.php:329
 msgid "As it is"
 msgstr "そのまま"
 
-#: library/customizer.php:377
+#: library/customizer.php:349
 msgid "Top left"
 msgstr "左上"
 
-#: library/customizer.php:378
+#: library/customizer.php:350
 msgid "Top"
 msgstr "上"
 
-#: library/customizer.php:379
+#: library/customizer.php:351
 msgid "Top right"
 msgstr "右上"
 
-#: library/customizer.php:380
+#: library/customizer.php:352
 msgid "Left"
 msgstr "左"
 
-#: library/customizer.php:381
+#: library/customizer.php:353
 msgid "Center"
 msgstr "中央"
 
-#: library/customizer.php:382
+#: library/customizer.php:354
 msgid "Right"
 msgstr "右"
 
-#: library/customizer.php:383
+#: library/customizer.php:355
 msgid "Bottom left"
 msgstr "左下"
 
-#: library/customizer.php:384
+#: library/customizer.php:356
 msgid "Bottom"
 msgstr "下"
 
-#: library/customizer.php:385
+#: library/customizer.php:357
 msgid "Bottom right"
 msgstr "右下"
 
@@ -592,7 +512,8 @@ msgstr "著者ページ"
 msgid "Search results"
 msgstr "検索結果"
 
-#: library/display-widgets.php:89 library/widget-areas.php:223
+#: library/display-widgets.php:89
+#: library/widget-areas.php:223
 msgid "404 page"
 msgstr "404ページ"
 
@@ -652,13 +573,47 @@ msgstr "カンマ区切りで入力（例: 123,456,789）"
 msgid "Written by"
 msgstr "投稿者"
 
-#: library/hero.php:14
-msgid "Free"
-msgstr "0円"
+#: library/hero.php:16
+msgid "Record (Day & Night Sides)"
+msgstr "レコードの帯"
 
-#: library/hero.php:15
-msgid "Download"
-msgstr "ダウンロード"
+#: library/hero.php:17
+msgid "Sand (Written on the Beach)"
+msgstr "砂に書いた題字"
+
+#: library/hero.php:18
+msgid "Weather (Summer Weather Map)"
+msgstr "夏の天気図"
+
+#: library/hero.php:19
+msgid "Building (Office Windows)"
+msgstr "ビルの窓（会社向け）"
+
+#: library/hero.php:20
+msgid "Airport (Departure Board)"
+msgstr "空港の出発案内（会社向け）"
+
+#: library/hero.php:21
+msgid "Shop (Open / Closed Sign)"
+msgstr "お店の札（お店向け）"
+
+#: library/hero.php:22
+msgid "Window Light (Your Photo on the Wall)"
+msgstr "窓の光（写真が主役）"
+
+#: library/hero.php:23
+msgid "Cloth in the Wind (Your Photo on Linen)"
+msgstr "風の布（写真が主役）"
+
+#: library/hero.php:24
+msgid "Misted Glass (Your Photo Through a Window)"
+msgstr "曇りガラス（写真が主役）"
+
+#: library/hero.php:41
+#: library/widgets/cta-box.php:45
+#: library/widgets/cta-box.php:166
+msgid "Learn more"
+msgstr "詳しく見る"
 
 #: library/navigation.php:26
 msgid "Primary Menu"
@@ -679,6 +634,26 @@ msgstr "フッターのメニュー（プライバシーポリシーなど）"
 #: library/navigation.php:30
 msgid "Tracks on the Record hero"
 msgstr "レコードの帯の曲目（4つまで）"
+
+#: library/posts-pager.php:71
+msgid "Pagination"
+msgstr "ページ送り"
+
+#: library/posts-pager.php:74
+msgid "First page"
+msgstr "最初のページ"
+
+#: library/posts-pager.php:75
+msgid "Previous page"
+msgstr "前のページ"
+
+#: library/posts-pager.php:89
+msgid "Next page"
+msgstr "次のページ"
+
+#: library/posts-pager.php:90
+msgid "Last page"
+msgstr "最後のページ"
 
 #: library/responsive-images.php:76
 msgctxt "image size name"
@@ -719,6 +694,14 @@ msgstr "最大"
 msgctxt "image size name"
 msgid "Full"
 msgstr "フルサイズ"
+
+#: library/site-logo.php:31
+msgid "Logo for dark mode"
+msgstr "ダークモード用のロゴ"
+
+#: library/site-logo.php:32
+msgid "Optional. If empty, the logo above is used in dark mode too."
+msgstr "なくてもかまいません。空のときは、ダークモードでも上のロゴを使います。"
 
 #: library/theme-support.php:114
 msgid "Purple to yellow"
@@ -948,7 +931,8 @@ msgstr "モバイル表示時のみ表示されるフッターエリア。"
 msgid "Appears on the 404 error page."
 msgstr "404エラーページに表示されます。"
 
-#: library/widget-areas.php:229 library/widgets/cta-box.php:30
+#: library/widget-areas.php:229
+#: library/widgets/cta-box.php:30
 msgid "Call to action box"
 msgstr "CTAボックス"
 
@@ -1000,10 +984,6 @@ msgstr "旧フッター3。「フッター（右）」への移行を推奨。"
 msgid "Shows a box that invites visitors to take action."
 msgstr "アクションを促すボックスを表示します。"
 
-#: library/widgets/cta-box.php:45 library/widgets/cta-box.php:166
-msgid "Learn more"
-msgstr "詳しく見る"
-
 #: library/widgets/cta-box.php:147
 msgid "Standard"
 msgstr "標準"
@@ -1044,7 +1024,8 @@ msgstr "新しいタブで開く"
 msgid "Image ID:"
 msgstr "画像ID:"
 
-#: library/widgets/cta-box.php:181 library/widgets/profile.php:335
+#: library/widgets/cta-box.php:181
+#: library/widgets/profile.php:335
 msgid "ID in the media library"
 msgstr "メディアライブラリのID"
 
@@ -1060,7 +1041,8 @@ msgstr "スタイル:"
 msgid "Show border"
 msgstr "ボーダーを表示"
 
-#: library/widgets/new-entries.php:30 library/widgets/new-entries.php:43
+#: library/widgets/new-entries.php:30
+#: library/widgets/new-entries.php:43
 #: library/widgets/new-entries.php:267
 msgid "Latest posts"
 msgstr "新着記事"
@@ -1077,7 +1059,8 @@ msgstr "デフォルト"
 msgid "Large thumbnails"
 msgstr "大きなサムネイル"
 
-#: library/widgets/new-entries.php:260 library/widgets/profile.php:312
+#: library/widgets/new-entries.php:260
+#: library/widgets/profile.php:312
 msgid "Card"
 msgstr "カード型"
 
@@ -1085,11 +1068,13 @@ msgstr "カード型"
 msgid "Simple (titles only)"
 msgstr "シンプル（タイトルのみ）"
 
-#: library/widgets/new-entries.php:266 library/widgets/popular-entries.php:227
+#: library/widgets/new-entries.php:266
+#: library/widgets/popular-entries.php:227
 msgid "Title:"
 msgstr "タイトル:"
 
-#: library/widgets/new-entries.php:271 library/widgets/popular-entries.php:232
+#: library/widgets/new-entries.php:271
+#: library/widgets/popular-entries.php:232
 msgid "Number of posts:"
 msgstr "表示件数:"
 
@@ -1125,11 +1110,13 @@ msgstr "カテゴリーを表示"
 msgid "Include sticky posts"
 msgstr "先頭固定表示を含む"
 
-#: library/widgets/new-entries.php:309 library/widgets/popular-entries.php:266
+#: library/widgets/new-entries.php:309
+#: library/widgets/popular-entries.php:266
 msgid "Categories to include:"
 msgstr "表示カテゴリー:"
 
-#: library/widgets/new-entries.php:310 library/widgets/popular-entries.php:267
+#: library/widgets/new-entries.php:310
+#: library/widgets/popular-entries.php:267
 msgid "Leave empty for all categories"
 msgstr "未選択の場合は全カテゴリー"
 
@@ -1508,282 +1495,11 @@ msgstr "息をかけて昼へ"
 msgid "Breathe on the glass for night"
 msgstr "息をかけて夜へ"
 
-#: library/words.php:99 library/words.php:126
-msgid "Vue 3 ready"
-msgstr "Vue 3対応"
-
-#: library/words.php:100 library/words.php:127
-msgid "Type-safe with the Composition API and TypeScript"
-msgstr "Composition APIとTypeScriptで型安全"
-
-#: library/words.php:101
-msgid "Fast styling with atomic CSS"
-msgstr "アトミックCSSで高速スタイリング"
-
-#: library/words.php:102 library/words.php:130
-msgid "Very fast"
-msgstr "超高速"
-
-#: library/words.php:103 library/words.php:131
-msgid "Instant HMR with Vite"
-msgstr "Viteビルドで瞬時のHMR"
-
-#: library/words.php:104 library/words.php:109
-msgid "WordPress × Vue.js"
-msgstr "WordPress × Vue.js テーマ"
-
-#: library/words.php:105 library/words.php:111 library/words.php:118
-#: library/words.php:134 library/words.php:146 library/words.php:151
-#: library/words.php:157 library/words.php:173 library/words.php:179
-#: library/words.php:186 library/words.php:190 library/words.php:196
-msgid "View demo"
-msgstr "デモを見る"
-
-#: library/words.php:108
-msgid "Gradient Mesh Hero"
-msgstr "ヒーロー（グラデーション）"
-
-#: library/words.php:110
-msgid "Possibilities as wide as the sky, for your website."
-msgstr "空のように広がる可能性を、あなたのウェブサイトに。"
-
-#: library/words.php:114
-msgid "Split Diagonal Hero"
-msgstr "ヒーロー（斜めの分割）"
-
-#: library/words.php:115
-msgctxt "above the site name in the Split Diagonal hero"
-msgid "A modern"
-msgstr "モダンな"
-
-#: library/words.php:116
-msgctxt "below the site name in the Split Diagonal hero"
-msgid "theme"
-msgstr "テーマ"
-
-#: library/words.php:117
-msgid "A WordPress theme powered by Vue.js."
-msgstr "次世代のWordPressテーマで、あなたのサイトを一新しましょう。Vue.jsの力でインタラクティブな体験を。"
-
-#: library/words.php:119
-msgid "Ready"
-msgstr "設計済み"
-
-#: library/words.php:120
-msgid "Design tokens"
-msgstr "デザイントークン"
-
-#: library/words.php:121
-msgid "Fast"
-msgstr "高速"
-
-#: library/words.php:122
-msgid "Safe"
-msgstr "安全"
-
-#: library/words.php:123
-msgid "Typed code"
-msgstr "型付き実装"
-
-#: library/words.php:128
-msgid "UnoCSS Design Tokens"
-msgstr "UnoCSS デザイントークン"
-
-#: library/words.php:129
-msgid "Build a consistent UI quickly with ready-made tokens"
-msgstr "設計済みトークンで一貫したUIを高速構築"
-
-#: library/words.php:132
-msgid "Glassmorphism Hero"
-msgstr "ヒーロー（すりガラス）"
-
-#: library/words.php:133
-msgid "A WordPress theme that brings together translucent design and modern front-end technology."
-msgstr "透明感のあるデザインと、最新のフロントエンド技術が融合した WordPress テーマ。"
-
-#: library/words.php:137
-msgctxt "Build a … theme"
-msgid "beautiful"
-msgstr "美しい"
-
-#: library/words.php:138
-msgctxt "Build a … theme"
-msgid "fast"
-msgstr "速い"
-
-#: library/words.php:139
-msgctxt "Build a … theme"
-msgid "flexible"
-msgstr "柔軟な"
-
-#: library/words.php:140
-msgctxt "Build a … theme"
-msgid "modern"
-msgstr "モダンな"
-
-#. translators: %s: one of "beautiful", "fast", "flexible", or "modern"
-#: library/words.php:142
-#, php-format
-msgid "Build a %s theme"
-msgstr "%s テーマを作ろう"
-
-#: library/words.php:143
-msgid "Typography Hero"
-msgstr "ヒーロー（大きな文字）"
-
-#: library/words.php:144
-msgid "WordPress theme"
-msgstr "WordPress テーマ"
-
-#: library/words.php:145
-msgid "A refined WordPress theme that makes the most of typography. The letters themselves become the design."
-msgstr "タイポグラフィの力を最大限に活かした、洗練されたWordPressテーマ。文字そのものがデザインになる。"
-
-#: library/words.php:149
-msgid "Parallax Layers Hero"
-msgstr "ヒーロー（奥行きのある重なり）"
-
-#: library/words.php:150
-msgid "Scroll to explore a world with depth. Parallax draws you in."
-msgstr "奥行きのある世界観を、スクロールで体験する。パララックスが生み出す没入感。"
-
-#: library/words.php:154
-msgid "Minimal Zen Hero"
-msgstr "ヒーロー（余白の多い画面）"
-
-#: library/words.php:155
-msgid "A theme for the sky"
-msgstr "空 の テ ー マ"
-
-#: library/words.php:156
-msgid "Quiet design where white space speaks. Only what you need, beautifully placed."
-msgstr "余白が語る、静寂のデザイン。必要なものだけを、美しく配置する。"
-
-#. translators: %s: site name
-#: library/words.php:161
-#, php-format
-msgid "%s theme"
-msgstr "%sテーマ"
-
-#: library/words.php:162
-msgid "Responsive"
-msgstr "レスポンシブ"
-
-#: library/words.php:163
-msgid "A design that looks good on every device"
-msgstr "あらゆるデバイスで美しく表示されるデザイン"
-
-#: library/words.php:164
-msgid "Accessibility"
-msgstr "アクセシビリティ"
-
-#: library/words.php:165
-msgid "Supports reduced motion and dark mode"
-msgstr "動きを減らす設定と、ダークモードに対応"
-
-#: library/words.php:166
-msgid "High performance"
-msgstr "ハイパフォーマンス"
-
-#: library/words.php:167
-msgid "A lightweight design for comfortable page speed"
-msgstr "軽量設計で快適な表示速度を実現"
-
-#: library/words.php:168
-msgid "Security"
-msgstr "セキュリティ"
-
-#: library/words.php:169
-msgid "Open source, so anyone can check the code"
-msgstr "コードを公開しているので、誰でも中身を確かめられる"
-
-#: library/words.php:170
-msgid "Interactive Cards Hero"
-msgstr "ヒーロー（動くカード）"
-
-#: library/words.php:171
-msgid "New version released"
-msgstr "新バージョンリリース"
-
-#: library/words.php:172
-msgid "Explore the features on interactive cards. Hover over a card to take a closer look."
-msgstr "インタラクティブなカードで機能を探索。ホバーして詳細を確認しましょう。"
-
-#: library/words.php:176
-msgid "Cinematic Hero"
-msgstr "ヒーロー（映画のような横長の画面）"
-
-#: library/words.php:177
-msgid "WordPress Theme"
-msgstr "WordPress Theme"
-
-#: library/words.php:178
-msgid "The immersion of a movie, on the web. Cinematic visuals that captivate your visitors."
-msgstr "映画のような没入感を、ウェブに。シネマティックなビジュアルで訪問者を魅了する。"
-
-#: library/words.php:182
-msgid "Geometric Hero"
-msgstr "ヒーロー（図形）"
-
-#: library/words.php:183
-msgid "Design system"
-msgstr "デザインシステム"
-
-#: library/words.php:184
-msgctxt "above the site name in the Geometric hero"
-msgid "Geometric"
-msgstr "幾何学的な"
-
-#: library/words.php:185
-msgid "Refined design woven from simple shapes. Geometric patterns give the space its rhythm."
-msgstr "シンプルな図形が織りなす洗練されたデザイン。幾何学模様が空間にリズムを生み出す。"
-
-#: library/words.php:189
-msgid "The experience begins when you scroll. Content appears step by step to tell your story."
-msgstr "スクロールで体験が始まる。段階的に現れるコンテンツで、ストーリーを伝える。"
-
-#: library/words.php:191
-msgid "Free, open source, GPL licensed"
-msgstr "無料・オープンソース・GPLライセンス"
-
-#: library/words.php:194
-msgid "Aurora Wave Hero"
-msgstr "ヒーロー（オーロラと波）"
-
-#: library/words.php:195
-msgid "As beautiful as an aurora, flowing like a wave. The wonder of nature, captured on the web."
-msgstr "オーロラのように美しく、波のように流れるデザイン。自然の神秘をウェブに閉じ込めた。"
-
-#: library/words.php:209 template-parts/content-blog.php:74
-#: template-parts/content.php:47
-msgid "Read more"
-msgstr "続きを読む"
-
-#: library/words.php:210
+#: library/words.php:109
 msgid "Back to top"
 msgstr "ページの先頭へ戻る"
 
-#: library/words.php:211
-msgid "Pagination"
-msgstr "ページ送り"
-
-#: library/words.php:212
-msgid "First page"
-msgstr "最初のページ"
-
-#: library/words.php:213
-msgid "Previous page"
-msgstr "前のページ"
-
-#: library/words.php:214
-msgid "Next page"
-msgstr "次のページ"
-
-#: library/words.php:215
-msgid "Last page"
-msgstr "最後のページ"
-
-#: library/words.php:216
+#: library/words.php:110
 msgid "Comment Pagination"
 msgstr "コメントのページ送り"
 
@@ -1794,135 +1510,6 @@ msgstr "トップページ"
 #. Template Name of the theme
 msgid "Full Width"
 msgstr "全幅"
-
-#. Template Name of the theme
-msgid "Hero Showcase"
-msgstr "ヒーローの見本"
-
-#: page-templates/page-hero-showcase.php:24
-msgid "Record Sleeve"
-msgstr "レコードの帯"
-
-#: page-templates/page-hero-showcase.php:25
-msgid "Record Sleeve — flip it over to switch between the day side and the night side"
-msgstr "レコードの帯 — 裏返すと、昼の面と夜の面が入れ替わる"
-
-#: page-templates/page-hero-showcase.php:29
-msgid "Written in the Sand"
-msgstr "砂に書いた題字"
-
-#: page-templates/page-hero-showcase.php:30
-msgid "Written in the Sand — a wave washes the title away and switches between noon and dusk"
-msgstr "砂に書いた題字 — 波が寄せると字が消え、昼と夕方が入れ替わる"
-
-#: page-templates/page-hero-showcase.php:34
-msgid "Summer Weather Map"
-msgstr "夏の天気図"
-
-#: page-templates/page-hero-showcase.php:35
-msgid "Summer Weather Map — a passing front switches between noon and dusk"
-msgstr "夏の天気図 — 前線が通ると、昼と夕方が入れ替わる"
-
-#: page-templates/page-hero-showcase.php:39
-msgid "Office Windows"
-msgstr "ビルの窓"
-
-#: page-templates/page-hero-showcase.php:40
-msgid "Office Windows (for companies) — a window-cleaning gondola switches between day and night. The company name is fictional"
-msgstr "ビルの窓（会社向け）— 窓ふきのゴンドラが通ると、昼と夜が入れ替わる。社名は見本用の架空のもの"
-
-#: page-templates/page-hero-showcase.php:41
-#: page-templates/page-hero-showcase.php:48
-msgid "Sorano Industries"
-msgstr "株式会社空野工業"
-
-#: page-templates/page-hero-showcase.php:45
-msgid "Departure Board"
-msgstr "空港の出発案内"
-
-#: page-templates/page-hero-showcase.php:46
-msgid "Departure Board (for companies) — a plane takes off and switches between day and night. The company name and the news are fictional"
-msgstr "空港の出発案内（会社向け）— 飛行機が離陸すると、昼と夜が入れ替わる。社名とお知らせは見本用の架空のもの"
-
-#: page-templates/page-hero-showcase.php:50
-msgid "Closed for the New Year holidays"
-msgstr "年末年始の休業のお知らせ"
-
-#: page-templates/page-hero-showcase.php:50
-msgid "Notice"
-msgstr "重要"
-
-#: page-templates/page-hero-showcase.php:51
-msgid "Our new seaside factory is complete"
-msgstr "海辺の新しい工場が完成しました"
-
-#: page-templates/page-hero-showcase.php:51
-msgid "News"
-msgstr "事業"
-
-#: page-templates/page-hero-showcase.php:52
-msgid "Meet us at the career fair"
-msgstr "合同説明会に出展します"
-
-#: page-templates/page-hero-showcase.php:52
-msgid "Careers"
-msgstr "採用"
-
-#: page-templates/page-hero-showcase.php:58
-msgid "Shop Sign"
-msgstr "お店の札"
-
-#: page-templates/page-hero-showcase.php:59
-msgid "Shop Sign (for shops) — turn on the lights to switch between day and night. The sign on the door follows the opening hours. The shop name and the hours are fictional"
-msgstr "お店の札（お店向け）— 明かりをつけると、昼と夜が入れ替わる。扉の札は営業時間に合わせて返る。店名と営業時間は見本用の架空のもの"
-
-#: page-templates/page-hero-showcase.php:61
-msgid "Aozora Bakery"
-msgstr "あおぞら製パン所"
-
-#: page-templates/page-hero-showcase.php:62
-msgid "Fresh bread in a town by the sea"
-msgstr "海辺の町の、焼きたてパン"
-
-#: page-templates/page-hero-showcase.php:68
-msgid "Window Light"
-msgstr "窓の光"
-
-#: page-templates/page-hero-showcase.php:69
-msgid "Window Light (photo) — press the wall switch and the sun goes down. One photo is enough; the theme makes the night colors"
-msgstr "窓の光（写真が主役）— 壁のスイッチを押すと、日が傾いて夜になる。写真は1枚でよく、夜の色はテーマが作る"
-
-#: page-templates/page-hero-showcase.php:74
-msgid "Linen in the Wind"
-msgstr "風の布"
-
-#: page-templates/page-hero-showcase.php:75
-msgid "Linen in the Wind (photo) — pull the rope to bring in the night cloth. One photo is enough; the theme makes the night colors. The shop name is fictional"
-msgstr "風の布（写真が主役）— ロープをたぐると、白い麻の布が流れて夜の布が届く。写真は1枚でよく、夜の色はテーマが作る。店名は見本用の架空のもの"
-
-#: page-templates/page-hero-showcase.php:76
-msgid "Sora Flowers"
-msgstr "そらの花店"
-
-#: page-templates/page-hero-showcase.php:76
-msgid "Seasonal flowers, gathered under the sky"
-msgstr "空の下で束ねる、季節の花"
-
-#: page-templates/page-hero-showcase.php:80
-msgid "Misted Glass"
-msgstr "曇りガラス"
-
-#: page-templates/page-hero-showcase.php:81
-msgid "Misted Glass (photo) — the photo shows through the name written on a misted window. Breathe on it to turn it to night. One photo is enough; the theme makes the night colors. The shop name is fictional"
-msgstr "曇りガラス（写真が主役）— 曇った窓に指で書いた店名と、手で拭いた所から写真が見える。息をかけると夜になる。写真は1枚でよく、夜の色はテーマが作る。店名は見本用の架空のもの"
-
-#: page-templates/page-hero-showcase.php:82
-msgid "Cafe Amayadori"
-msgstr "喫茶 雨やどり"
-
-#: page-templates/page-hero-showcase.php:82
-msgid "Window seats and dark roast coffee"
-msgstr "窓ぎわの席と、深煎りのコーヒー"
 
 #. Template Name of the theme
 msgid "Left Sidebar"
@@ -1944,7 +1531,9 @@ msgstr "以前の投稿"
 msgid "Newer posts &rarr;"
 msgstr "次の投稿 &rarr;"
 
-#: searchform.php:14 searchform.php:17 searchform.php:19
+#: searchform.php:14
+#: searchform.php:17
+#: searchform.php:19
 msgid "Search"
 msgstr "検索"
 
@@ -1973,6 +1562,12 @@ msgstr "最近の記事"
 #, php-format
 msgid "Updated: %s"
 msgstr "更新: %s"
+
+#: template-parts/content-blog.php:74
+#: template-parts/content.php:47
+#: template-parts/post-list.php:91
+msgid "Read more"
+msgstr "続きを読む"
 
 #: template-parts/content-none.php:16
 msgid "Nothing Found"
@@ -2004,11 +1599,13 @@ msgstr "公開 %s"
 msgid "Updated %s"
 msgstr "更新 %s"
 
-#: template-parts/content-page.php:52 template-parts/content-single.php:92
+#: template-parts/content-page.php:52
+#: template-parts/content-single.php:92
 msgid "Page navigation"
 msgstr "記事のページ送り"
 
-#: template-parts/content-page.php:52 template-parts/content-single.php:92
+#: template-parts/content-page.php:52
+#: template-parts/content-single.php:92
 msgid "Pages:"
 msgstr "ページ:"
 
@@ -2023,8 +1620,9 @@ msgid "%s Archive"
 msgstr "%s一覧"
 
 #. translators: 1: year, 2: site name.
-#: template-parts/footer-band.php:61 template-parts/footer-centered.php:63
-#: template-parts/footer-rich.php:71
+#: template-parts/footer-band.php:61
+#: template-parts/footer-centered.php:51
+#: template-parts/footer-rich.php:56
 #, php-format
 msgid "&copy; %1$s %2$s. All rights reserved."
 msgstr "&copy; %1$s %2$s. All rights reserved."
@@ -2043,44 +1641,51 @@ msgstr "フッターメニュー"
 msgid "Copyright &copy; %s All rights reserved."
 msgstr "Copyright &copy; %s All rights reserved."
 
-#: template-parts/footer-rich.php:76
+#: template-parts/footer-rich.php:61
 msgid "Footer links"
 msgstr "フッターのリンク"
 
-#: template-parts/header-centered.php:37 template-parts/header-default.php:37
-#: template-parts/header-split.php:37 template-parts/header-transparent.php:41
+#: template-parts/header-centered.php:23
+#: template-parts/header-default.php:23
+#: template-parts/header-split.php:23
+#: template-parts/header-transparent.php:29
 msgid "Menu"
 msgstr "メニュー"
 
-#: template-parts/header-centered.php:63 template-parts/header-default.php:56
-#: template-parts/header-minimal.php:63 template-parts/header-split.php:84
-#: template-parts/header-transparent.php:60
+#: template-parts/header-centered.php:44
+#: template-parts/header-default.php:37
+#: template-parts/header-minimal.php:51
+#: template-parts/header-split.php:65
+#: template-parts/header-transparent.php:43
 msgid "Main menu"
 msgstr "メインメニュー"
 
-#: template-parts/header-centered.php:78 template-parts/header-default.php:72
-#: template-parts/header-split.php:100 template-parts/header-transparent.php:76
+#: template-parts/header-centered.php:59
+#: template-parts/header-default.php:53
+#: template-parts/header-split.php:81
+#: template-parts/header-transparent.php:59
 msgid "Mobile menu"
 msgstr "モバイル用メニュー"
 
-#: template-parts/header-default.php:46 template-parts/header-split.php:74
-#: template-parts/header-transparent.php:50
+#: template-parts/header-default.php:32
+#: template-parts/header-split.php:60
+#: template-parts/header-transparent.php:38
 msgid "Site navigation"
 msgstr "サイトナビゲーション"
 
-#: template-parts/header-minimal.php:46
+#: template-parts/header-minimal.php:34
 msgid "Open menu"
 msgstr "メニューを開く"
 
-#: template-parts/header-minimal.php:56
+#: template-parts/header-minimal.php:44
 msgid "Navigation"
 msgstr "メニュー"
 
-#: template-parts/header-minimal.php:58
+#: template-parts/header-minimal.php:46
 msgid "Close menu"
 msgstr "メニューを閉じる"
 
-#: template-parts/header-split.php:52
+#: template-parts/header-split.php:38
 msgid "Secondary menu"
 msgstr "補助メニュー"
 

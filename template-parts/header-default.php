@@ -9,26 +9,12 @@
  * @since   Cielos 1.0.0
  */
 
-$theme_uri = get_template_directory_uri();
 ?>
-<style>
-.site-branding-icon{display:inline-flex;align-items:center;line-height:1}
-.site-branding-icon .site-logo-light,.site-branding-icon .site-logo-dark{height:calc(var(--logo-h,40px) + 16px);width:auto;max-width:none;display:block}
-.site-branding-icon .site-logo-dark{display:none}
-html.dark .site-branding-icon .site-logo-light{display:none}
-html.dark .site-branding-icon .site-logo-dark{display:block}
-@media (max-width:1023.98px){.site-branding-icon .site-logo-light,.site-branding-icon .site-logo-dark{height:calc(var(--logo-h,48px) + 14px)}}
-</style>
 <header id="header" class="min-h-[var(--header-h)] sticky top-0 z-10 bg-[var(--header-bg)] text-[var(--header-fg)] shadow-md backdrop-blur">
   <!-- Mobile ( < lg ) -->
   <div id="header-mobile" class="lg:hidden flex items-center justify-between px-4 py-2">
     <a rel="home" href="<?php echo esc_url(home_url('/')); ?>" class="flex items-center" style="flex:1 1 auto">
-      <span class="site-branding-icon">
-        <img src="<?php echo esc_url($theme_uri); ?>/src/assets/images/site-logo-light.png"
-             alt="<?php echo esc_attr(get_bloginfo('name')); ?>" class="site-logo-light">
-        <img src="<?php echo esc_url($theme_uri); ?>/src/assets/images/site-logo-dark.png"
-             alt="" class="site-logo-dark" aria-hidden="true">
-      </span>
+      <?php cielos_site_logo(); ?>
     </a>
     <div class="flex items-center gap-x-2">
       <?php get_template_part('template-parts/header', 'theme-toggle', array('id' => 'mobile', 'size' => '18')); ?>
@@ -45,12 +31,7 @@ html.dark .site-branding-icon .site-logo-dark{display:block}
   <!-- Desktop ( >= lg ) -->
   <section id="header-desktop" class="hidden lg:flex items-center justify-between px-4 py-2" aria-label="<?php esc_attr_e('Site navigation', 'cielos'); ?>">
     <a href="<?php echo esc_url(home_url('/')); ?>" rel="home" class="flex-shrink-0 flex items-center">
-      <span class="site-branding-icon">
-        <img src="<?php echo esc_url($theme_uri); ?>/src/assets/images/site-logo-light.png"
-             alt="<?php echo esc_attr(get_bloginfo('name')); ?>" class="site-logo-light">
-        <img src="<?php echo esc_url($theme_uri); ?>/src/assets/images/site-logo-dark.png"
-             alt="" class="site-logo-dark" aria-hidden="true">
-      </span>
+      <?php cielos_site_logo(); ?>
     </a>
 
     <nav id="menu" class="lg:flex items-center gap-x-4 ml-auto" aria-label="<?php esc_attr_e('Main menu', 'cielos'); ?>">

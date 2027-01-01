@@ -32,6 +32,7 @@ require_once 'library/ascii-permalinks.php';
 require_once 'library/woocommerce-support.php';
 require_once 'library/woocommerce-image-sizes.php';
 require_once 'library/remove-type.php';
+require_once 'library/site-logo.php';
 require_once 'library/words.php';
 require_once 'library/hero.php';
 require_once 'library/posts-pager.php';
@@ -190,29 +191,6 @@ add_action('wp_head', function () {
   </style>
   <?php
 }, 11);
-
-/* -------------------------------------------------------------------------- */
-/* Front Page Hero: 背景画像のCSS変数を動的に設定 */
-/* -------------------------------------------------------------------------- */
-add_action('wp_head', function () {
-  if (!is_front_page()) return;
-
-  $theme_uri = get_template_directory_uri();
-  $light_hero = $theme_uri . '/src/assets/images/hero/record-day.webp';
-  $dark_hero = $theme_uri . '/src/assets/images/hero/dark-hero3.webp';
-  ?>
-  <style id="cielos-hero-images">
-  :root {
-    --hero-bg-image: url('<?php echo esc_url($light_hero); ?>');
-  }
-  html.dark :root,
-  html.dark {
-    --hero-bg-image: url('<?php echo esc_url($dark_hero); ?>');
-  }
-  </style>
-  <?php
-}, 12);
-
 
 // manifestからエントリのJS + ひも付くCSSをまとめてenqueue
 // === Vite 自動ローダー（DevならHMR、無ければmanifestでJS+CSSをenqueue） ===

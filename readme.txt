@@ -143,6 +143,6 @@ The logos are trademarks of their respective owners.
 
 All images were made for this theme by annrie and are licensed under GPLv2 or later.
 
-* light-hero3.webp, dark-hero3.webp, and record-night.webp and airport-night.webp made from dark-hero3.webp: generated with ChatGPT (OpenAI)
+* record-night.webp and airport-night.webp: generated with ChatGPT (OpenAI)
 * All other images in src/assets/images: generated with Nano Banana (Google Gemini)
 * screenshot.png: a screenshot of the theme with the images above

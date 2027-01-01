@@ -1,4 +1,4 @@
-# Copyright (C) 2026 annrie
+# Copyright (C) 2027 annrie
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T11:47:01+00:00\n"
+"POT-Creation-Date: 2027-01-01T03:06:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cielos\n"
@@ -279,7 +279,7 @@ msgid "Default (3-column widgets)"
 msgstr ""
 
 #: library/customizer.php:104
-msgid "Minimal (Copyright + social)"
+msgid "Minimal (Copyright only)"
 msgstr ""
 
 #: library/customizer.php:105
@@ -311,238 +311,154 @@ msgid "Hero Component"
 msgstr ""
 
 #: library/customizer.php:136
-msgid "Select which hero component to display on the front page."
-msgstr ""
-
-#: library/customizer.php:140
-msgid "Definitive (Week-based Effect)"
-msgstr ""
-
-#: library/customizer.php:141
-msgid "Gradient Mesh"
-msgstr ""
-
-#: library/customizer.php:142
-msgid "Split Diagonal"
-msgstr ""
-
-#: library/customizer.php:143
-msgid "Glassmorphism"
-msgstr ""
-
-#: library/customizer.php:144
-msgid "Typography Bold"
-msgstr ""
-
-#: library/customizer.php:145
-msgid "Parallax Layers"
-msgstr ""
-
-#: library/customizer.php:146
-msgid "Minimal Zen"
-msgstr ""
-
-#: library/customizer.php:147
-msgid "Interactive Cards"
-msgstr ""
-
-#: library/customizer.php:148
-msgid "Cinematic Video/Image"
+msgid "Shown on pages that use the \"Front\" template."
 msgstr ""
 
 #: library/customizer.php:149
-msgid "Geometric Shapes"
-msgstr ""
-
-#: library/customizer.php:150
-msgid "Scroll Reveal"
-msgstr ""
-
-#: library/customizer.php:151
-msgid "Aurora Wave"
-msgstr ""
-
-#: library/customizer.php:152
-msgid "Record (Day & Night Sides)"
-msgstr ""
-
-#: library/customizer.php:153
-msgid "Sand (Written on the Beach)"
-msgstr ""
-
-#: library/customizer.php:154
-msgid "Weather (Summer Weather Map)"
-msgstr ""
-
-#: library/customizer.php:155
-msgid "Building (Office Windows)"
-msgstr ""
-
-#: library/customizer.php:156
-msgid "Airport (Departure Board)"
-msgstr ""
-
-#: library/customizer.php:157
-msgid "Shop (Open / Closed Sign)"
-msgstr ""
-
-#: library/customizer.php:158
-msgid "Window Light (Your Photo on the Wall)"
-msgstr ""
-
-#: library/customizer.php:159
-msgid "Cloth in the Wind (Your Photo on Linen)"
-msgstr ""
-
-#: library/customizer.php:160
-msgid "Misted Glass (Your Photo Through a Window)"
-msgstr ""
-
-#: library/customizer.php:171
 msgid "Button: large text"
 msgstr ""
 
-#: library/customizer.php:172
-msgid "Used by Record and the heroes below it in the list. Up to about 4 characters looks best. Leave empty to hide it."
+#: library/customizer.php:150
+msgid "Up to about 4 characters looks best. Leave empty to hide it."
 msgstr ""
 
-#: library/customizer.php:182
+#: library/customizer.php:160
 msgid "Button: text"
 msgstr ""
 
-#: library/customizer.php:183
-msgid "Used by every hero. Up to about 10 characters looks best."
+#: library/customizer.php:161
+msgid "Up to about 10 characters looks best. The button appears when you enter a link below."
 msgstr ""
 
-#: library/customizer.php:194
+#: library/customizer.php:172
 msgid "Button: link"
 msgstr ""
 
-#: library/customizer.php:195
+#: library/customizer.php:173
 msgid "For example https://example.com/, /contact/ or tel:0312345678. Leave empty to hide the button."
 msgstr ""
 
-#: library/customizer.php:205
+#: library/customizer.php:183
 msgid "Button: open in a new tab"
 msgstr ""
 
-#: library/customizer.php:220
+#: library/customizer.php:198
 msgid "Shop: kind of shop"
 msgstr ""
 
-#: library/customizer.php:221
+#: library/customizer.php:199
 msgid "Changes the goods in front of the shop and on the shelves."
 msgstr ""
 
-#: library/customizer.php:232
+#: library/customizer.php:210
 msgid "Shop: opening time"
 msgstr ""
 
-#: library/customizer.php:233
+#: library/customizer.php:211
 msgid "The sign on the door follows these hours in the site timezone (Settings > General). Leave either time empty to show a greeting instead."
 msgstr ""
 
-#: library/customizer.php:243
+#: library/customizer.php:221
 msgid "Shop: closing time"
 msgstr ""
 
-#: library/customizer.php:253
+#: library/customizer.php:231
 msgid "Shop: closed on"
 msgstr ""
 
-#: library/customizer.php:270
+#: library/customizer.php:248
 msgid "Photo: image"
 msgstr ""
 
-#: library/customizer.php:271
+#: library/customizer.php:249
 msgid "One daytime photo is enough; the night version is made from it. Landscape, 2000 pixels wide or more looks best. Without a photo, the sample that comes with the theme is shown."
 msgstr ""
 
-#: library/customizer.php:281
+#: library/customizer.php:259
 msgid "Photo: part to keep"
 msgstr ""
 
-#: library/customizer.php:282
+#: library/customizer.php:260
 msgid "The photo is cropped to fit the screen. Choose where the main subject is."
 msgstr ""
 
-#: library/customizer.php:293
+#: library/customizer.php:271
 msgid "Photo: color at night"
 msgstr ""
 
-#: library/customizer.php:294
+#: library/customizer.php:272
 msgid "Choose \"As it is\" for a photo taken at sunset or at night."
 msgstr ""
 
-#: library/customizer.php:337
+#: library/customizer.php:309
 msgid "Bakery"
 msgstr ""
 
-#: library/customizer.php:338
+#: library/customizer.php:310
 msgid "Cafe"
 msgstr ""
 
-#: library/customizer.php:339
+#: library/customizer.php:311
 msgid "Flower shop"
 msgstr ""
 
-#: library/customizer.php:340
+#: library/customizer.php:312
 msgid "Bookshop"
 msgstr ""
 
-#: library/customizer.php:341
+#: library/customizer.php:313
 msgid "Other"
 msgstr ""
 
-#: library/customizer.php:354
+#: library/customizer.php:326
 msgid "Automatic (chosen for each hero)"
 msgstr ""
 
-#: library/customizer.php:355
+#: library/customizer.php:327
 msgid "Moonlight"
 msgstr ""
 
-#: library/customizer.php:356
+#: library/customizer.php:328
 msgid "Sunset glow"
 msgstr ""
 
-#: library/customizer.php:357
+#: library/customizer.php:329
 msgid "As it is"
 msgstr ""
 
-#: library/customizer.php:377
+#: library/customizer.php:349
 msgid "Top left"
 msgstr ""
 
-#: library/customizer.php:378
+#: library/customizer.php:350
 msgid "Top"
 msgstr ""
 
-#: library/customizer.php:379
+#: library/customizer.php:351
 msgid "Top right"
 msgstr ""
 
-#: library/customizer.php:380
+#: library/customizer.php:352
 msgid "Left"
 msgstr ""
 
-#: library/customizer.php:381
+#: library/customizer.php:353
 msgid "Center"
 msgstr ""
 
-#: library/customizer.php:382
+#: library/customizer.php:354
 msgid "Right"
 msgstr ""
 
-#: library/customizer.php:383
+#: library/customizer.php:355
 msgid "Bottom left"
 msgstr ""
 
-#: library/customizer.php:384
+#: library/customizer.php:356
 msgid "Bottom"
 msgstr ""
 
-#: library/customizer.php:385
+#: library/customizer.php:357
 msgid "Bottom right"
 msgstr ""
 
@@ -655,12 +571,46 @@ msgstr ""
 msgid "Written by"
 msgstr ""
 
-#: library/hero.php:14
-msgid "Free"
+#: library/hero.php:16
+msgid "Record (Day & Night Sides)"
 msgstr ""
 
-#: library/hero.php:15
-msgid "Download"
+#: library/hero.php:17
+msgid "Sand (Written on the Beach)"
+msgstr ""
+
+#: library/hero.php:18
+msgid "Weather (Summer Weather Map)"
+msgstr ""
+
+#: library/hero.php:19
+msgid "Building (Office Windows)"
+msgstr ""
+
+#: library/hero.php:20
+msgid "Airport (Departure Board)"
+msgstr ""
+
+#: library/hero.php:21
+msgid "Shop (Open / Closed Sign)"
+msgstr ""
+
+#: library/hero.php:22
+msgid "Window Light (Your Photo on the Wall)"
+msgstr ""
+
+#: library/hero.php:23
+msgid "Cloth in the Wind (Your Photo on Linen)"
+msgstr ""
+
+#: library/hero.php:24
+msgid "Misted Glass (Your Photo Through a Window)"
+msgstr ""
+
+#: library/hero.php:41
+#: library/widgets/cta-box.php:45
+#: library/widgets/cta-box.php:166
+msgid "Learn more"
 msgstr ""
 
 #: library/navigation.php:26
@@ -741,6 +691,14 @@ msgstr ""
 #: library/responsive-images.php:83
 msgctxt "image size name"
 msgid "Full"
+msgstr ""
+
+#: library/site-logo.php:31
+msgid "Logo for dark mode"
+msgstr ""
+
+#: library/site-logo.php:32
+msgid "Optional. If empty, the logo above is used in dark mode too."
 msgstr ""
 
 #: library/theme-support.php:114
@@ -1022,11 +980,6 @@ msgstr ""
 
 #: library/widgets/cta-box.php:32
 msgid "Shows a box that invites visitors to take action."
-msgstr ""
-
-#: library/widgets/cta-box.php:45
-#: library/widgets/cta-box.php:166
-msgid "Learn more"
 msgstr ""
 
 #: library/widgets/cta-box.php:147
@@ -1541,270 +1494,11 @@ msgstr ""
 msgid "Breathe on the glass for night"
 msgstr ""
 
-#: library/words.php:99
-#: library/words.php:126
-msgid "Vue 3 ready"
-msgstr ""
-
-#: library/words.php:100
-#: library/words.php:127
-msgid "Type-safe with the Composition API and TypeScript"
-msgstr ""
-
-#: library/words.php:101
-msgid "Fast styling with atomic CSS"
-msgstr ""
-
-#: library/words.php:102
-#: library/words.php:130
-msgid "Very fast"
-msgstr ""
-
-#: library/words.php:103
-#: library/words.php:131
-msgid "Instant HMR with Vite"
-msgstr ""
-
-#: library/words.php:104
 #: library/words.php:109
-msgid "WordPress × Vue.js"
-msgstr ""
-
-#: library/words.php:105
-#: library/words.php:111
-#: library/words.php:118
-#: library/words.php:134
-#: library/words.php:146
-#: library/words.php:151
-#: library/words.php:157
-#: library/words.php:173
-#: library/words.php:179
-#: library/words.php:186
-#: library/words.php:190
-#: library/words.php:196
-msgid "View demo"
-msgstr ""
-
-#: library/words.php:108
-msgid "Gradient Mesh Hero"
-msgstr ""
-
-#: library/words.php:110
-msgid "Possibilities as wide as the sky, for your website."
-msgstr ""
-
-#: library/words.php:114
-msgid "Split Diagonal Hero"
-msgstr ""
-
-#: library/words.php:115
-msgctxt "above the site name in the Split Diagonal hero"
-msgid "A modern"
-msgstr ""
-
-#: library/words.php:116
-msgctxt "below the site name in the Split Diagonal hero"
-msgid "theme"
-msgstr ""
-
-#: library/words.php:117
-msgid "A WordPress theme powered by Vue.js."
-msgstr ""
-
-#: library/words.php:119
-msgid "Ready"
-msgstr ""
-
-#: library/words.php:120
-msgid "Design tokens"
-msgstr ""
-
-#: library/words.php:121
-msgid "Fast"
-msgstr ""
-
-#: library/words.php:122
-msgid "Safe"
-msgstr ""
-
-#: library/words.php:123
-msgid "Typed code"
-msgstr ""
-
-#: library/words.php:128
-msgid "UnoCSS Design Tokens"
-msgstr ""
-
-#: library/words.php:129
-msgid "Build a consistent UI quickly with ready-made tokens"
-msgstr ""
-
-#: library/words.php:132
-msgid "Glassmorphism Hero"
-msgstr ""
-
-#: library/words.php:133
-msgid "A WordPress theme that brings together translucent design and modern front-end technology."
-msgstr ""
-
-#: library/words.php:137
-msgctxt "Build a … theme"
-msgid "beautiful"
-msgstr ""
-
-#: library/words.php:138
-msgctxt "Build a … theme"
-msgid "fast"
-msgstr ""
-
-#: library/words.php:139
-msgctxt "Build a … theme"
-msgid "flexible"
-msgstr ""
-
-#: library/words.php:140
-msgctxt "Build a … theme"
-msgid "modern"
-msgstr ""
-
-#. translators: %s: one of "beautiful", "fast", "flexible", or "modern"
-#: library/words.php:142
-#, php-format
-msgid "Build a %s theme"
-msgstr ""
-
-#: library/words.php:143
-msgid "Typography Hero"
-msgstr ""
-
-#: library/words.php:144
-msgid "WordPress theme"
-msgstr ""
-
-#: library/words.php:145
-msgid "A refined WordPress theme that makes the most of typography. The letters themselves become the design."
-msgstr ""
-
-#: library/words.php:149
-msgid "Parallax Layers Hero"
-msgstr ""
-
-#: library/words.php:150
-msgid "Scroll to explore a world with depth. Parallax draws you in."
-msgstr ""
-
-#: library/words.php:154
-msgid "Minimal Zen Hero"
-msgstr ""
-
-#: library/words.php:155
-msgid "A theme for the sky"
-msgstr ""
-
-#: library/words.php:156
-msgid "Quiet design where white space speaks. Only what you need, beautifully placed."
-msgstr ""
-
-#. translators: %s: site name
-#: library/words.php:161
-#, php-format
-msgid "%s theme"
-msgstr ""
-
-#: library/words.php:162
-msgid "Responsive"
-msgstr ""
-
-#: library/words.php:163
-msgid "A design that looks good on every device"
-msgstr ""
-
-#: library/words.php:164
-msgid "Accessibility"
-msgstr ""
-
-#: library/words.php:165
-msgid "Supports reduced motion and dark mode"
-msgstr ""
-
-#: library/words.php:166
-msgid "High performance"
-msgstr ""
-
-#: library/words.php:167
-msgid "A lightweight design for comfortable page speed"
-msgstr ""
-
-#: library/words.php:168
-msgid "Security"
-msgstr ""
-
-#: library/words.php:169
-msgid "Open source, so anyone can check the code"
-msgstr ""
-
-#: library/words.php:170
-msgid "Interactive Cards Hero"
-msgstr ""
-
-#: library/words.php:171
-msgid "New version released"
-msgstr ""
-
-#: library/words.php:172
-msgid "Explore the features on interactive cards. Hover over a card to take a closer look."
-msgstr ""
-
-#: library/words.php:176
-msgid "Cinematic Hero"
-msgstr ""
-
-#: library/words.php:177
-msgid "WordPress Theme"
-msgstr ""
-
-#: library/words.php:178
-msgid "The immersion of a movie, on the web. Cinematic visuals that captivate your visitors."
-msgstr ""
-
-#: library/words.php:182
-msgid "Geometric Hero"
-msgstr ""
-
-#: library/words.php:183
-msgid "Design system"
-msgstr ""
-
-#: library/words.php:184
-msgctxt "above the site name in the Geometric hero"
-msgid "Geometric"
-msgstr ""
-
-#: library/words.php:185
-msgid "Refined design woven from simple shapes. Geometric patterns give the space its rhythm."
-msgstr ""
-
-#: library/words.php:189
-msgid "The experience begins when you scroll. Content appears step by step to tell your story."
-msgstr ""
-
-#: library/words.php:191
-msgid "Free, open source, GPL licensed"
-msgstr ""
-
-#: library/words.php:194
-msgid "Aurora Wave Hero"
-msgstr ""
-
-#: library/words.php:195
-msgid "As beautiful as an aurora, flowing like a wave. The wonder of nature, captured on the web."
-msgstr ""
-
-#: library/words.php:209
 msgid "Back to top"
 msgstr ""
 
-#: library/words.php:210
+#: library/words.php:110
 msgid "Comment Pagination"
 msgstr ""
 
@@ -1814,135 +1508,6 @@ msgstr ""
 
 #. Template Name of the theme
 msgid "Full Width"
-msgstr ""
-
-#. Template Name of the theme
-msgid "Hero Showcase"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:24
-msgid "Record Sleeve"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:25
-msgid "Record Sleeve — flip it over to switch between the day side and the night side"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:29
-msgid "Written in the Sand"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:30
-msgid "Written in the Sand — a wave washes the title away and switches between noon and dusk"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:34
-msgid "Summer Weather Map"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:35
-msgid "Summer Weather Map — a passing front switches between noon and dusk"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:39
-msgid "Office Windows"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:40
-msgid "Office Windows (for companies) — a window-cleaning gondola switches between day and night. The company name is fictional"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:41
-#: page-templates/page-hero-showcase.php:48
-msgid "Sorano Industries"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:45
-msgid "Departure Board"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:46
-msgid "Departure Board (for companies) — a plane takes off and switches between day and night. The company name and the news are fictional"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:50
-msgid "Closed for the New Year holidays"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:50
-msgid "Notice"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:51
-msgid "Our new seaside factory is complete"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:51
-msgid "News"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:52
-msgid "Meet us at the career fair"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:52
-msgid "Careers"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:58
-msgid "Shop Sign"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:59
-msgid "Shop Sign (for shops) — turn on the lights to switch between day and night. The sign on the door follows the opening hours. The shop name and the hours are fictional"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:61
-msgid "Aozora Bakery"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:62
-msgid "Fresh bread in a town by the sea"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:68
-msgid "Window Light"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:69
-msgid "Window Light (photo) — press the wall switch and the sun goes down. One photo is enough; the theme makes the night colors"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:74
-msgid "Linen in the Wind"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:75
-msgid "Linen in the Wind (photo) — pull the rope to bring in the night cloth. One photo is enough; the theme makes the night colors. The shop name is fictional"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:76
-msgid "Sora Flowers"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:76
-msgid "Seasonal flowers, gathered under the sky"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:80
-msgid "Misted Glass"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:81
-msgid "Misted Glass (photo) — the photo shows through the name written on a misted window. Breathe on it to turn it to night. One photo is enough; the theme makes the night colors. The shop name is fictional"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:82
-msgid "Cafe Amayadori"
-msgstr ""
-
-#: page-templates/page-hero-showcase.php:82
-msgid "Window seats and dark roast coffee"
 msgstr ""
 
 #. Template Name of the theme
@@ -2055,8 +1620,8 @@ msgstr ""
 
 #. translators: 1: year, 2: site name.
 #: template-parts/footer-band.php:61
-#: template-parts/footer-centered.php:63
-#: template-parts/footer-rich.php:71
+#: template-parts/footer-centered.php:51
+#: template-parts/footer-rich.php:56
 #, php-format
 msgid "&copy; %1$s %2$s. All rights reserved."
 msgstr ""
@@ -2075,51 +1640,51 @@ msgstr ""
 msgid "Copyright &copy; %s All rights reserved."
 msgstr ""
 
-#: template-parts/footer-rich.php:76
+#: template-parts/footer-rich.php:61
 msgid "Footer links"
 msgstr ""
 
-#: template-parts/header-centered.php:37
-#: template-parts/header-default.php:37
-#: template-parts/header-split.php:37
-#: template-parts/header-transparent.php:41
+#: template-parts/header-centered.php:23
+#: template-parts/header-default.php:23
+#: template-parts/header-split.php:23
+#: template-parts/header-transparent.php:29
 msgid "Menu"
 msgstr ""
 
-#: template-parts/header-centered.php:63
-#: template-parts/header-default.php:56
-#: template-parts/header-minimal.php:63
-#: template-parts/header-split.php:84
-#: template-parts/header-transparent.php:60
+#: template-parts/header-centered.php:44
+#: template-parts/header-default.php:37
+#: template-parts/header-minimal.php:51
+#: template-parts/header-split.php:65
+#: template-parts/header-transparent.php:43
 msgid "Main menu"
 msgstr ""
 
-#: template-parts/header-centered.php:78
-#: template-parts/header-default.php:72
-#: template-parts/header-split.php:100
-#: template-parts/header-transparent.php:76
+#: template-parts/header-centered.php:59
+#: template-parts/header-default.php:53
+#: template-parts/header-split.php:81
+#: template-parts/header-transparent.php:59
 msgid "Mobile menu"
 msgstr ""
 
-#: template-parts/header-default.php:46
-#: template-parts/header-split.php:74
-#: template-parts/header-transparent.php:50
+#: template-parts/header-default.php:32
+#: template-parts/header-split.php:60
+#: template-parts/header-transparent.php:38
 msgid "Site navigation"
 msgstr ""
 
-#: template-parts/header-minimal.php:46
+#: template-parts/header-minimal.php:34
 msgid "Open menu"
 msgstr ""
 
-#: template-parts/header-minimal.php:56
+#: template-parts/header-minimal.php:44
 msgid "Navigation"
 msgstr ""
 
-#: template-parts/header-minimal.php:58
+#: template-parts/header-minimal.php:46
 msgid "Close menu"
 msgstr ""
 
-#: template-parts/header-split.php:52
+#: template-parts/header-split.php:38
 msgid "Secondary menu"
 msgstr ""
 

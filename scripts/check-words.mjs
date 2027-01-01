@@ -67,7 +67,7 @@ const fileOf = component => `src/${main.match(new RegExp(`import ${component} fr
 const php = read('library/words.php')
 const [heroPart, sitePart] = php.split('function cielos_site_words')
 
-const heroes = [...main.match(/heroComponentMap[^{]*\{([^}]+)\}/)[1].matchAll(/'([\w-]+)': (\w+)/g)]
+const heroes = [...main.match(/heroComponentMap[^{]*\{([^}]+)\}/)[1].matchAll(/'?([\w-]+)'?: (\w+)/g)]
 const lists = Object.fromEntries([...heroPart.matchAll(/^ {8}'([\w-]+)' => array\(\n(.*?)^ {8}\),$/gms)].map(([, type, body]) => [type, listed(body, type)]))
 let count = 0
 for (const [, type, component] of heroes)
