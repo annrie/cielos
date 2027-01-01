@@ -42,18 +42,18 @@ body.header-pattern-transparent .section-hero:is(.section-hero--window, .section
    字の色は、サイトの明暗ではなく絵の明るさで決める(usePhotoStage.ts が hero-scene-dim を付け外しする) */
 html:is(.dark, :not(.dark)) body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) #header.header-transparent:not(.is-scrolled) {
   --photo-menu: var(--hero-photo-ink);
-  --photo-menu-rgb: var(--hero-photo-ink-rgb);
+  --photo-plate-rgb: var(--hero-photo-cream-rgb); /* 札は文字と反対の明るさ。写真が替わっても、文字が読みにくくならない */
   --header-fg: var(--photo-menu);
   --header-hover-fg: var(--photo-menu);
   --header-active-fg: var(--photo-menu);
-  --header-hover-bg: rgb(var(--photo-menu-rgb) / .1);
-  --header-active-bg: rgb(var(--photo-menu-rgb) / .14);
+  --header-hover-bg: rgb(var(--photo-plate-rgb) / .2);
+  --header-active-bg: rgb(var(--photo-plate-rgb) / .4);
   color: var(--photo-menu) !important;
   pointer-events: none; /* 押せる絵の上まで広がっているので、押せるのはメニューの中身だけにする */
 }
 html.hero-scene-dim body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) #header.header-transparent:not(.is-scrolled) {
   --photo-menu: var(--hero-photo-cream);
-  --photo-menu-rgb: var(--hero-photo-cream-rgb);
+  --photo-plate-rgb: var(--hero-photo-ink-rgb);
 }
 body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--window, .section-hero--cloth, .section-hero--mist)) #header.header-transparent:not(.is-scrolled) :is(nav#menu li, a, button, #mobile-menu) { pointer-events: auto; }
 /* custom-links.css はダーク時にリンクを白くする */

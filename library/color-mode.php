@@ -190,6 +190,10 @@ function cielos_mark_block_colors( $html ) {
         if ( $mark && 'MARK' !== $tags->get_tag() ) {
             $tags->add_class( $mark );
         }
+        // ボタンの文字は、選ばなければ白。白では読めない地なら、濃い文字にする
+        if ( $day && ! $text && preg_match( '/(?:^|\s)wp-(?:element-button|block-button__link)(?:\s|$)/', $class ) && cielos_contrast( '#ffffff', $day ) < 4.5 ) {
+            $tags->add_class( 'cielos-dark-label' );
+        }
     }
     return $tags->get_updated_html();
 }

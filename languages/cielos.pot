@@ -58,7 +58,7 @@ msgstr ""
 #. translators: %s: home page url
 #: 404.php:35
 #, php-format
-msgid "Return to the <a href=\"%s\" class=\"text-[var(--c-primary)] hover:underline\">home page</a>"
+msgid "Return to the <a href=\"%s\">home page</a>"
 msgstr ""
 
 #: 404.php:44
@@ -1178,10 +1178,10 @@ msgstr ""
 msgid "Nothing Found"
 msgstr ""
 
-#. translators: %1$s: new post url
+#. translators: 1: new post url, 2: CSS classes
 #: template-parts/content-none.php:29
 #, php-format
-msgid "Ready to publish your first post? <a href=\"%1$s\" class=\"text-[var(--c-primary)] hover:underline\">Get started here</a>."
+msgid "Ready to publish your first post? <a href=\"%1$s\" class=\"%2$s\">Get started here</a>."
 msgstr ""
 
 #: template-parts/content-none.php:37

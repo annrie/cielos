@@ -200,15 +200,21 @@
   --c-primary-light: #38bdf8; /* sky-400 */
   --c-primary-dark: #0284c7;  /* sky-600 */
   /* 白い文字を載せる地の色。--c-primary のままでは明暗の差が 2.8:1 しかなく、読みにくい。
-     残す割合は、選ばれた色に合わせて library/customizer.php が決める（白い文字で 4.8:1 以上） */
-  --c-primary-share: 73%;
+     残す割合は、選ばれた色に合わせて library/customizer.php が決める（白い文字で 4.9:1 以上） */
+  --c-primary-share: 72%;
   --c-primary-solid: color-mix(in srgb, var(--c-primary) var(--c-primary-share), black);
   --c-primary-solid-hover: color-mix(in srgb, var(--c-primary-solid) 85%, black);
+  /* 青い文字。地が白いとき（リンク・題）、地に薄い色があるとき（札・タグ）、大きな文字（24px 以上）。
+     どの色を選んでも、順に 4.5:1、4.5:1、3:1 を超える */
+  --c-primary-text: var(--c-primary-solid);
+  --c-primary-ink: var(--c-primary-solid-hover);
+  --c-primary-display: color-mix(in srgb, var(--c-primary) 20%, var(--c-primary-solid));
 
   /* Accent: 太陽・暖かみ（アンバー） */
   --c-accent: #f59e0b;       /* amber-500 */
   --c-accent-light: #fbbf24; /* amber-400 */
   --c-accent-dark: #d97706;  /* amber-600 */
+  --c-accent-text: #b45309;  /* amber-700: 白っぽい地の上の文字 */
   --c-accent-fg: #0f172a;    /* 差し色の上の文字。選ばれた色に合わせて library/customizer.php が白か濃紺にする */
 
   /* セマンティックカラー（状態表示用） */
@@ -508,11 +514,15 @@
   --c-primary: #38bdf8;         /* sky-400 */
   --c-primary-light: #7dd3fc;   /* sky-300 */
   --c-primary-dark: #0ea5e9;    /* sky-500 */
+  --c-primary-text: var(--c-primary-dark);
+  --c-primary-ink: var(--c-primary-light);
+  --c-primary-display: var(--c-primary);
 
   /* Accent: 暖かみのあるアンバー（ダークでも映える） */
   --c-accent: #fbbf24;          /* amber-400 */
   --c-accent-light: #fcd34d;    /* amber-300 */
   --c-accent-dark: #f59e0b;     /* amber-500 */
+  --c-accent-text: var(--c-accent-dark);
 
   /* セマンティックカラー（状態表示用・ダーク） */
   --c-success: #4ade80;        /* green-400 */
@@ -1119,7 +1129,7 @@
   --form-bg:        var(--c-panel);
   --form-fg:        var(--c-fg);
   --form-bc:        var(--c-border);
-  --form-ph:        color-mix(in srgb, var(--c-fg) 60%, transparent);
+  --form-ph:        var(--c-muted);
   --form-ring:      color-mix(in srgb, var(--c-accent) 35%, transparent);
 
   /* metrics */
@@ -1135,7 +1145,6 @@
 }
 .dark{
   --form-bg: color-mix(in srgb, var(--c-panel) 90%, transparent);
-  --form-ph: color-mix(in srgb, var(--c-fg) 70%, transparent);
 }
 
 :root{
@@ -1485,7 +1494,7 @@
  * コンセプト: 大空のスカイブルー（ライト/ダーク共通）
  */
 :root{
-  --header-bg: #0284c7;         /* sky-600: メイン背景 */
+  --header-bg: #0277b6;         /* 白い文字が 4.5:1 を超える濃さの空色 */
   --header-fg: #fff;
 }
 .dark {
@@ -1499,19 +1508,21 @@
 }
 
 /* ===== Cielos ヘッダー hover/active =====
- * スカイブルーに合わせた半透明オーバーレイ
+ * 昼は、白い文字が読みやすいように暗い札を敷く。絵に重なるヘッダー（preflight/sections.ts）も同じ札を使う
  */
 :root{
-  --header-hover-bg: rgba(255,255,255,0.18);
+  --header-plate-hover: rgba(0,0,0,0.12);
+  --header-plate-active: rgba(0,0,0,0.25);
+  --header-hover-bg: var(--header-plate-hover);
   --header-hover-fg: #fff;
-  --header-active-bg: rgba(255,255,255,0.28);
+  --header-active-bg: var(--header-plate-active);
   --header-active-fg: #fff;
 }
 
 .dark {
-  --header-hover-bg: rgba(255,255,255,0.12);
+  --header-plate-hover: rgba(255,255,255,0.12);
+  --header-plate-active: rgba(255,255,255,0.20);
   --header-hover-fg: #f0f9ff;
-  --header-active-bg: rgba(255,255,255,0.20);
   --header-active-fg: #f0f9ff;
 }
 

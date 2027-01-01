@@ -25,9 +25,10 @@ $cielos_heading = 'h2' === ( $args['heading'] ?? '' ) ? 'h2' : 'h1';
     <p class="mb-4">
       <?php
             printf(
-            /* translators: %1$s: new post url */
-                wp_kses_post(__('Ready to publish your first post? <a href="%1$s" class="text-[var(--c-primary)] hover:underline">Get started here</a>.', 'cielos')),
-    esc_url(admin_url('post-new.php'))
+            /* translators: 1: new post url, 2: CSS classes */
+                wp_kses_post(__('Ready to publish your first post? <a href="%1$s" class="%2$s">Get started here</a>.', 'cielos')),
+    esc_url(admin_url('post-new.php')),
+    'text-[var(--c-primary-text)] hover:underline'
 );
             ?>
     </p>

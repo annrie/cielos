@@ -297,6 +297,10 @@ const css = String.raw`
 :is(.entry-content, .page-content, .main-content) .is-style-outline > .wp-block-button__link{
   color: var(--btn-outline-fg);
 }
+/* 白い文字では読めない色を選んだボタン（印は library/color-mode.php が付ける）。夜だけ暗くなる、透けた地では白のまま */
+:is(.wp-block-button__link, .wp-element-button).cielos-dark-label:not(.dark .cielos-on-night){
+  color: var(--on-mid-fg);
+}
 
 /* ===== 夜の表示: 背景の色を選んだブロック =====
    選んだ色は夜も変わらない。地が明るければ昼の色一式、暗ければ夜の色一式を、そのまま使う。

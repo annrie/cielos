@@ -396,11 +396,11 @@ function cielos_luminance( $hex, $share = 1.0 ) {
 }
 
 /**
- * How much of the color to keep so that white text on it reaches 4.8:1, in percent
+ * How much of the color to keep so that white text on it reaches 4.9:1, in percent
  */
 function cielos_solid_share( $hex ) {
     for ( $percent = 100; $percent > 0; $percent-- ) {
-        if ( 1.05 / ( cielos_luminance( $hex, $percent / 100 ) + 0.05 ) >= 4.8 ) {
+        if ( 1.05 / ( cielos_luminance( $hex, $percent / 100 ) + 0.05 ) >= 4.9 ) {
             break;
         }
     }
