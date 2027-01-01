@@ -889,7 +889,7 @@
   --docs-sidenav-bg: color-mix(in srgb, var(--c-panel) 98%, transparent);
   --docs-sidenav-bg-hover: color-mix(in srgb, var(--c-panel) 96%, transparent);
   --docs-sidenav-bg-current: var(--c-accent);
-  --docs-sidenav-fg-current: var(--c-fg-inv, #fff);
+  --docs-sidenav-fg-current: var(--c-accent-fg);
 
   /* TOC */
   --docs-toc-fg: var(--c-fg);
