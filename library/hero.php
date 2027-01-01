@@ -26,6 +26,13 @@ function cielos_hero_types() {
 }
 
 /**
+ * v1.0.55 までの page-templates/front.php が呼ぶ。子テーマがその写しを持っていても止まらないように残す
+ */
+function cielos_hero_scene_types() {
+    return array_keys( cielos_hero_types() );
+}
+
+/**
  * カスタマイザーで選んだ種類。v1.0 にあった種類など、今は無いものが保存されていれば「record」にする
  */
 function cielos_hero_type() {

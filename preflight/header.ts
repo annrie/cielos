@@ -40,23 +40,26 @@ nav#menu .sub-menu a:focus-visible{
 #header{ background-color: var(--header-bg) !important; color: var(--header-fg) !important; }
 #header a{ color: inherit; }
 
-/* ロゴとサイト名（library/site-logo.php）。ダークモード用のロゴが無ければ、いつも同じロゴを出す */
+/* ロゴとサイト名（library/site-logo.php）。ダークモード用のロゴが無ければ、いつも同じロゴを出す。
+   横に長いロゴや名前は、メニューとボタンの場所を残す幅（--brand-max-w）で止める */
+#header{ --brand-max-w:min(24rem, 32vw); }
 .site-branding-icon{ display:inline-flex; align-items:center; line-height:1; }
-#header .site-branding-icon img{ display:block; width:auto; height:calc(var(--logo-h,40px) + 16px); max-width:none; }
+#header .site-branding-icon img{ display:block; width:auto; height:calc(var(--logo-h,40px) + 16px); max-width:var(--brand-max-w); object-fit:contain; }
 #header .site-branding-icon .site-logo-dark,
 html.dark #header .has-dark-logo .site-logo-light{ display:none; }
 html.dark #header .site-branding-icon .site-logo-dark{ display:block; }
 .site-branding-name{
   display:inline-flex; align-items:center;
   min-height:calc(var(--logo-h,40px) + 16px);
-  max-width:min(24rem, 32vw);
+  max-width:var(--brand-max-w);
   font-family:var(--font-lobster); font-size:1.5rem; line-height:1.2;
   overflow-wrap:anywhere;
 }
 @media (max-width:1023.98px){
-  #header .site-branding-icon img{ height:calc(var(--logo-h,48px) + 14px); }
   /* 右のボタン2つの分を空ける */
-  .site-branding-name{ min-height:calc(var(--logo-h,48px) + 14px); max-width:calc(100vw - 8.5rem); }
+  #header{ --brand-max-w:calc(100vw - 8.5rem); }
+  #header .site-branding-icon img{ height:calc(var(--logo-h,48px) + 14px); }
+  .site-branding-name{ min-height:calc(var(--logo-h,48px) + 14px); }
 }
 
 @media (min-width:1024px){
