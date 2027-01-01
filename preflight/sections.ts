@@ -69,7 +69,7 @@ body.admin-bar.header-pattern-transparent .section-hero {
   }
 }
 
-/* transparent ヘッダーは absolute でフローに乗らないため、ヒーロー(.hero-feature / .section-hero)の
+/* transparent ヘッダーは fixed か absolute でフローに乗らないため、ヒーロー(.hero-feature / .section-hero)の
    ないページでは .site-wrapper にヘッダー高ぶんの上パディングを入れて、見出しやパンくずが隠れないようにする。
    (ヘッダー直後の兄弟は <script> のことがあるので隣接セレクタは使わない) */
 body.header-pattern-transparent .site-wrapper {
@@ -79,25 +79,9 @@ body.header-pattern-transparent .site-wrapper:has(> .hero-feature, > .section-he
   padding-top: 0;
 }
 
-/* transparent ヘッダーのスクロール前の文字色。
-   テンプレートは text-white を直書きしているが、白で読めるのはヒーロー画像に重なる時だけ。
-   ヒーローのないページでは背景がページ色(--c-bg)になるので、ライトモードだと白文字が消える。
-   header.ts はリンク・hover・現在項目・テーマトグルをすべて --header-fg / --header-hover-* /
-   --header-active-* の変数で塗っているので、要素の color ではなく変数ごと差し替える
-   (color だけ変えても nav#menu a の !important に負ける)。
-   スクロール後(.is-scrolled)は --header-bg(空色)が敷かれるので、トークンどおりの白に戻る */
-body.header-pattern-transparent #header.header-transparent:not(.is-scrolled) {
-  --header-fg: var(--c-fg);
-  --header-hover-fg: var(--c-fg);
-  --header-active-fg: var(--c-fg);
-  --header-hover-bg: color-mix(in srgb, var(--c-fg) 8%, transparent);
-  --header-active-bg: color-mix(in srgb, var(--c-primary) 18%, transparent);
-  color: var(--c-fg) !important;
-}
-/* ただしサブメニューの背景は header-desktop-row.ts が --header-bg(空色)で塗るので、
-   上の差し替えを受け継ぐと青地に濃い文字になり読めない。サブメニューの中だけ青地用の白に戻す。
-   スマホのメニューも同じ青地なので、一緒に戻す。
-   ダークモードは --c-fg が明るく紺地でも読めるので触らない */
+/* サブメニューとスマホのメニューは、いつも --header-bg(空色)の上に出る。#header の色の変数を、ヒーローや
+   プラグイン(cielos-companion の見本の一覧ページ)が差し替えても、中は青地用の白い文字と札にする。
+   ダークモードは紺地に明るい文字で読めるので触らない */
 html:not(.dark) body.header-pattern-transparent #header.header-transparent:not(.is-scrolled) :is(nav#menu ul ul, #mobile-menu) {
   --header-fg: #fff;
   --header-hover-fg: #fff;
@@ -105,6 +89,12 @@ html:not(.dark) body.header-pattern-transparent #header.header-transparent:not(.
   --header-hover-bg: var(--header-plate-hover);
   --header-active-bg: var(--header-plate-active);
 }
+
+/* transparent ヘッダーがヒーローに重なっている間（スクロール前）の色。写真や絵の上なので、昼も夜も白い文字にする。
+   header.ts はリンク・hover・現在項目・テーマトグルをすべて --header-fg / --header-hover-* /
+   --header-active-* の変数で塗っているので、要素の color ではなく変数ごと差し替える
+   (color だけ変えても nav#menu a の !important に負ける)。
+   ヒーローのないページでは重ねず、--header-bg を敷く(header-patterns.ts)ので、差し替えは要らない */
 body.header-pattern-transparent .site-wrapper:has(> .hero-feature, > .section-hero) #header.header-transparent:not(.is-scrolled) {
   --header-fg: #fff;
   --header-hover-fg: #fff;
