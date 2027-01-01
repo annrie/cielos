@@ -1,8 +1,8 @@
 <?php
 $image_url = get_the_post_thumbnail_url(null, 'full');
 $page_id = get_the_ID();
-// 通常の single では非表示だが、machaki の single は表示する
-if ($image_url && (!is_single() || is_singular('machaki'))):
+// 記事のページには出さない
+if ($image_url && !is_single()):
 ?>
 <div class="relative hero-feature bg-cover bg-center w-full <?php echo is_front_page() ? '' : esc_attr('hero-page-' . $page_id); ?>" style="background-image:url('<?php echo esc_url($image_url); ?>')">
   <div class="absolute inset-0 hero-overlay"></div>
@@ -33,7 +33,7 @@ if ($image_url && (!is_single() || is_singular('machaki'))):
 <?php endif; ?>
 <?php
 // Hero が出ているページでは、パンくずをヒーロー直下に出す
-if ($image_url && (!is_single() || is_singular('machaki')) && !is_front_page() && !is_page() && !is_home()) : ?>
+if ($image_url && !is_single() && !is_front_page() && !is_page() && !is_home()) : ?>
   <div class="breadcrumb-nav container mx-auto px-4 pt-4 pb-3">
     <?php if (function_exists('bcn_display')) : ?>
       <nav aria-label="<?php esc_attr_e('Breadcrumb', 'cielos'); ?>" class="breadcrumb-navxt text-sm bg-[var(--c-bg)] px-3 py-1.5 rounded inline-flex">

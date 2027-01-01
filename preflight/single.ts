@@ -271,6 +271,7 @@ html.dark #single article footer {
   position: relative;
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 :where(body.single, .single, #single, body.page) .post-navigation .nav-previous:hover,
 :where(body.single, .single, #single, body.page) .post-navigation .nav-next:hover {
@@ -312,6 +313,7 @@ html.dark #single article footer {
   text-decoration: none;
   color: var(--c-fg);
   display: block;
+  min-width: 0;
 }
 /* ボタン全体をクリック可能に（stretched-link） */
 :where(body.single, .single, #single, body.page) .post-navigation .nav-previous,

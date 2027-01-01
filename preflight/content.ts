@@ -182,6 +182,13 @@ const css = String.raw`
   line-height: var(--prose-lh);
 }
 
+/* 最後に回り込みの画像があっても、本文の枠の中に収める */
+:where(.entry-content, .page-content, .main-content)::after{
+  content: "";
+  display: block;
+  clear: both;
+}
+
 /* 段落とベース要素の間隔 */
 :where(.entry-content, .page-content, .main-content)
   :where(p, ul, ol, pre, blockquote, table, figure){
@@ -420,6 +427,16 @@ article#post-2805 .entry-content li > a.censor-button:hover {
   color: var(--prose-link-hover);
 }
 
+/* ボタンの形のリンク（ボタンブロック、ファイルブロックのダウンロード）。本文のリンクの色と下線（prose、.entry-content a、.dark a）に負けない強さにする。
+   色を選んだボタンは、WordPress の色のクラス（!important）か style 属性が勝つ */
+:is(.entry-content, .page-content, .main-content) :is(.wp-block-button__link, a.wp-element-button){
+  color: var(--btn-fg);
+  text-decoration: none;
+}
+:is(.entry-content, .page-content, .main-content) .is-style-outline > .wp-block-button__link{
+  color: var(--btn-outline-fg);
+}
+
 /* リスト */
 :where(.entry-content, .page-content, .main-content) ul,
 :where(.entry-content, .page-content, .main-content) ol{
@@ -519,6 +536,14 @@ article#post-2805 .entry-content li > a.censor-button:hover {
   color: var(--table-caption-fg); font-size: .875em;
 }
 
+/* ブロックの表（figure の中）は WordPress の CSS が横スクロールにする。それ以外の表は、狭い画面でだけここで同じにする */
+@media (max-width: 640px){
+  :where(.entry-content, .page-content, .main-content) > table{
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 /* レスポンシブテーブル用のラッパ */
 :where(.entry-content, .page-content, .main-content) .table-responsive{
   overflow: auto; -webkit-overflow-scrolling: touch;
@@ -538,6 +563,9 @@ article#post-2805 .entry-content li > a.censor-button:hover {
   color: var(--caption-fg);
   font-size: .875em; margin-top: .35rem;
 }
+
+/* 説明文つきの画像。WordPress が画像の幅を style 属性に書くので、上限を付ける */
+.wp-caption{ max-width: 100%; }
 
 /* WP 互換：画像アライン */
 :where(.entry-content, .page-content, .main-content) .alignleft{ float:left;  margin: .25rem 1rem .5rem 0; }

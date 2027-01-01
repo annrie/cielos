@@ -6,7 +6,7 @@
  *
  * @category Theme
  * @package  Cielos
- * @author   annrie <blastspinner @gmail.com>
+ * @author   annrie
  * @license  GPL-2.0-or-later
  * @link     https://github.com/annrie/cielos
  */
@@ -42,15 +42,6 @@ function cielos_theme_support()
 
     // Add post formats support: http://codex.wordpress.org/Post_Formats
     add_theme_support('post-formats', array( 'aside', 'gallery', 'link', 'image', 'quote', 'status', 'video', 'audio', 'chat' ));
-
-    $args = array(
-      'flex-width'    => true,
-      'width'         => 1200,
-      'flex-width'    => true,
-      'height'        => 200,
-      'default-image' => get_template_directory_uri() . '/dist/assets/images/top/cielos_main.jpg',
-    );
-    add_theme_support('custom-header', $args);
 
     $defaults = array(
       'default-color'          => '',

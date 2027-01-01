@@ -89,7 +89,7 @@
     <?php
     wp_link_pages(
         array(
-            'before' => '<nav id="page-nav" aria-label="' . esc_attr__('Page navigation', 'cielos') . '" class="mt-8"><p>' . __('Pages:', 'cielos'),
+            'before' => '<nav id="page-nav" aria-label="' . esc_attr__('Page navigation', 'cielos') . '" class="mt-8 clear-both"><p>' . __('Pages:', 'cielos'),
             'after'  => '</p></nav>',
         )
     );

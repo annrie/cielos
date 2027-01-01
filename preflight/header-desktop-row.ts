@@ -134,6 +134,12 @@ export const preflightHeaderDesktopRow: Preflight = {
     visibility:visible !important;
   }
 
+  /* 閉じている一覧には、場所も取らせない。見えないだけだと、段の深いメニューのときにページが右へ伸びる。
+     nav.solid.ts の :not(#menu):not(#mobile-menu) の display より強くするため、#menu を重ねる */
+  nav#menu#menu li:not(:hover, :focus-within:not([data-pointer])) > ul{
+    display:none !important;
+  }
+
   /* Esc で閉じた後（nav-control.js が印を付ける）。#menu を重ねて、上の「開く」指定より必ず強くする */
   nav#menu#menu li[data-closed] > ul{
     display:none !important;

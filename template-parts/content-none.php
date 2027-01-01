@@ -8,13 +8,15 @@
  * @since   Cielos 1.0.0
  */
 
+// ページにほかの h1 があるときは、呼び出し側が array( 'heading' => 'h2' ) を渡す
+$cielos_heading = 'h2' === ( $args['heading'] ?? '' ) ? 'h2' : 'h1';
 ?>
 
 <article class="bg-[var(--c-panel)] p-6 rounded-lg shadow-sm border border-[var(--c-border)] mb-8 text-center" aria-labelledby="page-title">
   <header class="page-header mt-[-1rem] mb-40">
-    <h1 id="page-title" class="page-title text-3xl font-bold text-[var(--c-fg)]">
+    <<?php echo tag_escape( $cielos_heading ); ?> id="page-title" class="page-title text-3xl font-bold text-[var(--c-fg)]">
       <?php esc_html_e('Nothing Found', 'cielos'); ?>
-    </h1>
+    </<?php echo tag_escape( $cielos_heading ); ?>>
   </header>
 
   <div class="page-content text-[var(--c-muted)]">

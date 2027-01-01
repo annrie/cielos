@@ -139,8 +139,7 @@ cielos/
 ├── src/                    # フロントエンドソース
 │   ├── assets/             # 画像・フォント等のアセット
 │   ├── components/         # Vue コンポーネント
-│   ├── main.ts             # エントリーポイント
-│   └── App.vue             # ルートコンポーネント
+│   └── main.ts             # エントリーポイント
 ├── preflight/              # UnoCSS プリフライトスタイル
 ├── shortcuts/              # UnoCSS ショートカット定義
 ├── template-parts/         # テンプレートパーツ
@@ -254,8 +253,7 @@ cielos/
 ├── src/                    # Frontend source
 │   ├── assets/             # Images, fonts, etc.
 │   ├── components/         # Vue components
-│   ├── main.ts             # Entry point
-│   └── App.vue             # Root component
+│   └── main.ts             # Entry point
 ├── preflight/              # UnoCSS preflight styles
 ├── shortcuts/              # UnoCSS shortcut definitions
 ├── template-parts/         # Template parts

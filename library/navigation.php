@@ -1,12 +1,12 @@
 <?php
 /**
- * ACF Option Pages
+ * メニューの場所の登録
  *
  * PHP Version >=7.0
  *
  * @category Theme
  * @package  Cielos
- * @author   annrie <blastspinner@gmail.com>
+ * @author   annrie
  * @license  GPL-2.0-or-later
  * @link     https://github.com/annrie/cielos
  */
@@ -25,7 +25,6 @@ if ( ! function_exists('cielos_register_nav_menus') ) {
             array(
                 'primary-menu' => __('Primary Menu', 'cielos'),
                 'top-bar-r'   => esc_html__('Right Top Bar', 'cielos'),
-                'mobile-nav'  => esc_html__('Mobile', 'cielos'),
                 'privacy-nav' => esc_html__('Privacy', 'cielos'),
                 'hero-record' => esc_html__('Tracks on the Record hero', 'cielos'),
             )
@@ -33,67 +32,6 @@ if ( ! function_exists('cielos_register_nav_menus') ) {
     }
 }
 add_action('after_setup_theme', 'cielos_register_nav_menus');
-
-
-/**
- * Desktop navigation - right top bar
- *
- * @link http://codex.wordpress.org/Function_Reference/wp_nav_menu
- */
-if ( ! function_exists('cielos_top_bar_r') ) {
-    function cielos_top_bar_r() {
-        wp_nav_menu(
-            array(
-                'container'      => false,
-                'menu_class'     => 'flex space-x-4 items-center',
-                'items_wrap'     => '<ul id="%1$s" class="%2$s" data-dropdown-menu>%3$s</ul>',
-                'theme_location' => 'top-bar-r',
-                'depth'          => 3,
-                'fallback_cb'    => false,
-                
-            )
-        );
-    }
-}
-
-
-/**
- * Mobile navigation - topbar (default) or offcanvas
- */
-if ( ! function_exists('cielos_mobile_nav') ) {
-    function cielos_mobile_nav() {
-        wp_nav_menu(
-            array(
-                'container'      => false,                         // Remove nav container
-                'menu'           => 'mobile-nav',
-                'menu_class'     => 'vertical menu',
-                'theme_location' => 'mobile-nav',
-                'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
-                'fallback_cb'    => false,
-                'walker'         => new Cielos_Mobile_Walker(),
-            )
-        );
-    }
-}
-
-
-/**
- * Privacy navigation
- */
-if ( ! function_exists('cielos_privacy_nav') ) {
-    function cielos_privacy_nav() {
-        wp_nav_menu(
-            array(
-                'container'      => false,
-                'menu_class'     => 'vertical menu accordion-menu',
-                'items_wrap'     => '<ul id="%1$s" class="%2$s nested privacy-menu align-center">%3$s</ul>',
-                'theme_location' => 'privacy-nav',
-                'depth'          => 3,
-                'fallback_cb'    => false,
-            )
-        );
-    }
-}
 
 
 /**

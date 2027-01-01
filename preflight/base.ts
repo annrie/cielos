@@ -16,7 +16,8 @@ export const preflightBase: Preflight = {
 *,*::before,*::after{box-sizing:border-box}
 html:focus-within{scroll-behavior:smooth}
 html{height:100%}
-body{margin:0;color:var(--c-fg);background:var(--c-panel);line-height:var(--lh-normal);letter-spacing:var(--track-normal);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* 長い URL や単語は、枠からはみ出すときだけ途中で折り返す */
+body{overflow-wrap:break-word;margin:0;color:var(--c-fg);background:var(--c-panel);line-height:var(--lh-normal);letter-spacing:var(--track-normal);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 img,svg,video,canvas{max-width:100%;height:auto}
 
 /* ---------- Typography scale hooks (texts use utilities for clamp) ---------- */

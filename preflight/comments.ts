@@ -15,6 +15,9 @@ export const preflightComments: Preflight = {
   border-left: 1px solid var(--comment-thread-line);
 }
 
+/* grid の項目は、中身より狭くならない。長い単語や表で欄ごと広がらないようにする */
+:where(.comment-list, .comment-list .children) > li{ min-width: 0; }
+
 /* 1件分の枠 */
 :where(.comment-body){
   background: var(--comment-bg);
@@ -47,7 +50,9 @@ export const preflightComments: Preflight = {
 }
 
 /* 本文 */
-:where(.comment-content){ line-height: var(--lh-normal); }
+:where(.comment-content){ line-height: var(--lh-normal); min-width: 0; }
+:where(.comment-content) :where(table, pre){ display: block; max-width: 100%; overflow-x: auto; }
+:where(.comment-content) img{ max-width: 100%; height: auto; }
 
 /* 承認待ち */
 :where(.comment-awaiting-moderation){

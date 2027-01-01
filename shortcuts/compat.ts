@@ -109,10 +109,7 @@ const compatShortcuts = [
   // 旧見出しクラス "headingNN-style" → 新 "headingNN"
   [/^heading(\d+)-style$/, ([, n]) => `heading${n}`],
 
-  // 旧タグの別名
-  ['tag', 'single-tag'],
-
-  // 旧クラス → 新ショートカット
+  // 旧クラス → 新ショートカット。tag・author・search-results は、WordPress が <body> に付けるので別名にしない
   ['header', 'site-header'],
   ['header-inner', 'site-header-inner'],
   ['gnav', 'site-nav'],
@@ -130,7 +127,6 @@ const compatShortcuts = [
 
   // WP の page-title / search-result / no-results → 新クラスに合流
   ['page-title', 'search-title'],
-  ['search-results', 'search-list'],
   ['search-result', 'search-item'],
   ['no-results', 'search-empty'],
 
@@ -235,7 +231,6 @@ const compatShortcuts = [
   ['related-list', 'related-grid'],
   ['related-item', 'related-card'],
 
-  ['author', 'author-box'],
   ['author-info', 'author-bio'],
   ['author-links', 'author-social'],
 

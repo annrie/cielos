@@ -44,12 +44,6 @@ class Cielos_Profile_Widget extends WP_Widget {
         $description  = empty($instance['description']) ? '' : $instance['description'];
         $avatar_id    = empty($instance['avatar_id']) ? 0 : absint($instance['avatar_id']);
         $layout       = empty($instance['layout']) ? self::LAYOUT_CARD : $instance['layout'];
-        $show_sns     = !empty($instance['show_sns']);
-        $sns_twitter  = empty($instance['sns_twitter']) ? '' : $instance['sns_twitter'];
-        $sns_facebook = empty($instance['sns_facebook']) ? '' : $instance['sns_facebook'];
-        $sns_instagram = empty($instance['sns_instagram']) ? '' : $instance['sns_instagram'];
-        $sns_youtube  = empty($instance['sns_youtube']) ? '' : $instance['sns_youtube'];
-        $sns_github   = empty($instance['sns_github']) ? '' : $instance['sns_github'];
         $profile_url  = empty($instance['profile_url']) ? '' : $instance['profile_url'];
 
         echo $args['before_widget'];
@@ -63,13 +57,13 @@ class Cielos_Profile_Widget extends WP_Widget {
 
         switch ($layout) {
             case self::LAYOUT_BANNER:
-                $this->render_banner($name, $description, $avatar_id, $show_sns, compact('sns_twitter', 'sns_facebook', 'sns_instagram', 'sns_youtube', 'sns_github'), $profile_url);
+                $this->render_banner($name, $description, $avatar_id, $profile_url);
                 break;
             case self::LAYOUT_SIDEBAR:
-                $this->render_sidebar($name, $description, $avatar_id, $show_sns, compact('sns_twitter', 'sns_facebook', 'sns_instagram', 'sns_youtube', 'sns_github'), $profile_url);
+                $this->render_sidebar($name, $description, $avatar_id, $profile_url);
                 break;
             default:
-                $this->render_card($name, $description, $avatar_id, $show_sns, compact('sns_twitter', 'sns_facebook', 'sns_instagram', 'sns_youtube', 'sns_github'), $profile_url);
+                $this->render_card($name, $description, $avatar_id, $profile_url);
         }
 
         echo $args['after_widget'];
@@ -78,7 +72,7 @@ class Cielos_Profile_Widget extends WP_Widget {
     /**
      * カード型レイアウト
      */
-    private function render_card($name, $description, $avatar_id, $show_sns, $sns, $profile_url) {
+    private function render_card($name, $description, $avatar_id, $profile_url) {
         ?>
         <div class="cielos-profile cielos-profile--card bg-[var(--c-panel)] rounded-xl border border-[var(--c-border)] overflow-hidden">
             <!-- ヘッダー背景 -->
@@ -111,11 +105,6 @@ class Cielos_Profile_Widget extends WP_Widget {
                     </p>
                 <?php endif; ?>
 
-                <!-- SNSリンク -->
-                <?php if ($show_sns) : ?>
-                    <?php $this->render_sns_links($sns); ?>
-                <?php endif; ?>
-
                 <!-- プロフィールリンク -->
                 <?php if ($profile_url) : ?>
                     <a href="<?php echo esc_url($profile_url); ?>" class="cielos-profile-link block w-full text-center mt-4 px-4 py-2 bg-[var(--c-primary)] text-white rounded-lg hover:bg-[var(--c-primary-dark)] transition-colors text-sm font-medium">
@@ -130,7 +119,7 @@ class Cielos_Profile_Widget extends WP_Widget {
     /**
      * サイドバー用コンパクトレイアウト
      */
-    private function render_sidebar($name, $description, $avatar_id, $show_sns, $sns, $profile_url) {
+    private function render_sidebar($name, $description, $avatar_id, $profile_url) {
         ?>
         <div class="cielos-profile cielos-profile--sidebar">
             <div class="flex items-start gap-4">
@@ -162,13 +151,6 @@ class Cielos_Profile_Widget extends WP_Widget {
                     <?php endif; ?>
                 </div>
             </div>
-
-            <!-- SNSリンク -->
-            <?php if ($show_sns) : ?>
-                <div class="mt-4">
-                    <?php $this->render_sns_links($sns, 'justify-start'); ?>
-                </div>
-            <?php endif; ?>
         </div>
         <?php
     }
@@ -176,7 +158,7 @@ class Cielos_Profile_Widget extends WP_Widget {
     /**
      * バナー型レイアウト
      */
-    private function render_banner($name, $description, $avatar_id, $show_sns, $sns, $profile_url) {
+    private function render_banner($name, $description, $avatar_id, $profile_url) {
         ?>
         <div class="cielos-profile cielos-profile--banner bg-[var(--c-panel)] rounded-xl border border-[var(--c-border)] p-6">
             <div class="flex flex-col md:flex-row items-center gap-6">
@@ -206,11 +188,6 @@ class Cielos_Profile_Widget extends WP_Widget {
                             <?php echo wp_kses_post(nl2br($description)); ?>
                         </p>
                     <?php endif; ?>
-
-                    <!-- SNSリンク -->
-                    <?php if ($show_sns) : ?>
-                        <?php $this->render_sns_links($sns, 'justify-center md:justify-start'); ?>
-                    <?php endif; ?>
                 </div>
 
                 <!-- プロフィールリンク -->
@@ -225,70 +202,6 @@ class Cielos_Profile_Widget extends WP_Widget {
     }
 
     /**
-     * SNSリンクを描画
-     */
-    private function render_sns_links($sns, $justify = 'justify-center') {
-        $links = array();
-
-        if (!empty($sns['sns_twitter'])) {
-            $links[] = array(
-                'url'   => 'https://twitter.com/' . $sns['sns_twitter'],
-                'icon'  => 'fab fa-twitter',
-                'label' => 'Twitter',
-                'color' => 'hover:text-[#1DA1F2]',
-            );
-        }
-        if (!empty($sns['sns_facebook'])) {
-            $links[] = array(
-                'url'   => 'https://facebook.com/' . $sns['sns_facebook'],
-                'icon'  => 'fab fa-facebook-f',
-                'label' => 'Facebook',
-                'color' => 'hover:text-[#4267B2]',
-            );
-        }
-        if (!empty($sns['sns_instagram'])) {
-            $links[] = array(
-                'url'   => 'https://instagram.com/' . $sns['sns_instagram'],
-                'icon'  => 'fab fa-instagram',
-                'label' => 'Instagram',
-                'color' => 'hover:text-[#E4405F]',
-            );
-        }
-        if (!empty($sns['sns_youtube'])) {
-            $links[] = array(
-                'url'   => 'https://youtube.com/' . $sns['sns_youtube'],
-                'icon'  => 'fab fa-youtube',
-                'label' => 'YouTube',
-                'color' => 'hover:text-[#FF0000]',
-            );
-        }
-        if (!empty($sns['sns_github'])) {
-            $links[] = array(
-                'url'   => 'https://github.com/' . $sns['sns_github'],
-                'icon'  => 'fab fa-github',
-                'label' => 'GitHub',
-                'color' => 'hover:text-[#333]',
-            );
-        }
-
-        if (empty($links)) return;
-        ?>
-
-        <div class="cielos-profile-sns flex <?php echo esc_attr($justify); ?> gap-3">
-            <?php foreach ($links as $link) : ?>
-                <a href="<?php echo esc_url($link['url']); ?>"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="w-10 h-10 flex items-center justify-center rounded-full bg-[var(--c-bg)] text-[var(--c-muted)] <?php echo esc_attr($link['color']); ?> transition-colors"
-                   aria-label="<?php echo esc_attr($link['label']); ?>">
-                    <i class="<?php echo esc_attr($link['icon']); ?>" aria-hidden="true"></i>
-                </a>
-            <?php endforeach; ?>
-        </div>
-        <?php
-    }
-
-    /**
      * Widget form
      */
     public function form($instance) {
@@ -298,12 +211,6 @@ class Cielos_Profile_Widget extends WP_Widget {
             'description'   => '',
             'avatar_id'     => 0,
             'layout'        => self::LAYOUT_CARD,
-            'show_sns'      => 1,
-            'sns_twitter'   => '',
-            'sns_facebook'  => '',
-            'sns_instagram' => '',
-            'sns_youtube'   => '',
-            'sns_github'    => '',
             'profile_url'   => '',
         );
         $instance = wp_parse_args((array) $instance, $defaults);
@@ -349,38 +256,6 @@ class Cielos_Profile_Widget extends WP_Widget {
             <input class="widefat" id="<?php echo esc_attr($this->get_field_id('profile_url')); ?>" name="<?php echo esc_attr($this->get_field_name('profile_url')); ?>" type="url" value="<?php echo esc_url($instance['profile_url']); ?>" placeholder="https://" />
         </p>
 
-        <hr />
-
-        <p>
-            <input type="checkbox" id="<?php echo esc_attr($this->get_field_id('show_sns')); ?>" name="<?php echo esc_attr($this->get_field_name('show_sns')); ?>" value="1" <?php checked($instance['show_sns'], 1); ?> />
-            <label for="<?php echo esc_attr($this->get_field_id('show_sns')); ?>"><?php esc_html_e('Show social links', 'cielos'); ?></label>
-        </p>
-
-        <p>
-            <label for="<?php echo esc_attr($this->get_field_id('sns_twitter')); ?>"><?php esc_html_e('Twitter username:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('sns_twitter')); ?>" name="<?php echo esc_attr($this->get_field_name('sns_twitter')); ?>" type="text" value="<?php echo esc_attr($instance['sns_twitter']); ?>" placeholder="<?php esc_attr_e( 'Without @', 'cielos' ); ?>" />
-        </p>
-
-        <p>
-            <label for="<?php echo esc_attr($this->get_field_id('sns_facebook')); ?>"><?php esc_html_e('Facebook username:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('sns_facebook')); ?>" name="<?php echo esc_attr($this->get_field_name('sns_facebook')); ?>" type="text" value="<?php echo esc_attr($instance['sns_facebook']); ?>" />
-        </p>
-
-        <p>
-            <label for="<?php echo esc_attr($this->get_field_id('sns_instagram')); ?>"><?php esc_html_e('Instagram username:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('sns_instagram')); ?>" name="<?php echo esc_attr($this->get_field_name('sns_instagram')); ?>" type="text" value="<?php echo esc_attr($instance['sns_instagram']); ?>" />
-        </p>
-
-        <p>
-            <label for="<?php echo esc_attr($this->get_field_id('sns_youtube')); ?>"><?php esc_html_e('YouTube channel:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('sns_youtube')); ?>" name="<?php echo esc_attr($this->get_field_name('sns_youtube')); ?>" type="text" value="<?php echo esc_attr($instance['sns_youtube']); ?>" placeholder="<?php esc_attr_e( 'channel/ or @username', 'cielos' ); ?>" />
-        </p>
-
-        <p>
-            <label for="<?php echo esc_attr($this->get_field_id('sns_github')); ?>"><?php esc_html_e('GitHub username:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('sns_github')); ?>" name="<?php echo esc_attr($this->get_field_name('sns_github')); ?>" type="text" value="<?php echo esc_attr($instance['sns_github']); ?>" />
-        </p>
-
         <?php
     }
 
@@ -395,12 +270,6 @@ class Cielos_Profile_Widget extends WP_Widget {
         $instance['description']   = wp_kses_post($new_instance['description']);
         $instance['avatar_id']     = absint($new_instance['avatar_id']);
         $instance['layout']        = sanitize_text_field($new_instance['layout']);
-        $instance['show_sns']      = !empty($new_instance['show_sns']) ? 1 : 0;
-        $instance['sns_twitter']   = sanitize_text_field($new_instance['sns_twitter']);
-        $instance['sns_facebook']  = sanitize_text_field($new_instance['sns_facebook']);
-        $instance['sns_instagram'] = sanitize_text_field($new_instance['sns_instagram']);
-        $instance['sns_youtube']   = sanitize_text_field($new_instance['sns_youtube']);
-        $instance['sns_github']    = sanitize_text_field($new_instance['sns_github']);
         $instance['profile_url']   = esc_url_raw($new_instance['profile_url']);
 
         return $instance;
