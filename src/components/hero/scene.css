@@ -70,9 +70,6 @@ body.header-pattern-transparent .section-hero.section-hero--scene { min-height: 
 .section-hero--scene::before,
 .section-hero--scene::after { display: none; }
 
-/* global.css はダーク時にページ全体を 80% の濃さにしている。絵がくすむので、このページだけ戻す */
-html.dark:has(.section-hero--scene, .hero-scene) { opacity: 1; }
-
 /* ボタンの文言は利用者が決める。折り返すときは、文節で切って行の長さをそろえる */
 .hero-scene :is(.hero-record__buy, .hero-sand__get, .hero-weather__get, .hero-building__words, .hero-airport__words, .hero-shop__face) { word-break: auto-phrase; text-wrap: balance; }
 
@@ -86,7 +83,6 @@ body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #heade
   --header-active-bg: rgb(var(--hero-scene-ink-rgb) / .16);
 }
 
-body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) { text-shadow: none; }
 body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) nav#menu > ul > li > a { white-space: nowrap; }
 @media (max-width: 1180px) {
   body.header-pattern-transparent .site-wrapper:has(> .section-hero--scene) #header.header-transparent:not(.is-scrolled) nav#menu > ul { gap: .125rem !important; }

@@ -10,7 +10,7 @@
  */
 
 ?>
-<footer class="<?php echo is_front_page() ? '' : 'mt-16'; ?>">
+<footer class="mt-16">
     <!-- Upper band: widgets + site info -->
     <div class="bg-[var(--footer-bg)] text-[var(--footer-fg)] px-4 py-10">
         <div class="max-w-screen-xl mx-auto">
@@ -63,7 +63,7 @@
                 <?php endif; ?>
             </div>
 
-            <!-- Social + privacy links -->
+            <!-- Legal links -->
             <div class="flex items-center gap-4">
                 <?php if (has_nav_menu('privacy-nav')) : ?>
                 <nav aria-label="<?php esc_attr_e('Legal', 'cielos'); ?>">
@@ -78,16 +78,6 @@
                     ?>
                 </nav>
                 <?php endif; ?>
-                <div class="flex items-center gap-2">
-                    <a href="https://github.com/annrie/cielos" target="_blank" rel="noopener"
-                       class="hover:opacity-100 transition-opacity" aria-label="GitHub">
-                        <span class="i-carbon-logo-github text-base" aria-hidden="true"></span>
-                    </a>
-                    <a href="https://twitter.com/muraie_jin" target="_blank" rel="noopener"
-                       class="hover:opacity-100 transition-opacity" aria-label="Twitter">
-                        <span class="i-carbon-logo-twitter text-base" aria-hidden="true"></span>
-                    </a>
-                </div>
             </div>
         </div>
     </div>

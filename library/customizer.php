@@ -101,7 +101,7 @@ function cielos_customize_register( $wp_customize ) {
         'type'        => 'select',
         'choices'     => array(
             'default'  => __( 'Default (3-column widgets)', 'cielos' ),
-            'minimal'  => __( 'Minimal (Copyright + social)', 'cielos' ),
+            'minimal'  => __( 'Minimal (Copyright only)', 'cielos' ),
             'rich'     => __( 'Rich (Full-featured 5-column)', 'cielos' ),
             'centered' => __( 'Centered (Logo + nav centered)', 'cielos' ),
             'band'     => __( 'Band (Two-tier dark bar)', 'cielos' ),
@@ -128,37 +128,15 @@ function cielos_customize_register( $wp_customize ) {
     ) );
 
     $wp_customize->add_setting( 'cielos_hero_type', array(
-        'default'           => 'definitive',
+        'default'           => 'record',
         'sanitize_callback' => 'cielos_sanitize_hero_type',
     ) );
     $wp_customize->add_control( 'cielos_hero_type', array(
         'label'       => __( 'Hero Component', 'cielos' ),
-        'description' => __( 'Select which hero component to display on the front page.', 'cielos' ),
+        'description' => __( 'Shown on pages that use the "Front" template.', 'cielos' ),
         'section'     => 'cielos_hero_section',
         'type'        => 'select',
-        'choices'     => array(
-            'definitive'        => __( 'Definitive (Week-based Effect)', 'cielos' ),
-            'gradient-mesh'     => __( 'Gradient Mesh', 'cielos' ),
-            'split-diagonal'    => __( 'Split Diagonal', 'cielos' ),
-            'glassmorphism'     => __( 'Glassmorphism', 'cielos' ),
-            'typography'        => __( 'Typography Bold', 'cielos' ),
-            'parallax-layers'   => __( 'Parallax Layers', 'cielos' ),
-            'minimal-zen'       => __( 'Minimal Zen', 'cielos' ),
-            'interactive-cards' => __( 'Interactive Cards', 'cielos' ),
-            'cinematic'         => __( 'Cinematic Video/Image', 'cielos' ),
-            'geometric'         => __( 'Geometric Shapes', 'cielos' ),
-            'scroll-reveal'     => __( 'Scroll Reveal', 'cielos' ),
-            'aurora-wave'       => __( 'Aurora Wave', 'cielos' ),
-            'record'            => __( 'Record (Day & Night Sides)', 'cielos' ),
-            'sand'              => __( 'Sand (Written on the Beach)', 'cielos' ),
-            'weather'           => __( 'Weather (Summer Weather Map)', 'cielos' ),
-            'building'          => __( 'Building (Office Windows)', 'cielos' ),
-            'airport'           => __( 'Airport (Departure Board)', 'cielos' ),
-            'shop'              => __( 'Shop (Open / Closed Sign)', 'cielos' ),
-            'window'            => __( 'Window Light (Your Photo on the Wall)', 'cielos' ),
-            'cloth'             => __( 'Cloth in the Wind (Your Photo on Linen)', 'cielos' ),
-            'mist'              => __( 'Misted Glass (Your Photo Through a Window)', 'cielos' ),
-        ),
+        'choices'     => cielos_hero_types(),
     ) );
 
     // Hero button
@@ -169,7 +147,7 @@ function cielos_customize_register( $wp_customize ) {
     ) );
     $wp_customize->add_control( 'cielos_hero_button_lead', array(
         'label'       => __( 'Button: large text', 'cielos' ),
-        'description' => __( 'Used by Record and the heroes below it in the list. Up to about 4 characters looks best. Leave empty to hide it.', 'cielos' ),
+        'description' => __( 'Up to about 4 characters looks best. Leave empty to hide it.', 'cielos' ),
         'section'     => 'cielos_hero_section',
         'type'        => 'text',
     ) );
@@ -180,7 +158,7 @@ function cielos_customize_register( $wp_customize ) {
     ) );
     $wp_customize->add_control( 'cielos_hero_button_label', array(
         'label'       => __( 'Button: text', 'cielos' ),
-        'description' => __( 'Used by every hero. Up to about 10 characters looks best.', 'cielos' ),
+        'description' => __( 'Up to about 10 characters looks best. The button appears when you enter a link below.', 'cielos' ),
         'section'     => 'cielos_hero_section',
         'type'        => 'text',
     ) );
@@ -320,13 +298,7 @@ function cielos_sanitize_footer_pattern( $value ) {
  * Sanitize hero type selection
  */
 function cielos_sanitize_hero_type( $value ) {
-    $valid = array(
-        'definitive', 'gradient-mesh', 'split-diagonal', 'glassmorphism',
-        'typography', 'parallax-layers', 'minimal-zen', 'interactive-cards',
-        'cinematic', 'geometric', 'scroll-reveal', 'aurora-wave', 'record', 'sand',
-        'weather', 'building', 'airport', 'shop', 'window', 'cloth', 'mist'
-    );
-    return in_array( $value, $valid, true ) ? $value : 'definitive';
+    return array_key_exists( $value, cielos_hero_types() ) ? $value : 'record';
 }
 
 /**

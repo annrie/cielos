@@ -3,27 +3,20 @@
  * Template Name: Front
  * Template Post Type: page
  *
- * Cielos theme showcase front page with Vue.js Hero.
- * This template only displays the Hero section.
+ * A front page that shows only the hero chosen in the Customizer.
  *
  * @package Cielos
  * @since   Cielos 1.0.0
  */
 
-get_header(); ?>
+get_header();
 
-<?php
-// Get hero type from customizer
-$hero_type = get_theme_mod( 'cielos_hero_type', 'definitive' );
-
-$hero_class = in_array( $hero_type, cielos_hero_scene_types(), true )
-  ? ' section-hero--scene section-hero--' . $hero_type
-  : '';
+$cielos_hero_type = cielos_hero_type();
 ?>
 
 <!-- ===== Hero Section ===== -->
-<main id="main" class="section-hero<?php echo esc_attr($hero_class); ?>" tabindex="-1">
-  <?php cielos_hero_mount( $hero_type ); ?>
+<main id="main" class="section-hero section-hero--scene section-hero--<?php echo esc_attr( $cielos_hero_type ); ?>" tabindex="-1">
+  <?php cielos_hero_mount( $cielos_hero_type ); ?>
 </main>
 
 <?php

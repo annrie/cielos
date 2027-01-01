@@ -28,6 +28,9 @@ get_header(); ?>
 <div class="container mx-auto px-4 py-8">
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-5">
     <main id="main" class="lg:col-span-2" role="main" tabindex="-1">
+      <?php if (!get_the_post_thumbnail_url(null, 'full')) : // 画像があるときの見出しは featured-image.php が出す ?>
+      <h1 class="sr-only"><?php echo esc_html(is_front_page() ? get_bloginfo('name', 'display') : single_post_title('', false)); ?></h1>
+      <?php endif; ?>
       <?php if (have_posts()) : ?>
       <?php get_template_part('template-parts/post-list'); ?>
       <?php else : ?>
