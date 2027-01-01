@@ -380,11 +380,6 @@ export const headingShortcuts: UserShortcuts = [
     'latest-columns-title-style',
     { selector: '#latest-columns > .flex' }, // 実DOMに合わせて：タイトル行の .flex に当てる例
   ],
-  [
-    'machaki-pickup-bridge',
-    'machaki-group-title-style',
-    { selector: '#machaki-pickup > .flex' },
-  ],
 ]
 
 export default headingShortcuts

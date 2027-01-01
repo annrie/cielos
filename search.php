@@ -23,7 +23,7 @@ get_header(); ?>
             <?php get_template_part('template-parts/content', get_post_format()); ?>
           <?php endwhile; ?>
         <?php else : ?>
-          <?php get_template_part('template-parts/content', 'none'); ?>
+          <?php get_template_part('template-parts/content', 'none', array( 'heading' => 'h2' )); ?>
         <?php endif; ?>
 
         <?php

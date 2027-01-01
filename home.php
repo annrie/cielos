@@ -34,7 +34,7 @@ get_header(); ?>
       <?php if (have_posts()) : ?>
       <?php get_template_part('template-parts/post-list'); ?>
       <?php else : ?>
-      <?php get_template_part('template-parts/content', 'none'); ?>
+      <?php get_template_part('template-parts/content', 'none', array( 'heading' => 'h2' )); ?>
       <?php endif; ?>
     </main>
     <?php get_sidebar(); ?>

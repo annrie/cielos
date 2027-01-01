@@ -2,7 +2,6 @@ import { createApp } from 'vue'
 // CSS は、読み込んだ順に並び、後のものが勝つ。見出しの装飾 → 部品 → animate.css → index.css → UnoCSS の順を保つ
 import './assets/css/heading-styles.css'
 // eslint-disable-next-line perfectionist/sort-imports -- 上の CSS を部品より先に読むため、並べ替えない
-import App from './App.vue'
 import BackToTop from './components/BackToTop.vue'
 import CommentPagination from './components/CommentPagination.vue'
 import { readNews } from './components/hero/airport/board'
@@ -38,9 +37,6 @@ if (import.meta.env.DEV) {
 //  import('virtual:unocss-devtools')
 // }
 
-// Vueアプリを作成
-const app = createApp(App)
-
 // Mount CommentPagination component if data is available
 const commentPaginationEl = document.getElementById('cielos-comment-pagination')
 if (commentPaginationEl && typeof window.cielosCommentPagination !== 'undefined') {
@@ -68,21 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[rel="external"], a[rel="nofollow external"], a[rel="external nofollow"]').forEach((anchor) => {
     anchor.setAttribute('target', '_blank')
   })
-
-  // Bibliography page: Fix counter-reset for ol[start]
-  const biblioPages = ['post-3136', 'post-4279', 'post-3395', 'post-3467']
-  const isBiblioPage = biblioPages.some(id => document.getElementById(id))
-  if (isBiblioPage) {
-    document.querySelectorAll<HTMLOListElement>('.entry-content ol[start]').forEach((ol) => {
-      const startAttr = ol.getAttribute('start')
-      if (startAttr) {
-        const start = Number.parseInt(startAttr, 10)
-        if (!Number.isNaN(start)) {
-          ol.style.counterReset = `item ${start - 1}`
-        }
-      }
-    })
-  }
 })
 
 // removed legacy theme block
@@ -124,6 +105,3 @@ document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
     }).mount(el)
   }
 })
-
-// マウント
-app.mount('#app')

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-01T04:31:15+00:00\n"
+"POT-Creation-Date: 2027-01-01T05:55:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cielos\n"
@@ -153,33 +153,15 @@ msgstr ""
 msgid "Comments are closed."
 msgstr ""
 
-#: header.php:55
+#: header.php:26
 msgid "Skip to content"
 msgstr ""
 
-#: header.php:69
+#: header.php:40
 #: home.php:22
 #: page.php:20
 #: template-parts/featured-image.php:39
 msgid "Breadcrumb"
-msgstr ""
-
-#. translators: %1$s: link to menus, %2$s: link to customize.
-#: library/cielos.php:23
-#, php-format
-msgid "Please assign a menu to the primary menu location under %1$s or %2$s the design."
-msgstr ""
-
-#. translators: %s: menu url
-#: library/cielos.php:26
-#, php-format
-msgid "<a href=\"%s\">Menus</a>"
-msgstr ""
-
-#. translators: %s: customize url
-#: library/cielos.php:31
-#, php-format
-msgid "<a href=\"%s\">Customize</a>"
 msgstr ""
 
 #. translators: 1: comment date, 2: comment time.
@@ -462,111 +444,6 @@ msgstr ""
 msgid "Bottom right"
 msgstr ""
 
-#: library/display-widgets.php:67
-msgid "Display settings"
-msgstr ""
-
-#: library/display-widgets.php:73
-msgid "Show on these page types"
-msgstr ""
-
-#: library/display-widgets.php:76
-msgid "Leave empty to show on every page"
-msgstr ""
-
-#: library/display-widgets.php:80
-msgid "Front page"
-msgstr ""
-
-#: library/display-widgets.php:81
-msgid "Posts page (blog)"
-msgstr ""
-
-#: library/display-widgets.php:82
-msgid "Single posts"
-msgstr ""
-
-#: library/display-widgets.php:83
-msgid "Pages"
-msgstr ""
-
-#: library/display-widgets.php:84
-msgid "Archives"
-msgstr ""
-
-#: library/display-widgets.php:85
-msgid "Category archives"
-msgstr ""
-
-#: library/display-widgets.php:86
-msgid "Tag archives"
-msgstr ""
-
-#: library/display-widgets.php:87
-msgid "Author archives"
-msgstr ""
-
-#: library/display-widgets.php:88
-msgid "Search results"
-msgstr ""
-
-#: library/display-widgets.php:89
-#: library/widget-areas.php:223
-msgid "404 page"
-msgstr ""
-
-#: library/display-widgets.php:107
-msgid "Show on these categories"
-msgstr ""
-
-#: library/display-widgets.php:110
-msgid "Applies to single posts and category archives. Leave empty for all categories"
-msgstr ""
-
-#: library/display-widgets.php:130
-msgid "Show on these post types"
-msgstr ""
-
-#: library/display-widgets.php:151
-msgid "Devices"
-msgstr ""
-
-#: library/display-widgets.php:155
-msgid "All devices"
-msgstr ""
-
-#: library/display-widgets.php:156
-msgid "Desktop only"
-msgstr ""
-
-#: library/display-widgets.php:157
-msgid "Mobile only"
-msgstr ""
-
-#: library/display-widgets.php:175
-msgid "Login status"
-msgstr ""
-
-#: library/display-widgets.php:179
-msgid "Everyone"
-msgstr ""
-
-#: library/display-widgets.php:180
-msgid "Logged-in users only"
-msgstr ""
-
-#: library/display-widgets.php:181
-msgid "Logged-out visitors only"
-msgstr ""
-
-#: library/display-widgets.php:199
-msgid "Page IDs to exclude"
-msgstr ""
-
-#: library/display-widgets.php:202
-msgid "Separate with commas (for example 123,456,789)"
-msgstr ""
-
 #: library/entry-meta.php:16
 msgid "Written by"
 msgstr ""
@@ -622,14 +499,10 @@ msgid "Right Top Bar"
 msgstr ""
 
 #: library/navigation.php:28
-msgid "Mobile"
-msgstr ""
-
-#: library/navigation.php:29
 msgid "Privacy"
 msgstr ""
 
-#: library/navigation.php:30
+#: library/navigation.php:29
 msgid "Tracks on the Record hero"
 msgstr ""
 
@@ -669,281 +542,88 @@ msgstr ""
 msgid "Optional. If empty, the logo above is used in dark mode too."
 msgstr ""
 
-#: library/theme-support.php:114
+#: library/theme-support.php:105
 msgid "Purple to yellow"
 msgstr ""
 
-#: library/theme-support.php:119
+#: library/theme-support.php:110
 msgid "Yellow to purple"
 msgstr ""
 
-#: library/theme-support.php:124
+#: library/theme-support.php:115
 msgid "Green to yellow"
 msgstr ""
 
-#: library/theme-support.php:129
+#: library/theme-support.php:120
 msgid "Yellow to green"
 msgstr ""
 
-#: library/theme-support.php:134
+#: library/theme-support.php:125
 msgid "Red to yellow"
 msgstr ""
 
-#: library/theme-support.php:139
+#: library/theme-support.php:130
 msgid "Yellow to red"
 msgstr ""
 
-#: library/theme-support.php:144
+#: library/theme-support.php:135
 msgid "Purple to red"
 msgstr ""
 
-#: library/theme-support.php:149
+#: library/theme-support.php:140
 msgid "Red to purple"
 msgstr ""
 
-#: library/widget-areas.php:58
+#: library/widget-areas.php:23
 msgid "Sidebar"
 msgstr ""
 
-#: library/widget-areas.php:59
+#: library/widget-areas.php:23
 msgid "The main sidebar. Appears on every page."
 msgstr ""
 
-#: library/widget-areas.php:64
+#: library/widget-areas.php:24
 msgid "Sidebar (sticky)"
 msgstr ""
 
-#: library/widget-areas.php:65
+#: library/widget-areas.php:24
 msgid "A sidebar area that stays in view while scrolling."
 msgstr ""
 
-#: library/widget-areas.php:75
-msgid "Above post title"
-msgstr ""
-
-#: library/widget-areas.php:76
-msgid "Appears above the post title, for example for ads or a call to action."
-msgstr ""
-
-#: library/widget-areas.php:81
-msgid "Below post title"
-msgstr ""
-
-#: library/widget-areas.php:82
-msgid "Appears below the post title."
-msgstr ""
-
-#: library/widget-areas.php:87
-msgid "Above post content"
-msgstr ""
-
-#: library/widget-areas.php:88
-msgid "Appears above the post content."
-msgstr ""
-
-#: library/widget-areas.php:93
-msgid "Inside post content"
-msgstr ""
-
-#: library/widget-areas.php:94
-msgid "Appears just before the first heading."
-msgstr ""
-
-#: library/widget-areas.php:99
-msgid "Below post content"
-msgstr ""
-
-#: library/widget-areas.php:100
-msgid "Appears below the post content."
-msgstr ""
-
-#: library/widget-areas.php:105
-msgid "Above post share buttons"
-msgstr ""
-
-#: library/widget-areas.php:106
-msgid "Appears above the share buttons."
-msgstr ""
-
-#: library/widget-areas.php:111
-msgid "Below post share buttons"
-msgstr ""
-
-#: library/widget-areas.php:112
-msgid "Appears below the share buttons."
-msgstr ""
-
-#: library/widget-areas.php:117
-msgid "Above related posts"
-msgstr ""
-
-#: library/widget-areas.php:118
-msgid "Appears above the related posts section."
-msgstr ""
-
-#: library/widget-areas.php:123
-msgid "Below related posts"
-msgstr ""
-
-#: library/widget-areas.php:124
-msgid "Appears below the related posts section."
-msgstr ""
-
-#: library/widget-areas.php:129
-msgid "Above post comments"
-msgstr ""
-
-#: library/widget-areas.php:130
-msgid "Appears above the comments section."
-msgstr ""
-
-#: library/widget-areas.php:135
-msgid "Below post comments"
-msgstr ""
-
-#: library/widget-areas.php:136
-msgid "Appears below the comments section."
-msgstr ""
-
-#: library/widget-areas.php:145
-msgid "Above page title"
-msgstr ""
-
-#: library/widget-areas.php:146
-msgid "Appears above the page title."
-msgstr ""
-
-#: library/widget-areas.php:151
-msgid "Below page title"
-msgstr ""
-
-#: library/widget-areas.php:152
-msgid "Appears below the page title."
-msgstr ""
-
-#: library/widget-areas.php:157
-msgid "Above page content"
-msgstr ""
-
-#: library/widget-areas.php:158
-msgid "Appears above the page content."
-msgstr ""
-
-#: library/widget-areas.php:163
-msgid "Below page content"
-msgstr ""
-
-#: library/widget-areas.php:164
-msgid "Appears below the page content."
-msgstr ""
-
-#: library/widget-areas.php:173
-msgid "Top of post list"
-msgstr ""
-
-#: library/widget-areas.php:174
-msgid "Appears at the top of the post list."
-msgstr ""
-
-#: library/widget-areas.php:179
-msgid "Middle of post list"
-msgstr ""
-
-#: library/widget-areas.php:180
-msgid "Appears partway through the post list, for example after the fifth post."
-msgstr ""
-
-#: library/widget-areas.php:185
-msgid "Bottom of post list"
-msgstr ""
-
-#: library/widget-areas.php:186
-msgid "Appears at the bottom of the post list, before the pagination."
-msgstr ""
-
-#: library/widget-areas.php:195
+#: library/widget-areas.php:25
 msgid "Footer (left)"
 msgstr ""
 
-#: library/widget-areas.php:196
+#: library/widget-areas.php:25
 msgid "Appears in the left column of the footer."
 msgstr ""
 
-#: library/widget-areas.php:201
+#: library/widget-areas.php:26
 msgid "Footer (center)"
 msgstr ""
 
-#: library/widget-areas.php:202
+#: library/widget-areas.php:26
 msgid "Appears in the center column of the footer."
 msgstr ""
 
-#: library/widget-areas.php:207
+#: library/widget-areas.php:27
 msgid "Footer (right)"
 msgstr ""
 
-#: library/widget-areas.php:208
+#: library/widget-areas.php:27
 msgid "Appears in the right column of the footer."
 msgstr ""
 
-#: library/widget-areas.php:213
+#: library/widget-areas.php:28
 msgid "Footer (mobile)"
 msgstr ""
 
-#: library/widget-areas.php:214
+#: library/widget-areas.php:28
 msgid "A footer area that appears only on mobile."
 msgstr ""
 
-#: library/widget-areas.php:224
-msgid "Appears on the 404 error page."
-msgstr ""
-
-#: library/widget-areas.php:229
 #: library/widgets/cta-box.php:30
 msgid "Call to action box"
-msgstr ""
-
-#: library/widget-areas.php:230
-msgid "A call to action area at the end of posts."
-msgstr ""
-
-#: library/widget-areas.php:240
-msgid "Sidebar widgets (Legacy)"
-msgstr ""
-
-#: library/widget-areas.php:241
-msgid "The old sidebar. Please move your widgets to \"Sidebar\"."
-msgstr ""
-
-#: library/widget-areas.php:246
-msgid "Secondary Sidebar (Legacy)"
-msgstr ""
-
-#: library/widget-areas.php:247
-msgid "The old secondary sidebar."
-msgstr ""
-
-#: library/widget-areas.php:252
-msgid "Footer widgets1 (Legacy)"
-msgstr ""
-
-#: library/widget-areas.php:253
-msgid "The old footer 1. Please move your widgets to \"Footer (left)\"."
-msgstr ""
-
-#: library/widget-areas.php:258
-msgid "Footer widgets2 (Legacy)"
-msgstr ""
-
-#: library/widget-areas.php:259
-msgid "The old footer 2. Please move your widgets to \"Footer (center)\"."
-msgstr ""
-
-#: library/widget-areas.php:264
-msgid "Footer widgets3 (Legacy)"
-msgstr ""
-
-#: library/widget-areas.php:265
-msgid "The old footer 3. Please move your widgets to \"Footer (right)\"."
 msgstr ""
 
 #: library/widgets/cta-box.php:32
@@ -991,7 +671,7 @@ msgid "Image ID:"
 msgstr ""
 
 #: library/widgets/cta-box.php:181
-#: library/widgets/profile.php:335
+#: library/widgets/profile.php:242
 msgid "ID in the media library"
 msgstr ""
 
@@ -1026,7 +706,7 @@ msgid "Large thumbnails"
 msgstr ""
 
 #: library/widgets/new-entries.php:260
-#: library/widgets/profile.php:312
+#: library/widgets/profile.php:219
 msgid "Card"
 msgstr ""
 
@@ -1166,80 +846,48 @@ msgstr ""
 msgid "Shows the profile of the author."
 msgstr ""
 
-#: library/widgets/profile.php:122
+#: library/widgets/profile.php:111
 msgid "View profile"
 msgstr ""
 
-#: library/widgets/profile.php:219
+#: library/widgets/profile.php:196
 msgid "View details"
 msgstr ""
 
-#: library/widgets/profile.php:313
+#: library/widgets/profile.php:220
 msgid "Compact"
 msgstr ""
 
-#: library/widgets/profile.php:314
+#: library/widgets/profile.php:221
 msgid "Banner"
 msgstr ""
 
-#: library/widgets/profile.php:319
+#: library/widgets/profile.php:226
 msgid "Widget title:"
 msgstr ""
 
-#: library/widgets/profile.php:320
+#: library/widgets/profile.php:227
 msgid "Leave empty to hide the title"
 msgstr ""
 
-#: library/widgets/profile.php:324
+#: library/widgets/profile.php:231
 msgid "Name:"
 msgstr ""
 
-#: library/widgets/profile.php:329
+#: library/widgets/profile.php:236
 msgid "Description:"
 msgstr ""
 
-#: library/widgets/profile.php:334
+#: library/widgets/profile.php:241
 msgid "Avatar image ID:"
 msgstr ""
 
-#: library/widgets/profile.php:339
+#: library/widgets/profile.php:246
 msgid "Layout:"
 msgstr ""
 
-#: library/widgets/profile.php:348
+#: library/widgets/profile.php:255
 msgid "Profile page URL:"
-msgstr ""
-
-#: library/widgets/profile.php:356
-msgid "Show social links"
-msgstr ""
-
-#: library/widgets/profile.php:360
-msgid "Twitter username:"
-msgstr ""
-
-#: library/widgets/profile.php:361
-msgid "Without @"
-msgstr ""
-
-#: library/widgets/profile.php:365
-msgid "Facebook username:"
-msgstr ""
-
-#: library/widgets/profile.php:370
-msgid "Instagram username:"
-msgstr ""
-
-#: library/widgets/profile.php:375
-msgid "YouTube channel:"
-msgstr ""
-
-#: library/widgets/profile.php:376
-msgid "channel/ or @username"
-msgstr ""
-
-#: library/widgets/profile.php:380
-msgid "GitHub username:"
 msgstr ""
 
 #: library/words.php:20
@@ -1498,9 +1146,9 @@ msgstr ""
 msgid "Newer posts &rarr;"
 msgstr ""
 
-#: searchform.php:14
-#: searchform.php:17
+#: searchform.php:16
 #: searchform.php:19
+#: searchform.php:21
 msgid "Search"
 msgstr ""
 
@@ -1524,33 +1172,21 @@ msgstr ""
 msgid "Recent Posts"
 msgstr ""
 
-#. translators: %s: modified date.
-#: template-parts/content-blog.php:19
-#, php-format
-msgid "Updated: %s"
-msgstr ""
-
-#: template-parts/content-blog.php:74
-#: template-parts/content.php:47
-#: template-parts/post-list.php:91
-msgid "Read more"
-msgstr ""
-
-#: template-parts/content-none.php:16
+#: template-parts/content-none.php:18
 msgid "Nothing Found"
 msgstr ""
 
 #. translators: %1$s: new post url
-#: template-parts/content-none.php:27
+#: template-parts/content-none.php:29
 #, php-format
 msgid "Ready to publish your first post? <a href=\"%1$s\" class=\"text-[var(--c-primary)] hover:underline\">Get started here</a>."
 msgstr ""
 
-#: template-parts/content-none.php:35
+#: template-parts/content-none.php:37
 msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
 msgstr ""
 
-#: template-parts/content-none.php:42
+#: template-parts/content-none.php:44
 msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
 msgstr ""
 
@@ -1578,6 +1214,11 @@ msgstr ""
 
 #: template-parts/content.php:37
 msgid "Continue reading..."
+msgstr ""
+
+#: template-parts/content.php:47
+#: template-parts/post-list.php:91
+msgid "Read more"
 msgstr ""
 
 #. translators: %s: title of the posts page.
@@ -1615,40 +1256,40 @@ msgstr ""
 #: template-parts/header-centered.php:23
 #: template-parts/header-default.php:23
 #: template-parts/header-split.php:23
-#: template-parts/header-transparent.php:29
+#: template-parts/header-transparent.php:23
 msgid "Menu"
 msgstr ""
 
 #: template-parts/header-centered.php:44
 #: template-parts/header-default.php:37
-#: template-parts/header-minimal.php:51
+#: template-parts/header-minimal.php:39
 #: template-parts/header-split.php:65
-#: template-parts/header-transparent.php:43
+#: template-parts/header-transparent.php:37
 msgid "Main menu"
 msgstr ""
 
 #: template-parts/header-centered.php:59
 #: template-parts/header-default.php:53
 #: template-parts/header-split.php:81
-#: template-parts/header-transparent.php:59
+#: template-parts/header-transparent.php:53
 msgid "Mobile menu"
 msgstr ""
 
 #: template-parts/header-default.php:32
 #: template-parts/header-split.php:60
-#: template-parts/header-transparent.php:38
+#: template-parts/header-transparent.php:32
 msgid "Site navigation"
 msgstr ""
 
-#: template-parts/header-minimal.php:34
+#: template-parts/header-minimal.php:22
 msgid "Open menu"
 msgstr ""
 
-#: template-parts/header-minimal.php:44
+#: template-parts/header-minimal.php:32
 msgid "Navigation"
 msgstr ""
 
-#: template-parts/header-minimal.php:46
+#: template-parts/header-minimal.php:34
 msgid "Close menu"
 msgstr ""
 

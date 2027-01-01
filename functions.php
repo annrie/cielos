@@ -9,7 +9,6 @@
 /* Includes (元の構成を維持) */
 /* -------------------------------------------------------------------------- */
 require_once 'library/widget-areas.php';
-require_once 'library/display-widgets.php';
 require_once 'library/theme-support.php';
 
 // カスタムウィジェット
@@ -56,17 +55,6 @@ function cielos_header_pattern_body_class( $classes ) {
     return $classes;
 }
 add_filter( 'body_class', 'cielos_header_pattern_body_class' );
-
-/* -------------------------------------------------------------------------- */
-/* Add featured image URL to page REST API responses */
-/* -------------------------------------------------------------------------- */
-function cielos_add_featured_image_to_pages_api($response, $post, $request) {
-    if (has_post_thumbnail($post->ID)) {
-        $response->data['featured_image_url'] = get_the_post_thumbnail_url($post->ID, 'full');
-    }
-    return $response;
-}
-add_filter('rest_prepare_page', 'cielos_add_featured_image_to_pages_api', 10, 3);
 
 /* -------------------------------------------------------------------------- */
 /* 画像の遅延読み込みとデコード最適化（フィルタで既定付与） */
@@ -122,29 +110,6 @@ add_action('wp_enqueue_scripts', function () {
   $link = ':where(.entry-content, .page-content, .main-content) a[href^="https://"]';
   wp_add_inline_style('cielos-style', "{$link}[href*=\"//{$host}\"]::after,{$link}[href*=\"//www.{$host}\"]::after{content:none !important}");
 }, 30);
-
-/* -------------------------------------------------------------------------- */
-/* Favicon bundle (theme-local files)                                         */
-/* -------------------------------------------------------------------------- */
-function cielos_output_favicons(): void {
-  // Use WordPress Site Icon when configured in Customizer.
-  if (function_exists('has_site_icon') && has_site_icon()) {
-    return;
-  }
-
-  $base_uri = get_template_directory_uri() . '/public/favicons';
-  $base_dir = trailingslashit(get_template_directory()) . 'public/favicons';
-  $asset = static function (string $name) use ($base_uri, $base_dir): string {
-    $path = $base_dir . '/' . $name;
-    $ver = file_exists($path) ? (string)filemtime($path) : (string)time();
-    return $base_uri . '/' . $name . '?v=' . rawurlencode($ver);
-  };
-
-  // Keep tab favicon deterministic: single URL only (avoid post-load swaps).
-  echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url($asset('favicon-32x32.png')) . '">' . "\n";
-  echo '<meta name="theme-color" content="#0b1220">' . "\n";
-}
-add_action('wp_head', 'cielos_output_favicons', 1);
 
 /* -------------------------------------------------------------------------- */
 /* アイキャッチ代わりの見出し用ヘルパー                                          */

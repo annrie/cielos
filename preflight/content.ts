@@ -5,7 +5,6 @@ const css = String.raw`
 /* ===== Content: structure & base spacing (page-agnostic) ===== */
 
 /* Container classes for stable mobile display */
-.machaki,
 .panel {
   width: 100%;
   max-width: 100%;
@@ -24,12 +23,15 @@ const css = String.raw`
 :where(.entry-content, .page-content, .main-content)
   :where(h1,h2,h3,h4,h5,h6)
   :not([class*="heading"])
-  :not(.latest-columns-title-style)
-  :not(.machaki-group-title-style) {
+  :not(.latest-columns-title-style) {
   line-height: var(--lh-tight);
   letter-spacing: var(--track-tight);
   margin-top: 1.5rem;
   margin-bottom: .5rem;
+}
+
+:where(.entry-content) h2{
+  border-left-color: var(--c-primary);
 }
 
 /* Lists */
@@ -182,6 +184,13 @@ const css = String.raw`
   line-height: var(--prose-lh);
 }
 
+/* 最後に回り込みの画像があっても、本文の枠の中に収める */
+:where(.entry-content, .page-content, .main-content)::after{
+  content: "";
+  display: block;
+  clear: both;
+}
+
 /* 段落とベース要素の間隔 */
 :where(.entry-content, .page-content, .main-content)
   :where(p, ul, ol, pre, blockquote, table, figure){
@@ -192,13 +201,12 @@ const css = String.raw`
 :where(.entry-content, .page-content, .main-content)
   :where(h1,h2,h3,h4,h5,h6)
   :not([class*="heading"])
-  :not(.latest-columns-title-style)
-  :not(.machaki-group-title-style){
+  :not(.latest-columns-title-style){
   /* 余白だけ（色やサイズは触らない） */
   margin: 1.25rem 0 .5rem;
 }
 
-/* page.php の h2 に heading04-3 スタイル（僭越図書館ページと同じ） */
+/* page.php の h2 に heading04-3 スタイル */
 .page-template-default :where(.entry-content) h2:not([class*="heading"]) {
   position: relative;
   padding-top: 1.25rem;
@@ -269,147 +277,6 @@ const css = String.raw`
   box-shadow: inset 1px 1px 1px #777;
 }
 
-/* Bibliography dt styling for parent page 2410 */
-.parent-pageid-2410 article .entry-content dl dt {
-  margin-bottom: -1px;
-  padding: 0.5rem;
-  background-color: #1e90ff;
-  color: #fff;
-  font-size: 0.875rem;
-  text-shadow: 1px 1px rgba(0, 0, 0, 0.4);
-}
-
-/* Bibliography censor-button container - flex layout (限定: machaki_shorts_lists のみ) */
-.parent-pageid-2410 article .entry-content :where(ul.machaki_shorts_lists, ol.machaki_shorts_lists, dl.machaki_shorts_lists dd > ul) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.333rem 0.5rem; /* row-gap column-gap */
-  padding-left: 0;
-  margin-left: 0;
-  margin-right: 0;
-}
-
-.parent-pageid-2410 article .entry-content :where(ul.machaki_shorts_lists, ol.machaki_shorts_lists, dl.machaki_shorts_lists dd > ul) > li {
-  list-style-type: none;
-  flex-shrink: 0;
-}
-
-/* Bibliography li > a.censor-button styling */
-.parent-pageid-2410 article .entry-content li > a.censor-button {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  background-color: #2199e8;
-  color: #fff;
-  font-size: 0.875rem;
-  font-weight: bold;
-  text-decoration: none;
-  border-radius: 0.25rem;
-  transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-.parent-pageid-2410 article .entry-content li > a.censor-button:hover {
-  background-color: #1a7ab8;
-  transform: translateY(-1px);
-}
-
-/* Genre-specific colors for censor-button (Light mode) */
-/* SF - post-2412 */
-article#post-2412 .entry-content li > a.censor-button {
-  background-color: #4d1cff;
-}
-article#post-2412 .entry-content li > a.censor-button:hover {
-  background-color: #3d0fcc;
-}
-
-/* 冒険小説 - post-2414 */
-article#post-2414 .entry-content li > a.censor-button {
-  background-color: #969;
-}
-article#post-2414 .entry-content li > a.censor-button:hover {
-  background-color: #757;
-}
-
-/* ミステリー - post-2416 */
-article#post-2416 .entry-content li > a.censor-button {
-  background-color: #ed181e;
-}
-article#post-2416 .entry-content li > a.censor-button:hover {
-  background-color: #c01318;
-}
-
-/* 時代・伝奇 - post-2418 */
-article#post-2418 .entry-content li > a.censor-button {
-  background-color: #2f8b20;
-}
-article#post-2418 .entry-content li > a.censor-button:hover {
-  background-color: #256f19;
-}
-
-/* ホラー - post-2544 */
-article#post-2544 .entry-content li > a.censor-button {
-  background-color: #000;
-}
-article#post-2544 .entry-content li > a.censor-button:hover {
-  background-color: #333;
-}
-
-/* 短編集 - post-2805 */
-article#post-2805 .entry-content li > a.censor-button {
-  background-color: #2199e8;
-}
-article#post-2805 .entry-content li > a.censor-button:hover {
-  background-color: #1a7ab8;
-}
-
-/* Dark mode colors for censor-button */
-/* SF - post-2412 */
-.dark article#post-2412 .entry-content li > a.censor-button {
-  background-color: #8c6aff;
-}
-.dark article#post-2412 .entry-content li > a.censor-button:hover {
-  background-color: #a085ff;
-}
-
-/* 冒険小説 - post-2414 */
-.dark article#post-2414 .entry-content li > a.censor-button {
-  background-color: #9b6ba9;
-}
-.dark article#post-2414 .entry-content li > a.censor-button:hover {
-  background-color: #ab7bb9;
-}
-
-/* ミステリー - post-2416 */
-.dark article#post-2416 .entry-content li > a.censor-button {
-  background-color: #d91f28;
-}
-.dark article#post-2416 .entry-content li > a.censor-button:hover {
-  background-color: #e93f48;
-}
-
-/* 時代・伝奇 - post-2418 */
-.dark article#post-2418 .entry-content li > a.censor-button {
-  background-color: #2f8b20;
-}
-.dark article#post-2418 .entry-content li > a.censor-button:hover {
-  background-color: #3fa830;
-}
-
-/* ホラー - post-2544 */
-.dark article#post-2544 .entry-content li > a.censor-button {
-  background-color: #666;
-}
-.dark article#post-2544 .entry-content li > a.censor-button:hover {
-  background-color: #888;
-}
-
-/* 短編集 - post-2805 */
-.dark article#post-2805 .entry-content li > a.censor-button {
-  background-color: #2199e8;
-}
-.dark article#post-2805 .entry-content li > a.censor-button:hover {
-  background-color: #3bb0ff;
-}
-
 /* リンク */
 :where(.entry-content, .page-content, .main-content) a{
   color: var(--prose-link);
@@ -418,6 +285,16 @@ article#post-2805 .entry-content li > a.censor-button:hover {
 }
 :where(.entry-content, .page-content, .main-content) a:hover{
   color: var(--prose-link-hover);
+}
+
+/* ボタンの形のリンク（ボタンブロック、ファイルブロックのダウンロード）。本文のリンクの色と下線（prose、.entry-content a、.dark a）に負けない強さにする。
+   色を選んだボタンは、WordPress の色のクラス（!important）か style 属性が勝つ */
+:is(.entry-content, .page-content, .main-content) :is(.wp-block-button__link, a.wp-element-button){
+  color: var(--btn-fg);
+  text-decoration: none;
+}
+:is(.entry-content, .page-content, .main-content) .is-style-outline > .wp-block-button__link{
+  color: var(--btn-outline-fg);
 }
 
 /* リスト */
@@ -519,6 +396,14 @@ article#post-2805 .entry-content li > a.censor-button:hover {
   color: var(--table-caption-fg); font-size: .875em;
 }
 
+/* ブロックの表（figure の中）は WordPress の CSS が横スクロールにする。それ以外の表は、狭い画面でだけここで同じにする */
+@media (max-width: 640px){
+  :where(.entry-content, .page-content, .main-content) > table{
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 /* レスポンシブテーブル用のラッパ */
 :where(.entry-content, .page-content, .main-content) .table-responsive{
   overflow: auto; -webkit-overflow-scrolling: touch;
@@ -538,6 +423,9 @@ article#post-2805 .entry-content li > a.censor-button:hover {
   color: var(--caption-fg);
   font-size: .875em; margin-top: .35rem;
 }
+
+/* 説明文つきの画像。WordPress が画像の幅を style 属性に書くので、上限を付ける */
+.wp-caption{ max-width: 100%; }
 
 /* WP 互換：画像アライン */
 :where(.entry-content, .page-content, .main-content) .alignleft{ float:left;  margin: .25rem 1rem .5rem 0; }

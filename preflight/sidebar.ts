@@ -30,10 +30,6 @@ export const preflightSidebar: Preflight = {
   overflow-wrap: break-word;
   word-break: break-word;
 }
-:where(.sidebar, #sidebar, aside.sidebar, .widget) a{
-  overflow-wrap: break-word;
-  word-break: break-all;
-}
 
 /* 現在のページ/カテゴリをハイライト */
 :where(.widget) .current_page_item > a,

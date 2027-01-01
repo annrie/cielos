@@ -46,6 +46,13 @@ export const preflightFooter: Preflight = {
   border-color: var(--footer-border, rgba(255,255,255,0.15)) !important;
 }
 
+/* カレンダーの曜日の行とマスは、サイドバー用の白い地色だと、フッターの明るい文字が読めない */
+:where(body) > footer .widget_calendar{
+  --cal-bc: var(--footer-border);
+  --cal-th-bg: transparent;
+  --cal-td-bg-hover: transparent;
+}
+
 /* Ensure all widget text inherits footer foreground color */
 :where(body) > footer .widget,
 :where(body) > footer .widget-title,
@@ -56,7 +63,7 @@ export const preflightFooter: Preflight = {
 :where(body) > footer .widget p,
 :where(body) > footer .widget span,
 :where(body) > footer .footer-widget-area,
-:where(body) > footer .footer-widget-area *:not(a){
+:where(body) > footer .footer-widget-area *:not(a, button, input, select, option, textarea){
   color: var(--footer-fg) !important;
 }
 

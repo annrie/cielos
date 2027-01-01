@@ -82,8 +82,7 @@ html.dark #single article footer {
 :where(body.single, .single, #single) .post-content
   :where(h1,h2,h3,h4,h5,h6)
   :not([class*="heading"])
-  :not(.latest-columns-title-style)
-  :not(.machaki-group-title-style) {
+  :not(.latest-columns-title-style) {
   line-height: var(--lh-tight);
   letter-spacing: var(--track-tight);
   margin-top: 1.5rem;
@@ -271,6 +270,7 @@ html.dark #single article footer {
   position: relative;
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 :where(body.single, .single, #single, body.page) .post-navigation .nav-previous:hover,
 :where(body.single, .single, #single, body.page) .post-navigation .nav-next:hover {
@@ -312,6 +312,7 @@ html.dark #single article footer {
   text-decoration: none;
   color: var(--c-fg);
   display: block;
+  min-width: 0;
 }
 /* ボタン全体をクリック可能に（stretched-link） */
 :where(body.single, .single, #single, body.page) .post-navigation .nav-previous,

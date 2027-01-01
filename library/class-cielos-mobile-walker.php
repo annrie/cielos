@@ -1,7 +1,7 @@
 <?php
 class Cielos_Mobile_Walker extends Walker_Nav_Menu {
   public function start_lvl( &$output, $depth = 0, $args = null ) {
-    $output .= '<ul id="menu-global-mobile" class="sub-menu">';
+    $output .= '<ul class="sub-menu">';
   }
   public function end_lvl( &$output, $depth = 0, $args = null ) {
     $output .= '</ul>';
