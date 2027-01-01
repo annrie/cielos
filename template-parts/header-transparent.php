@@ -9,30 +9,18 @@
  * @since   Cielos 1.0.0
  */
 
-$theme_uri = get_template_directory_uri();
 ?>
 <style>
 #header.header-transparent{position:absolute!important;top:0;left:0;right:0;background:transparent!important;background-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
 #header.header-transparent.is-scrolled{position:fixed!important;background:var(--header-bg)!important;background-color:var(--header-bg)!important;box-shadow:0 1px 3px rgba(0,0,0,.1)!important;backdrop-filter:blur(12px)!important}
 body.admin-bar #header.header-transparent{top:46px!important}
 @media (min-width:783px){body.admin-bar #header.header-transparent{top:32px!important}}
-.site-branding-icon{display:inline-flex;align-items:center;line-height:1;height:auto}
-.site-branding-icon .site-logo-light,.site-branding-icon .site-logo-dark{height:calc(var(--logo-h,40px) + 16px);width:auto;max-width:none;display:block}
-.site-branding-icon .site-logo-dark{display:none}
-html.dark .site-branding-icon .site-logo-light{display:none}
-html.dark .site-branding-icon .site-logo-dark{display:block}
-@media (max-width:1023.98px){.site-branding-icon .site-logo-light,.site-branding-icon .site-logo-dark{height:calc(var(--logo-h,48px) + 14px)}}
 </style>
 <header id="header" class="header-transparent min-h-[var(--header-h)] z-10 text-white transition-all duration-300">
   <!-- Mobile ( < lg ) -->
   <div id="header-mobile" class="lg:hidden flex items-center justify-between px-4 py-2">
     <a rel="home" href="<?php echo esc_url(home_url('/')); ?>" class="flex items-center" style="flex:1 1 auto">
-      <span class="site-branding-icon">
-        <img src="<?php echo esc_url($theme_uri); ?>/src/assets/images/site-logo-light.png"
-             alt="<?php echo esc_attr(get_bloginfo('name')); ?>" class="site-logo-light">
-        <img src="<?php echo esc_url($theme_uri); ?>/src/assets/images/site-logo-dark.png"
-             alt="" class="site-logo-dark" aria-hidden="true">
-      </span>
+      <?php cielos_site_logo(); ?>
     </a>
     <div class="flex items-center gap-x-2">
       <?php get_template_part('template-parts/header', 'theme-toggle', array('id' => 'mobile', 'size' => '18')); ?>
@@ -49,12 +37,7 @@ html.dark .site-branding-icon .site-logo-dark{display:block}
   <!-- Desktop ( >= lg ) -->
   <section id="header-desktop" class="hidden lg:flex items-center justify-between px-6 py-3" aria-label="<?php esc_attr_e('Site navigation', 'cielos'); ?>">
     <a href="<?php echo esc_url(home_url('/')); ?>" rel="home" class="flex-shrink-0 flex items-center">
-      <span class="site-branding-icon">
-        <img src="<?php echo esc_url($theme_uri); ?>/src/assets/images/site-logo-light.png"
-             alt="<?php echo esc_attr(get_bloginfo('name')); ?>" class="site-logo-light">
-        <img src="<?php echo esc_url($theme_uri); ?>/src/assets/images/site-logo-dark.png"
-             alt="" class="site-logo-dark" aria-hidden="true">
-      </span>
+      <?php cielos_site_logo(); ?>
     </a>
 
     <nav id="menu" class="lg:flex items-center gap-x-6 ml-auto" aria-label="<?php esc_attr_e('Main menu', 'cielos'); ?>">

@@ -1530,9 +1530,17 @@
   }
 }
 
-:root{ --logo-h: 40px; }                  /* デスクトップ既定 */
+:root{
+  --logo-h: 40px;                         /* デスクトップ既定 */
+  --brand-max-w: min(24rem, 32vw);        /* ロゴとサイト名の幅の上限。メニューの場所を残す */
+  --site-name-fs: 1.5rem;                 /* ロゴが無いときに出すサイト名 */
+  --site-name-lh: 1.2;
+}
 @media (max-width:1023.98px){
-  :root{ --logo-h: 48px; }                /* モバイルで少し大きく */
+  :root{
+    --logo-h: 48px;                       /* モバイルで少し大きく */
+    --brand-max-w: calc(100vw - 8.5rem);  /* 右のボタン2つの分を空ける */
+  }
 }
 
 /* ===== Cielos ヘッダー配色 =====

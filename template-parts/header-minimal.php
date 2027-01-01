@@ -9,15 +9,8 @@
  * @since   Cielos 1.0.0
  */
 
-$theme_uri = get_template_directory_uri();
 ?>
 <style>
-.site-branding-icon{display:inline-flex;align-items:center;line-height:1}
-.site-branding-icon .site-logo-light,.site-branding-icon .site-logo-dark{height:calc(var(--logo-h,40px) + 16px);width:auto;max-width:none;display:block}
-.site-branding-icon .site-logo-dark{display:none}
-html.dark .site-branding-icon .site-logo-light{display:none}
-html.dark .site-branding-icon .site-logo-dark{display:block}
-@media (max-width:1023.98px){.site-branding-icon .site-logo-light,.site-branding-icon .site-logo-dark{height:calc(var(--logo-h,48px) + 14px)}}
 .fullscreen-nav{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:4.5rem 1rem;border:0;overflow-y:auto;background:var(--header-bg);opacity:0;pointer-events:none;transition:opacity .3s ease,display .3s allow-discrete,overlay .3s allow-discrete}
 .fullscreen-nav[open]{display:flex;opacity:1;pointer-events:auto}
 @starting-style{.fullscreen-nav[open]{opacity:0}}
@@ -32,12 +25,7 @@ html.dark .site-branding-icon .site-logo-dark{display:block}
 <header id="header" class="min-h-[var(--header-h)] sticky top-0 z-10 bg-[var(--header-bg)] text-[var(--header-fg)] backdrop-blur">
   <div class="flex items-center justify-between px-4 py-2">
     <a rel="home" href="<?php echo esc_url(home_url('/')); ?>" class="flex items-center">
-      <span class="site-branding-icon">
-        <img src="<?php echo esc_url($theme_uri); ?>/src/assets/images/site-logo-light.png"
-             alt="<?php echo esc_attr(get_bloginfo('name')); ?>" class="site-logo-light">
-        <img src="<?php echo esc_url($theme_uri); ?>/src/assets/images/site-logo-dark.png"
-             alt="" class="site-logo-dark" aria-hidden="true">
-      </span>
+      <?php cielos_site_logo(); ?>
     </a>
     <div class="flex items-center gap-x-2">
       <?php get_template_part('template-parts/header', 'theme-toggle', array('id' => 'minimal', 'size' => '18')); ?>

@@ -2,16 +2,14 @@
 /**
  * Footer Pattern: Rich
  *
- * Full-featured footer with site info, 4-column links,
- * newsletter signup, social links, and copyright bar.
+ * Site info, 3 widget columns, copyright bar, and legal links.
  *
  * @package Cielos
  * @since   Cielos 1.0.0
  */
 
-$theme_uri = get_template_directory_uri();
 ?>
-<footer class="bg-[var(--footer-bg)] text-[var(--footer-fg)] <?php echo is_front_page() ? '' : 'mt-16'; ?>">
+<footer class="bg-[var(--footer-bg)] text-[var(--footer-fg)] mt-16">
     <div class="max-w-screen-xl mx-auto px-4 py-12">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
             <!-- Site info -->
@@ -22,19 +20,6 @@ $theme_uri = get_template_directory_uri();
                 <p class="text-sm opacity-80 leading-relaxed mb-4 max-w-sm">
                     <?php bloginfo('description'); ?>
                 </p>
-                <!-- Social links -->
-                <div class="flex items-center gap-3">
-                    <a href="https://github.com/annrie/cielos" target="_blank" rel="noopener"
-                       class="w-9 h-9 flex items-center justify-center rounded-lg bg-[var(--footer-fg)]/10 hover:bg-[var(--footer-fg)]/20 transition-colors"
-                       aria-label="GitHub">
-                        <span class="i-carbon-logo-github text-lg" aria-hidden="true"></span>
-                    </a>
-                    <a href="https://twitter.com/muraie_jin" target="_blank" rel="noopener"
-                       class="w-9 h-9 flex items-center justify-center rounded-lg bg-[var(--footer-fg)]/10 hover:bg-[var(--footer-fg)]/20 transition-colors"
-                       aria-label="Twitter">
-                        <span class="i-carbon-logo-twitter text-lg" aria-hidden="true"></span>
-                    </a>
-                </div>
             </div>
 
             <!-- Widget columns -->

@@ -7,27 +7,14 @@ import BackToTop from './components/BackToTop.vue'
 import CommentPagination from './components/CommentPagination.vue'
 import { readNews } from './components/hero/airport/board'
 import { readMenu } from './components/hero/building/windows'
-// Hero Showcase Components
 import HeroAirport from './components/hero/HeroAirport.vue'
-import HeroAuroraWave from './components/hero/HeroAuroraWave.vue'
 import HeroBuilding from './components/hero/HeroBuilding.vue'
-import { isSafe, readButton, readGuides } from './components/hero/heroButton'
-import HeroCinematic from './components/hero/HeroCinematic.vue'
+import { readButton } from './components/hero/heroButton'
 import HeroCloth from './components/hero/HeroCloth.vue'
-import HeroDefinitive from './components/hero/HeroDefinitive.vue'
-import HeroGeometric from './components/hero/HeroGeometric.vue'
-import HeroGlassmorphism from './components/hero/HeroGlassmorphism.vue'
-import HeroGradientMesh from './components/hero/HeroGradientMesh.vue'
-import HeroInteractiveCards from './components/hero/HeroInteractiveCards.vue'
-import HeroMinimalZen from './components/hero/HeroMinimalZen.vue'
 import HeroMist from './components/hero/HeroMist.vue'
-import HeroParallaxLayers from './components/hero/HeroParallaxLayers.vue'
 import HeroRecord from './components/hero/HeroRecord.vue'
 import HeroSand from './components/hero/HeroSand.vue'
-import HeroScrollReveal from './components/hero/HeroScrollReveal.vue'
 import HeroShop from './components/hero/HeroShop.vue'
-import HeroSplitDiagonal from './components/hero/HeroSplitDiagonal.vue'
-import HeroTypography from './components/hero/HeroTypography.vue'
 import HeroWeather from './components/hero/HeroWeather.vue'
 import HeroWindow from './components/hero/HeroWindow.vue'
 import { readPhoto } from './components/hero/photo/settings'
@@ -106,29 +93,17 @@ if ('serviceWorker' in navigator && import.meta.env.DEV) {
   })
 }
 
-// Mount Hero Showcase Components
+// ヒーロー。種類は library/hero.php の cielos_hero_types() と揃える
 const heroComponentMap: Record<string, any> = {
-  'gradient-mesh': HeroGradientMesh,
-  'split-diagonal': HeroSplitDiagonal,
-  'glassmorphism': HeroGlassmorphism,
-  'typography': HeroTypography,
-  'parallax-layers': HeroParallaxLayers,
-  'minimal-zen': HeroMinimalZen,
-  'interactive-cards': HeroInteractiveCards,
-  'cinematic': HeroCinematic,
-  'geometric': HeroGeometric,
-  'scroll-reveal': HeroScrollReveal,
-  'aurora-wave': HeroAuroraWave,
-  'definitive': HeroDefinitive,
-  'record': HeroRecord,
-  'sand': HeroSand,
-  'weather': HeroWeather,
-  'building': HeroBuilding,
-  'airport': HeroAirport,
-  'shop': HeroShop,
-  'window': HeroWindow,
-  'cloth': HeroCloth,
-  'mist': HeroMist,
+  record: HeroRecord,
+  sand: HeroSand,
+  weather: HeroWeather,
+  building: HeroBuilding,
+  airport: HeroAirport,
+  shop: HeroShop,
+  window: HeroWindow,
+  cloth: HeroCloth,
+  mist: HeroMist,
 }
 
 document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
@@ -142,8 +117,6 @@ document.querySelectorAll<HTMLElement>('.hero-showcase-mount').forEach((el) => {
       button: readButton(el.dataset.button),
       // 使わない種類に渡すと、根の要素に属性として付いてしまう
       ...(['record', 'building', 'airport'].includes(heroType) && { menu: readMenu(el.dataset.menu) }),
-      ...(el.dataset.demo && isSafe(el.dataset.demo) && { demoUrl: el.dataset.demo }),
-      ...(heroType === 'definitive' && { guides: readGuides(el.dataset.guides) }),
       ...(heroType === 'airport' && { news: readNews(el.dataset.news) }),
       ...(heroType === 'shop' && { shop: readShop(el.dataset.shop) }),
       ...(el.dataset.photo && { photo: readPhoto(el.dataset.photo) }),

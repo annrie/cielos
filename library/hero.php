@@ -6,23 +6,49 @@
  */
 
 /**
- * ヒーローのボタンの既定値。カスタマイザーで変えていない項目に使う。
- * src/components/hero/heroButton.ts の DEFAULT_BUTTON と揃える
+ * ヒーローの種類と、カスタマイザーに出す名前。どれも画面いっぱいの絵を見せるもので、
+ * 透明ヘッダーと高さの決まり(src/components/hero/scene.css)を共有する。src/main.ts の heroComponentMap と揃える
+ *
+ * @return array 種類 => 名前
  */
-function cielos_hero_button_defaults() {
+function cielos_hero_types() {
     return array(
-        'cielos_hero_button_lead'    => __( 'Free', 'cielos' ),
-        'cielos_hero_button_label'   => __( 'Download', 'cielos' ),
-        'cielos_hero_button_url'     => 'https://github.com/annrie/cielos',
-        'cielos_hero_button_new_tab' => true,
+        'record'   => __( 'Record (Day & Night Sides)', 'cielos' ),
+        'sand'     => __( 'Sand (Written on the Beach)', 'cielos' ),
+        'weather'  => __( 'Weather (Summer Weather Map)', 'cielos' ),
+        'building' => __( 'Building (Office Windows)', 'cielos' ),
+        'airport'  => __( 'Airport (Departure Board)', 'cielos' ),
+        'shop'     => __( 'Shop (Open / Closed Sign)', 'cielos' ),
+        'window'   => __( 'Window Light (Your Photo on the Wall)', 'cielos' ),
+        'cloth'    => __( 'Cloth in the Wind (Your Photo on Linen)', 'cielos' ),
+        'mist'     => __( 'Misted Glass (Your Photo Through a Window)', 'cielos' ),
     );
 }
 
 /**
- * 画面いっぱいの絵を見せる種類。透明ヘッダーと高さの決まり(src/components/hero/scene.css)を共有する
+ * v1.0.55 までの page-templates/front.php が呼ぶ。子テーマがその写しを持っていても止まらないように残す
  */
 function cielos_hero_scene_types() {
-    return array_merge( array( 'record', 'sand', 'weather', 'building', 'airport', 'shop' ), cielos_hero_photo_types() );
+    return array_keys( cielos_hero_types() );
+}
+
+/**
+ * カスタマイザーで選んだ種類。v1.0 にあった種類など、今は無いものが保存されていれば「record」にする
+ */
+function cielos_hero_type() {
+    return cielos_sanitize_hero_type( get_theme_mod( 'cielos_hero_type', 'record' ) );
+}
+
+/**
+ * ヒーローのボタンの既定値。リンク先が空のあいだはボタンを出さない
+ */
+function cielos_hero_button_defaults() {
+    return array(
+        'cielos_hero_button_lead'    => '',
+        'cielos_hero_button_label'   => __( 'Learn more', 'cielos' ),
+        'cielos_hero_button_url'     => '',
+        'cielos_hero_button_new_tab' => false,
+    );
 }
 
 /**
@@ -74,40 +100,6 @@ function cielos_hero_menu_items( $location = 'primary-menu' ) {
  */
 function cielos_hero_tracks() {
     return cielos_hero_menu_items( has_nav_menu( 'hero-record' ) ? 'hero-record' : 'primary-menu' );
-}
-
-/**
- * 前からある12種類の「デモを見る」の行き先。Hero Showcase のテンプレートを使う公開中のページが無ければ、空
- */
-function cielos_hero_demo_url() {
-    $pages = get_posts( array(
-        'post_type'    => 'page',
-        'numberposts'  => 1,
-        'has_password' => false,
-        'orderby'      => 'ID',
-        'order'        => 'ASC',
-        'meta_key'     => '_wp_page_template',
-        'meta_value'   => 'page-templates/page-hero-showcase.php',
-    ) );
-    return $pages ? get_permalink( $pages[0] ) : '';
-}
-
-/**
- * 「definitive」のカードの行き先。cielos のサイトにある解説記事で、無いサイトではカードをリンクにしない
- *
- * @return array スラッグ => URL
- */
-function cielos_hero_guides() {
-    $guides = array();
-    $posts  = get_posts( array(
-        'numberposts'   => 3,
-        'has_password'  => false,
-        'post_name__in' => array( 'wordpress-block-editor-vue', 'wordpress-theme-unocss', 'wordpress-theme-vite' ),
-    ) );
-    foreach ( $posts as $post ) {
-        $guides[ $post->post_name ] = esc_url_raw( get_permalink( $post ) );
-    }
-    return $guides;
 }
 
 /**
@@ -191,14 +183,16 @@ function cielos_hero_photo_settings() {
 }
 
 /**
- * ヒーローの部品を載せる場所を出力する。トップと Hero Showcase で使う
+ * ヒーローの部品を載せる場所を出力する。$sample は、見本のページのように別の内容を見せたいときに使う
  *
- * @param string $hero_type cielos_sanitize_hero_type() にある種類
- * @param array  $sample    見本のページで、このサイトの内容の代わりに見せるもの。site_name / tagline /
+ * @param string $hero_type cielos_hero_types() にある種類
+ * @param array  $sample    このサイトの内容の代わりに見せるもの。site_name / tagline /
  *                          news(cielos_hero_news_items() と同じ形)/ shop(cielos_hero_shop_settings() と同じ形)/
  *                          photo(cielos_hero_photo_settings() と同じ形。空なら同梱の写真)
  */
 function cielos_hero_mount( $hero_type, $sample = array() ) {
+    // 子テーマが、今は無い種類を渡してくることがある
+    $hero_type = cielos_sanitize_hero_type( $hero_type );
     $button = array();
     foreach ( cielos_hero_button_defaults() as $name => $default ) {
         $button[ $name ] = get_theme_mod( $name, $default );
@@ -226,12 +220,6 @@ function cielos_hero_mount( $hero_type, $sample = array() ) {
     }
     if ( 'record' === $hero_type ) {
         $data['menu'] = wp_json_encode( cielos_hero_tracks(), JSON_HEX_AMP );
-    }
-    if ( ! in_array( $hero_type, cielos_hero_scene_types(), true ) ) {
-        $data['demo'] = esc_url_raw( cielos_hero_demo_url() );
-    }
-    if ( 'definitive' === $hero_type ) {
-        $data['guides'] = wp_json_encode( (object) cielos_hero_guides(), JSON_HEX_AMP );
     }
     if ( 'shop' === $hero_type ) {
         $data['shop'] = wp_json_encode( array_merge( cielos_hero_shop_settings(), $sample['shop'] ?? array() ), JSON_HEX_AMP );

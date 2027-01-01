@@ -135,7 +135,7 @@ pnpm oco
 **コンポーネント配置**: `src/components/`
 
 **主要コンポーネント**:
-- `hero/*.vue` - トップページの Hero（21種類）
+- `hero/*.vue` - トップページの Hero（9種類。見本を並べるページは cielos-companion プラグインにある）
 - `BackToTop.vue` - ページの先頭へ戻るボタン
 - `CommentPagination.vue` - コメントのページ送り
 

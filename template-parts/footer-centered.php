@@ -2,7 +2,7 @@
 /**
  * Footer Pattern: Centered
  *
- * Logo centered, horizontal nav links, social icons, copyright.
+ * Site name centered, horizontal nav links, tagline, copyright.
  * All content aligned to center for a balanced look.
  *
  * @package Cielos
@@ -10,7 +10,7 @@
  */
 
 ?>
-<footer class="bg-[var(--footer-bg)] text-[var(--footer-fg)] text-center <?php echo is_front_page() ? '' : 'mt-16'; ?>">
+<footer class="bg-[var(--footer-bg)] text-[var(--footer-fg)] text-center mt-16">
     <div class="max-w-screen-xl mx-auto px-4 py-10">
         <!-- Logo -->
         <a href="<?php echo esc_url(home_url('/')); ?>" class="inline-block mb-6">
@@ -36,18 +36,6 @@
         <p class="text-sm opacity-70 mb-6 max-w-md mx-auto leading-relaxed">
             <?php bloginfo('description'); ?>
         </p>
-
-        <!-- Social links -->
-        <div class="flex items-center justify-center gap-4 mb-8">
-            <a href="https://github.com/annrie/cielos" target="_blank" rel="noopener"
-               class="opacity-60 hover:opacity-100 transition-opacity" aria-label="GitHub">
-                <span class="i-carbon-logo-github text-2xl" aria-hidden="true"></span>
-            </a>
-            <a href="https://twitter.com/muraie_jin" target="_blank" rel="noopener"
-               class="opacity-60 hover:opacity-100 transition-opacity" aria-label="Twitter">
-                <span class="i-carbon-logo-twitter text-2xl" aria-hidden="true"></span>
-            </a>
-        </div>
 
         <!-- Copyright -->
         <div class="border-t border-[var(--footer-fg)]/15 pt-6">
