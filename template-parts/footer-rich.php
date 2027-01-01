@@ -44,7 +44,7 @@
     <!-- Bottom bar -->
     <div class="border-t border-[var(--footer-fg)]/10">
         <div class="max-w-screen-xl mx-auto px-18 sm:pl-4 2xl:pr-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <small class="opacity-70">
+            <small class="opacity-90">
                 <?php
                 $copyright_text = get_theme_mod('cielos_copyright_text', '');
                 if ($copyright_text) :
@@ -63,7 +63,7 @@
                 wp_nav_menu(array(
                     'theme_location' => 'privacy-nav',
                     'container'      => false,
-                    'menu_class'     => 'flex gap-4 list-none text-sm opacity-70',
+                    'menu_class'     => 'flex gap-4 list-none text-sm',
                     'depth'          => 1,
                     'fallback_cb'    => '__return_empty_string',
                 ));

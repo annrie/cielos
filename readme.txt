@@ -61,6 +61,15 @@ Install and activate the Breadcrumb NavXT plugin. The theme displays its breadcr
 
 == Changelog ==
 
+= 1.1.1 =
+* Faint text is easier to read in light and dark mode: buttons, the current menu item, labels, tags, post counts, callout titles, search fields, and the small text in every header and footer layout
+* Text inside blocks with a background color stays readable in dark mode
+* Button blocks follow the primary color chosen in the Customizer. A button with a light background gets dark text unless you choose a text color. This also changes buttons already placed in your posts
+* Blue text follows the chosen primary color and stays readable with any color
+* Pages printed from dark mode use the light mode colors
+* A button fixed to the bottom of the screen no longer covers the copyright text
+* Screen readers announce whether a submenu in the mobile menu is open. If your child theme styles "#mobile-menu li[aria-expanded]", use "li[data-expanded]" instead
+
 = 1.1.0 =
 * Widgets that had display conditions are now shown to everyone on every page. If a widget was limited to logged-in users, remove it or move it to a plugin before updating
 * Removed the built-in favicon. Choose a Site Icon under Settings > General before updating

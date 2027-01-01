@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v1.1.1
+
+[compare changes](https://github.com/annrie/cielos/compare/v1.1.0...v1.1.1)
+
+### 🐛 バグ修正
+
+- **a11y:** 🐛 ボタンの文字を読みやすくする / Make button text easier to read ([de18e8f](https://github.com/annrie/cielos/commit/de18e8f))
+- **a11y:** 🐛 夜の表示で、背景の色を選んだブロックの文字を読めるようにする / Keep text readable on blocks with a background color in dark mode ([48c6710](https://github.com/annrie/cielos/commit/48c6710))
+- **footer:** 🐛 画面の下に固定したボタンが著作権の文に重ならないようにする / Keep fixed buttons from covering the copyright text ([f80aba1](https://github.com/annrie/cielos/commit/f80aba1))
+- **a11y:** 🐛 スマホのメニューの開閉を、ボタンで読み上げられるようにする / Announce submenu state on the button in the mobile menu ([947e715](https://github.com/annrie/cielos/commit/947e715))
+- **a11y:** 🐛 色を選んだブロックの中を、昼夜とも読めるようにする / Keep everything inside colored blocks readable, day and night ([ad5b89f](https://github.com/annrie/cielos/commit/ad5b89f))
+- **a11y:** 🐛 夜の表示で、選んだ色の明るさに合わせて中の色を決める / Match the colors inside a block to the brightness of the chosen color in dark mode ([1f966c5](https://github.com/annrie/cielos/commit/1f966c5))
+- **a11y:** 🐛 明るさの判定と当てる範囲の漏れを直し、夜の表示でも昼の色で印刷する / Judge chosen colors by their background, and print with day colors in dark mode ([dcbaa4a](https://github.com/annrie/cielos/commit/dcbaa4a))
+- **a11y:** 🐛 グラデーションと rgb() の色も明るさを読み、足した色を tokens.css に集める / Read gradients and rgb() colors, and keep the new colors in tokens.css ([3ef3a53](https://github.com/annrie/cielos/commit/3ef3a53))
+- **a11y:** 🐛 昼の薄い文字と、メニューの「今いるページ」を読みやすくする / Make faint text and the current menu item readable in light mode ([ef109a6](https://github.com/annrie/cielos/commit/ef109a6))
+- **a11y:** 🐛 透けた色のボタンと、夜の青い文字を選んだ色に合わせる / Handle translucent buttons and follow the chosen color in dark mode ([6aad659](https://github.com/annrie/cielos/commit/6aad659))
+- **a11y:** 🐛 ヘッダーとフッターの小さい文字を濃くし、1.1.1 の変更履歴を足す / Darken the small header and footer text, and add the 1.1.1 changelog ([4b7e2f6](https://github.com/annrie/cielos/commit/4b7e2f6))
+
+### ♻️ リファクタリング
+
+- **footer:** ♻️ フッターの下の余白を tokens.css の変数にする / Move the footer clearance into a design token ([c27d7fa](https://github.com/annrie/cielos/commit/c27d7fa))
+
+### 📖 ドキュメント
+
+- 📝 v1.1.0 の説明の誤りと書き漏らしを直す / Correct the 1.1.0 notes and the color mode example ([3ca108d](https://github.com/annrie/cielos/commit/3ca108d))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v1.1.0
 
 [compare changes](https://github.com/annrie/cielos/compare/v1.0.55...v1.1.0)

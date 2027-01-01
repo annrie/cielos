@@ -32,7 +32,7 @@
   <div class="hidden lg:block">
     <!-- Top bar: secondary menu + theme toggle -->
     <div class="border-b border-[var(--header-fg)]/10 bg-[color-mix(in_srgb,var(--header-bg)_90%,black)]">
-      <div class="max-w-screen-xl mx-auto px-4 flex items-center justify-between py-1 text-xs opacity-80">
+      <div class="max-w-screen-xl mx-auto px-4 flex items-center justify-between py-1 text-xs">
         <div class="flex items-center gap-4">
           <?php if (has_nav_menu('top-bar-r')) : ?>
           <nav aria-label="<?php esc_attr_e('Secondary menu', 'cielos'); ?>">
@@ -49,7 +49,7 @@
           <?php endif; ?>
         </div>
         <div class="flex items-center gap-3">
-          <span class="opacity-70"><?php bloginfo('description'); ?></span>
+          <span class="opacity-90"><?php bloginfo('description'); ?></span>
           <?php get_template_part('template-parts/header', 'theme-toggle', array('id' => 'desktop-top', 'size' => '16')); ?>
         </div>
       </div>

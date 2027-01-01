@@ -13,7 +13,7 @@
 <footer class="bg-[var(--footer-bg)] text-[var(--footer-fg)] px-4 mt-16">
     <div class="max-w-screen-xl mx-auto py-6 text-center">
         <!-- Copyright -->
-        <div class="text-sm opacity-80 px-14">
+        <div class="text-sm opacity-90 px-14">
             <?php
             $copyright_text = get_theme_mod('cielos_copyright_text', '');
             if ($copyright_text) :
