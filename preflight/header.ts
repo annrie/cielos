@@ -41,8 +41,7 @@ nav#menu .sub-menu a:focus-visible{
 #header a{ color: inherit; }
 
 /* ロゴとサイト名（library/site-logo.php）。ダークモード用のロゴが無ければ、いつも同じロゴを出す。
-   横に長いロゴや名前は、メニューとボタンの場所を残す幅（--brand-max-w）で止める */
-#header{ --brand-max-w:min(24rem, 32vw); }
+   大きさと幅の上限は tokens.css の --logo-h・--brand-max-w・--site-name-* で決める */
 .site-branding-icon{ display:inline-flex; align-items:center; line-height:1; }
 #header .site-branding-icon img{ display:block; width:auto; height:calc(var(--logo-h,40px) + 16px); max-width:var(--brand-max-w); object-fit:contain; }
 #header .site-branding-icon .site-logo-dark,
@@ -52,12 +51,10 @@ html.dark #header .site-branding-icon .site-logo-dark{ display:block; }
   display:inline-flex; align-items:center;
   min-height:calc(var(--logo-h,40px) + 16px);
   max-width:var(--brand-max-w);
-  font-family:var(--font-lobster); font-size:1.5rem; line-height:1.2;
+  font-family:var(--font-lobster); font-size:var(--site-name-fs); line-height:var(--site-name-lh);
   overflow-wrap:anywhere;
 }
 @media (max-width:1023.98px){
-  /* 右のボタン2つの分を空ける */
-  #header{ --brand-max-w:calc(100vw - 8.5rem); }
   #header .site-branding-icon img{ height:calc(var(--logo-h,48px) + 14px); }
   .site-branding-name{ min-height:calc(var(--logo-h,48px) + 14px); }
 }
