@@ -605,6 +605,9 @@ html.dark body.header-pattern-transparent .site-wrapper:has(> .section-hero--san
   --header-fg: var(--hero-sand-evening-fg);
   --header-hover-fg: var(--hero-sand-evening-fg);
   --header-active-fg: var(--hero-sand-evening-fg);
+  /* 夕方の砂は中くらいの明るさなので、札で文字の後ろを明るくする */
+  --header-hover-bg: color-mix(in srgb, var(--hero-scene-paper) 12%, transparent);
+  --header-active-bg: color-mix(in srgb, var(--hero-scene-paper) 28%, transparent);
   color: var(--hero-sand-evening-fg) !important;
 }
 html body.header-pattern-transparent .site-wrapper:has(> .section-hero--sand) #header.header-transparent:not(.is-scrolled) {

@@ -135,6 +135,11 @@ html:is(.dark, :not(.dark)) body.header-pattern-transparent .site-wrapper:has(> 
   color: var(--hero-scene-menu-fg) !important;
   pointer-events: none; /* 押せる絵の上まで広がっているので、押せるのはメニューの中身だけにする */
 }
+/* 昼の空港とお店は、地が中くらいの明るさなので、白い札では字が読みにくい。昼も濃い紺のビルは、白い札のまま */
+html:not(.dark) body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--airport, .section-hero--shop)) #header.header-transparent:not(.is-scrolled) {
+  --header-hover-bg: var(--header-plate-hover);
+  --header-active-bg: var(--header-plate-active);
+}
 body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport, .section-hero--shop)) #header.header-transparent:not(.is-scrolled) :is(nav#menu li, a, button, #mobile-menu) { pointer-events: auto; }
 /* 縮んで折り返さず、入りきらないことが fitSceneMenu に伝わるようにする */
 body.header-pattern-transparent .site-wrapper:has(> :is(.section-hero--building, .section-hero--airport, .section-hero--shop)) #header.header-transparent:not(.is-scrolled) nav#menu :is(> ul, > ul > li, > button) { flex: none; }

@@ -41,7 +41,7 @@ export const preflightCallout: Preflight = {
   font-weight: 700;
   font-size: 0.9375rem;
   letter-spacing: var(--track-tight, 0);
-  color: var(--c-primary-dark, var(--c-primary));
+  color: var(--c-primary-text);
 }
 .callout__title::before{
   content: 'i';
@@ -63,7 +63,7 @@ export const preflightCallout: Preflight = {
   border-left-color: var(--c-accent);
   background: color-mix(in srgb, var(--c-accent) 6%, transparent);
 }
-.callout--warn .callout__title{ color: var(--c-accent-dark, var(--c-accent)); }
+.callout--warn .callout__title{ color: var(--c-accent-text); }
 .callout--warn .callout__title::before{
   content: '!';
   background: var(--c-accent);
@@ -147,7 +147,7 @@ export const preflightCallout: Preflight = {
 }
 .sidebar .widget li > a:hover{
   background: color-mix(in srgb, var(--c-primary) 8%, transparent);
-  color: var(--c-primary-dark, var(--c-primary));
+  color: var(--c-primary-ink);
 }
 
 /* 現在のカテゴリだけ左に線を出す */
@@ -164,7 +164,7 @@ export const preflightCallout: Preflight = {
   padding: 0 0.375rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--c-fg) 8%, transparent);
-  color: var(--c-muted);
+  color: color-mix(in srgb, var(--c-fg) 60%, var(--c-muted));
   font-size: 0.75rem;
   line-height: 1.5rem;
   text-align: center;

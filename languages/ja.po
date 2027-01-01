@@ -61,8 +61,8 @@ msgstr "スペルを確認"
 #. translators: %s: home page url
 #: 404.php:35
 #, php-format
-msgid "Return to the <a href=\"%s\" class=\"text-[var(--c-primary)] hover:underline\">home page</a>"
-msgstr "<a href=\"%s\" class=\"text-[var(--c-primary)] hover:underline\">トップページ</a>に戻る"
+msgid "Return to the <a href=\"%s\">home page</a>"
+msgstr "<a href=\"%s\">トップページ</a>に戻る"
 
 #: 404.php:44
 msgid "Click the Back button"
@@ -1179,11 +1179,11 @@ msgstr "最近の記事"
 msgid "Nothing Found"
 msgstr "見つかりません。"
 
-#. translators: %1$s: new post url
+#. translators: 1: new post url, 2: CSS classes
 #: template-parts/content-none.php:29
 #, php-format
-msgid "Ready to publish your first post? <a href=\"%1$s\" class=\"text-[var(--c-primary)] hover:underline\">Get started here</a>."
-msgstr "最初の投稿を公開しましょう。<a href=\"%1$s\" class=\"text-[var(--c-primary)] hover:underline\">ここから書き始められます</a>。"
+msgid "Ready to publish your first post? <a href=\"%1$s\" class=\"%2$s\">Get started here</a>."
+msgstr "最初の投稿を公開しましょう。<a href=\"%1$s\" class=\"%2$s\">ここから書き始められます</a>。"
 
 #: template-parts/content-none.php:37
 msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."

@@ -32,7 +32,7 @@ get_header(); ?>
                 <?php
                 printf(
                     /* translators: %s: home page url */
-                    wp_kses_post(__('Return to the <a href="%s" class="text-[var(--c-primary)] hover:underline">home page</a>', 'cielos')),
+                    wp_kses_post(__('Return to the <a href="%s">home page</a>', 'cielos')),
                     esc_url(home_url('/'))
                 );
                 ?>
@@ -41,7 +41,7 @@ get_header(); ?>
             <li class="flex items-center gap-2">
               <i class="i-carbon-arrow-left text-[var(--c-primary)]"></i>
               <span>
-                <a href="javascript:history.back()" class="text-[var(--c-primary)] hover:underline"><?php esc_html_e('Click the Back button', 'cielos'); ?></a>
+                <a href="javascript:history.back()" class="text-[var(--c-primary-text)] hover:underline"><?php esc_html_e('Click the Back button', 'cielos'); ?></a>
               </span>
             </li>
           </ul>

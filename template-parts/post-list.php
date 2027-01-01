@@ -80,7 +80,7 @@
           <div class="flex items-center gap-2 flex-wrap">
             <i class="fas fa-tags text-[var(--c-muted)]" aria-hidden="true"></i>
             <?php foreach ( $cielos_tags as $cielos_term ) : ?>
-            <a href="<?php echo esc_url( get_tag_link( $cielos_term ) ); ?>" class="inline-block px-2 py-1 text-xs bg-[var(--c-info-light)] text-[var(--c-primary-dark)] rounded hover:bg-[var(--c-primary)] hover:text-[var(--c-fg-inv)]"><?php echo esc_html( $cielos_term->name ); ?></a>
+            <a href="<?php echo esc_url( get_tag_link( $cielos_term ) ); ?>" class="inline-block px-2 py-1 text-xs bg-[var(--c-info-light)] !text-[var(--c-primary-ink)] rounded hover:bg-[var(--c-primary-solid)] hover:!text-white"><?php echo esc_html( $cielos_term->name ); ?></a>
             <?php endforeach; ?>
           </div>
           <?php endif; ?>

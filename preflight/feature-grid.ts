@@ -121,14 +121,14 @@ export const preflightFeatureGrid: Preflight = {
 }
 
 .feature-grid__footer a {
-  color: var(--c-primary);
+  color: var(--c-primary-text);
   font-weight: 500;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .feature-grid__footer a:hover {
-  color: var(--c-primary-dark);
+  color: var(--c-primary-ink);
   text-decoration: underline;
 }
 
