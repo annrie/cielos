@@ -352,9 +352,14 @@
     initMobileMenu()
     initSubmenuToggle()
 
-    // リサイズ対応
+    // リサイズ対応。スマホはアドレスバーの伸び縮みでも resize が起きるので、幅が変わったときだけにする
+    // （高さだけで動かすと、開いたメニューがページを送るたびに閉じる）
     let resizeTimeout
+    let lastWidth = window.innerWidth
     window.addEventListener('resize', () => {
+      if (window.innerWidth === lastWidth)
+        return
+      lastWidth = window.innerWidth
       clearTimeout(resizeTimeout)
       resizeTimeout = setTimeout(() => {
         if (window.innerWidth < 1024) {

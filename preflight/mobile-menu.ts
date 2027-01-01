@@ -43,6 +43,7 @@ export const preflightMobileMenu: Preflight = {
   #mobile-menu[data-open]{
     min-height:0;
     overflow-y:auto !important;
+    overscroll-behavior:contain; /* 端まで送ったあと、後ろのページを動かさない */
   }
 
   /* Default・Centered・Split は sticky で、フッターは .site-wrapper の外にある。フッターが見えている所で
