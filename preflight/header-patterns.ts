@@ -25,20 +25,6 @@ export const preflightHeaderPatterns: Preflight = {
   box-shadow: 0 1px 3px rgba(0,0,0,.1) !important;
   backdrop-filter: blur(12px) !important;
 }
-/* 上に固定していると、ページを送っても、画面からはみ出したメニューの続きが出てこない。
-   ヘッダーを画面の高さに収め、長いときは、開いたメニューの中を送れるようにする */
-@media (max-width:1023.98px){
-  #header.header-transparent:has(#mobile-menu[data-open]){
-    display: flex; flex-direction: column;
-    max-height: calc(100dvh - var(--wp-admin-bar-h, 0px));
-  }
-  #header.header-transparent #header-mobile{ flex: none; }
-  #header.header-transparent #mobile-menu[data-open]{
-    min-height: 0;
-    overflow-y: auto !important;
-    overscroll-behavior: contain;
-  }
-}
 
 /* ===== Minimal: 画面いっぱいに開くメニュー（dialog） ===== */
 .fullscreen-nav{
