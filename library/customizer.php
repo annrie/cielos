@@ -396,11 +396,27 @@ function cielos_luminance( $hex, $share = 1.0 ) {
 }
 
 /**
- * How much of the color to keep so that white text on it reaches 4.8:1, in percent
+ * How much of the color to keep so that white text on it reaches 4.9:1, in percent
  */
 function cielos_solid_share( $hex ) {
     for ( $percent = 100; $percent > 0; $percent-- ) {
-        if ( 1.05 / ( cielos_luminance( $hex, $percent / 100 ) + 0.05 ) >= 4.8 ) {
+        if ( 1.05 / ( cielos_luminance( $hex, $percent / 100 ) + 0.05 ) >= 4.9 ) {
+            break;
+        }
+    }
+    return $percent;
+}
+
+/**
+ * How much of the color to keep, mixed with white, so that it reaches 5.2:1 as text in dark mode, in percent
+ */
+function cielos_night_share( $hex ) {
+    $hex = ltrim( $hex, '#' );
+    if ( 3 === strlen( $hex ) ) {
+        $hex = preg_replace( '/(.)/', '$1$1', $hex );
+    }
+    for ( $percent = 100; $percent > 0; $percent-- ) {
+        if ( cielos_contrast( cielos_mix( "#$hex", '#ffffff', 1 - $percent / 100 ), '#1e2939' ) >= 5.2 ) {
             break;
         }
     }
@@ -423,7 +439,7 @@ function cielos_customizer_css() {
     $accent  = sanitize_hex_color( get_theme_mod( 'cielos_accent_color', '#f59e0b' ) );
     $css     = '';
     if ( $primary ) {
-        $css .= "--c-primary:$primary;--c-primary-share:" . cielos_solid_share( $primary ) . '%;';
+        $css .= "--c-primary:$primary;--c-primary-share:" . cielos_solid_share( $primary ) . '%;--c-primary-night-share:' . cielos_night_share( $primary ) . '%;';
     }
     if ( $accent ) {
         $css .= "--c-accent:$accent;--c-accent-fg:" . cielos_text_on( $accent ) . ';';

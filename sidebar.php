@@ -14,7 +14,7 @@
     </div><!-- .widget-search end -->
     <?php if (is_category() ) : ?>
     <div class="rss-link bg-[var(--c-panel)] border border-[var(--c-border)] rounded-lg p-4 shadow-sm">
-      <a href="<?php echo esc_url(get_category_feed_link($cat)); ?>" class="flex items-center gap-2 text-sm font-semibold text-[var(--c-primary)] hover:text-[var(--c-primary-dark)] hover:underline transition-colors duration-200">
+      <a href="<?php echo esc_url(get_category_feed_link($cat)); ?>" class="flex items-center gap-2 text-sm font-semibold text-[var(--c-primary-text)] hover:text-[var(--c-primary-ink)] hover:underline transition-colors duration-200">
         <i class="i-carbon-rss text-orange-500"></i>
         <span><?php esc_html_e( 'RSS Feed', 'cielos' ); ?></span>
       </a>

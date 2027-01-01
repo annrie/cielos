@@ -190,6 +190,11 @@ function cielos_mark_block_colors( $html ) {
         if ( $mark && 'MARK' !== $tags->get_tag() ) {
             $tags->add_class( $mark );
         }
+        // ボタンの文字は、選ばなければ白。白では読めない地なら、濃い文字にする。
+        // 透けた色のボタンは暗い写真の上にも置かれるので、真っ黒に重ねても白では読めないときだけにする
+        if ( $base && ! $text && preg_match( '/(?:^|\s)wp-(?:element-button|block-button__link)(?:\s|$)/', $class ) && cielos_contrast( '#ffffff', cielos_mix( $base, '#000000', 1 - $alpha ) ) < 4.5 ) {
+            $tags->add_class( 'cielos-dark-label' );
+        }
     }
     return $tags->get_updated_html();
 }

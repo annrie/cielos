@@ -57,7 +57,7 @@ export const preflightPostCover: Preflight = {
   font-family: var(--font-lobster, cursive);
   font-size: clamp(1.75rem, 5vw, 2.5rem);
   line-height: 1.1;
-  color: var(--c-primary);
+  color: var(--c-primary-display);
   letter-spacing: 0.01em;
 }
 
@@ -86,7 +86,7 @@ export const preflightPostCover: Preflight = {
   padding: 0.125rem 0.625rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--c-primary) 12%, transparent);
-  color: var(--c-primary-dark, var(--c-primary));
+  color: var(--c-primary-ink);
   font-weight: 700;
   font-size: 0.75rem;
 }

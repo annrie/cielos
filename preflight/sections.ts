@@ -85,7 +85,7 @@ body.header-pattern-transparent .site-wrapper:has(> .hero-feature, > .section-he
    header.ts はリンク・hover・現在項目・テーマトグルをすべて --header-fg / --header-hover-* /
    --header-active-* の変数で塗っているので、要素の color ではなく変数ごと差し替える
    (color だけ変えても nav#menu a の !important に負ける)。
-   スクロール後(.is-scrolled)は --header-bg(sky-600)が敷かれるので、トークンどおりの白に戻る */
+   スクロール後(.is-scrolled)は --header-bg(空色)が敷かれるので、トークンどおりの白に戻る */
 body.header-pattern-transparent #header.header-transparent:not(.is-scrolled) {
   --header-fg: var(--c-fg);
   --header-hover-fg: var(--c-fg);
@@ -94,7 +94,7 @@ body.header-pattern-transparent #header.header-transparent:not(.is-scrolled) {
   --header-active-bg: color-mix(in srgb, var(--c-primary) 18%, transparent);
   color: var(--c-fg) !important;
 }
-/* ただしサブメニューの背景は header-desktop-row.ts が --header-bg(sky-600)で塗るので、
+/* ただしサブメニューの背景は header-desktop-row.ts が --header-bg(空色)で塗るので、
    上の差し替えを受け継ぐと青地に濃い文字になり読めない。サブメニューの中だけ青地用の白に戻す。
    スマホのメニューも同じ青地なので、一緒に戻す。
    ダークモードは --c-fg が明るく紺地でも読めるので触らない */
@@ -102,15 +102,15 @@ html:not(.dark) body.header-pattern-transparent #header.header-transparent:not(.
   --header-fg: #fff;
   --header-hover-fg: #fff;
   --header-active-fg: #fff;
-  --header-hover-bg: rgba(255, 255, 255, 0.18);
-  --header-active-bg: rgba(255, 255, 255, 0.28);
+  --header-hover-bg: var(--header-plate-hover);
+  --header-active-bg: var(--header-plate-active);
 }
 body.header-pattern-transparent .site-wrapper:has(> .hero-feature, > .section-hero) #header.header-transparent:not(.is-scrolled) {
   --header-fg: #fff;
   --header-hover-fg: #fff;
   --header-active-fg: #fff;
-  --header-hover-bg: rgba(255, 255, 255, 0.18);
-  --header-active-bg: rgba(255, 255, 255, 0.28);
+  --header-hover-bg: var(--header-plate-hover);
+  --header-active-bg: var(--header-plate-active);
   color: #fff !important;
 }
 

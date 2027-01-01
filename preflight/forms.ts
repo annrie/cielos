@@ -8,7 +8,8 @@ export const preflightForms: Preflight = {
 :where(input,select,textarea){ background: var(--form-bg); color: var(--form-fg); border:1px solid var(--form-bc); border-radius: var(--form-radius); }
 :where(input,select){ height: var(--form-h); }
 :where(input,select,textarea){ padding: var(--form-py) var(--form-px); box-shadow: var(--form-shadow); outline: none; box-sizing: border-box; }
-:where(input::placeholder, textarea::placeholder){ color: var(--form-ph); }
+/* :where() で包むと、UnoCSS のリセット（::placeholder）に負ける */
+input::placeholder, textarea::placeholder{ color: var(--form-ph); }
 
 /* テキスト入力系フィールドを親要素の幅いっぱいに */
 input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]),

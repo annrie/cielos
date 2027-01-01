@@ -71,7 +71,7 @@ if (!class_exists('Cielos_Comments')) :
                                     'add_below' => 'comment-body',
                                     'depth'     => $depth,
                                     'max_depth' => $args['max_depth'],
-                                    'before'    => '<span class="flex items-center gap-1 text-[var(--c-primary)] hover:underline">',
+                                    'before'    => '<span class="flex items-center gap-1 text-[var(--c-primary-text)] hover:underline">',
                                     'after'     => '</span>'
                                 )));
                                 ?>

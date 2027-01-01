@@ -286,7 +286,7 @@
 			},
 			"button": {
 				"color": {
-					"background": "#0a78aa",
+					"background": "var(--c-primary-solid, #0a77a8)",
 					"text": "#ffffff"
 				},
 				"border": {
@@ -294,7 +294,7 @@
 				},
 				":hover": {
 					"color": {
-						"background": "#096691"
+						"background": "var(--c-primary-solid-hover, #09658f)"
 					}
 				}
 			}
