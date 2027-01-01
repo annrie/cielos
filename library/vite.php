@@ -48,8 +48,13 @@ function cielos_vite_files() {
  * CSS と JavaScript を読み込み、部品（Vue）に渡す値を付ける
  */
 function cielos_enqueue_assets() {
+    // ビルドを通さないファイル。メニュー・昼夜の切り替え・ヘッダー
+    wp_enqueue_script( 'cielos-nav-control', get_template_directory_uri() . '/nav-control.js', array(), (string) filemtime( get_template_directory() . '/nav-control.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+
     if ( function_exists( 'cielos_is_vite_dev' ) && cielos_is_vite_dev() ) {
-        // CSS は開発サーバーが差し込む
+        // CSS は開発サーバーが差し込む。cielos-style は、色などの短い CSS を付ける先として名前だけ登録する
+        wp_register_style( 'cielos-style', false );
+        wp_enqueue_style( 'cielos-style' );
         wp_enqueue_script( 'cielos-vite-client', 'http://127.0.0.1:5173/@vite/client', array(), null, false );
         wp_enqueue_script( 'cielos-main', 'http://127.0.0.1:5173/src/main.ts', array(), null, false );
     } else {
