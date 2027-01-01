@@ -26,7 +26,7 @@
         $cielos_logo    = $cielos_eyebrow ? cielos_tech_logo_class( $cielos_eyebrow ) : '';
         ?>
         <?php if ( $cielos_image ) : ?>
-        <a href="<?php the_permalink(); ?>" class="block"><?php echo $cielos_image; ?></a>
+        <a href="<?php the_permalink(); ?>" class="block"><?php echo $cielos_image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_the_post_thumbnail() がエスケープ済み ?></a>
         <?php elseif ( $cielos_eyebrow ) : ?>
         <a href="<?php the_permalink(); ?>" class="post-cover post-cover--list block h-48 lg:h-full">
           <span class="post-cover__inner">

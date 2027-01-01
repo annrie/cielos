@@ -65,30 +65,6 @@ endif;
 
 
 
-/**
- * Get mobile menu ID
- */
-
-if ( ! function_exists('cielos_mobile_menu_id') ) :
-    function cielos_mobile_menu_id() {         if (get_theme_mod('wpt_mobile_menu_layout') === 'offcanvas' ) {
-            echo 'off-canvas-menu';
-        } else {
-		echo 'mobile-menu';
-        }
-    }
-endif;
-
-/**
- * Get title bar responsive toggle attribute
- */
-
-if ( ! function_exists('cielos_title_bar_responsive_toggle') ) :
-    function cielos_title_bar_responsive_toggle() {         if ( ! get_theme_mod('wpt_mobile_menu_layout') || get_theme_mod('wpt_mobile_menu_layout') === 'topbar' ) {
-            echo 'data-responsive-toggle="mobile-menu"';
-        }
-    }
-endif;
-
 if ( ! function_exists('cielos_sidebar_widget_styler') ) {
     function cielos_sidebar_widget_styler($params) {
         $params[0]['before_widget'] = '<aside class="widget %1$s %2$s">';

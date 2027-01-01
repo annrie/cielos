@@ -93,12 +93,12 @@ pnpm oco
 ### Vite ビルドシステム
 
 **開発モード**（HMR 有効）:
-- `WP_ENVIRONMENT_TYPE` が `local` か `development` で、localhost:5173 が応答するかを検出（本番では探しに行かない）
+- `WP_ENVIRONMENT_TYPE` が `local` か `development` で、localhost:5173 が応答するかを検出（本番では探しに行かない。`library/vite-dev.php` は配布する zip に入れない）
 - `@vite/client` と `src/main.ts` を `type="module"` で注入
-- `functions.php:cielos_is_vite_dev()` と `cielos_enqueue_scripts()` を参照
+- `library/vite-dev.php` の `cielos_is_vite_dev()` と、`library/vite.php` の `cielos_enqueue_assets()` を参照
 
 **プロダクションモード**:
-- `dist/.vite/manifest.json` を読み込み（子テーマ優先、次に親テーマ）
+- `dist/manifest.json` を読み込み（子テーマ優先、次に親テーマ）。既定の `dist/.vite/` は隠しフォルダで、WordPress.org の審査に通らない
 - ハッシュ付きアセットをエンキュー: `assets/[name]-[hash].js`, `assets/[name]-[hash].css`
 
 **ビルド設定**（`vite.config.ts`）:

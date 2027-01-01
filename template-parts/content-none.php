@@ -13,7 +13,7 @@
 <article class="bg-[var(--c-panel)] p-6 rounded-lg shadow-sm border border-[var(--c-border)] mb-8 text-center" aria-labelledby="page-title">
   <header class="page-header mt-[-1rem] mb-40">
     <h1 id="page-title" class="page-title text-3xl font-bold text-[var(--c-fg)]">
-      <?php _e('Nothing Found', 'cielos'); ?>
+      <?php esc_html_e('Nothing Found', 'cielos'); ?>
     </h1>
   </header>
 
@@ -24,22 +24,22 @@
       <?php
             printf(
             /* translators: %1$s: new post url */
-                __('Ready to publish your first post? <a href="%1$s" class="text-[var(--c-primary)] hover:underline">Get started here</a>.', 'cielos'),
-    admin_url('post-new.php')
+                wp_kses_post(__('Ready to publish your first post? <a href="%1$s" class="text-[var(--c-primary)] hover:underline">Get started here</a>.', 'cielos')),
+    esc_url(admin_url('post-new.php'))
 );
             ?>
     </p>
 
     <?php elseif (is_search()) : ?>
 
-    <p class="mb-4"><?php _e('Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'cielos'); ?></p>
+    <p class="mb-4"><?php esc_html_e('Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'cielos'); ?></p>
     <div class="max-w-md mx-auto">
         <?php get_search_form(); ?>
     </div>
 
     <?php else : ?>
 
-    <p class="mb-4"><?php _e('It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.', 'cielos'); ?></p>
+    <p class="mb-4"><?php esc_html_e('It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.', 'cielos'); ?></p>
     <div class="max-w-md mx-auto">
         <?php get_search_form(); ?>
     </div>

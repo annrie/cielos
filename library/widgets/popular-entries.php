@@ -153,7 +153,7 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
         <li class="cielos-entry-item cielos-popular-item flex gap-3 mb-4 last:mb-0">
             <div class="cielos-entry-thumb-wrap relative flex-shrink-0 w-20 h-20">
                 <?php if ($show_rank) : ?>
-                    <span class="cielos-rank absolute top-0 left-0 w-6 h-6 flex items-center justify-center text-xs font-bold rounded-sm <?php echo $rank_class; ?> z-10 shadow-sm">
+                    <span class="cielos-rank absolute top-0 left-0 w-6 h-6 flex items-center justify-center text-xs font-bold rounded-sm <?php echo esc_attr($rank_class); ?> z-10 shadow-sm">
                         <?php echo esc_html($rank); ?>
                     </span>
                 <?php endif; ?>
@@ -224,18 +224,18 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
         ?>
 
         <p>
-            <label for="<?php echo $this->get_field_id('title'); ?>"><?php esc_html_e('Title:', 'cielos'); ?></label>
-            <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" placeholder="<?php esc_attr_e('Popular posts', 'cielos'); ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Title:', 'cielos'); ?></label>
+            <input class="widefat" id="<?php echo esc_attr($this->get_field_id('title')); ?>" name="<?php echo esc_attr($this->get_field_name('title')); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>" placeholder="<?php esc_attr_e('Popular posts', 'cielos'); ?>" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('count'); ?>"><?php esc_html_e('Number of posts:', 'cielos'); ?></label>
-            <input id="<?php echo $this->get_field_id('count'); ?>" name="<?php echo $this->get_field_name('count'); ?>" type="number" value="<?php echo esc_attr($instance['count']); ?>" min="1" max="20" style="width: 60px;" />
+            <label for="<?php echo esc_attr($this->get_field_id('count')); ?>"><?php esc_html_e('Number of posts:', 'cielos'); ?></label>
+            <input id="<?php echo esc_attr($this->get_field_id('count')); ?>" name="<?php echo esc_attr($this->get_field_name('count')); ?>" type="number" value="<?php echo esc_attr($instance['count']); ?>" min="1" max="20" style="width: 60px;" />
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('method'); ?>"><?php esc_html_e('Rank by:', 'cielos'); ?></label>
-            <select class="widefat" id="<?php echo $this->get_field_id('method'); ?>" name="<?php echo $this->get_field_name('method'); ?>">
+            <label for="<?php echo esc_attr($this->get_field_id('method')); ?>"><?php esc_html_e('Rank by:', 'cielos'); ?></label>
+            <select class="widefat" id="<?php echo esc_attr($this->get_field_id('method')); ?>" name="<?php echo esc_attr($this->get_field_name('method')); ?>">
                 <?php foreach ($methods as $value => $label) : ?>
                     <option value="<?php echo esc_attr($value); ?>" <?php selected($instance['method'], $value); ?>><?php echo esc_html($label); ?></option>
                 <?php endforeach; ?>
@@ -244,8 +244,8 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
         </p>
 
         <p>
-            <label for="<?php echo $this->get_field_id('period'); ?>"><?php esc_html_e('Period:', 'cielos'); ?></label>
-            <select class="widefat" id="<?php echo $this->get_field_id('period'); ?>" name="<?php echo $this->get_field_name('period'); ?>">
+            <label for="<?php echo esc_attr($this->get_field_id('period')); ?>"><?php esc_html_e('Period:', 'cielos'); ?></label>
+            <select class="widefat" id="<?php echo esc_attr($this->get_field_id('period')); ?>" name="<?php echo esc_attr($this->get_field_name('period')); ?>">
                 <?php foreach ($periods as $value => $label) : ?>
                     <option value="<?php echo esc_attr($value); ?>" <?php selected($instance['period'], $value); ?>><?php echo esc_html($label); ?></option>
                 <?php endforeach; ?>
@@ -253,25 +253,25 @@ class Cielos_Popular_Entries_Widget extends WP_Widget {
         </p>
 
         <p>
-            <input type="checkbox" id="<?php echo $this->get_field_id('show_rank'); ?>" name="<?php echo $this->get_field_name('show_rank'); ?>" value="1" <?php checked($instance['show_rank'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_rank'); ?>"><?php esc_html_e('Show rank badges', 'cielos'); ?></label>
+            <input type="checkbox" id="<?php echo esc_attr($this->get_field_id('show_rank')); ?>" name="<?php echo esc_attr($this->get_field_name('show_rank')); ?>" value="1" <?php checked($instance['show_rank'], 1); ?> />
+            <label for="<?php echo esc_attr($this->get_field_id('show_rank')); ?>"><?php esc_html_e('Show rank badges', 'cielos'); ?></label>
         </p>
 
         <p>
-            <input type="checkbox" id="<?php echo $this->get_field_id('show_count'); ?>" name="<?php echo $this->get_field_name('show_count'); ?>" value="1" <?php checked($instance['show_count'], 1); ?> />
-            <label for="<?php echo $this->get_field_id('show_count'); ?>"><?php esc_html_e('Show counts', 'cielos'); ?></label>
+            <input type="checkbox" id="<?php echo esc_attr($this->get_field_id('show_count')); ?>" name="<?php echo esc_attr($this->get_field_name('show_count')); ?>" value="1" <?php checked($instance['show_count'], 1); ?> />
+            <label for="<?php echo esc_attr($this->get_field_id('show_count')); ?>"><?php esc_html_e('Show counts', 'cielos'); ?></label>
         </p>
 
         <p>
             <label><?php esc_html_e('Categories to include:', 'cielos'); ?></label><br />
             <small style="color: #666;"><?php esc_html_e('Leave empty for all categories', 'cielos'); ?></small>
-            <select multiple name="<?php echo $this->get_field_name('categories'); ?>[]" style="width: 100%; height: 100px;">
+            <select multiple name="<?php echo esc_attr($this->get_field_name('categories')); ?>[]" style="width: 100%; height: 100px;">
                 <?php
                 $cats = get_categories(array('hide_empty' => false));
                 foreach ($cats as $cat) :
-                    $selected = in_array($cat->term_id, $instance['categories']) ? 'selected' : '';
+                    $selected = in_array($cat->term_id, $instance['categories']);
                 ?>
-                    <option value="<?php echo esc_attr($cat->term_id); ?>" <?php echo $selected; ?>><?php echo esc_html($cat->name); ?></option>
+                    <option value="<?php echo esc_attr($cat->term_id); ?>" <?php selected($selected); ?>><?php echo esc_html($cat->name); ?></option>
                 <?php endforeach; ?>
             </select>
         </p>

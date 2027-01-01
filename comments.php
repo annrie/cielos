@@ -21,14 +21,14 @@ if (post_password_required()) {
                 printf(
                     /* translators: 1: title. */
                     esc_html__('One thought on &ldquo;%1$s&rdquo;', 'cielos'),
-                    '<span class="italic">' . get_the_title() . '</span>'
+                    '<span class="italic">' . wp_kses_post(get_the_title()) . '</span>'
                 );
             } else {
                 printf(
                     /* translators: 1: comment count number, 2: title. */
                     esc_html(_nx('%1$s thought on &ldquo;%2$s&rdquo;', '%1$s thoughts on &ldquo;%2$s&rdquo;', $comment_count, 'comments title', 'cielos')),
-                    number_format_i18n($comment_count),
-                    '<span class="italic">' . get_the_title() . '</span>'
+                    esc_html(number_format_i18n($comment_count)),
+                    '<span class="italic">' . wp_kses_post(get_the_title()) . '</span>'
                 );
             }
             ?>

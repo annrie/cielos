@@ -46,7 +46,7 @@ if (!class_exists('Cielos_Comments')) :
 
             $tag = ('div' === $args['style']) ? 'div' : 'li';
             ?>
-            <<?php echo $tag; ?> <?php comment_class('p-4 rounded-lg ' . ($depth > 1 ? 'bg-[var(--c-bg)]' : 'bg-[var(--c-panel)]')); ?> id="comment-<?php comment_ID(); ?>">
+            <<?php echo tag_escape($tag); ?> <?php comment_class('p-4 rounded-lg ' . ($depth > 1 ? 'bg-[var(--c-bg)]' : 'bg-[var(--c-panel)]')); ?> id="comment-<?php comment_ID(); ?>">
                 <article id="comment-body-<?php comment_ID(); ?>" class="comment-body flex gap-4">
                     <div class="comment-author-avatar flex-shrink-0">
                         <?php echo get_avatar($comment, $args['avatar_size'] ? $args['avatar_size'] : 64, '', '', ['class' => 'rounded-full shadow-md']); ?>
@@ -55,9 +55,9 @@ if (!class_exists('Cielos_Comments')) :
                     <div class="comment-content flex-grow">
                         <header class="comment-meta mb-2 flex items-center justify-between">
                             <div class="author-meta">
-                                <cite class="fn font-bold text-[var(--c-fg)] not-italic"><?php echo get_comment_author_link(); ?></cite>
+                                <cite class="fn font-bold text-[var(--c-fg)] not-italic"><?php echo wp_kses_post(get_comment_author_link()); ?></cite>
                                 <time datetime="<?php comment_time('c'); ?>" class="text-sm text-[var(--c-muted)] ml-2">
-                                    <a href="<?php echo htmlspecialchars(get_comment_link($comment->comment_ID)); ?>" class="hover:underline">
+                                    <a href="<?php echo esc_url(get_comment_link($comment->comment_ID)); ?>" class="hover:underline">
                                         <?php
                                         /* translators: 1: comment date, 2: comment time. */
                                         printf(esc_html__('%1$s at %2$s', 'cielos'), esc_html(get_comment_date()), esc_html(get_comment_time()));
@@ -81,7 +81,7 @@ if (!class_exists('Cielos_Comments')) :
                         <div class="prose prose-sm dark:prose-invert max-w-none">
                             <?php if ('0' == $comment->comment_approved) : ?>
                                 <p class="notice bg-[var(--c-warning-light)] text-[var(--c-warning)] p-2 rounded-md">
-                                    <?php _e('Your comment is awaiting moderation.', 'cielos'); ?>
+                                    <?php esc_html_e('Your comment is awaiting moderation.', 'cielos'); ?>
                                 </p>
                             <?php endif; ?>
                             <?php comment_text(); ?>
