@@ -4,19 +4,40 @@ import type { Preflight } from 'unocss'
 export const preflightHeaderPatterns: Preflight = {
   layer: 'preflights',
   getCSS: () => String.raw`
-/* ===== Transparent: ヒーローに重ねる。少しスクロールすると（is-scrolled。付けるのは nav-control.js）上に貼り付く ===== */
+/* ===== Transparent: ヒーローに重ねる。少しスクロールすると（is-scrolled。付けるのは nav-control.js）上に貼り付く =====
+   重ねるのはヒーローのあるページだけ。ほかのページでは、初めから色（header.ts の --header-bg）を敷いて上に固定する。
+   ロゴは画像なので、文字のように色を替えられず、地が透明だと、白い文字のロゴが明るいページで読めなくなる。
+   sticky にしないのは、フッターが .site-wrapper の外にあり、ページの終わりで押し出されるため */
 #header.header-transparent{
-  position: absolute !important;
+  position: fixed !important;
   top: 0; left: 0; right: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1) !important;
+}
+.site-wrapper:has(> .hero-feature, > .section-hero) #header.header-transparent{
+  position: absolute !important;
   background: transparent !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
-#header.header-transparent.is-scrolled{
+.site-wrapper:has(> .hero-feature, > .section-hero) #header.header-transparent.is-scrolled{
   position: fixed !important;
   background: var(--header-bg) !important;
   box-shadow: 0 1px 3px rgba(0,0,0,.1) !important;
   backdrop-filter: blur(12px) !important;
+}
+/* 上に固定していると、ページを送っても、画面からはみ出したメニューの続きが出てこない。
+   ヘッダーを画面の高さに収め、長いときは、開いたメニューの中を送れるようにする */
+@media (max-width:1023.98px){
+  #header.header-transparent:has(#mobile-menu[data-open]){
+    display: flex; flex-direction: column;
+    max-height: calc(100dvh - var(--wp-admin-bar-h, 0px));
+  }
+  #header.header-transparent #header-mobile{ flex: none; }
+  #header.header-transparent #mobile-menu[data-open]{
+    min-height: 0;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
 }
 
 /* ===== Minimal: 画面いっぱいに開くメニュー（dialog） ===== */
